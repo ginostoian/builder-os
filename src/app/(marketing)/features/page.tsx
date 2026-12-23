@@ -15,6 +15,7 @@ import {
   HardHat,
   Library,
   Receipt,
+  ShieldCheck,
   SquareKanban,
   Users,
   type LucideIcon,
@@ -124,6 +125,7 @@ const jump: [string, LucideIcon, string][] = [
   ["Payments", Receipt, "payments"],
   ["Xero & VAT", BookCheck, "accounts"],
   ["Projects", SquareKanban, "projects"],
+  ["Safety", ShieldCheck, "safety"],
   ["Finishing", ClipboardCheck, "finishing"],
   ["Team", HardHat, "team"],
   ["CRM & reporting", ChartColumn, "crm"],
@@ -133,6 +135,12 @@ const teamCards = [
   { icon: Users, title: "Employees tab", body: "Get told before a CSCS card or insurance runs out, not when someone's turned away at the gate." },
   { icon: CalendarDays, title: "Who's where this week", body: "See who's free and who's been booked twice before Monday morning does it for you." },
   { icon: Clock, title: "Timesheets", body: "Check-ins become the week's hours, so wages aren't worked out from memory." },
+];
+
+const safetyCards = [
+  { icon: ShieldCheck, title: "A phase plan you'd put your name to", body: "Pick the kind of job and start from the usual risks: dust, asbestos, height, live cables. Then check it against the site and change it." },
+  { icon: PenLine, title: "Read and signed before they start", body: "It's on everyone's phone. Subcontractors sign on one of yours. You can see who's on the job and hasn't read it." },
+  { icon: BookCheck, title: "There when someone asks", body: "Every version is kept with its signatures and dates. Print it for an inspector, an insurer or a main contractor." },
 ];
 
 const finishCards = [
@@ -316,6 +324,32 @@ export default function FeaturesPage() {
       </section>
 
       <ModuleSection m={after[1]} />
+
+      <section id="safety" className="scroll-mt-[100px] px-6 pt-28">
+        <Container>
+          <div className="mb-11 grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-x-16 gap-y-6">
+            <div className="flex flex-col gap-3.5">
+              <Eyebrow className="flex items-center gap-2">
+                <ShieldCheck className="size-3.5" />
+                Site safety
+              </Eyebrow>
+              <H2 className="text-[clamp(30px,3.6vw,44px)] leading-[1.05]">If someone gets hurt, what could you show?</H2>
+            </div>
+            <p className="pt-1 text-[17px] leading-[1.6] text-pretty text-ink-2">
+              The law asks for a construction phase plan on every job, even a bathroom in someone&apos;s house. Most small firms know it and never get round to it. Get it done in one sitting, signed on site, and stop carrying that one around.
+            </p>
+          </div>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-4">
+            {safetyCards.map((c) => (
+              <div key={c.title} className="flex flex-col gap-2 rounded-[18px] bg-white p-6 shadow-ring">
+                <c.icon className="size-[19px]" strokeWidth={1.5} />
+                <div className="mt-1.5 text-[16.5px] font-semibold tracking-[-0.01em]">{c.title}</div>
+                <div className="text-[14.5px] leading-[1.55] text-ink-2">{c.body}</div>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
 
       <section id="finishing" className="scroll-mt-[100px] px-6 pt-28">
         <Container>

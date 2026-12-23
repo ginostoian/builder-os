@@ -44,6 +44,7 @@ export const PROJECT_VIEWS = [
   { key: "list", label: "List" },
   { key: "timeline", label: "Timeline" },
   { key: "diary", label: "Site diary" },
+  { key: "safety", label: "Safety" },
   { key: "snags", label: "Snags & sign-off" },
   { key: "files", label: "Files" },
   { key: "costs", label: "Costs" },

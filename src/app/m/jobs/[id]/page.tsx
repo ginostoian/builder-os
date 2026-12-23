@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { StoredImage } from "@/components/stored-image";
 import { notFound } from "next/navigation";
-import { MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import Link from "next/link";
+import { ChevronRight, MapPin, MessageCircle, Navigation, Phone, ShieldCheck } from "lucide-react";
 import { whatsappUrl } from "@/core/whatsapp";
 import { AddReceipt } from "@/components/site/add-receipt";
 import { CheckIn } from "@/components/site/check-in";
 import { MyTasks } from "@/components/site/my-tasks";
 import { SiteSnags } from "@/components/site/site-snags";
+import { safetyForWorker } from "@/db/safety";
+import { SAFETY_LABEL } from "@/core/safety";
 import { listSnags } from "@/db/handover";
 import { PostUpdate } from "@/components/site/post-update";
 import { SiteFrame, SiteHeading } from "@/components/site/site-frame";
@@ -38,7 +41,7 @@ export default async function SiteJobPage({ params }: { params: Promise<{ id: st
     if (!worker) return null;
     const job = await myJob(tx, session.orgId, { workerId: worker.id, memberId: session.memberId }, projectId);
     if (!job) return null;
-    return { job, me: worker.id, snags: (await listSnags(tx, session.orgId, projectId)).filter((s) => s.status === "open"), open: await openVisit(tx, session.orgId, worker.id), receipts: await myReceipts(tx, session.orgId, session.memberId, projectId) };
+    return { job, me: worker.id, safety: await safetyForWorker(tx, session.orgId, projectId, worker.id), snags: (await listSnags(tx, session.orgId, projectId)).filter((s) => s.status === "open"), open: await openVisit(tx, session.orgId, worker.id), receipts: await myReceipts(tx, session.orgId, session.memberId, projectId) };
   });
   if (!data) notFound();
   const { job } = data;
@@ -82,6 +85,23 @@ export default async function SiteJobPage({ params }: { params: Promise<{ id: st
       )}
 
       <CheckIn open={data.open ? { projectId: data.open.projectId, projectName: data.open.projectName, checkedInAt: data.open.checkedInAt.toISOString() } : null} jobs={[{ id: job.id, name: job.name }]} here={job.id} />
+
+      {data.safety.length > 0 && (
+        <ul className="overflow-hidden rounded-2xl bg-white shadow-ring">
+          {data.safety.map((d) => (
+            <li key={d.id} className="border-b border-line last:border-0">
+              <Link href={`/m/safety/${d.id}`} className="flex items-center gap-3 px-4 py-3">
+                <ShieldCheck className={`size-5 flex-none ${d.signed ? "text-success" : "text-warning"}`} />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-medium">{SAFETY_LABEL[d.kind]}</span>
+                  <span className="block text-xs text-subtle">{d.signed ? "You've signed this" : "Read and sign before you start"}</span>
+                </span>
+                <ChevronRight className="size-4 text-subtle" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <SiteHeading title="My tasks here" aside={job.tasks.length > 0 ? `${job.tasks.filter((t) => t.status === "done").length} of ${job.tasks.length} done` : undefined} />
       <MyTasks tasks={job.tasks.map((t) => toMyTask(t, today))} showJob={false} />
