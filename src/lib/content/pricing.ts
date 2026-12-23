@@ -77,6 +77,7 @@ export const plans: Plan[] = [
       "Project management boards",
       "CRM & enquiry pipeline",
       "Client portal with progress photos",
+      "Risk assessments & phase plans, signed on site",
       "Snag lists & client sign-off",
       "Employees tab & employee app",
       "Job costs, margins & win rate",
@@ -120,6 +121,7 @@ export const comparison: { group: string; rows: [string, Cell, Cell, Cell][] }[]
     rows: [
       ["Project boards & timeline", false, false, true],
       ["Client portal & progress photos", false, false, true],
+      ["RAMS & construction phase plans", false, false, true],
       ["Snag lists & signed handover", false, false, true],
       ["Employees tab", false, false, true],
       ["Employee app", false, false, true],

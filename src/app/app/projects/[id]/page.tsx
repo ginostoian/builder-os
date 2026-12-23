@@ -8,6 +8,7 @@ import { toExpense } from "@/components/app/costs/to-expense";
 import { ProjectFiles } from "@/components/app/projects/project-files";
 import { ProjectHeader } from "@/components/app/projects/project-header";
 import { PROJECT_VIEWS, type ProjectView } from "@/components/app/projects/types";
+import { SafetyPanel } from "@/components/app/projects/safety-panel";
 import { SnagsPanel } from "@/components/app/projects/snags-panel";
 import { ProjectOverview } from "@/components/app/projects/project-overview";
 import { SiteDiary } from "@/components/app/projects/site-diary";
@@ -19,6 +20,7 @@ import { can } from "@/core/roles";
 import { id as uuid } from "@/core/schemas";
 import { clientOptions } from "@/db/clients";
 import { assignableMembers, assignableWorkers, getProject, listDiary, listFiles, projectMoney } from "@/db/projects";
+import { projectSafety, safetyToCopy } from "@/db/safety";
 import { listSnags, projectHandover } from "@/db/handover";
 import { clientContact } from "@/db/sending";
 import { emailConfigured } from "@/server/email";
@@ -51,6 +53,8 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
       clients: canEdit ? await clientOptions(tx, session.orgId, found.project.clientId) : [],
       diary: await listDiary(tx, session.orgId, id),
       snags: await listSnags(tx, session.orgId, id),
+      safety: view === "safety" ? await projectSafety(tx, session.orgId, id) : [],
+      safetyCopies: view === "safety" ? await safetyToCopy(tx, session.orgId, id) : [],
       handover: view === "snags" ? await projectHandover(tx, session.orgId, id) : null,
       client: view === "snags" ? await clientContact(tx, session.orgId, found.project.clientId) : undefined,
       files: await listFiles(tx, session.orgId, id),
@@ -106,6 +110,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
           shareProgress={p.shareProgress}
         />
       )}
+      {view === "safety" && <SafetyPanel projectId={p.id} docs={data.safety} copies={data.safetyCopies} canEdit={canEdit} />}
       {view === "snags" && (
         <SnagsPanel
           projectId={p.id}

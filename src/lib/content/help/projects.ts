@@ -43,7 +43,7 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
       {
         type: "list",
         items: [
-          "Each project has tabs: Overview, Board, List, Timeline, Site diary, Snags & sign-off, Files and (for people who see prices) Costs.",
+          "Each project has tabs: Overview, Board, List, Timeline, Site diary, Safety, Snags & sign-off, Files and (for people who see prices) Costs.",
           "On a project started from a quote, the Overview shows the money: contract value, invoiced, paid and still to invoice. Only people who can see prices get this.",
           "Site leads can run projects but never see prices or margins.",
           "Only Admins and the office can delete a project. Deleting removes its tasks, diary and files for good (the quote and invoices stay). Usually it's better to mark it Complete.",
@@ -51,7 +51,7 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
       },
       { type: "tip", text: "Set the status to On site when work starts and Snagging when you're on the finishing list. Your client sees the status in their portal too." },
     ],
-    related: ["snags-and-sign-off", "project-stages-and-tasks", "project-board-and-timeline", "site-diary", "accepted-quotes-and-signatures", "job-costing-reports"],
+    related: ["safety-documents", "snags-and-sign-off", "project-stages-and-tasks", "project-board-and-timeline", "site-diary", "accepted-quotes-and-signatures", "job-costing-reports"],
   },
   {
     slug: "project-stages-and-tasks",
@@ -326,5 +326,45 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
       { type: "tip", text: "Walk the job yourself before you ask. A client who finds nothing pays faster than one who finds six things you'd already spotted." },
     ],
     related: ["projects", "retention", "sharing-progress-with-clients", "site-app"],
+  },
+  {
+    slug: "safety-documents",
+    title: "Risk assessments, method statements and phase plans",
+    summary: "Write the job's safety paperwork from a template, issue it to the team, and see who's signed.",
+    category: "projects",
+    plan: "pro",
+    who: "Admins, the office, estimators and site leads write them. Everyone on site signs them",
+    keywords: ["RAMS", "risk assessment", "method statement", "CDM", "construction phase plan", "CPP", "health and safety", "HSE", "F10", "toolbox talk", "sign"],
+    body: [
+      { type: "p", text: "The CDM Regulations 2015 ask for a construction phase plan on every construction project before work starts, including work in someone's home. Main contractors will also want a risk assessment and method statement (RAMS) from you. Both are on the project's **Safety** tab." },
+      { type: "h", text: "Write one" },
+      {
+        type: "steps",
+        items: [
+          "Open the project, click **Safety**, and choose a phase plan or RAMS.",
+          "Choose the kind of job, or start from one you wrote for another job.",
+          "Read every line. Take out what doesn't apply, change what's different here, and add what's missing with **Add a risk**.",
+          "Fill in the parts only you know: who the first aider is, the nearest A&E, what everyone uses for a toilet.",
+          "Tick to confirm you've checked it, then click **Issue to the team**.",
+        ],
+      },
+      { type: "note", text: "The templates cover common risks. They don't know your site, and they don't replace a competent person looking at it. Whoever issues the document is responsible for it. If you're not sure, get advice from a health and safety professional." },
+      { type: "h", text: "Get it signed" },
+      {
+        type: "list",
+        items: [
+          "Everyone with work on the job gets a notification, and sees it at the top of the job in the site app.",
+          "They read it, tick the box and sign. It needs a signal.",
+          "Subcontractors without a login can read and sign it on one of your team's phones.",
+          "The Safety tab shows who's signed, and who has work on the job but hasn't.",
+        ],
+      },
+      { type: "h", text: "When something changes" },
+      { type: "p", text: "Edit the document and issue it again. That makes a new version and asks everyone to sign again. Older versions and their signatures are kept. Something that's been issued can't be deleted, only replaced." },
+      { type: "p", text: "Click **View or print** for a copy with the signatures, to save as a PDF or send to a main contractor." },
+      { type: "h", text: "Telling HSE (F10)" },
+      { type: "p", text: "Bigger jobs have to be notified to HSE: more than 30 working days with more than 20 people on site at once, or more than 500 person-days in total. The checker at the bottom of the Safety tab works it out." },
+    ],
+    related: ["projects", "certificates", "site-app", "snags-and-sign-off"],
   },
 ];

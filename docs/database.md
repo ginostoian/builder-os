@@ -231,3 +231,8 @@ A new company's Admin is asked once, on the dashboard, whether to add example da
 - `project_handovers`: asking the client to sign off a job, and their signature. One live request per project. The client signs a hash of what was on their screen, so a list that changed in the meantime is refused. The snapshot and hash are kept, and the app role can't delete the row.
 - `retentions`: money held back from an invoice. The invoice is raised for less (a "Less 5% retention" line) and each part held gets a row with the date it's due. `released_invoice_id` is the invoice that asked for it; a voided invoice doesn't count on either side. The app role can change only the date, the release and the reminder.
 - `app_orgs_with_due_retentions(date)` returns ids for the daily run, like the other lookups.
+
+## Site safety (migration 0028)
+
+- `safety_documents`: the draft of a risk assessment and method statement or a construction phase plan. Can be deleted until it's issued.
+- `safety_issues`: a version given to the team, frozen with its hash. `safety_signatures`: who read and signed it, themselves or on a colleague's phone. The app role can add to both but not update or delete.

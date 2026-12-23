@@ -37,6 +37,7 @@ import { NOTIFICATION_KINDS } from "../core/notifications";
 import { AUTOMATION_TRIGGERS, LEAD_SOURCES, LEAD_STAGES, LOST_REASONS, MAX_AUTOMATION_STEPS, type AutomationStep } from "../core/pipeline";
 import { EXPENSE_CATEGORIES, MAX_PO_LINES, MAX_RECEIPTS, PO_STATUSES, type PoLine } from "../core/costs";
 import { MAX_SNAG_PHOTOS, SNAG_STATUSES, type HandoverSnapshot, type SnagPhoto } from "../core/handover";
+import { SAFETY_KINDS, type SafetyContent, type SafetySnapshot } from "../core/safety";
 import { MAX_DIARY_PHOTOS, PROJECT_STATUSES, TASK_STATUSES, WEATHER } from "../core/projects";
 import { WORKER_KINDS } from "../core/team";
 import { CIS_STATUSES } from "../core/cis";
@@ -1060,6 +1061,83 @@ export const projectHandovers = pgTable(
       "project_handovers_signed_complete",
       sql`(${t.signedAt} is null and ${t.signature} is null and ${t.snapshot} is null) or (${t.withdrawnAt} is null and ${t.fullName} is not null and ${t.signature} is not null and ${t.contentHash} is not null and jsonb_typeof(${t.snapshot}) = 'object')`,
     ),
+  ],
+).enableRLS();
+
+// ── Site safety (migration 0028) ─────────────────────────────────────────────
+
+export const safetyKind = pgEnum("safety_kind", SAFETY_KINDS);
+
+/** A risk assessment and method statement, or a construction phase plan: the draft the office edits. */
+export const safetyDocuments = pgTable(
+  "safety_documents",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    projectId: uuid("project_id").notNull(),
+    kind: safetyKind("kind").notNull(),
+    title: text("title").notNull(),
+    content: jsonb("content").$type<SafetyContent>().notNull(),
+    createdByMemberId: uuid("created_by_member_id"),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    unique("safety_documents_org_id_id_key").on(t.orgId, t.id),
+    foreignKey({ name: "safety_documents_project_fk", columns: [t.orgId, t.projectId], foreignColumns: [projects.orgId, projects.id] }).onDelete("cascade"),
+    foreignKey({ name: "safety_documents_member_fk", columns: [t.orgId, t.createdByMemberId], foreignColumns: [members.orgId, members.id] }),
+    index("safety_documents_project_idx").on(t.orgId, t.projectId),
+    len("safety_documents_title_len", t.title, TEXT.name),
+  ],
+).enableRLS();
+
+/** A version given to the team to read and sign. Never changed: a new version is a new row. */
+export const safetyIssues = pgTable(
+  "safety_issues",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    documentId: uuid("document_id").notNull(),
+    version: integer("version").notNull(),
+    snapshot: jsonb("snapshot").$type<SafetySnapshot>().notNull(),
+    contentHash: text("content_hash").notNull(),
+    issuedByMemberId: uuid("issued_by_member_id"),
+    issuedAt: timestamp("issued_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    unique("safety_issues_org_id_id_key").on(t.orgId, t.id),
+    unique("safety_issues_version_key").on(t.orgId, t.documentId, t.version),
+    foreignKey({ name: "safety_issues_document_fk", columns: [t.orgId, t.documentId], foreignColumns: [safetyDocuments.orgId, safetyDocuments.id] }).onDelete("cascade"),
+    foreignKey({ name: "safety_issues_member_fk", columns: [t.orgId, t.issuedByMemberId], foreignColumns: [members.orgId, members.id] }),
+    between("safety_issues_version_range", t.version, 1, 1_000),
+  ],
+).enableRLS();
+
+/** Someone who read a version and signed it: one of the team, or a subcontractor on somebody's phone. */
+export const safetySignatures = pgTable(
+  "safety_signatures",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    issueId: uuid("issue_id").notNull(),
+    /** Set when they signed for themselves. */
+    workerId: uuid("worker_id"),
+    fullName: text("full_name").notNull(),
+    company: text("company"),
+    /** Whose login it was signed on. */
+    memberId: uuid("member_id"),
+    signedAt: timestamp("signed_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    foreignKey({ name: "safety_signatures_issue_fk", columns: [t.orgId, t.issueId], foreignColumns: [safetyIssues.orgId, safetyIssues.id] }).onDelete("cascade"),
+    foreignKey({ name: "safety_signatures_worker_fk", columns: [t.orgId, t.workerId], foreignColumns: [workers.orgId, workers.id] }),
+    foreignKey({ name: "safety_signatures_member_fk", columns: [t.orgId, t.memberId], foreignColumns: [members.orgId, members.id] }),
+    uniqueIndex("safety_signatures_once").on(t.orgId, t.issueId, t.workerId).where(sql`${t.workerId} is not null`),
+    index("safety_signatures_issue_idx").on(t.orgId, t.issueId),
+    len("safety_signatures_full_name_len", t.fullName, TEXT.name),
+    len("safety_signatures_company_len", t.company, TEXT.name),
   ],
 ).enableRLS();
 
