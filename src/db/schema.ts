@@ -37,6 +37,8 @@ import { NOTIFICATION_KINDS } from "../core/notifications";
 import { AUTOMATION_TRIGGERS, LEAD_SOURCES, LEAD_STAGES, LOST_REASONS, MAX_AUTOMATION_STEPS, type AutomationStep } from "../core/pipeline";
 import { EXPENSE_CATEGORIES, MAX_PO_LINES, MAX_RECEIPTS, PO_STATUSES, type PoLine } from "../core/costs";
 import { MAX_SNAG_PHOTOS, SNAG_STATUSES, type HandoverSnapshot, type SnagPhoto } from "../core/handover";
+import { CHASE_KINDS } from "../core/chase-kinds";
+import type { LetterSnapshot } from "../core/chasing";
 import { CLIENT_KINDS } from "../core/client-kind";
 import { SAFETY_KINDS, type SafetyContent, type SafetySnapshot } from "../core/safety";
 import { MAX_DIARY_PHOTOS, PROJECT_STATUSES, TASK_STATUSES, WEATHER } from "../core/projects";
@@ -1181,6 +1183,36 @@ export const safetySignatures = pgTable(
     index("safety_signatures_issue_idx").on(t.orgId, t.issueId),
     len("safety_signatures_full_name_len", t.fullName, TEXT.name),
     len("safety_signatures_company_len", t.company, TEXT.name),
+  ],
+).enableRLS();
+
+export const chaseKind = pgEnum("chase_kind", CHASE_KINDS);
+
+/** What's been done to get a client to pay: calls, promises, statements and letters. Append-only. */
+export const chaseLog = pgTable(
+  "chase_log",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    clientId: uuid("client_id").notNull(),
+    kind: chaseKind("kind").notNull(),
+    body: text("body"),
+    /** For a promise: when they said they'd pay. */
+    promisedOn: date("promised_on"),
+    /** For a letter before action: exactly what it said, and when they have to answer by. */
+    letter: jsonb("letter").$type<LetterSnapshot>(),
+    replyBy: date("reply_by"),
+    memberId: uuid("member_id"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    foreignKey({ name: "chase_log_client_fk", columns: [t.orgId, t.clientId], foreignColumns: [clients.orgId, clients.id] }).onDelete("cascade"),
+    foreignKey({ name: "chase_log_member_fk", columns: [t.orgId, t.memberId], foreignColumns: [members.orgId, members.id] }),
+    index("chase_log_client_idx").on(t.orgId, t.clientId, t.createdAt),
+    len("chase_log_body_len", t.body, TEXT.note, 0),
+    check("chase_log_promise", sql`(${t.kind} = 'promise') = (${t.promisedOn} is not null)`),
+    check("chase_log_letter", sql`(${t.kind} = 'letter') = (${t.letter} is not null and ${t.replyBy} is not null)`),
   ],
 ).enableRLS();
 

@@ -82,7 +82,7 @@ const after: Module[] = [
     eyebrow: "Payment plans & invoicing",
     title: "Don't be your client's bank.",
     body: "Buying materials for a job that hasn't paid you yet is a loan you never agreed to. Settle the deposit and stages on the quote, turn each one into an invoice in one click, and let the reminders do the chasing so you don't have to.",
-    points: ["Stages agreed before you lift a tool", "Each stage becomes an invoice in one click", "Polite reminders before and after it's due", "Paid straight into your bank, no cut taken"],
+    points: ["Stages agreed before you lift a tool", "Each stage becomes an invoice in one click", "Polite reminders before and after it's due", "Still not paid? The letter before action is already written", "Paid straight into your bank, no cut taken"],
     screen: "invoices",
     url: "app.builder-os.co.uk/payments",
   },

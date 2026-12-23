@@ -113,6 +113,7 @@ export const comparison: { group: string; rows: [string, Cell, Cell, Cell][] }[]
       ["Invoicing", false, true, true],
       ["Automatic reminders", false, true, true],
       ["Retention held & released", false, true, true],
+      ["Aged debt, statements & letters before action", false, true, true],
       ["VAT reverse charge", "On quotes", true, true],
       ["Xero: invoices & payments synced", false, true, true],
     ],
