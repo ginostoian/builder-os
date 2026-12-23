@@ -3,17 +3,17 @@
  * canonical link, social cards) and structured data (schema.org JSON-LD) that Google reads to understand
  * who we are and what each page is.
  *
- * NEXT_PUBLIC_SITE_URL sets the address; it defaults to the live site so canonical links never point at
+ * NEXT_PUBLIC_SITE_URL sets the address; it defaults to the live site (www: the bare domain only redirects) so canonical links never point at
  * a preview deployment.
  */
 import type { Metadata } from "next";
 import { LEGAL } from "@/lib/content/legal";
 import { plans } from "@/lib/content/pricing";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://builder-os.co.uk").replace(/\/+$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.builder-os.co.uk").replace(/\/+$/, "");
 export const SITE_NAME = "Builder OS";
 export const SITE_DESCRIPTION =
-  "The operating system for UK renovation companies. Spreadsheet-fast quoting, client sign-off, stage payments and invoicing, with your projects, team and pipeline in the same place.";
+  "Quoting, signed variations, stage invoices and job tracking for UK renovation companies, so you get paid for all the work you do.";
 
 export const absoluteUrl = (path = "/") => `${SITE_URL}${path === "/" ? "" : path.startsWith("/") ? path : `/${path}`}`;
 

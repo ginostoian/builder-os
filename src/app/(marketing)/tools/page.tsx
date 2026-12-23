@@ -49,7 +49,7 @@ export default function ToolsPage() {
           <Eyebrow>Free tools · no sign-up</Eyebrow>
           <H1 className="text-[clamp(36px,5.2vw,60px)]">Free calculators for builders.</H1>
           <p className="max-w-[580px] text-lg leading-[1.55] text-ink-2">
-            The sums every UK building and renovation firm has to get right: CIS, VAT, pricing and profit. Free to use, nothing to sign up for.
+            CIS, VAT, day rates, retention: the sums that cost you money when they&apos;re wrong. Free, with nothing to sign up for.
           </p>
         </div>
       </section>
@@ -77,8 +77,8 @@ export default function ToolsPage() {
         <DarkCtaBand
           className="py-[clamp(48px,7vw,80px)] [&>div]:gap-[18px]"
           titleClassName="text-[clamp(32px,4.6vw,54px)]"
-          title="Stop doing the sums by hand."
-          body="Builder OS works out VAT, CIS, markup and job profit for you, from the quote to the final invoice."
+          title="One wrong sum can cost you the profit on a job."
+          body="Builder OS works out VAT, CIS, markup and margin as you go, so you're not checking it at midnight."
           primaryHref={siteLinks.startFree}
         />
       </section>

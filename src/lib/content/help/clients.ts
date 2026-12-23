@@ -63,7 +63,7 @@ export const CLIENT_ARTICLES: HelpArticle[] = [
           "Ask questions about the whole quote or a single line. See [Client comments and questions](/help/client-comments-and-questions).",
           "Accept and sign, or decline. See [Accepted quotes and signatures](/help/accepted-quotes-and-signatures).",
           "Approve or reject [variations](/help/variations).",
-          "See their invoices and what's left to pay, and pay online if you take card payments.",
+          "See their invoices and what's left to pay, with your bank details.",
           "Follow job progress, if you're on Pro and share it. See [Sharing progress with clients](/help/sharing-progress-with-clients).",
           "Print or save any quote as a PDF.",
         ],

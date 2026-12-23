@@ -1,32 +1,21 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { Eyebrow, Placeholder } from "@/components/brand";
+import { Mail } from "lucide-react";
+import { Eyebrow } from "@/components/brand";
 import { ContactForm } from "@/components/marketing/contact-form";
 import { Container, H1, H2 } from "@/components/marketing/pieces";
+import { FOUNDER } from "@/lib/content/founder";
+import { LEGAL } from "@/lib/content/legal";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({ title: "About & contact", description: "Builder OS started in a site office in Bristol. Talk to a human about pricing, moving your data across, or whether it suits your firm.", path: "/about" });
+export const metadata: Metadata = pageMetadata({ title: "About & contact", description: "Builder OS is made by the co-owner of a UK renovation company. Ask about pricing, moving your data across, or whether it suits your firm.", path: "/about" });
 
 const values = [
-  ["01", "Faster than a spreadsheet", "If it takes longer in Builder OS than in Excel, that's a bug. Speed in the van matters more than features in a demo."],
-  ["02", "Your client sees your brand", "We stay out of the way. Quotes, portals and invoices carry your name and your logo, not ours."],
-  ["03", "Straight talking", "Clear prices, no lock-in, and support from people who know what a padstone is."],
+  ["01", "It has to beat the spreadsheet", "If something takes longer here than in Excel, that's our fault, and we want to hear about it."],
+  ["02", "Your client sees your name", "Quotes, invoices and the client portal carry your logo and your colours. You did the work."],
+  ["03", "No surprises", "The price is on the website. You can leave any month and take all your data with you."],
 ];
 
-const team = [
-  ["Tom Ashworth", "Co-founder · ex-renovation firm owner"],
-  ["Hannah Cole", "Co-founder · product"],
-  ["Dev Mistry", "Engineering lead"],
-  ["Priya Nair", "Customer success"],
-  ["Marcus Reid", "Head of onboarding · ex-site manager"],
-  ["Sophie Lane", "Design"],
-];
-
-const contacts = [
-  { icon: Mail, label: "Email", value: "hello@builder-os.co.uk", href: "mailto:hello@builder-os.co.uk" },
-  { icon: Phone, label: "Phone", value: "0117 496 0123", href: "tel:+441174960123" },
-  { icon: MapPin, label: "Office", value: "Bristol, United Kingdom" },
-];
+const contacts = [{ icon: Mail, label: "Email", value: LEGAL.supportEmail, href: `mailto:${LEGAL.supportEmail}` }];
 
 export default function AboutPage() {
   return (
@@ -35,15 +24,22 @@ export default function AboutPage() {
         <Container className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] items-end gap-x-16 gap-y-10">
           <div className="flex flex-col gap-[18px]">
             <Eyebrow>About</Eyebrow>
-            <H1 className="text-[clamp(40px,5.6vw,64px)]">Made by people who&apos;ve priced a loft at midnight.</H1>
+            <H1 className="text-[clamp(40px,5.6vw,64px)]">Made by someone who co-owns a building company.</H1>
           </div>
           <p className="text-lg leading-[1.6] text-pretty text-ink-2">
-            Builder OS started in a site office in Bristol. We&apos;re a small team of former builders, project managers and software people, building the tool we needed when we were running jobs ourselves.
+            Not a software company guessing what builders need.
           </p>
         </Container>
-        <Container className="mt-14 grid grid-cols-[2fr_1fr] gap-4">
-          <Placeholder label="team photo · Bristol studio" className="aspect-[16/10] rounded-[22px] shadow-ring" />
-          <Placeholder label="on site with a customer" className="rounded-[22px] p-3 shadow-ring" />
+        <Container className="mt-14">
+          <div className="flex max-w-[760px] flex-col gap-5 text-[17px] leading-[1.65] text-ink-2">
+            <p>
+              I&apos;m {FOUNDER.name}. I co-own a renovation company in the UK with 25 employees and around £1.6 million a year in revenue. My background is in software engineering, which turns out to be a useful thing to have when your business runs on spreadsheets, WhatsApp and memory.
+            </p>
+            <p>
+              Good firms don&apos;t usually lose money on the building. They lose it around the edges: a quote that went out too late, an extra nobody wrote down, a final payment that drags on for months. None of those are hard to fix. They&apos;re just hard to keep on top of when you&apos;re also running the site.
+            </p>
+            <p>So that&apos;s what Builder OS does. It&apos;s new, it&apos;s made for UK renovation firms, and we&apos;re looking for the first 100 to use it. If something&apos;s missing, tell me and there&apos;s a good chance it gets built.</p>
+          </div>
         </Container>
       </section>
 
@@ -62,33 +58,13 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="px-6 pt-28">
-        <Container>
-          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-            <H2 className="text-[clamp(28px,3.4vw,40px)] leading-[1.1]">The team</H2>
-            <span className="text-[15px] text-ink-2">We&apos;re hiring in Bristol and remote across the UK.</span>
-          </div>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,180px),1fr))] gap-x-4 gap-y-6">
-            {team.map(([name, role]) => (
-              <div key={name} className="flex flex-col gap-3">
-                <Placeholder label="portrait" variant="sm" className="aspect-square rounded-2xl text-[11px] shadow-ring" />
-                <div>
-                  <div className="text-[15px] font-semibold">{name}</div>
-                  <div className="text-[13.5px] leading-[1.4] text-subtle">{role}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
       <section id="contact" className="scroll-mt-20 px-6 py-28">
         <Container className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] items-start gap-x-16 gap-y-12">
           <div className="flex flex-col gap-5">
             <Eyebrow>Contact</Eyebrow>
-            <H2 className="text-[clamp(30px,3.6vw,44px)] leading-[1.05]">Talk to a human.</H2>
+            <H2 className="text-[clamp(30px,3.6vw,44px)] leading-[1.05]">Ask us anything.</H2>
             <p className="max-w-[440px] text-[16.5px] leading-[1.6] text-ink-2">
-              Questions about pricing, moving your data across, or whether Builder OS suits your firm? We usually reply within the hour, Monday to Friday.
+              Questions about pricing, moving your data across, or whether Builder OS suits your firm? If it doesn&apos;t suit you, we&apos;ll say so. We usually reply within one working day.
             </p>
             <div className="mt-2 flex flex-col gap-0.5 border-t border-border">
               {contacts.map((c) => (

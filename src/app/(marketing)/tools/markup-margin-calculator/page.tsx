@@ -49,7 +49,7 @@ export default function MarkupMarginPage() {
       }
       calculator={<MarkupMarginCalculator />}
       cta={{
-        title: "Mark up every line, see your margin on every job.",
+        title: "Find out you priced it wrong before you send it, not after.",
         body: "In Builder OS you set a markup on every line as you quote. Once the job starts, real costs are tracked against the quote, so you know what you actually made.",
         points: ["Markup on every quote line", "Your price list with your rates built in", "Job costing against the quote", "Profit and margin per job, without a spreadsheet"],
       }}

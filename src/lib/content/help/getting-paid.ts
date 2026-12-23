@@ -149,7 +149,7 @@ export const GETTING_PAID_ARTICLES: HelpArticle[] = [
       },
       {
         type: "p",
-        text: "Each one is sent once at most. If an invoice is raised on its due date, the client just gets the \"due today\" email, not an early one as well. Every reminder includes the amount, the due date, your bank details, the invoice number to use as a reference and a link to view the invoice. If you take [payments online](/help/taking-payments-online), they can pay from that link too.",
+        text: "Each one is sent once at most. If an invoice is raised on its due date, the client just gets the \"due today\" email, not an early one as well. Every reminder includes the amount, the due date, your bank details, the invoice number to use as a reference and a link to view the invoice.",
       },
       {
         type: "p",
@@ -224,65 +224,7 @@ export const GETTING_PAID_ARTICLES: HelpArticle[] = [
         text: "Double check the sort code and account number with your bank statement. A typo here means money going astray.",
       },
     ],
-    related: ["raising-invoices", "payment-reminders", "taking-payments-online", "company-settings"],
-  },
-  {
-    slug: "taking-payments-online",
-    title: "Taking payments online",
-    summary: "Let clients pay invoices by card, Apple Pay, Google Pay or straight from their bank, with one tap.",
-    category: "getting-paid",
-    plan: "essentials",
-    who: "Admins set it up",
-    keywords: ["stripe", "card payments", "pay now", "apple pay", "google pay", "pay by bank", "online payment"],
-    body: [
-      {
-        type: "p",
-        text: "Online payments add a **Pay now** button to your invoices, so a client can pay the deposit from their phone in a minute. Paid invoices are marked paid for you.",
-      },
-      { type: "h", text: "How it works" },
-      {
-        type: "p",
-        text: "Payments go through Stripe, into your own Stripe account and then on to your bank. You pay Stripe's fees only. Builder OS takes nothing and never holds your money.",
-      },
-      { type: "h", text: "Setting it up" },
-      {
-        type: "steps",
-        items: [
-          "Go to [Settings → Payments](/app/settings/payments) and find **Online payments**.",
-          "Click **Set up online payments**. You'll go to Stripe to enter your business and bank details.",
-          "When you come back, Stripe may take a few minutes to check your details. It switches on as soon as they're done.",
-          "If you stopped part way, click **Finish setting up** to carry on.",
-        ],
-      },
-      {
-        type: "p",
-        text: "Once it's on, **Stripe dashboard** takes you to your Stripe account to see payments and payouts.",
-      },
-      { type: "h", text: "What your client sees" },
-      {
-        type: "list",
-        items: [
-          "A **Pay now** button with the amount at the top of each unpaid invoice in their portal.",
-          "Invoice emails and reminders get a **View and pay online** button. Your bank details stay on as well, so they can still pay by transfer.",
-          "After paying, they see a thank you message. Bank payments can take a little while to confirm.",
-        ],
-      },
-      { type: "h", text: "When a client pays" },
-      {
-        type: "p",
-        text: "The invoice is marked paid with the reference \"Paid online (card or bank)\", reminders stop, and Admins and the office get a notification.",
-      },
-      { type: "h", text: "Good to know" },
-      {
-        type: "list",
-        items: [
-          "Clients pay the whole invoice online. Cancelled and paid invoices can't be paid.",
-          "Refunds are done in your Stripe dashboard. Refund the whole payment and the invoice goes back to unpaid by itself, and Admins and the office get a notification. Refund part of it and the invoice stays paid, but you're still told about it.",
-          "Only an Admin can set up online payments or open the Stripe dashboard.",
-        ],
-      },
-    ],
-    related: ["raising-invoices", "marking-invoices-paid", "client-portal", "bank-details-and-payment-terms"],
+    related: ["raising-invoices", "payment-reminders", "company-settings"],
   },
   {
     slug: "marking-invoices-paid",
@@ -310,7 +252,7 @@ export const GETTING_PAID_ARTICLES: HelpArticle[] = [
       },
       {
         type: "p",
-        text: "The invoice now shows as Paid, in your system and in the client's portal. Payments made online through [Stripe](/help/taking-payments-online) are marked paid for you, and marked unpaid again if you refund them in full.",
+        text: "The invoice now shows as Paid, in your system and in the client's portal.",
       },
       { type: "h", text: "Made a mistake?" },
       {
@@ -336,7 +278,7 @@ export const GETTING_PAID_ARTICLES: HelpArticle[] = [
         text: "Ask clients to use the invoice number, like INV-0012, as their payment reference. It makes matching your bank statement much quicker.",
       },
     ],
-    related: ["raising-invoices", "payment-reminders", "taking-payments-online"],
+    related: ["raising-invoices", "payment-reminders"],
   },
   {
     slug: "reverse-charge-vat",
@@ -413,7 +355,7 @@ export const GETTING_PAID_ARTICLES: HelpArticle[] = [
         type: "list",
         items: [
           "**Invoices**, as you raise them: the client (we use their existing Xero contact if there is one), every line, the VAT, and the job they're for.",
-          "**Payments** you mark here, or that clients make online. Online payments go against your Stripe account in Xero, so the Stripe payout to your bank isn't counted twice.",
+          "**Payments** you mark here.",
           "**Changes**: mark an invoice unpaid and our payment comes off in Xero; cancel an invoice and it's voided in Xero.",
         ],
       },
@@ -443,6 +385,6 @@ export const GETTING_PAID_ARTICLES: HelpArticle[] = [
         ],
       },
     ],
-    related: ["raising-invoices", "marking-invoices-paid", "taking-payments-online", "reverse-charge-vat"],
+    related: ["raising-invoices", "marking-invoices-paid", "reverse-charge-vat"],
   },
 ];

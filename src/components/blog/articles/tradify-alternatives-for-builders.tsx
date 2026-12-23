@@ -24,7 +24,7 @@ export default function TradifyAlternativesForBuilders() {
     <>
       <AnswerCapsule>
         The best Tradify alternative depends on why you’re leaving. Renovation firms that need stage payments, client-signed variations and one price for the whole team should
-        look at Builder OS, at £49 or £119 per company. Powered Now, at £28 to £40 per user, is the cheapest UK swap. Fergus is strongest on job costing and Buildxact on
+        look at Builder OS, at £49 or £119 per company (£89 for the first 100). Powered Now, at £28 to £40 per user, is the cheapest UK swap. Fergus is strongest on job costing and Buildxact on
         estimating from drawings.
       </AnswerCapsule>
 
@@ -148,9 +148,9 @@ export default function TradifyAlternativesForBuilders() {
       </h3>
       <p className={styles.p}>
         This is ours, so weigh it accordingly. Builder OS was built around the renovation job rather than the callout. You price in a spreadsheet-style grid from your{" "}
-        <In href="/features#library">service library</In>, which imports from Excel. You send the client a link they sign on their phone, and attach a{" "}
+        <In href="/features#library">service library</In>, which imports your existing price list. You send the client a link they sign on their phone, and attach a{" "}
         <In href="/features#payments">payment plan</In> that raises each stage invoice. Variations get priced on site with photos and signed in the client portal before the
-        work goes in. <strong>Price:</strong> Free, then £49 or £119 a month per company. <strong>You give up:</strong> a Xero sync (not built yet) and the depth of reviews
+        work goes in. <strong>Price:</strong> Free, then £49 or £119 a month per company (£89 for the first 100). It syncs with Xero. <strong>You give up:</strong> a QuickBooks sync and the depth of reviews
         that years in the market bring.
       </p>
 
@@ -230,9 +230,8 @@ export default function TradifyAlternativesForBuilders() {
         office still uses in six months.
       </p>
       <p className={styles.p}>
-        After 12 years running a UK renovation company, my rule is simple: start with the work, not the feature list. A firm doing £40,000 kitchen extensions needs a different tool from one doing 300 boiler services a year, even if both have
-        six staff. Then check what you can’t give up. For most builders that’s the accounting link, and a few need certificates. If Xero sync is non-negotiable today, that
-        narrows the list fast.
+        I co-own a UK renovation company, and my rule is simple: start with the work, not the feature list. A firm doing £40,000 kitchen extensions needs a different tool from one doing 300 boiler services a year, even if both have
+        six staff. Then check what you can’t give up. For most builders that’s the accounting link, and a few need certificates. If QuickBooks sync is non-negotiable, that narrows the list fast.
       </p>
       <p className={styles.p}>
         Next, run the same real job through both shortlisted tools. Build the quote, send it to your own phone, accept it, raise a deposit invoice and price one variation. Time

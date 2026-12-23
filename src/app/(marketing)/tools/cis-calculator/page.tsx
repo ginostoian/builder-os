@@ -53,7 +53,7 @@ export default function CisCalculatorPage() {
       }
       calculator={<CisCalculator />}
       cta={{
-        title: "Let Builder OS do your CIS every month.",
+        title: "Never lose the 18th of the month to CIS again.",
         body: "Record a subcontractor payment and the deduction is worked out from their verified status. At the end of the month the figures for your return and every statement are ready.",
         points: ["Deductions worked out on every payment", "Monthly CIS300 figures in one click", "Payment and deduction statements for each subcontractor", "The due date on every month's report"],
       }}

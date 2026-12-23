@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
     // (4 MB, src/core/files.ts). Vercel caps a request at 4.5 MB whatever this says.
     serverActions: { bodySizeLimit: "5mb" },
   },
+  async redirects() {
+    // The customer stories page went when its placeholder stories did.
+    return [{ source: "/customers", destination: "/about", permanent: false }];
+  },
   async headers() {
     return [
       { source: "/((?!enquire/|estimate/).*)", headers: [...common, { key: "X-Frame-Options", value: "DENY" }, { key: "Content-Security-Policy", value: csp("'none'") }] },

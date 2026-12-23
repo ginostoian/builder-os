@@ -26,7 +26,6 @@ CI (`.github/workflows/ci.yml`) runs all of these on every pull request, with a 
 | `/features` | One section per module | `src/app/(marketing)/features` |
 | `/pricing` | Plans, comparison table, FAQs | `src/app/(marketing)/pricing` |
 | `/blog`, `/blog/[slug]` | Blog with category filter and search, article | `src/app/(marketing)/blog` |
-| `/customers` | Customer stories with filter | `src/app/(marketing)/customers` |
 | `/about` | About, team, contact form | `src/app/(marketing)/about` |
 | `/demo` | Book a demo calendar | `src/app/(marketing)/demo` |
 | `/design-guidelines` | Design system (internal, not indexed) | `src/app/design-guidelines` |
@@ -52,6 +51,8 @@ CI (`.github/workflows/ci.yml`) runs all of these on every pull request, with a 
 - **Design tokens.** `src/app/globals.css` is the Tailwind v4 + shadcn theme from the Design Guidelines. `/design-guidelines` prints this file, so the docs can't drift from the code.
 - **Components.** shadcn-style primitives in `src/components/ui` (restyled Button, Badge, Input, Accordion, Dialog…), brand pieces in `src/components/brand.tsx`, app shell in `src/components/app/app-shell.tsx`.
 
-## Placeholders to replace before launch
+## Still to confirm
 
-The founder note, customer names and results, testimonials, team, contact details, blog posts and photos (striped boxes) are all placeholders from the design. Free plan limits and the 14-day trial are unconfirmed. Only the featured article has a body; other blog cards link to it until posts move to MDX.
+- `src/lib/content/legal.ts`: company number, ICO number and registered office.
+- `src/lib/content/founder.ts`: the founder's story and figures. Everything the site says about the founder comes from here, so change it here.
+- Don't publish customer names, quotes or results unless they're real and you hold the evidence. Fake reviews are banned by the Digital Markets, Competition and Consumers Act 2024.

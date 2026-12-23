@@ -120,8 +120,12 @@ Turn it on under Pipeline → Online booking. Set how long a visit takes, the tr
 
 ## Plans and online payments: Stripe
 
+**Online payment of clients' invoices is switched off** (`CLIENT_ONLINE_PAYMENTS` in `src/core/plans.ts`): clients pay by bank transfer. Everything below about connected accounts applies only if it's switched on again.
+
+**Changing the Pro price after the launch offer:** set `PLAN_PRICE_PENCE.pro` in `src/core/plans.ts` and run `pnpm stripe:setup`. It makes a new price for new subscribers; existing ones keep the price they signed up at.
+
 Two separate things, both through Stripe:
-- **Plans.** Companies subscribe to Essentials (£49 a month) or Pro (£119 a month), plus VAT, by Stripe Checkout, and manage cards, invoices and cancelling in Stripe's billing portal (Settings → Plan & billing). New companies get 14 days of Pro with no card; after that, without a subscription, they're on Free: 3 sent quotes a month, 25 library items, 1 user, quote links and e-signature. Screens their plan doesn't include show what it would unlock instead.
+- **Plans.** Companies subscribe to Essentials (£49 a month) or Pro (£89 a month for the first 100 companies, then £119), plus VAT, by Stripe Checkout, and manage cards, invoices and cancelling in Stripe's billing portal (Settings → Plan & billing). New companies get 14 days of Pro with no card; after that, without a subscription, they're on Free: 3 sent quotes a month, 25 library items, 1 user, quote links and e-signature. Screens their plan doesn't include show what it would unlock instead.
 - **Clients paying invoices online.** Each company connects its own Stripe account (Settings → Payments → Take payments online, Stripe Express). Invoice emails and the portal then get a "Pay now" button. The money goes straight to the company's account (a direct charge); Builder OS takes no fee. The invoice is marked paid automatically and admins and office are notified. Bank transfer still works as before.
 
 Setup:

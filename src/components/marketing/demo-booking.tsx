@@ -12,11 +12,14 @@ import { cn } from "@/lib/utils";
 
 /**
  * Demo booking flow: pick a day, pick a time, add details, confirm.
- * Availability is mocked; the plan is to back this with a Cal.com embed (Technical Implementation Plan §2).
+ * These are times to ask for, not a live diary: the request is emailed to us and we confirm it.
  */
-const TODAY = { y: 2026, m: 9, d: 1 }; // 1 October 2026 (months are 0-based)
+type Day = { y: number; m: number; d: number }; // months are 0-based
 const LAST_MONTH_OFFSET = 2; // book up to two months ahead
-const BANK_HOLIDAYS_AND_LEAVE = new Set(["2026-10-16", "2026-12-25", "2026-12-28"]);
+const BANK_HOLIDAYS = new Set(["2026-12-25", "2026-12-28", "2027-01-01", "2027-03-26", "2027-03-29", "2027-05-03", "2027-05-31", "2027-08-30", "2027-12-27", "2027-12-28"]);
+/** Today in the UK, as "2026-12-23". */
+const londonToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+const never = () => () => {};
 const SLOTS = ["09:00", "09:30", "10:30", "11:00", "13:00", "14:00", "15:30", "16:30"];
 const WEEKDAYS = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
 const JOB_TYPES = ["Extensions", "Lofts", "Kitchens", "Bathrooms", "Full renovations"];
@@ -25,13 +28,15 @@ const key = (y: number, m: number, d: number) => `${y}-${String(m + 1).padStart(
 /** Monday-first weekday index, 0 = Monday. */
 const weekday = (y: number, m: number, d: number) => (new Date(Date.UTC(y, m, d)).getUTCDay() + 6) % 7;
 
-function isAvailable(y: number, m: number, d: number) {
-  const afterToday = y > TODAY.y || m > TODAY.m || d > TODAY.d;
-  return afterToday && weekday(y, m, d) < 5 && !BANK_HOLIDAYS_AND_LEAVE.has(key(y, m, d));
+function isAvailable(today: Day, y: number, m: number, d: number) {
+  return key(y, m, d) > key(today.y, today.m, today.d) && weekday(y, m, d) < 5 && !BANK_HOLIDAYS.has(key(y, m, d));
 }
 
-function slotsFor(d: number) {
-  return SLOTS.filter((_, i) => (d + i) % 4 !== 0);
+/** The first bookable day of the month `offset` months from today's, or undefined. */
+function firstDay(today: Day, offset: number): number | undefined {
+  const v = new Date(Date.UTC(today.y, today.m + offset, 1));
+  const days = new Date(Date.UTC(v.getUTCFullYear(), v.getUTCMonth() + 1, 0)).getUTCDate();
+  return Array.from({ length: days }, (_, i) => i + 1).find((d) => isAvailable(today, v.getUTCFullYear(), v.getUTCMonth(), d));
 }
 
 function londonZone(y: number, m: number, d: number) {
@@ -41,15 +46,25 @@ function londonZone(y: number, m: number, d: number) {
   return name === "GMT+1" ? "BST" : (name ?? "GMT");
 }
 
+/** The page is built ahead of time, so today's date is only known in the browser. */
 export function DemoBooking() {
+  const iso = React.useSyncExternalStore(never, londonToday, () => null);
+  if (!iso) return <div className="min-h-[460px] rounded-[22px] bg-white shadow-ring" aria-hidden />;
+  const [y, m, d] = iso.split("-").map(Number);
+  return <Booking today={{ y, m: m - 1, d }} />;
+}
+
+function Booking({ today }: { today: Day }) {
   const support = useSupportForm();
-  const [offset, setOffset] = React.useState(0);
-  const [day, setDay] = React.useState<number>(6);
+  // Late in the month with nothing left to book: start on the next one.
+  const start = firstDay(today, 0) ? 0 : 1;
+  const [offset, setOffset] = React.useState(start);
+  const [day, setDay] = React.useState<number>(() => firstDay(today, start) ?? 1);
   const [time, setTime] = React.useState<string | null>(null);
   const [step, setStep] = React.useState<"pick" | "details" | "done">("pick");
   const [job, setJob] = React.useState("Extensions");
 
-  const view = new Date(Date.UTC(TODAY.y, TODAY.m + offset, 1));
+  const view = new Date(Date.UTC(today.y, today.m + offset, 1));
   const y = view.getUTCFullYear();
   const m = view.getUTCMonth();
   const monthName = view.toLocaleString("en-GB", { month: "long", timeZone: "UTC" });
@@ -63,18 +78,16 @@ export function DemoBooking() {
   function changeMonth(delta: number) {
     const next = offset + delta;
     setOffset(next);
-    const v = new Date(Date.UTC(TODAY.y, TODAY.m + next, 1));
-    const first = Array.from({ length: 31 }, (_, i) => i + 1).find((d) => isAvailable(v.getUTCFullYear(), v.getUTCMonth(), d));
-    setDay(first ?? 1);
+    setDay(firstDay(today, next) ?? 1);
     setTime(null);
   }
 
   return (
     <div className="overflow-hidden rounded-[22px] bg-white shadow-[0_0_0_1px_#E8E7E3,0_30px_60px_-30px_rgb(16_16_15/0.22)]">
       <div className="flex items-center gap-3.5 border-b border-hairline px-6 py-[22px]">
-        <Avatar initials="MR" tint="#DCE5DF" size={44} className="text-sm text-ink-3" />
+        <Avatar initials="G" tint="#DCE5DF" size={44} className="text-sm text-ink-3" />
         <div className="flex-1">
-          <div className="text-[13px] text-subtle">Marcus Reid · Builder OS</div>
+          <div className="text-[13px] text-subtle">Gino · Builder OS</div>
           <div className="text-[17px] font-semibold tracking-[-0.01em]">Builder OS walkthrough</div>
         </div>
         <div className="flex flex-col items-end gap-1 text-[13px] text-ink-2">
@@ -84,7 +97,7 @@ export function DemoBooking() {
           </span>
           <span className="flex items-center gap-1.5">
             <Video className="size-[13px]" />
-            Google Meet
+            Video call
           </span>
         </div>
       </div>
@@ -100,7 +113,7 @@ export function DemoBooking() {
                 <button
                   type="button"
                   aria-label="Previous month"
-                  disabled={offset === 0}
+                  disabled={offset === start}
                   onClick={() => changeMonth(-1)}
                   className="flex size-[30px] items-center justify-center rounded-lg shadow-ring disabled:text-faint disabled:shadow-none"
                 >
@@ -125,9 +138,9 @@ export function DemoBooking() {
             <div className="grid grid-cols-7 gap-1" role="grid" aria-label={`${monthName} ${y}`}>
               {cells.map((d, i) => {
                 if (d === null) return <span key={`e${i}`} />;
-                const avail = isAvailable(y, m, d);
+                const avail = isAvailable(today, y, m, d);
                 const selected = d === day;
-                const isToday = offset === 0 && d === TODAY.d;
+                const isToday = offset === 0 && d === today.d;
                 return (
                   <button
                     key={d}
@@ -153,7 +166,7 @@ export function DemoBooking() {
           </div>
           <div className="flex flex-[1_1_220px] flex-col gap-2 border-l border-hairline px-6 py-[22px]">
             <div className="mb-2 text-[15px] font-semibold">{dayLabel}</div>
-            {slotsFor(day).map((t) => (
+            {SLOTS.map((t) => (
               <button
                 key={t}
                 type="button"

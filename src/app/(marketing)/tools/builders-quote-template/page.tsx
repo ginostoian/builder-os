@@ -46,8 +46,8 @@ export default function QuoteTemplatePage() {
       calculator={<DocumentTemplate kind="quote" />}
       printOnlyCalculator
       cta={{
-        title: "Quotes clients can accept from their phone.",
-        body: "In Builder OS your quotes are built from your own price list in minutes, sent as a link your client can read and accept online, and turned into stage invoices automatically.",
+        title: "A template still leaves you guessing if they've read it.",
+        body: "In Builder OS your quotes are built from your own price list in minutes, sent as a link your client can read and accept online, and turned into stage invoices in a click.",
         points: ["Your price list and markups built in", "Clients accept and sign online", "See when a quote's been opened", "Payment stages become invoices"],
       }}
       faqs={faqs}

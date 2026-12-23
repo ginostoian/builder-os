@@ -5,7 +5,7 @@ import { FEATURE_LABEL, PLAN_LABEL, planFor, type Feature } from "@/core/plans";
 
 const PITCH: Partial<Record<Feature, string>> = {
   variations: "Price extra work, get the client's sign-off online, and bill it on the next invoice.",
-  invoicing: "Payment plans, invoices from each stage, card and bank payments, and polite automatic reminders.",
+  invoicing: "Payment plans, an invoice from each stage, and reminders that chase for you.",
   projects: "Boards, timelines, the site diary and files for every job, with progress your client can see.",
   team: "Everyone who works for you, their certificates and day rates, the week's plan and timesheets.",
   costs: "Receipts, purchase orders and job costing: see your real margin on every job.",

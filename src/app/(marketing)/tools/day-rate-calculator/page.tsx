@@ -45,7 +45,7 @@ export default function DayRatePage() {
       }
       calculator={<DayRateCalculator />}
       cta={{
-        title: "Put your rate into every quote.",
+        title: "Knowing your rate is no use if the quote doesn't charge it.",
         body: "Save your day rates and prices in Builder OS once, and every quote uses them. Track the real hours and costs on each job to see whether your rate is working.",
         points: ["Your rates and price list built in", "Quotes in minutes, not evenings", "Timesheets from the site app", "Profit per job as costs come in"],
       }}

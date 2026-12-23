@@ -1,11 +1,12 @@
 /**
- * Plans are per company, not per seat. The Free plan limits and the 14-day trial are
- * placeholders until the founders confirm them (Technical Implementation Plan §10, Q1).
+ * Plans are per company, not per seat. Amounts must match src/core/plans.ts.
  */
 export type Plan = {
   id: "free" | "essentials" | "pro";
   name: string;
   price: string;
+  /** The launch price, said plainly: who gets it and what it is afterwards. */
+  launch?: string;
   featured?: boolean;
   /** Home page card */
   homeTag: string;
@@ -26,11 +27,11 @@ export const plans: Plan[] = [
     name: "Free",
     price: "£0",
     homeTag: "Try it out",
-    homeDesc: "3 quotes a month, the service library and client quote links.",
+    homeDesc: "Send 3 quotes a month and see if clients sign faster. No card, no time limit.",
     homeCta: "Start free",
     tag: "Forever",
     vat: "No card needed",
-    desc: "For sole traders and anyone trying Builder OS on a real job.",
+    desc: "Try it on a real quote before you change anything about how you work.",
     cta: "Start free",
     includesLabel: "Includes",
     includes: ["3 quotes a month", "Spreadsheet quote builder", "Service library (up to 25 items)", "Client quote links & PDF", "1 user"],
@@ -40,19 +41,19 @@ export const plans: Plan[] = [
     name: "Essentials",
     price: "£49",
     featured: true,
-    homeTag: "Most firms start here",
-    homeDesc: "Unlimited quotes, variations, payment plans and invoicing.",
+    homeTag: "Get paid properly",
+    homeDesc: "Get extras signed, stages invoiced and late payers chased.",
     homeCta: "Start 14-day trial",
-    tag: "Most popular",
+    tag: "Get paid properly",
     vat: "+ VAT · 14-day free trial",
-    desc: "Quote, agree changes and get paid — the core of running a renovation firm.",
+    desc: "For firms losing money between the quote and the final payment.",
     cta: "Start free trial",
     includesLabel: "Everything in Free, plus",
     includes: [
       "Unlimited quotes",
       "Variations with client sign-off",
       "Payment plans & stage payments",
-      "Invoicing with card & bank payments",
+      "Invoices with automatic reminders",
       "Invoices & payments synced to Xero",
       "Unlimited service library & bundles",
       "Your branding on quotes & invoices",
@@ -61,13 +62,14 @@ export const plans: Plan[] = [
   {
     id: "pro",
     name: "Pro",
-    price: "£119",
-    homeTag: "Everything",
-    homeDesc: "Adds projects, CRM, client portal, team app, reporting and automations.",
+    price: "£89",
+    launch: "For our first 100 companies. £119 a month after that.",
+    homeTag: "Launch price",
+    homeDesc: "Know what every job, person and pound is doing, from enquiry to final invoice.",
     homeCta: "Start 14-day trial",
-    tag: "Everything",
+    tag: "Launch price",
     vat: "+ VAT · 14-day free trial",
-    desc: "Run the whole business from one place, from first enquiry to final invoice.",
+    desc: "For firms with several jobs on at once and nobody who can see all of them.",
     cta: "Start free trial",
     includesLabel: "Everything in Essentials, plus",
     includes: [
@@ -75,9 +77,10 @@ export const plans: Plan[] = [
       "CRM & enquiry pipeline",
       "Client portal with progress photos",
       "Employees tab & employee app",
-      "Reporting & cash-flow forecast",
+      "Job costs, margins & win rate",
       "Profit per job from your Xero",
       "Email automations",
+      "CIS deductions & statements",
       "Priority support & free data import",
     ],
   },
@@ -104,7 +107,6 @@ export const comparison: { group: string; rows: [string, Cell, Cell, Cell][] }[]
       ["Variations", false, true, true],
       ["Payment plans & stage payments", false, true, true],
       ["Invoicing", false, true, true],
-      ["Card & open-banking payments", false, true, true],
       ["Automatic reminders", false, true, true],
       ["VAT reverse charge", "On quotes", true, true],
       ["Xero: invoices & payments synced", false, true, true],
@@ -117,6 +119,8 @@ export const comparison: { group: string; rows: [string, Cell, Cell, Cell][] }[]
       ["Client portal & progress photos", false, false, true],
       ["Employees tab", false, false, true],
       ["Employee app", false, false, true],
+      ["Job costs, receipts & purchase orders", false, false, true],
+      ["CIS deductions & statements", false, false, true],
     ],
   },
   {
@@ -125,17 +129,20 @@ export const comparison: { group: string; rows: [string, Cell, Cell, Cell][] }[]
       ["CRM & pipeline", false, false, true],
       ["Email automations", false, false, true],
       ["Reporting", "Basic", "Basic", "Full"],
-      ["Support", "Email", "Email & chat", "Priority + import"],
+      ["Support", "Email", "Email", "Priority + import"],
     ],
   },
 ];
 
 export const faqs: [string, string][] = [
-  ["Is it really per company?", "Yes. One price covers your whole business. Add your office team and site crew without paying per seat."],
+  ["Is it really per company?", "Yes. Take on two more lads and the bill stays the same. On Essentials and Pro, everyone in the office and on site is included."],
+  ["Why is Pro £89?", "Builder OS is new and we want 100 good firms using it. The first 100 companies pay £89 a month plus VAT instead of £119. In return we'd like you to tell us what's missing."],
+  ["I haven't got time to set up new software.", "Then don't. Price one real quote in it, the one you've been putting off. If you want a hand, book a call and we'll build it with you. Leave everything else as it is until you're sure."],
+  ["Will my lads actually use it?", "They check in, tick off a job and take a photo. It works without signal and never shows them your prices."],
   ["Can I switch plans later?", "Any time. Upgrades apply straight away; downgrades take effect at the end of your billing month. Your data stays put."],
   ["Do you handle VAT?", "Yes. Quotes and invoices use standard, reduced or zero rates, and the domestic reverse charge for main contractor work, with HMRC's wording on the invoice. Our prices shown exclude VAT."],
   ["Does it work with Xero?", "Yes, on Essentials and Pro. Invoices and payments go to Xero automatically with the right VAT codes, and invoices paid in Xero are marked paid here. Pro adds profit per job from your Xero figures."],
-  ["How do clients pay invoices?", "By card or bank transfer straight from the invoice link. Money lands in your account; we never hold it."],
+  ["How do clients pay invoices?", "By bank transfer, to the account details on your invoice. The money goes straight to you. We don't handle it or take a cut."],
   ["Can you move my existing price list across?", "Upload a CSV yourself, or on any paid plan send us your spreadsheet and we'll import it for you."],
-  ["What happens if I cancel?", "An Admin can export everything (every client, quote, invoice and job) in one download from Settings, as spreadsheets. No lock-in, no exit fees."],
+  ["What happens if I cancel?", "An Admin can export everything (every client, quote, invoice and job) in one download from Settings, as spreadsheets. No exit fee, no notice period, and we won't ring you to talk you out of it."],
 ];

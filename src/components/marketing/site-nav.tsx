@@ -11,7 +11,6 @@ import { siteLinks } from "./links";
 const links = [
   { label: "Features", href: siteLinks.features },
   { label: "Pricing", href: siteLinks.pricing },
-  { label: "Customers", href: siteLinks.customers },
   { label: "Free tools", href: siteLinks.tools },
   { label: "Blog", href: siteLinks.blog },
   { label: "About", href: siteLinks.about },
