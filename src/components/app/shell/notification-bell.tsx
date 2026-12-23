@@ -25,6 +25,9 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   survey_cancelled: CalendarX2,
   invoice_paid: PoundSterling,
   invoice_refunded: Undo2,
+  snag_added: ClipboardList,
+  handover_signed: BadgeCheck,
+  retention_due: PoundSterling,
 };
 
 function ago(iso: string, now: number) {

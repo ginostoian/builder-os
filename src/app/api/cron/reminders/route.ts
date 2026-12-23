@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { sweepRateLimits } from "@/db";
 import { appOrigin } from "@/server/origin";
 import { runAutomations } from "@/server/automations";
-import { runCertificateReminders, runReminders } from "@/server/reminders";
+import { runCertificateReminders, runReminders, runRetentionReminders } from "@/server/reminders";
 import { runSurveyReminders } from "@/server/surveys";
 import { runXeroDaily } from "@/server/xero/daily";
 
@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 /**
- * The daily run: payment reminders to clients, expiring team certificates to the office, and the
+ * The daily run: payment reminders to clients, expiring team certificates and retention that has fallen due to the office, and the
  * pipeline's automation emails due today, reminders for tomorrow's survey visits, and the Xero catch-up. Vercel Cron calls this (vercel.json) with `Authorization: Bearer $CRON_SECRET`;
  * anything else is refused. Without CRON_SECRET the endpoint is off.
  */
@@ -23,11 +23,12 @@ export async function GET(request: Request) {
   const origin = await appOrigin();
   const payments = await runReminders(origin);
   const certificates = await runCertificateReminders(origin);
+  const retention = await runRetentionReminders(origin);
   const automations = await runAutomations(origin);
   const surveys = await runSurveyReminders(origin);
   const xero = await runXeroDaily().catch((error) => ({ error: error instanceof Error ? error.message : "failed" }));
   const rateLimitsSwept = await sweepRateLimits().catch(() => 0);
-  const result = { ...payments, certificates, automations, surveys, xero, rateLimitsSwept };
+  const result = { ...payments, certificates, retention, automations, surveys, xero, rateLimitsSwept };
   await heartbeat(result);
   return Response.json(result);
 }

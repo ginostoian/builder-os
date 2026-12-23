@@ -6,6 +6,8 @@ import { whatsappUrl } from "@/core/whatsapp";
 import { AddReceipt } from "@/components/site/add-receipt";
 import { CheckIn } from "@/components/site/check-in";
 import { MyTasks } from "@/components/site/my-tasks";
+import { SiteSnags } from "@/components/site/site-snags";
+import { listSnags } from "@/db/handover";
 import { PostUpdate } from "@/components/site/post-update";
 import { SiteFrame, SiteHeading } from "@/components/site/site-frame";
 import { toMyTask } from "@/components/site/to-my-task";
@@ -36,7 +38,7 @@ export default async function SiteJobPage({ params }: { params: Promise<{ id: st
     if (!worker) return null;
     const job = await myJob(tx, session.orgId, { workerId: worker.id, memberId: session.memberId }, projectId);
     if (!job) return null;
-    return { job, open: await openVisit(tx, session.orgId, worker.id), receipts: await myReceipts(tx, session.orgId, session.memberId, projectId) };
+    return { job, me: worker.id, snags: (await listSnags(tx, session.orgId, projectId)).filter((s) => s.status === "open"), open: await openVisit(tx, session.orgId, worker.id), receipts: await myReceipts(tx, session.orgId, session.memberId, projectId) };
   });
   if (!data) notFound();
   const { job } = data;
@@ -86,6 +88,13 @@ export default async function SiteJobPage({ params }: { params: Promise<{ id: st
 
       <SiteHeading title="Post an update" />
       <PostUpdate projectId={job.id} projectName={job.name} photosEnabled={storageConfigured()} />
+
+      <SiteHeading title="Snags" aside={data.snags.length > 0 ? `${data.snags.length} to put right` : undefined} />
+      <SiteSnags
+        projectId={job.id}
+        photosEnabled={storageConfigured()}
+        snags={data.snags.map((s) => ({ id: s.id, title: s.title, location: s.location, mine: s.workerId === data.me, workerName: s.workerName, photos: s.photos.map((p) => ({ url: privateUrl(p.key), after: p.after })) }))}
+      />
 
       <SiteHeading title="Receipts" aside={data.receipts.length > 0 ? `${data.receipts.length} from you` : undefined} />
       <AddReceipt projectId={job.id} projectName={job.name} photosEnabled={storageConfigured()} />

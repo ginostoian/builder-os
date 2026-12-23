@@ -224,3 +224,10 @@ The test roles (`builderos_owner_test`, `builderos_app_test`) get fresh random p
 ## Example data (migration 0026)
 
 A new company's Admin is asked once, on the dashboard, whether to add example data (`src/db/sample-data.ts`). Every record it adds is listed in `sample_records`. Invoices, sent quotes and their history are records the app role can never delete, so "Remove example data" calls `app_remove_sample_data(org)`, owned by the NOLOGIN role `builderos_sample`: it sees and deletes rows only in the current tenant (the `sample_cleanup` policies), refuses any other company, deletes only listed records (example invoices must also have `is_sample`), and a foreign key stops it if real work was built on an example. Example invoices never go to Xero and example quotes don't count towards the Free plan's allowance.
+
+## Snags, sign-off and retention (migration 0027)
+
+- `project_snags`: small things to put right, raised by the team or (while they're being asked to sign) the client. A person with an open snag can see that job in the site app.
+- `project_handovers`: asking the client to sign off a job, and their signature. One live request per project. The client signs a hash of what was on their screen, so a list that changed in the meantime is refused. The snapshot and hash are kept, and the app role can't delete the row.
+- `retentions`: money held back from an invoice. The invoice is raised for less (a "Less 5% retention" line) and each part held gets a row with the date it's due. `released_invoice_id` is the invoice that asked for it; a voided invoice doesn't count on either side. The app role can change only the date, the release and the reminder.
+- `app_orgs_with_due_retentions(date)` returns ids for the daily run, like the other lookups.

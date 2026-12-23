@@ -13,11 +13,13 @@ import type { QuoteSnapshot, SnapshotStage } from "@/core/quote-snapshot";
 import type { VariationSnapshot } from "@/core/variation";
 import type { PaymentSettingsInput } from "@/core/schemas";
 import type { Tx } from "./index";
-import { expenses, clients, invoiceReminders, invoices, organizations, quoteDecisions, quoteVersions, quotes, variations } from "./schema";
+import { splitRetention, type HoldBack } from "@/core/handover";
+import { heldRetentions } from "./retentions";
+import { retentions, expenses, clients, invoiceReminders, invoices, organizations, quoteDecisions, quoteVersions, quotes, variations } from "./schema";
 import { rechargesForQuote } from "./costs";
 import { billableVariations } from "./variations";
 
-export type InvoiceErrorReason = "not_found" | "not_accepted" | "unknown_stage" | "unknown_variation" | "credit_too_big" | "already_invoiced" | "no_bank_details" | "not_paid" | "not_open" | "unknown_recharge";
+export type InvoiceErrorReason = "not_found" | "not_accepted" | "unknown_stage" | "unknown_variation" | "credit_too_big" | "already_invoiced" | "no_bank_details" | "not_paid" | "not_open" | "unknown_recharge" | "unknown_retention" | "bad_release_date";
 
 export class InvoiceError extends Error {
   constructor(readonly reason: InvoiceErrorReason) {
@@ -86,7 +88,7 @@ async function acceptedVersion(tx: Tx, orgId: string, quoteId: string) {
   return v ? { ...v, snapshot: v.snapshot as QuoteSnapshot } : undefined;
 }
 
-export type ScheduleRow = SnapshotStage & { invoice: { id: string; number: number; status: string; dueDate: string; paidOn: string | null } | null };
+export type ScheduleRow = SnapshotStage & { invoice: { id: string; number: number; status: string; dueDate: string; paidOn: string | null; heldPence: number } | null };
 
 /** An accepted quote's payment schedule: each planned payment and its live invoice, if raised. */
 export async function quoteSchedule(tx: Tx, orgId: string, quoteId: string): Promise<ScheduleRow[] | null> {
@@ -96,10 +98,16 @@ export async function quoteSchedule(tx: Tx, orgId: string, quoteId: string): Pro
     .select({ id: invoices.id, number: invoices.number, status: invoices.status, dueDate: invoices.dueDate, paidOn: invoices.paidOn, stageId: invoices.stageId })
     .from(invoices)
     .where(and(eq(invoices.orgId, orgId), eq(invoices.quoteId, quoteId), ne(invoices.status, "void")));
+  // Retention still outstanding from each invoice: held, or asked for and not paid yet.
+  const heldRows = await tx.execute<{ invoice_id: string; held: string }>(sql`
+    select r.invoice_id, sum(r.total_pence) as held from retentions r
+    left join invoices x on x.org_id = r.org_id and x.id = r.released_invoice_id
+    where r.org_id = ${orgId} and r.quote_id = ${quoteId} and x.status is distinct from 'paid' group by r.invoice_id`);
+  const heldBy = new Map([...heldRows].map((r) => [r.invoice_id, Number(r.held)]));
   const byStage = new Map(raised.map((i) => [i.stageId, i]));
   return (accepted.snapshot.paymentPlan ?? []).map((st) => {
     const inv = byStage.get(st.id);
-    return { ...st, invoice: inv ? { id: inv.id, number: inv.number, status: inv.status, dueDate: inv.dueDate, paidOn: inv.paidOn } : null };
+    return { ...st, invoice: inv ? { id: inv.id, number: inv.number, status: inv.status, dueDate: inv.dueDate, paidOn: inv.paidOn, heldPence: heldBy.get(inv.id) ?? 0 } : null };
   });
 }
 
@@ -114,14 +122,16 @@ export async function quoteSchedule(tx: Tx, orgId: string, quoteId: string): Pro
 export async function createInvoice(
   tx: Tx,
   orgId: string,
-  input: { quoteId: string; stageId?: string; variationIds?: string[]; expenseIds?: string[]; memberId: string },
+  input: { quoteId: string; stageId?: string; variationIds?: string[]; expenseIds?: string[]; retentionIds?: string[]; holdBack?: HoldBack; memberId: string },
   today = ukToday(),
   /** Example data from onboarding: placeholder bank details if there are none yet, and marked as an example. */
   opts: { sample?: boolean } = {},
 ) {
   const variationIds = input.variationIds ?? [];
   const expenseIds = input.expenseIds ?? [];
-  if (!input.stageId && variationIds.length === 0 && expenseIds.length === 0) throw new InvoiceError("unknown_stage");
+  const retentionIds = input.retentionIds ?? [];
+  if (input.holdBack?.releaseOn.some((d) => d <= today)) throw new InvoiceError("bad_release_date");
+  if (!input.stageId && variationIds.length === 0 && expenseIds.length === 0 && retentionIds.length === 0) throw new InvoiceError("unknown_stage");
   const accepted = await acceptedVersion(tx, orgId, input.quoteId);
   if (!accepted) throw new InvoiceError("not_accepted");
   const stage = input.stageId ? accepted.snapshot.paymentPlan?.find((st) => st.id === input.stageId) : undefined;
@@ -146,6 +156,10 @@ export async function createInvoice(
   const pickedRecharges = expenseIds.map((id) => recharges.find((r) => r.id === id));
   if (pickedRecharges.some((r) => !r)) throw new InvoiceError("unknown_recharge");
 
+  const held = retentionIds.length ? await heldRetentions(tx, orgId, input.quoteId) : [];
+  const released = retentionIds.map((id) => held.find((r) => r.id === id));
+  if (released.some((r) => !r)) throw new InvoiceError("unknown_retention");
+
   const s = accepted.snapshot;
   const treatment = s.quote.vatTreatment ?? "standard";
   const rate = s.quote.vatRateBps;
@@ -160,6 +174,21 @@ export async function createInvoice(
     const ref = (v.snapshot as VariationSnapshot).ref;
     const vrc = v.vatTreatment === "reverse_charge" ? { reverseChargeVat: vatFor(v.netPence, v.vatRateBps, v.vatTreatment).reverseChargeVat } : {};
     lines.push({ description: `Variation ${ref.split("-").at(-1)}: ${v.title}`, net: v.netPence, vat: v.vatPence, total: v.totalPence, ...vrc });
+  }
+  // Retention comes off the work itself, not purchases passed on at cost.
+  const holds = input.holdBack ? splitRetention(lines, input.holdBack) : [];
+  if (holds.length) {
+    const sum = (k: "net" | "vat" | "reverseChargeVat") => holds.reduce((a, h) => a + h[k], 0);
+    lines.push({
+      description: `Less ${input.holdBack!.rateBps / 100}% retention`,
+      net: -sum("net"),
+      vat: -sum("vat"),
+      total: -(sum("net") + sum("vat")),
+      ...(treatment === "reverse_charge" ? { reverseChargeVat: -sum("reverseChargeVat") } : {}),
+    });
+  }
+  for (const r of released as NonNullable<(typeof released)[number]>[]) {
+    lines.push({ description: `Retention release: ${invoiceRef(r.invoiceNumber)}`, net: r.netPence, vat: r.vatPence, total: r.totalPence, ...(r.reverseChargeVatPence ? { reverseChargeVat: r.reverseChargeVatPence } : {}) });
   }
   for (const r of pickedRecharges as NonNullable<(typeof pickedRecharges)[number]>[]) {
     const { vat: vatLine } = vatFor(r.amount, rate, treatment);
@@ -176,7 +205,7 @@ export async function createInvoice(
     .from(invoices)
     .where(eq(invoices.orgId, orgId));
   const dueDate = stage && stage.dueKind === "date" && stage.dueDate && stage.dueDate > today ? stage.dueDate : addDays(today, org.paymentTermsDays);
-  const extras = [chosen.length ? `${chosen.length} variation${chosen.length > 1 ? "s" : ""}` : null, pickedRecharges.length ? `${pickedRecharges.length} purchase${pickedRecharges.length > 1 ? "s" : ""} on your behalf` : null].filter(Boolean).join(" and ");
+  const extras = [released.length ? "retention release" : null, chosen.length ? `${chosen.length} variation${chosen.length > 1 ? "s" : ""}` : null, pickedRecharges.length ? `${pickedRecharges.length} purchase${pickedRecharges.length > 1 ? "s" : ""} on your behalf` : null].filter(Boolean).join(" and ");
   const headline = lines.length === 1 ? lines[0].description : stage ? `${stage.label}${extras ? ` and ${extras}` : ""}` : extras;
   const snapshot: InvoiceSnapshot = {
     v: 1,
@@ -222,6 +251,17 @@ export async function createInvoice(
       .update(expenses)
       .set({ invoiceId: inserted[0].id })
       .where(and(eq(expenses.orgId, orgId), inArray(expenses.id, expenseIds)));
+  }
+  if (holds.length) {
+    await tx.insert(retentions).values(
+      holds.map((h) => ({ orgId, quoteId: input.quoteId, invoiceId: inserted[0].id, rateBps: input.holdBack!.rateBps, netPence: h.net, vatPence: h.vat, totalPence: h.net + h.vat, reverseChargeVatPence: h.reverseChargeVat, releaseOn: h.releaseOn })),
+    );
+  }
+  if (retentionIds.length) {
+    await tx
+      .update(retentions)
+      .set({ releasedInvoiceId: inserted[0].id })
+      .where(and(eq(retentions.orgId, orgId), inArray(retentions.id, retentionIds)));
   }
   return { ...inserted[0], clientId: quote.clientId, clientEmail: client.email, snapshot, dueDate, totalPence: total };
 }

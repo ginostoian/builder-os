@@ -28,7 +28,7 @@ export async function workerForMember(tx: Tx, orgId: string, memberId: string) {
   return w;
 }
 
-/** Active projects this person works on: they have a task there, or they run it. */
+/** Active projects this person works on: they have a task or a snag to fix there, or they run it. */
 function myProjectFilter(orgId: string, workerId: string, memberId: string) {
   return and(
     eq(projects.orgId, orgId),
@@ -36,6 +36,7 @@ function myProjectFilter(orgId: string, workerId: string, memberId: string) {
     or(
       eq(projects.managerMemberId, memberId),
       sql`exists (select 1 from project_tasks t where t.org_id = ${orgId} and t.project_id = "projects"."id" and t.worker_id = ${workerId})`,
+      sql`exists (select 1 from project_snags g where g.org_id = ${orgId} and g.project_id = "projects"."id" and g.worker_id = ${workerId} and g.status = 'open')`,
     ),
   );
 }

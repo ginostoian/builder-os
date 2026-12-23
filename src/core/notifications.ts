@@ -18,6 +18,9 @@ export const NOTIFICATION_KINDS = [
   "survey_cancelled",
   "invoice_paid",
   "invoice_refunded",
+  "snag_added",
+  "handover_signed",
+  "retention_due",
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 

@@ -10,12 +10,14 @@
 import "server-only";
 import { addDays, reminderDue, ukToday, type ReminderKind } from "@/core/payment-plan";
 import { CERT_WARNING_DAYS } from "@/core/team";
-import { findOrgsWithDueInvoices, findOrgsWithExpiringCertificates, withTenant } from "@/db";
+import { findOrgsWithDueInvoices, findOrgsWithDueRetentions, findOrgsWithExpiringCertificates, withTenant } from "@/db";
 import { claimReminder, invoicesForReminders, type InvoiceSnapshot } from "@/db/invoices";
 import { clientContact, ensurePortalToken, memberEmail } from "@/db/sending";
 import { membersWithRoles, notify } from "@/db/notifications";
 import { planAllows } from "@/db/billing";
 import { certificateReminderContext, certificatesToRemind, markCertificatesReminded } from "@/db/team";
+import { markRetentionsReminded, retentionsToRemind } from "@/db/retentions";
+import { formatGBP } from "@/core/money";
 import { emailConfigured, sendEmail } from "./email";
 import { emailInvoice } from "./invoice-mail";
 
@@ -128,6 +130,63 @@ export async function runCertificateReminders(origin: string, today = ukToday())
       run.certificates += batch.length;
     } catch (error) {
       console.error("Certificate reminders failed for a company", error instanceof Error ? error.message : error);
+      run.failed++;
+    }
+  }
+  return run;
+}
+
+export type RetentionRun = { companies: number; releases: number; failed: number };
+
+/**
+ * Money held back from invoices that falls due today (or did while nobody was looking): tell the admins and
+ * office, once per release date, so the last few per cent of the job actually gets asked for.
+ */
+export async function runRetentionReminders(origin: string, today = ukToday()): Promise<RetentionRun> {
+  const run: RetentionRun = { companies: 0, releases: 0, failed: 0 };
+  for (const orgId of await findOrgsWithDueRetentions(today)) {
+    try {
+      const { due, ctx } = await withTenant(orgId, async (tx) => ({
+        due: (await planAllows(tx, orgId, "invoicing")) ? await retentionsToRemind(tx, orgId, today) : [],
+        ctx: await certificateReminderContext(tx, orgId),
+      }));
+      if (due.length === 0) continue;
+      run.companies++;
+      const byQuote = new Map<string, { client: string; title: string; total: number }>();
+      for (const r of due) {
+        const q = byQuote.get(r.quoteId) ?? { client: r.clientName, title: r.quoteTitle, total: 0 };
+        byQuote.set(r.quoteId, { ...q, total: q.total + r.totalPence });
+      }
+      const total = due.reduce((a, r) => a + r.totalPence, 0);
+      const subject = `${formatGBP(total)} of retention is due to you`;
+      if (emailConfigured() && ctx.to.length > 0) {
+        const result = await sendEmail({
+          to: ctx.to,
+          subject,
+          fromName: "Builder OS",
+          content: {
+            company: { name: ctx.company, brandColour: ctx.brandColour },
+            preheader: subject,
+            heading: "Time to ask for your retention",
+            paragraphs: ["This money was held back from invoices you've already sent, and the date to release it has come. Nobody will pay it until you ask."],
+            details: [...byQuote.values()].slice(0, 40).map((q) => [`${q.client}: ${q.title}`, formatGBP(q.total)]),
+            button: { label: "Invoice it", href: `${origin}/app/payments/retention` },
+            footer: "You're getting this because you're an admin or in the office in Builder OS. Each release is mentioned once.",
+          },
+        });
+        if (!result.ok) {
+          run.failed++;
+          continue;
+        }
+      }
+      await withTenant(orgId, async (tx) => {
+        const to = await membersWithRoles(tx, orgId, ["admin", "office"]);
+        for (const [quoteId, q] of byQuote) await notify(tx, orgId, to, { kind: "retention_due", title: `${formatGBP(q.total)} of retention is due from ${q.client}`, body: `${q.title}. Send the invoice for it.`, href: `/app/quotes/${quoteId}` });
+        await markRetentionsReminded(tx, orgId, due.map((r) => r.id));
+      });
+      run.releases += due.length;
+    } catch (error) {
+      console.error("Retention reminders failed for a company", error instanceof Error ? error.message : error);
       run.failed++;
     }
   }

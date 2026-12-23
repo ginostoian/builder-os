@@ -7,6 +7,7 @@ import { INVOICE_STATE, shortDate } from "@/components/app/invoices/status";
 import { Badge } from "@/components/ui/badge";
 import { formatGBP } from "@/core/money";
 import { invoiceRef, invoiceState, ukToday } from "@/core/payment-plan";
+import { allHeldRetentions } from "@/db/retentions";
 import { invoiceTotals, listInvoices, paymentSettings, type InvoiceFilter } from "@/db/invoices";
 import { requirePermission, withSession } from "@/auth/session";
 import { cn } from "@/lib/utils";
@@ -25,10 +26,11 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
   const raw = (await searchParams).filter;
   const filter = FILTERS.find((f) => f.key === (Array.isArray(raw) ? raw[0] : raw))?.key ?? "outstanding";
   const today = ukToday();
-  const { invoices, totals, settings } = await withSession(session, async (tx) => ({
+  const { invoices, totals, settings, held } = await withSession(session, async (tx) => ({
     invoices: await listInvoices(tx, session.orgId, filter, today),
     totals: await invoiceTotals(tx, session.orgId, today),
     settings: await paymentSettings(tx, session.orgId),
+    held: await allHeldRetentions(tx, session.orgId),
   }));
   const kpis = [
     { label: "Unpaid", value: formatGBP(totals.outstanding, 0), sub: "invoiced, not yet paid" },
@@ -40,7 +42,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
   return (
     <LiveAppShell active="invoices" crumbs={["Payments", FILTERS.find((f) => f.key === filter)!.label]}>
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto bg-surface-2 px-4 py-[18px] lg:px-6">
-        <ScreenTitle title="Payments" subtitle="Invoices raised from accepted quotes, paid by bank transfer or online." />
+        <ScreenTitle title="Payments" subtitle="Invoices raised from accepted quotes, paid by bank transfer." />
 
         {!settings?.bankSortCode && (
           <Panel className="flex items-center gap-3 border-l-4 border-warning px-4 py-3">
@@ -60,6 +62,18 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
             </Panel>
           ))}
         </div>
+
+        {held.length > 0 && (
+          <Panel className="flex flex-wrap items-center gap-3 px-4 py-3">
+            <span className="flex-1">
+              <span className="font-medium">{formatGBP(held.reduce((a, h) => a + h.totalPence, 0))} of retention</span> is being held back from you
+              {held.some((h) => h.releaseOn <= today) ? <span className="font-medium text-warning">, and {formatGBP(held.filter((h) => h.releaseOn <= today).reduce((a, h) => a + h.totalPence, 0))} is due now.</span> : "."}
+            </span>
+            <Link href="/app/payments/retention" className="font-medium underline underline-offset-2">
+              See when it&apos;s due
+            </Link>
+          </Panel>
+        )}
 
         <nav className="chip-row" aria-label="Filter invoices">
           {FILTERS.map((f) => (

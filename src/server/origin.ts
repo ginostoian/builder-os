@@ -42,3 +42,5 @@ export const portalVariationUrl = (origin: string, token: string, quoteNumber: n
 
 /** A lead's survey booking page: book, move or cancel. Uses the lead's private link token. */
 export const bookingUrl = (origin: string, leadToken: string) => `${origin}/book/${leadToken}`;
+
+export const portalHandoverUrl = (origin: string, token: string, handoverId: string) => `${origin}/portal/${token}/handover/${handoverId}`;
