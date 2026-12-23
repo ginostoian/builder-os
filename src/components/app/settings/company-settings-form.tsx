@@ -22,6 +22,9 @@ export type CompanySettingsValues = {
   defaultMarkupBps: number;
   defaultVatRateBps: number;
   quoteTerms: string | null;
+  contactAddress: string | null;
+  contactEmail: string | null;
+  contactPhone: string | null;
 };
 
 const bpsToPercentText = (bps: number) => String(Number((bps / 100).toFixed(2)));
@@ -36,6 +39,9 @@ type FormValues = {
   defaultMarkup: string;
   defaultVatRate: string;
   quoteTerms: string;
+  contactAddress: string;
+  contactEmail: string;
+  contactPhone: string;
 };
 
 const toForm = (v: CompanySettingsValues): FormValues => ({
@@ -47,6 +53,9 @@ const toForm = (v: CompanySettingsValues): FormValues => ({
   defaultMarkup: bpsToPercentText(v.defaultMarkupBps),
   defaultVatRate: bpsToPercentText(v.defaultVatRateBps),
   quoteTerms: v.quoteTerms ?? "",
+  contactAddress: v.contactAddress ?? "",
+  contactEmail: v.contactEmail ?? "",
+  contactPhone: v.contactPhone ?? "",
 });
 
 export function CompanySettingsForm({ initial, canEdit, storageEnabled }: { initial: CompanySettingsValues | undefined; canEdit: boolean; storageEnabled: boolean }) {
@@ -55,7 +64,7 @@ export function CompanySettingsForm({ initial, canEdit, storageEnabled }: { init
   // Submitted from onSubmit rather than <form action>: React resets a form after an action, which would
   // wipe what the user typed on an error and show stale values in the selects after a save.
   const [values, setValues] = React.useState<FormValues>(() =>
-    toForm(initial ?? { name: "", tradingName: null, vatNumber: null, logoUrl: null, brandColour: null, defaultMarkupBps: 0, defaultVatRateBps: 2000, quoteTerms: null }),
+    toForm(initial ?? { name: "", tradingName: null, vatNumber: null, logoUrl: null, brandColour: null, defaultMarkupBps: 0, defaultVatRateBps: 2000, quoteTerms: null, contactAddress: null, contactEmail: null, contactPhone: null }),
   );
   const set = (key: keyof FormValues) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setValues((v) => ({ ...v, [key]: e.target.value }));
@@ -77,6 +86,9 @@ export function CompanySettingsForm({ initial, canEdit, storageEnabled }: { init
             defaultMarkupBps: v.defaultMarkupBps,
             defaultVatRateBps: v.defaultVatRateBps,
             quoteTerms: v.quoteTerms ?? null,
+            contactAddress: v.contactAddress ?? null,
+            contactEmail: v.contactEmail ?? null,
+            contactPhone: v.contactPhone ?? null,
           }),
         );
       }
@@ -108,6 +120,15 @@ export function CompanySettingsForm({ initial, canEdit, storageEnabled }: { init
             </Field>
             <Field label="VAT number" hint="Leave blank if you're not VAT registered." error={error("vatNumber")}>
               <input name="vatNumber" value={values.vatNumber} onChange={set("vatNumber")} placeholder="GB 123 4567 89" className={cn(control, "font-mono")} />
+            </Field>
+            <Field label="Phone" error={error("contactPhone")}>
+              <input name="contactPhone" type="tel" value={values.contactPhone} onChange={set("contactPhone")} maxLength={TEXT.phone} autoComplete="tel" className={cn(control, "tabular")} />
+            </Field>
+            <Field label="Email for clients" error={error("contactEmail")}>
+              <input name="contactEmail" type="email" value={values.contactEmail} onChange={set("contactEmail")} maxLength={TEXT.email} autoComplete="email" className={control} />
+            </Field>
+            <Field label="Business address" hint="VAT invoices have to show it, and so does a homeowner's right-to-cancel notice." error={error("contactAddress")} className="sm:col-span-2">
+              <textarea name="contactAddress" value={values.contactAddress} onChange={set("contactAddress")} maxLength={TEXT.line} rows={3} autoComplete="street-address" className={cn(control, "h-auto resize-y py-2 leading-normal")} />
             </Field>
           </div>
         </Panel>

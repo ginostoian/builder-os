@@ -7,6 +7,7 @@
  * - Tenant (`orgId`) is never part of an input schema. It always comes from the session on the server.
  * - Money is integer pence, percentages are basis points, quantities have at most 3 decimals.
  */
+import { CLIENT_KINDS } from "./client-kind";
 import { VAT_TREATMENTS } from "./vat";
 import { CIS_STATUSES } from "./cis";
 import { FINISHES, PROJECT_TYPES } from "./estimator";
@@ -67,7 +68,7 @@ export const role = z.enum(ROLES);
 
 export const SERVICE_KINDS = ["service", "bundle"] as const;
 export const LINE_KINDS = ["normal", "pc_sum", "provisional"] as const;
-export const QUOTE_STATUSES = ["draft", "sent", "viewed", "accepted", "declined", "expired"] as const;
+export const QUOTE_STATUSES = ["draft", "sent", "viewed", "accepted", "declined", "expired", "cancelled"] as const;
 
 export const address = z.strictObject({
   line1: singleLine(TEXT.name),
@@ -101,6 +102,10 @@ export const orgSettingsInput = z.strictObject({
   defaultMarkupBps: markupBps,
   defaultVatRateBps: vatBps,
   quoteTerms: multiLine(TEXT.terms).optional(),
+  /** Where clients write to. A VAT invoice has to show the address, and so does the right-to-cancel notice. */
+  contactAddress: multiLine(TEXT.line).optional(),
+  contactEmail: email.optional(),
+  contactPhone: phone.optional(),
 });
 export type OrgSettingsInput = z.infer<typeof orgSettingsInput>;
 
@@ -115,6 +120,8 @@ export const clientInput = z.strictObject({
   notes: multiLine(TEXT.note).optional(),
   /** Default VAT for new quotes: reverse_charge for a VAT and CIS registered contractor who isn't the end user. */
   vatTreatment: z.enum(VAT_TREATMENTS).optional(),
+  /** Homeowners get the 14-day right to cancel; businesses don't. */
+  kind: z.enum(CLIENT_KINDS).optional(),
 });
 export type ClientInput = z.infer<typeof clientInput>;
 
@@ -260,6 +267,8 @@ export const sendQuoteInput = z.strictObject({
   baseVersion: z.int().min(0),
   email: z.boolean(),
   message: multiLine(TEXT.note).optional(),
+  /** Include the 14-day right to cancel. Left out, it goes by whether the client is a homeowner. */
+  cancellationNotice: z.boolean().optional(),
 });
 export type SendQuoteInput = z.infer<typeof sendQuoteInput>;
 
@@ -275,10 +284,13 @@ export type PortalCommentInput = z.infer<typeof portalCommentInput>;
 
 /** Accept (typed signature plus an explicit "I agree") or decline (optional reason). */
 export const portalDecisionInput = z.discriminatedUnion("decision", [
-  z.strictObject({ decision: z.literal("accepted"), fullName: singleLine(TEXT.name), signature: singleLine(TEXT.name), agree: z.literal(true) }),
+  z.strictObject({ decision: z.literal("accepted"), fullName: singleLine(TEXT.name), signature: singleLine(TEXT.name), agree: z.literal(true), startEarly: z.boolean().optional() }),
   z.strictObject({ decision: z.literal("declined"), fullName: singleLine(TEXT.name), reason: multiLine(TEXT.note).optional() }),
 ]);
 export type PortalDecisionInput = z.infer<typeof portalDecisionInput>;
+
+/** Cancelling an accepted quote: by the client in their portal, or recorded by the team. */
+export const cancelContractInput = z.strictObject({ fullName: singleLine(TEXT.name), note: multiLine(TEXT.note).optional() });
 
 /** A reply from the team on a sent quote. */
 export const staffReplyInput = z.strictObject({ quoteId: id, body: multiLine(TEXT.note).pipe(z.string().min(1, "Write a reply")) });

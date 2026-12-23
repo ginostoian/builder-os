@@ -101,6 +101,7 @@ export const comparison: { group: string; rows: [string, Cell, Cell, Cell][] }[]
       ["Service library", "25 items", "Unlimited", "Unlimited"],
       ["Bundles & templates", false, true, true],
       ["Client links, comments & e-signature", true, true, true],
+      ["14-day right-to-cancel notice for homeowners", true, true, true],
       ["Custom branding", false, true, true],
     ],
   },

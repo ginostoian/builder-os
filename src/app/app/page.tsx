@@ -63,6 +63,7 @@ const ACTIVITY: Record<
   },
   accepted: { icon: CheckCircle2, text: "accepted", className: "text-success" },
   declined: { icon: ThumbsDown, text: "declined", className: "text-ink-2" },
+  cancelled: { icon: ThumbsDown, text: "cancelled", className: "text-danger" },
 };
 
 export default async function DashboardPage() {

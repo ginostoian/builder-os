@@ -35,6 +35,7 @@ export default async function PortalQuotePage({ params }: { params: Params }) {
       snapshot={quote.version.snapshot}
       version={{ versionNo: quote.version.versionNo, sentAt: quote.version.sentAt, contentHash: quote.version.contentHash }}
       decision={quote.decision}
+      cancelled={quote.cancelled}
       comments={quote.comments}
       revising={quote.revising}
       expired={quote.expired}

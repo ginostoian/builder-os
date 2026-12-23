@@ -20,12 +20,13 @@ import { DuplicateButton } from "./duplicate-button";
 import { PaymentSchedule, type BillableRecharge, type HeldRow, type BillableVariation, type ScheduleRow } from "./payment-schedule";
 import { VariationsPanel, type VariationRow } from "@/components/app/variations/variations-panel";
 import { StartProject } from "@/components/app/projects/start-project";
+import { CancelledPanel, CoolingOff, RecordCancellation, type Cancelled } from "./cancellation-status";
 import { CopyButton } from "./send-dialog";
 import { QUOTE_STATUS } from "./status";
 
 type Event = { id: string; kind: string; actor: string; createdAt: Date; memberName: string | null; versionId: string | null };
 type Comment = { id: string; lineId: string | null; authorKind: string; authorName: string; body: string; createdAt: Date };
-type Decision = { versionId: string; decision: string; fullName: string; signature: string | null; reason: string | null; ip: string | null; userAgent: string | null; contentHash: string; createdAt: Date };
+type Decision = { versionId: string; decision: string; fullName: string; signature: string | null; reason: string | null; ip: string | null; userAgent: string | null; contentHash: string; startEarly: boolean | null; createdAt: Date };
 
 const time = (d: Date) => new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }).format(d);
 
@@ -36,6 +37,7 @@ const EVENT_TEXT: Record<string, (e: Event, client: string) => string> = {
   replied: (e) => `${e.memberName ?? "Your team"} replied`,
   accepted: (_, c) => `${c} accepted and signed`,
   declined: (_, c) => `${c} declined`,
+  cancelled: (e, c) => (e.memberName ? `${e.memberName} recorded that ${c} cancelled` : `${c} cancelled the contract`),
   revised: (e) => `${e.memberName ?? "Your team"} reopened it for changes`,
 };
 
@@ -66,6 +68,7 @@ export function SentQuote({
   held = [],
   canEdit,
   project,
+  cancelled = null,
 }: {
   quoteId: string;
   status: string;
@@ -93,6 +96,7 @@ export function SentQuote({
   canEdit: boolean;
   /** For accepted quotes: the project, if started, and whether this person can start one. */
   project?: { id: string | null; canStart: boolean };
+  cancelled?: Cancelled | null;
 }) {
   const router = useRouter();
   const [revising, startRevise] = React.useTransition();
@@ -139,7 +143,7 @@ export function SentQuote({
                 Preview as client
               </Link>
             </Button>
-            {status !== "accepted" && (
+            {status !== "accepted" && status !== "cancelled" && (
               <Dialog>
                 <DialogTrigger asChild>
                   <Button variant="secondary">
@@ -186,7 +190,10 @@ export function SentQuote({
           <div className="text-[12.5px] text-subtle">Total {vatLabel(snapshot.quote.vatTreatment)}</div>
           <div className="text-[24px] font-semibold tracking-[-0.02em] tabular">{formatGBP(snapshot.totals.total)}</div>
         </div>
+        {cancelled && <CancelledPanel cancelled={cancelled} clientName={clientName} hasNotice={snapshot.cancellation !== undefined} />}
         {decision && <DecisionCard decision={decision} />}
+        {status === "accepted" && decision && snapshot.cancellation && <CoolingOff acceptedAt={decision.createdAt} startEarly={decision.startEarly ?? false} />}
+        {status === "accepted" && canEdit && <RecordCancellation quoteId={quoteId} clientName={clientName} startEarly={decision?.startEarly ?? false} />}
         {schedule && schedule.length > 0 && (
           <PaymentSchedule quoteId={quoteId} rows={schedule} billable={billable} recharges={recharges} held={held} canInvoice={canInvoice} bankReady={bankReady} emailEnabled={emailEnabled} clientName={clientName} clientEmail={clientEmail} vatTreatment={snapshot.quote.vatTreatment} />
         )}

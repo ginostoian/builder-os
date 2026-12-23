@@ -1,5 +1,8 @@
 "use server";
 
+import { CancelError, cancelContract } from "@/db/cancellations";
+import { emailCancelled } from "@/server/contract-mail";
+import { xeroLater } from "@/server/xero/sync";
 import { FREE_QUOTES_PER_MONTH } from "@/core/plans";
 import { ukToday } from "@/core/payment-plan";
 import { londonToUtc } from "@/core/surveys";
@@ -10,7 +13,7 @@ import { revalidatePath } from "next/cache";
 import { runCompanyAutomations } from "@/server/automations";
 import { redirect } from "next/navigation";
 import { can } from "@/core/roles";
-import { id, newQuoteInput, quoteSave, sendQuoteInput, staffReplyInput } from "@/core/schemas";
+import { id, newQuoteInput, quoteSave, sendQuoteInput, cancelContractInput, staffReplyInput } from "@/core/schemas";
 import { QuoteError, createQuote, deleteDraft, duplicateQuote, saveQuote, type QuoteErrorReason } from "@/db/quotes";
 import { addStaffReply, memberEmail, reviseQuote, sendQuote } from "@/db/sending";
 import { emailConfigured, sendEmail } from "@/server/email";
@@ -127,7 +130,7 @@ export async function sendQuoteToClient(input: unknown): Promise<SendQuoteResult
   let senderEmail: string | null = null;
   try {
     ({ sent, senderEmail } = await withSession(session, async (tx) => ({
-      sent: await sendQuote(tx, session.orgId, { quoteId: parsed.data.quoteId, baseVersion: parsed.data.baseVersion, memberId: session.memberId }),
+      sent: await sendQuote(tx, session.orgId, { quoteId: parsed.data.quoteId, baseVersion: parsed.data.baseVersion, memberId: session.memberId, cancellationNotice: parsed.data.cancellationNotice }),
       senderEmail: await memberEmail(tx, session.orgId, session.memberId),
     })));
   } catch (error) {
@@ -179,6 +182,24 @@ export async function reviseSentQuote(quoteId: string): Promise<RecordActionResu
   }
   revalidatePath(`/app/quotes/${quoteId}`);
   revalidatePath("/app/quotes");
+  return { ok: true };
+}
+
+/** Record that the client cancelled an accepted quote some other way: by letter, email or a call. */
+export async function recordCancellation(quoteId: string, input: unknown): Promise<RecordActionResult> {
+  const session = await editor();
+  if (!session) return { ok: false, message: NOT_ALLOWED };
+  const parsed = cancelContractInput.safeParse(input);
+  if (!id.safeParse(quoteId).success || !parsed.success) return { ok: false, message: "Say who told you, and check your note." };
+  try {
+    const r = await withSession(session, (tx) => cancelContract(tx, session.orgId, { quoteId }, { ...parsed.data, memberId: session.memberId }));
+    for (const invoiceId of r.voided) xeroLater(session.orgId, invoiceId);
+    after(() => emailCancelled(session.orgId, quoteId));
+  } catch (error) {
+    if (error instanceof CancelError) return { ok: false, message: "This quote isn't accepted any more. Reload the page." };
+    throw error;
+  }
+  revalidatePath("/app", "layout");
   return { ok: true };
 }
 

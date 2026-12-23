@@ -1,5 +1,6 @@
 "use client";
 
+import { CancellationNotice } from "./cancellation";
 import { VatRow } from "./vat-row";
 import * as React from "react";
 import { ChevronDown, ChevronRight, MapPin, MessageSquare, StickyNote } from "lucide-react";
@@ -157,6 +158,7 @@ export function QuoteDocument({
           <p className="leading-[1.6] whitespace-pre-line text-ink-2">{snapshot.company.terms}</p>
         </section>
       )}
+      <CancellationNotice snapshot={snapshot} />
     </div>
   );
 }

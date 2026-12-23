@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, Copy, Mail, Send } from "lucide-react";
 import { sendQuoteToClient, type SendQuoteResult } from "@/app/app/quotes/actions";
@@ -49,6 +50,8 @@ export function SendDialog({
   emailEnabled,
   resend,
   disabled,
+  homeowner,
+  hasAddress,
   settle,
 }: {
   quoteId: string;
@@ -61,12 +64,18 @@ export function SendDialog({
   /** Sent before: this sends a new version. */
   resend: boolean;
   disabled: boolean;
+  /** Whether the 14-day right to cancel is on to begin with. Null when it can't apply (reverse charge). */
+  homeowner: boolean | null;
+  /** The company address the notice needs is filled in. */
+  hasAddress: boolean;
   settle: () => Promise<number | null>;
 }) {
   const router = useRouter();
   const [open, setOpen] = React.useState(false);
   const canEmail = emailEnabled && clientEmail !== null;
   const [email, setEmail] = React.useState(canEmail);
+  const [noticePick, setNoticePick] = React.useState<boolean>();
+  const notice = homeowner !== null && (noticePick ?? homeowner);
   const [message, setMessage] = React.useState("");
   const [result, setResult] = React.useState<SendQuoteResult>();
   const [pending, startTransition] = React.useTransition();
@@ -76,7 +85,7 @@ export function SendDialog({
     startTransition(async () => {
       const version = await settle();
       if (version === null) return setResult({ ok: false, message: "Your latest changes haven't saved yet. Check your connection and try again." });
-      setResult(await sendQuoteToClient({ quoteId, baseVersion: version, email: canEmail && email, message: message.trim() || undefined }));
+      setResult(await sendQuoteToClient({ quoteId, baseVersion: version, email: canEmail && email, message: message.trim() || undefined, cancellationNotice: notice }));
     });
 
   const mailto =
@@ -162,6 +171,28 @@ export function SendDialog({
                   className={cn(control, "h-auto resize-y py-2 font-normal leading-normal")}
                 />
               </label>
+              {homeowner !== null && (
+                <div className="flex flex-col gap-2">
+                  <label className="flex items-start gap-2.5">
+                    <input type="checkbox" checked={notice} onChange={(e) => setNoticePick(e.target.checked)} className="mt-0.5" />
+                    <span>
+                      Include the 14-day right to cancel
+                      <span className="block text-[12.5px] text-ink-2">
+                        Homeowners who sign at home or online usually have one, and you have to tell them. Without it they get up to a year longer. Leave it off for business clients, urgent repairs they called you out for, and new homes.
+                      </span>
+                    </span>
+                  </label>
+                  {notice && !hasAddress && (
+                    <p className="rounded-md bg-warning-soft px-3 py-2 text-[12.5px] text-warning">
+                      The notice has to give your business address.{" "}
+                      <Link href="/app/settings" target="_blank" className="underline underline-offset-2">
+                        Add it in Settings
+                      </Link>{" "}
+                      before you send.
+                    </p>
+                  )}
+                </div>
+              )}
               {result && !result.ok && <p className="text-danger">{result.message}</p>}
               <Button onClick={send} disabled={pending} size="md">
                 <Send />

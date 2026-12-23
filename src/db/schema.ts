@@ -37,6 +37,7 @@ import { NOTIFICATION_KINDS } from "../core/notifications";
 import { AUTOMATION_TRIGGERS, LEAD_SOURCES, LEAD_STAGES, LOST_REASONS, MAX_AUTOMATION_STEPS, type AutomationStep } from "../core/pipeline";
 import { EXPENSE_CATEGORIES, MAX_PO_LINES, MAX_RECEIPTS, PO_STATUSES, type PoLine } from "../core/costs";
 import { MAX_SNAG_PHOTOS, SNAG_STATUSES, type HandoverSnapshot, type SnagPhoto } from "../core/handover";
+import { CLIENT_KINDS } from "../core/client-kind";
 import { SAFETY_KINDS, type SafetyContent, type SafetySnapshot } from "../core/safety";
 import { MAX_DIARY_PHOTOS, PROJECT_STATUSES, TASK_STATUSES, WEATHER } from "../core/projects";
 import { WORKER_KINDS } from "../core/team";
@@ -144,6 +145,10 @@ export const organizations = pgTable(
     defaultMarkupBps: integer("default_markup_bps").notNull().default(0),
     defaultVatRateBps: integer("default_vat_rate_bps").notNull().default(2000),
     quoteTerms: text("quote_terms"),
+    /** Shown on quotes, invoices and the right-to-cancel notice (migration 0029). */
+    contactAddress: text("contact_address"),
+    contactEmail: text("contact_email"),
+    contactPhone: text("contact_phone"),
     /** Bank transfer details shown on invoices. Digits only for sort code and account number. */
     bankAccountName: text("bank_account_name"),
     bankSortCode: text("bank_sort_code"),
@@ -205,6 +210,9 @@ export const organizations = pgTable(
     between("organizations_default_vat_range", t.defaultVatRateBps, 0, MAX_VAT_BPS),
     check("organizations_sample_data_value", sql`${t.sampleData} is null or ${t.sampleData} in ('added', 'declined', 'removed')`),
     len("organizations_quote_terms_len", t.quoteTerms, TEXT.terms, 0),
+    len("organizations_contact_address_len", t.contactAddress, TEXT.line),
+    len("organizations_contact_email_len", t.contactEmail, TEXT.email),
+    len("organizations_contact_phone_len", t.contactPhone, TEXT.phone),
     len("organizations_bank_account_name_len", t.bankAccountName, TEXT.name),
     check("organizations_bank_sort_code_format", sql`${t.bankSortCode} is null or ${t.bankSortCode} ~ '^[0-9]{6}$'`),
     check("organizations_bank_account_number_format", sql`${t.bankAccountNumber} is null or ${t.bankAccountNumber} ~ '^[0-9]{8}$'`),
@@ -255,6 +263,8 @@ export const members = pgTable(
 
 // ── Clients ──────────────────────────────────────────────────────────────────
 
+export const clientKind = pgEnum("client_kind", CLIENT_KINDS);
+
 export const clients = pgTable(
   "clients",
   {
@@ -269,6 +279,8 @@ export const clients = pgTable(
     ownerMemberId: uuid("owner_member_id"),
     /** How new quotes for this client handle VAT: reverse_charge for a VAT and CIS registered contractor who isn't the end user. */
     vatTreatment: vatTreatment("vat_treatment").notNull().default("standard"),
+    /** A homeowner has the 14-day right to cancel; a business doesn't (migration 0029). */
+    kind: clientKind("kind").notNull().default("homeowner"),
     /** Hidden from the client list and pickers. Kept (not deleted) because quotes and invoices point at it. */
     archivedAt: timestamp("archived_at", { withTimezone: true }),
     ...timestamps,
@@ -440,7 +452,7 @@ export const quoteLines = pgTable(
 
 // ── Sending, the client portal, and what clients do there ────────────────────
 
-export const QUOTE_EVENT_KINDS = ["sent", "viewed", "commented", "replied", "accepted", "declined", "revised"] as const;
+export const QUOTE_EVENT_KINDS = ["sent", "viewed", "commented", "replied", "accepted", "declined", "revised", "cancelled"] as const;
 export const quoteEventKind = pgEnum("quote_event_kind", QUOTE_EVENT_KINDS);
 
 /**
@@ -571,6 +583,8 @@ export const quoteDecisions = pgTable(
     signature: text("signature"),
     reason: text("reason"),
     contentHash: text("content_hash").notNull(),
+    /** With the right to cancel: whether they asked for work to start inside the 14 days. Null when it didn't apply. */
+    startEarly: boolean("start_early"),
     ip: text("ip"),
     userAgent: text("user_agent"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -589,6 +603,35 @@ export const quoteDecisions = pgTable(
     check("quote_decisions_hash_format", sql`${t.contentHash} ~ '^[0-9a-f]{64}$'`),
     len("quote_decisions_ip_len", t.ip, 64, 0),
     len("quote_decisions_user_agent_len", t.userAgent, 500, 0),
+  ],
+).enableRLS();
+
+/** An accepted quote the client cancelled: in their portal within 14 days, or recorded by the team. Append-only. */
+export const contractCancellations = pgTable(
+  "contract_cancellations",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    quoteId: uuid("quote_id").notNull(),
+    versionId: uuid("version_id").notNull(),
+    fullName: text("full_name").notNull(),
+    note: text("note"),
+    /** Null when the client did it themselves. */
+    memberId: uuid("member_id"),
+    ip: text("ip"),
+    userAgent: text("user_agent"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    unique("contract_cancellations_version_key").on(t.orgId, t.versionId),
+    foreignKey({ name: "contract_cancellations_quote_fk", columns: [t.orgId, t.quoteId], foreignColumns: [quotes.orgId, quotes.id] }),
+    foreignKey({ name: "contract_cancellations_version_fk", columns: [t.orgId, t.versionId], foreignColumns: [quoteVersions.orgId, quoteVersions.id] }),
+    foreignKey({ name: "contract_cancellations_member_fk", columns: [t.orgId, t.memberId], foreignColumns: [members.orgId, members.id] }),
+    len("contract_cancellations_full_name_len", t.fullName, TEXT.name),
+    len("contract_cancellations_note_len", t.note, TEXT.note, 0),
+    len("contract_cancellations_ip_len", t.ip, 64, 0),
+    len("contract_cancellations_user_agent_len", t.userAgent, 500, 0),
   ],
 ).enableRLS();
 

@@ -7,5 +7,6 @@ export const QUOTE_STATUS: Record<string, { label: string; tone: BadgeTone }> = 
   viewed: { label: "Viewed", tone: "amber" },
   accepted: { label: "Accepted", tone: "green" },
   declined: { label: "Declined", tone: "red" },
+  cancelled: { label: "Cancelled", tone: "red" },
   expired: { label: "Expired", tone: "muted" },
 };

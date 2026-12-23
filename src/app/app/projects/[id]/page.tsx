@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { CoolingOff } from "@/components/app/quotes/cancellation-status";
+import { contractStanding } from "@/db/cancellations";
 import { cisOptions } from "@/db/cis";
 import { CisProvider } from "@/components/app/costs/cis-context";
 import { notFound } from "next/navigation";
@@ -48,6 +50,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
     const q = found.project.quoteId;
     return {
       found,
+      contract: q ? await contractStanding(tx, session.orgId, q) : undefined,
       members: await assignableMembers(tx, session.orgId),
       workers: await assignableWorkers(tx, session.orgId),
       clients: canEdit ? await clientOptions(tx, session.orgId, found.project.clientId) : [],
@@ -85,6 +88,16 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
         clients={data.clients}
         members={data.members}
       />
+      {data.contract?.status === "cancelled" && canEdit && (
+        <div className="px-4 pt-4 lg:px-6">
+          <div className="rounded-lg bg-danger-soft px-3.5 py-2.5 text-danger">The client cancelled this contract. Stop work and orders, then put the project on hold.</div>
+        </div>
+      )}
+      {data.contract?.status === "accepted" && data.contract.startEarly !== null && canEdit && (
+        <div className="px-4 pt-4 empty:hidden lg:px-6">
+          <CoolingOff acceptedAt={data.contract.acceptedAt} startEarly={data.contract.startEarly} />
+        </div>
+      )}
       {view === "overview" && (
         <ProjectOverview
           projectId={p.id}

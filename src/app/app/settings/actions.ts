@@ -48,6 +48,9 @@ export async function saveCompanySettings(form: FormData): Promise<SaveSettingsS
         defaultMarkupBps: v.defaultMarkupBps,
         defaultVatRateBps: v.defaultVatRateBps,
         quoteTerms: v.quoteTerms ?? null,
+        contactAddress: v.contactAddress ?? null,
+        contactEmail: v.contactEmail ?? null,
+        contactPhone: v.contactPhone ?? null,
       })
       .where(eq(organizations.id, session.orgId)),
   );

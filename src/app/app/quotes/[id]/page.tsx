@@ -6,6 +6,7 @@ import { SentQuote } from "@/components/app/quotes/sent-quote";
 import { quoteRef } from "@/core/quote";
 import { id as uuid } from "@/core/schemas";
 import { clientOptions } from "@/db/clients";
+import { cancelledMoney, contractCancellation, hasContactAddress } from "@/db/cancellations";
 import { getQuote, libraryForQuotes } from "@/db/quotes";
 import { currentPortalToken, latestVersion, quoteActivity } from "@/db/sending";
 import { paymentSettings, quoteSchedule } from "@/db/invoices";
@@ -39,15 +40,19 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         clients: await clientOptions(tx, session.orgId, loaded.quote.clientId),
         library: await libraryForQuotes(tx, session.orgId),
         hasVatNumber: await vatRegistered(tx, session.orgId),
+        hasAddress: await hasContactAddress(tx, session.orgId),
       };
     }
+    // After a cancellation, the payments stay in reach only if the client asked for work to start early.
+    const off = loaded.quote.status === "cancelled" ? await contractCancellation(tx, session.orgId, id) : undefined;
     return {
       kind: "sent" as const,
+      cancelled: off ? { ...off, ...(await cancelledMoney(tx, session.orgId, id)) } : null,
       loaded,
       activity,
       version: (await latestVersion(tx, session.orgId, id))!,
       token: await currentPortalToken(tx, session.orgId, loaded.quote.clientId),
-      schedule: loaded.quote.status === "accepted" ? await quoteSchedule(tx, session.orgId, id) : null,
+      schedule: loaded.quote.status === "accepted" || off?.startEarly ? await quoteSchedule(tx, session.orgId, id) : null,
       bankReady: Boolean((await paymentSettings(tx, session.orgId))?.bankSortCode),
       variations: loaded.quote.status === "accepted" ? await quoteVariations(tx, session.orgId, id) : null,
       billable: loaded.quote.status === "accepted" ? await billableVariations(tx, session.orgId, id) : [],
@@ -88,6 +93,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
           emailEnabled={emailConfigured()}
           sentVersions={data.sentVersions}
           hasVatNumber={data.hasVatNumber}
+          hasAddress={data.hasAddress}
         />
       </LiveAppShell>
     );
@@ -121,6 +127,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         held={data.held.map((h) => ({ id: h.id, invoiceNumber: h.invoiceNumber, totalPence: h.totalPence, releaseOn: h.releaseOn }))}
         recharges={data.recharges.map((r) => ({ id: r.id, description: r.description, supplier: r.supplier, totalPence: r.amount + applyBps(r.amount, chargedVatBps(version.snapshot.quote.vatRateBps, version.snapshot.quote.vatTreatment)) }))}
         canEdit
+        cancelled={data.cancelled}
         project={{ id: data.projectId, canStart: can(session.role, "projects.edit") }}
       />
     </LiveAppShell>

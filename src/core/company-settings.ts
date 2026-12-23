@@ -36,6 +36,9 @@ export function parseCompanySettingsForm(form: FormData): SettingsParseResult {
     defaultMarkupBps: markup ?? 0,
     defaultVatRateBps: vat ?? 0,
     quoteTerms: text(form, "quoteTerms"),
+    contactAddress: text(form, "contactAddress"),
+    contactEmail: text(form, "contactEmail"),
+    contactPhone: text(form, "contactPhone"),
   });
 
   if (!parsed.success) {
@@ -52,6 +55,8 @@ function friendly(field: SettingsField, code: string, message: string): string {
   switch (field) {
     case "name":
       return code === "too_small" ? "Enter your company name" : message;
+    case "contactEmail":
+      return "Enter an email address like office@example.co.uk";
     case "logoUrl":
       return "Enter a link starting with https://";
     case "brandColour":

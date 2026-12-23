@@ -83,7 +83,7 @@ export type LibraryOption = {
   defaultMarkupBps: number | null;
   items: { serviceId: string; qty: number; name: string; unit: string; ratePence: number; defaultMarkupBps: number | null }[];
 };
-type ClientOption = { id: string; name: string; address: Address | null; vatTreatment?: VatTreatment };
+type ClientOption = { id: string; name: string; address: Address | null; vatTreatment?: VatTreatment; kind?: "homeowner" | "business" };
 
 const KIND_LABEL: Record<LineKind, string> = { normal: "Item", pc_sum: "PC sum", provisional: "Provisional sum" };
 const GRID = "grid grid-cols-[44px_minmax(0,1fr)_76px_64px_100px_72px_108px_64px]";
@@ -118,6 +118,7 @@ export function QuoteBuilder({
   emailEnabled,
   sentVersions,
   hasVatNumber = true,
+  hasAddress = true,
 }: {
   initial: BuilderQuote;
   clients: ClientOption[];
@@ -130,6 +131,7 @@ export function QuoteBuilder({
   sentVersions: number;
   /** A reverse charge quote can't be sent without the company's VAT number. */
   hasVatNumber?: boolean;
+  hasAddress?: boolean;
 }) {
   const saver = useQuoteSaver(initial.id, initial.version);
   const [sections, setSections] = React.useState<BuilderSection[]>(initial.sections);
@@ -277,6 +279,8 @@ export function QuoteBuilder({
               emailEnabled={emailEnabled}
               resend={sentVersions > 0}
               disabled={blocked || !sections.some((s) => s.lines.length > 0)}
+              homeowner={header.vatTreatment === "reverse_charge" ? null : clients.find((c) => c.id === header.clientId)?.kind !== "business"}
+              hasAddress={hasAddress}
               settle={saver.settle}
             />
           </div>
