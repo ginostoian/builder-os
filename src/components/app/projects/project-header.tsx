@@ -45,7 +45,7 @@ export function ProjectHeader({
   clientName: string;
   managerName: string | null;
   quote: { id: string; ref: string } | null;
-  counts: { diary: number; files: number; late: number };
+  counts: { diary: number; files: number; late: number; snags: number };
   canEdit: boolean;
   /** Costs are for people who see prices. */
   showCosts: boolean;
@@ -183,6 +183,7 @@ export function ProjectHeader({
           >
             {v.label}
             {v.key === "diary" && counts.diary > 0 && <span className="text-[11px] text-subtle tabular">{counts.diary}</span>}
+            {v.key === "snags" && counts.snags > 0 && <span className="rounded-full bg-warning-soft px-1.5 text-[10.5px] text-warning tabular">{counts.snags}</span>}
             {v.key === "files" && counts.files > 0 && <span className="text-[11px] text-subtle tabular">{counts.files}</span>}
             {v.key === "board" && counts.late > 0 && <span className="rounded-full bg-danger-soft px-1.5 text-[10.5px] text-danger tabular">{counts.late} late</span>}
           </Link>

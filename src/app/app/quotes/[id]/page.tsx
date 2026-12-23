@@ -9,6 +9,7 @@ import { clientOptions } from "@/db/clients";
 import { getQuote, libraryForQuotes } from "@/db/quotes";
 import { currentPortalToken, latestVersion, quoteActivity } from "@/db/sending";
 import { paymentSettings, quoteSchedule } from "@/db/invoices";
+import { heldRetentions } from "@/db/retentions";
 import { rechargesForQuote, vatRegistered } from "@/db/costs";
 import { applyBps } from "@/core/money";
 import { chargedVatBps } from "@/core/vat";
@@ -50,6 +51,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
       bankReady: Boolean((await paymentSettings(tx, session.orgId))?.bankSortCode),
       variations: loaded.quote.status === "accepted" ? await quoteVariations(tx, session.orgId, id) : null,
       billable: loaded.quote.status === "accepted" ? await billableVariations(tx, session.orgId, id) : [],
+      held: loaded.quote.status === "accepted" ? await heldRetentions(tx, session.orgId, id) : [],
       recharges: loaded.quote.status === "accepted" ? await rechargesForQuote(tx, session.orgId, id) : [],
       projectId: loaded.quote.status === "accepted" ? await projectForQuote(tx, session.orgId, id) : null,
     };
@@ -116,6 +118,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         clientPhone={data.loaded.client?.phone ?? null}
         variations={data.variations}
         billable={data.billable.map((v) => ({ id: v.id, number: v.number, title: v.title, totalPence: v.totalPence }))}
+        held={data.held.map((h) => ({ id: h.id, invoiceNumber: h.invoiceNumber, totalPence: h.totalPence, releaseOn: h.releaseOn }))}
         recharges={data.recharges.map((r) => ({ id: r.id, description: r.description, supplier: r.supplier, totalPence: r.amount + applyBps(r.amount, chargedVatBps(version.snapshot.quote.vatRateBps, version.snapshot.quote.vatTreatment)) }))}
         canEdit
         project={{ id: data.projectId, canStart: can(session.role, "projects.edit") }}

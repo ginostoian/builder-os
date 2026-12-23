@@ -11,7 +11,7 @@ import type { QuoteSnapshot } from "@/core/quote-snapshot";
 import type { DiaryInput, ProjectInput, TaskInput } from "@/core/schemas";
 import type { Tx } from "./index";
 import { notify } from "./notifications";
-import { clients, invoices, members, workers, projectDiary, projectFiles, projectPhases, projectTasks, projects, quoteDecisions, quoteVersions, quotes, variations } from "./schema";
+import { clients, invoices, members, workers, projectDiary, projectFiles, projectPhases, projectSnags, projectTasks, projects, quoteDecisions, quoteVersions, quotes, variations } from "./schema";
 
 export type ProjectErrorReason = "not_found" | "not_accepted" | "exists" | "unknown_client" | "unknown_member" | "unknown_worker" | "unknown_phase" | "too_many" | "too_many_photos";
 
@@ -157,7 +157,8 @@ export async function deleteProject(tx: Tx, orgId: string, projectId: string): P
 async function projectStorageKeys(tx: Tx, orgId: string, projectId: string) {
   const files = await tx.select({ key: projectFiles.storageKey }).from(projectFiles).where(and(eq(projectFiles.orgId, orgId), eq(projectFiles.projectId, projectId)));
   const diary = await tx.select({ photos: projectDiary.photos }).from(projectDiary).where(and(eq(projectDiary.orgId, orgId), eq(projectDiary.projectId, projectId)));
-  return [...files.map((f) => f.key), ...diary.flatMap((d) => d.photos.map((p) => p.key))];
+  const snags = await tx.select({ photos: projectSnags.photos }).from(projectSnags).where(and(eq(projectSnags.orgId, orgId), eq(projectSnags.projectId, projectId)));
+  return [...files.map((f) => f.key), ...[...diary, ...snags].flatMap((d) => d.photos.map((p) => p.key))];
 }
 
 export type ProjectFilter = "active" | "complete" | "all";

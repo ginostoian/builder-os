@@ -118,7 +118,7 @@ export const GETTING_PAID_ARTICLES: HelpArticle[] = [
         text: "Bought a boiler or tiles for the client? Add it to the next stage invoice instead of sending a separate bill. See [recharging costs](/help/recharging-costs).",
       },
     ],
-    related: ["payment-plans", "marking-invoices-paid", "payment-reminders", "variations", "recharging-costs"],
+    related: ["retention", "payment-plans", "marking-invoices-paid", "payment-reminders", "variations", "recharging-costs"],
   },
   {
     slug: "payment-reminders",
@@ -386,5 +386,40 @@ export const GETTING_PAID_ARTICLES: HelpArticle[] = [
       },
     ],
     related: ["raising-invoices", "marking-invoices-paid", "reverse-charge-vat"],
+  },
+  {
+    slug: "retention",
+    title: "Retention: money held back until later",
+    summary: "Take retention off an invoice, and get reminded to ask for it on the day it's due.",
+    category: "getting-paid",
+    plan: "essentials",
+    who: "Admins and the office",
+    keywords: ["retention", "5%", "held back", "defects period", "practical completion", "release", "main contractor"],
+    body: [
+      { type: "p", text: "Main contractors often keep back 3% or 5% of each payment until the job is finished, and part of it until months later. By then nobody remembers. Builder OS writes it down on day one and tells you when to ask." },
+      { type: "h", text: "Hold it back on an invoice" },
+      {
+        type: "steps",
+        items: [
+          "On the accepted quote, click **Create invoice** next to the payment.",
+          "Tick **The client is holding back retention** and enter the percentage in your contract.",
+          "Set the date it's due. If half comes back at completion and half later, click **Release it in two halves**.",
+          "Create the invoice. It shows the full work, then a **Less 5% retention** line, and asks for the rest. The VAT comes down in proportion.",
+        ],
+      },
+      { type: "h", text: "Get it back" },
+      {
+        type: "list",
+        items: [
+          "[Payments → Retention](/app/payments/retention) lists everything held back from you and when it's due.",
+          "On the day, Admins and the office get a notification.",
+          "Open the quote and click **Ask for it**. Tick the parts to release and create the invoice.",
+          "If the job overruns, change the due date on the quote. You'll be reminded on the new date.",
+          "Void a release invoice and the money goes back on the list. Void the original and what it held back goes with it.",
+        ],
+      },
+      { type: "note", text: "Your contract decides whether retention can be held, how much and until when. VAT on retention is usually due when you invoice for it or are paid it, whichever comes first. Check with your accountant if you're unsure." },
+    ],
+    related: ["raising-invoices", "payment-reminders", "snags-and-sign-off", "reverse-charge-vat"],
   },
 ];

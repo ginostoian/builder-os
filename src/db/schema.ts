@@ -36,6 +36,7 @@ import { MAX_MARKUP_BPS, MAX_QTY, MAX_RATE_PENCE, MAX_VAT_BPS, TEXT } from "../c
 import { NOTIFICATION_KINDS } from "../core/notifications";
 import { AUTOMATION_TRIGGERS, LEAD_SOURCES, LEAD_STAGES, LOST_REASONS, MAX_AUTOMATION_STEPS, type AutomationStep } from "../core/pipeline";
 import { EXPENSE_CATEGORIES, MAX_PO_LINES, MAX_RECEIPTS, PO_STATUSES, type PoLine } from "../core/costs";
+import { MAX_SNAG_PHOTOS, SNAG_STATUSES, type HandoverSnapshot, type SnagPhoto } from "../core/handover";
 import { MAX_DIARY_PHOTOS, PROJECT_STATUSES, TASK_STATUSES, WEATHER } from "../core/projects";
 import { WORKER_KINDS } from "../core/team";
 import { CIS_STATUSES } from "../core/cis";
@@ -977,6 +978,123 @@ export const projectFiles = pgTable(
     index("project_files_project_idx").on(t.orgId, t.projectId),
     len("project_files_name_len", t.name, TEXT.name),
     check("project_files_size", sql`${t.sizeBytes} > 0`),
+  ],
+).enableRLS();
+
+// ── Snags and handover (migration 0027) ──────────────────────────────────────
+
+export const snagStatus = pgEnum("snag_status", SNAG_STATUSES);
+
+/** Something small left to put right before the job is finished, raised by the team or the client. */
+export const projectSnags = pgTable(
+  "project_snags",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    projectId: uuid("project_id").notNull(),
+    title: text("title").notNull(),
+    /** Where it is, e.g. "Bathroom, behind the door". */
+    location: text("location"),
+    status: snagStatus("status").notNull().default("open"),
+    photos: jsonb("photos").$type<SnagPhoto[]>().notNull().default(sql`'[]'::jsonb`),
+    workerId: uuid("worker_id"),
+    raisedBy: text("raised_by").notNull().default("team"),
+    raisedByMemberId: uuid("raised_by_member_id"),
+    fixedByMemberId: uuid("fixed_by_member_id"),
+    fixedAt: timestamp("fixed_at", { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    unique("project_snags_org_id_id_key").on(t.orgId, t.id),
+    foreignKey({ name: "project_snags_project_fk", columns: [t.orgId, t.projectId], foreignColumns: [projects.orgId, projects.id] }).onDelete("cascade"),
+    foreignKey({ name: "project_snags_worker_fk", columns: [t.orgId, t.workerId], foreignColumns: [workers.orgId, workers.id] }),
+    foreignKey({ name: "project_snags_raised_by_fk", columns: [t.orgId, t.raisedByMemberId], foreignColumns: [members.orgId, members.id] }),
+    foreignKey({ name: "project_snags_fixed_by_fk", columns: [t.orgId, t.fixedByMemberId], foreignColumns: [members.orgId, members.id] }),
+    index("project_snags_project_idx").on(t.orgId, t.projectId, t.status),
+    len("project_snags_title_len", t.title, TEXT.line),
+    len("project_snags_location_len", t.location, TEXT.name),
+    check("project_snags_raised_by", sql`${t.raisedBy} in ('team', 'client')`),
+    check("project_snags_fixed_has_time", sql`(${t.status} = 'fixed') = (${t.fixedAt} is not null)`),
+    check("project_snags_photos_array", sql`jsonb_typeof(${t.photos}) = 'array' and jsonb_array_length(${t.photos}) <= ${n(MAX_SNAG_PHOTOS)}`),
+  ],
+).enableRLS();
+
+/**
+ * Asking the client to sign off a finished job, and their signature. What they signed (the job and any snags
+ * still open) is frozen in `snapshot` with its hash. One live request per project; a signed one can't be
+ * withdrawn or changed (the queries in handover.ts refuse, and the app role has no DELETE).
+ */
+export const projectHandovers = pgTable(
+  "project_handovers",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    projectId: uuid("project_id").notNull(),
+    clientId: uuid("client_id").notNull(),
+    /** Anything to tell the client: warranties, how to look after it, who to call. */
+    note: text("note"),
+    requestedByMemberId: uuid("requested_by_member_id"),
+    withdrawnAt: timestamp("withdrawn_at", { withTimezone: true }),
+    snapshot: jsonb("snapshot").$type<HandoverSnapshot>(),
+    contentHash: text("content_hash"),
+    fullName: text("full_name"),
+    signature: text("signature"),
+    signedAt: timestamp("signed_at", { withTimezone: true }),
+    ip: text("ip"),
+    userAgent: text("user_agent"),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    uniqueIndex("project_handovers_one_live").on(t.orgId, t.projectId).where(sql`${t.withdrawnAt} is null`),
+    foreignKey({ name: "project_handovers_project_fk", columns: [t.orgId, t.projectId], foreignColumns: [projects.orgId, projects.id] }).onDelete("cascade"),
+    foreignKey({ name: "project_handovers_client_fk", columns: [t.orgId, t.clientId], foreignColumns: [clients.orgId, clients.id] }),
+    foreignKey({ name: "project_handovers_member_fk", columns: [t.orgId, t.requestedByMemberId], foreignColumns: [members.orgId, members.id] }),
+    len("project_handovers_note_len", t.note, TEXT.note, 0),
+    len("project_handovers_full_name_len", t.fullName, TEXT.name),
+    len("project_handovers_signature_len", t.signature, TEXT.name),
+    len("project_handovers_ip_len", t.ip, 64, 0),
+    len("project_handovers_user_agent_len", t.userAgent, 500, 0),
+    check(
+      "project_handovers_signed_complete",
+      sql`(${t.signedAt} is null and ${t.signature} is null and ${t.snapshot} is null) or (${t.withdrawnAt} is null and ${t.fullName} is not null and ${t.signature} is not null and ${t.contentHash} is not null and jsonb_typeof(${t.snapshot}) = 'object')`,
+    ),
+  ],
+).enableRLS();
+
+/**
+ * Money held back from an invoice until a later date (retention). The invoice it came off charged the
+ * client less; this row is what's still owed, and `released_invoice_id` is the invoice that asked for it.
+ * An invoice that's voided doesn't count, on either side.
+ */
+export const retentions = pgTable(
+  "retentions",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    quoteId: uuid("quote_id").notNull(),
+    invoiceId: uuid("invoice_id").notNull(),
+    rateBps: integer("rate_bps").notNull(),
+    netPence: integer("net_pence").notNull(),
+    vatPence: integer("vat_pence").notNull(),
+    totalPence: integer("total_pence").notNull(),
+    reverseChargeVatPence: integer("reverse_charge_vat_pence").notNull().default(0),
+    releaseOn: date("release_on").notNull(),
+    releasedInvoiceId: uuid("released_invoice_id"),
+    remindedAt: timestamp("reminded_at", { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    pgPolicy("retention_lookup", { as: "permissive", for: "select", to: lookupRole, using: sql`true` }),
+    foreignKey({ name: "retentions_quote_fk", columns: [t.orgId, t.quoteId], foreignColumns: [quotes.orgId, quotes.id] }).onDelete("cascade"),
+    foreignKey({ name: "retentions_invoice_fk", columns: [t.orgId, t.invoiceId], foreignColumns: [invoices.orgId, invoices.id] }).onDelete("cascade"),
+    foreignKey({ name: "retentions_released_invoice_fk", columns: [t.orgId, t.releasedInvoiceId], foreignColumns: [invoices.orgId, invoices.id] }),
+    index("retentions_quote_idx").on(t.orgId, t.quoteId),
+    index("retentions_release_idx").on(t.orgId, t.releaseOn),
+    between("retentions_rate_range", t.rateBps, 1, 10_000),
+    check("retentions_amounts", sql`${t.netPence} > 0 and ${t.vatPence} >= 0 and ${t.netPence} + ${t.vatPence} = ${t.totalPence} and ${t.reverseChargeVatPence} >= 0`),
   ],
 ).enableRLS();
 

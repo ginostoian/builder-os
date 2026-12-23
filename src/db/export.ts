@@ -90,7 +90,7 @@ export async function exportClient(tx: Tx, orgId: string, clientId: string): Pro
     if (t.name === "leads" && leadIds.length) conditions.push(inArray(t.columns.id, leadIds));
     if (t.columns.lead_id && leadIds.length) conditions.push(inArray(t.columns.lead_id, leadIds));
     if (t.name === "projects" && projectIds.length) conditions.push(inArray(t.columns.id, projectIds));
-    if (t.columns.project_id && projectIds.length && /^project_(phases|tasks|diary|files)$/.test(t.name)) conditions.push(inArray(t.columns.project_id, projectIds));
+    if (t.columns.project_id && projectIds.length && /^project_(phases|tasks|diary|files|snags)$/.test(t.name)) conditions.push(inArray(t.columns.project_id, projectIds));
     if (conditions.length === 0) continue;
     const table = await read(tx, t, sql`${eq(t.columns.org_id, orgId)} and (${or(...conditions)})`);
     if (table.rows.length) out.push(table);

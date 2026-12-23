@@ -11,6 +11,7 @@ import { PortalBlocked } from "@/components/portal/portal-gate";
 import { portalGate } from "@/server/portal-auth";
 import { PortalSignOut } from "@/components/portal/sign-out-button";
 import { portalHeader, portalQuotes } from "@/db/portal";
+import { portalHandovers } from "@/db/handover";
 import { portalInvoices } from "@/db/invoices";
 import { portalVariations } from "@/db/variations";
 import { portalProjects } from "@/db/projects";
@@ -53,7 +54,7 @@ export default async function PortalHome({ params }: { params: Promise<{ token: 
   const access = gate.access;
   const data = await withTenant(access.orgId, async (tx) => {
     const header = await portalHeader(tx, access.orgId, access.clientId);
-    return header && { ...header, quotes: await portalQuotes(tx, access.orgId, access.clientId), invoices: await portalInvoices(tx, access.orgId, access.clientId), variations: await portalVariations(tx, access.orgId, access.clientId), projects: (await planAllows(tx, access.orgId, "projects")) ? await portalProjects(tx, access.orgId, access.clientId) : [] };
+    return header && { ...header, quotes: await portalQuotes(tx, access.orgId, access.clientId), invoices: await portalInvoices(tx, access.orgId, access.clientId), variations: await portalVariations(tx, access.orgId, access.clientId), handovers: (await planAllows(tx, access.orgId, "projects")) ? await portalHandovers(tx, access.orgId, access.clientId) : [], projects: (await planAllows(tx, access.orgId, "projects")) ? await portalProjects(tx, access.orgId, access.clientId) : [] };
   });
   if (!data) notFound();
   const company = data.company.tradingName ?? data.company.name;
@@ -73,6 +74,22 @@ export default async function PortalHome({ params }: { params: Promise<{ token: 
           <h1 className="text-2xl font-semibold tracking-[-0.025em]">Hello {data.clientName}</h1>
           <p className="mt-1 text-ink-2">Your quotes{data.invoices.length > 0 ? " and invoices" : ""} from {company}. Open a quote to read it, ask questions or accept it.</p>
         </div>
+        {data.handovers.length > 0 && (
+          <ul className="flex flex-col gap-2">
+            {data.handovers.map((h) => (
+              <li key={h.id}>
+                <Link href={`/portal/${token}/handover/${h.id}`} className="flex items-center gap-4 rounded-[14px] bg-white px-5 py-4 shadow-ring hover:bg-surface">
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate font-semibold">{h.signedAt ? h.projectName : `Is everything right at ${h.projectName}?`}</div>
+                    <div className="mt-0.5 text-[12.5px] text-subtle">{h.signedAt ? `Signed off on ${longDate(h.signedAt)}` : "Look round, add anything that isn't right, then sign it off."}</div>
+                  </div>
+                  <span className={`rounded-full px-2 py-0.5 text-[11.5px] font-medium ${h.signedAt ? "bg-success-soft text-success" : "bg-warning-soft text-warning"}`}>{h.signedAt ? "Signed off" : "Needs you"}</span>
+                  <ChevronRight className="size-4 text-subtle" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
         {data.projects.length > 0 && (
           <section className="flex flex-col gap-2">
             <h2 className="px-1 font-semibold">Your {data.projects.length === 1 ? "project" : "projects"}</h2>

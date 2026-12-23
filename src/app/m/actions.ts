@@ -4,18 +4,17 @@ import { revalidatePath } from "next/cache";
 import { MAX_PHOTO_BYTES, orgFileKey, sniffImage } from "@/core/files";
 import { ukToday } from "@/core/payment-plan";
 import { TASK_STATUSES, type TaskStatus } from "@/core/projects";
-import { can } from "@/core/roles";
 import { geoInput, id, multiLine, pence, singleLine } from "@/core/schemas";
 import { vatInGross } from "@/core/costs";
 import { TEXT } from "@/core/limits";
 import { ProjectError, addDiaryEntry, addDiaryPhoto } from "@/db/projects";
 import { CostError, addReceipt, createExpense } from "@/db/costs";
-import { SiteError, checkIn, checkOut, claimSyncOp, isMyJob, recordSyncResult, setMyTaskStatus, workerForMember } from "@/db/site";
+import { SiteError, checkIn, checkOut, claimSyncOp, isMyJob, recordSyncResult, setMyTaskStatus } from "@/db/site";
 import { londonDay } from "@/core/team";
 import { z } from "zod";
 import type { Tx } from "@/db";
-import { getSession, withSession, type Session } from "@/auth/session";
-import { hasFeature, upgradeMessage } from "@/server/plan";
+import { withSession } from "@/auth/session";
+import { SITE_MESSAGES as MESSAGES, siteMe as me, type SiteMe as Me } from "@/server/site-me";
 import { and, eq } from "drizzle-orm";
 import { formatGBP } from "@/core/money";
 import { membersWithRoles, notify } from "@/db/notifications";
@@ -29,24 +28,6 @@ import { deleteObject, putObject, randomName, storageConfigured } from "@/server
  */
 
 export type SiteActionResult = { ok: true; id?: string } | { ok: false; message: string };
-
-type Me = { session: Session; workerId: string; memberId: string };
-
-const MESSAGES = {
-  no_worker: "You're not on the team list yet. Ask the office to add you.",
-  not_found: "This was removed or changed in the office. Pull down to refresh.",
-  not_yours: "That isn't one of your jobs any more. Pull down to refresh.",
-  not_allowed: "Your login can't use the site app.",
-} as const;
-
-async function me(): Promise<Me | { ok: false; message: string }> {
-  const session = await getSession();
-  if (!can(session.role, "site.app")) return { ok: false, message: MESSAGES.not_allowed };
-  if (!(await hasFeature("site_app"))) return { ok: false, message: upgradeMessage("site_app") };
-  const w = await withSession(session, (tx) => workerForMember(tx, session.orgId, session.memberId));
-  if (!w) return { ok: false, message: MESSAGES.no_worker };
-  return { session, workerId: w.id, memberId: session.memberId };
-}
 
 async function run(fn: (m: Me) => Promise<string | void>, ...paths: string[]): Promise<SiteActionResult> {
   const m = await me();

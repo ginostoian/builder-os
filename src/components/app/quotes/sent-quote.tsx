@@ -17,7 +17,7 @@ import { longDate, type QuoteSnapshot } from "@/core/quote-snapshot";
 import { cn } from "@/lib/utils";
 import { control } from "../form-fields";
 import { DuplicateButton } from "./duplicate-button";
-import { PaymentSchedule, type BillableRecharge, type BillableVariation, type ScheduleRow } from "./payment-schedule";
+import { PaymentSchedule, type BillableRecharge, type HeldRow, type BillableVariation, type ScheduleRow } from "./payment-schedule";
 import { VariationsPanel, type VariationRow } from "@/components/app/variations/variations-panel";
 import { StartProject } from "@/components/app/projects/start-project";
 import { CopyButton } from "./send-dialog";
@@ -63,6 +63,7 @@ export function SentQuote({
   variations,
   billable,
   recharges = [],
+  held = [],
   canEdit,
   project,
 }: {
@@ -88,6 +89,7 @@ export function SentQuote({
   variations: VariationRow[] | null;
   billable: BillableVariation[];
   recharges?: BillableRecharge[];
+  held?: HeldRow[];
   canEdit: boolean;
   /** For accepted quotes: the project, if started, and whether this person can start one. */
   project?: { id: string | null; canStart: boolean };
@@ -102,8 +104,8 @@ export function SentQuote({
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-auto lg:flex-row lg:overflow-visible">
       <div className="flex min-w-0 flex-none flex-col bg-surface-2 lg:flex-1 lg:overflow-auto">
-        <div className="flex flex-col items-stretch gap-3 border-b border-hairline bg-white px-4 pt-4 pb-3.5 lg:flex-row lg:items-start lg:gap-4 lg:px-6 lg:pt-[18px]">
-          <div className="min-w-0 flex-1">
+        <div className="flex flex-col items-stretch gap-3 border-b border-hairline bg-white px-4 pt-4 pb-3.5 lg:flex-row lg:flex-wrap lg:items-start lg:gap-4 lg:px-6 lg:pt-[18px]">
+          <div className="min-w-0 flex-1 lg:min-w-[340px]">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <span className="font-mono text-[12px] text-subtle">{snapshot.quote.ref}</span>
               <h1 className="min-w-0 text-[19px] font-semibold tracking-[-0.02em] lg:truncate">{snapshot.quote.title}</h1>
@@ -186,7 +188,7 @@ export function SentQuote({
         </div>
         {decision && <DecisionCard decision={decision} />}
         {schedule && schedule.length > 0 && (
-          <PaymentSchedule quoteId={quoteId} rows={schedule} billable={billable} recharges={recharges} canInvoice={canInvoice} bankReady={bankReady} emailEnabled={emailEnabled} clientName={clientName} clientEmail={clientEmail} vatTreatment={snapshot.quote.vatTreatment} />
+          <PaymentSchedule quoteId={quoteId} rows={schedule} billable={billable} recharges={recharges} held={held} canInvoice={canInvoice} bankReady={bankReady} emailEnabled={emailEnabled} clientName={clientName} clientEmail={clientEmail} vatTreatment={snapshot.quote.vatTreatment} />
         )}
         {variations && <VariationsPanel quoteId={quoteId} rows={variations} canEdit={canEdit} />}
         <Conversation quoteId={quoteId} comments={comments} clientName={clientName} snapshot={snapshot} />

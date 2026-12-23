@@ -50,8 +50,8 @@ export default function RetentionCalculatorPage() {
       calculator={<RetentionCalculator />}
       cta={{
         title: "Retention nobody asks for is retention nobody pays.",
-        body: "Builder OS keeps your payment stages, retention and final account on every project, chases what's due automatically, and shows you exactly who owes you what.",
-        points: ["Retention as its own payment stage", "Automatic reminders when payments are due", "Every unpaid invoice in one list", "The due date written down on day one"],
+        body: "Builder OS takes retention off the invoice, writes down the day it's due back, and tells you when to ask for it.",
+        points: ["Every pound held back, in one list", "Told on the day it falls due", "Invoiced in one click", "The due date written down on day one"],
       }}
       faqs={faqs}
       disclaimer="This calculator is a guide based on typical retention terms and the Commercial Payments Bill as it stood in October 2026. Your contract decides when retention is due. It's not legal advice."

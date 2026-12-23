@@ -43,7 +43,7 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
       {
         type: "list",
         items: [
-          "Each project has tabs: Overview, Board, List, Timeline, Site diary, Files and (for people who see prices) Costs.",
+          "Each project has tabs: Overview, Board, List, Timeline, Site diary, Snags & sign-off, Files and (for people who see prices) Costs.",
           "On a project started from a quote, the Overview shows the money: contract value, invoiced, paid and still to invoice. Only people who can see prices get this.",
           "Site leads can run projects but never see prices or margins.",
           "Only Admins and the office can delete a project. Deleting removes its tasks, diary and files for good (the quote and invoices stay). Usually it's better to mark it Complete.",
@@ -51,7 +51,7 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
       },
       { type: "tip", text: "Set the status to On site when work starts and Snagging when you're on the finishing list. Your client sees the status in their portal too." },
     ],
-    related: ["project-stages-and-tasks", "project-board-and-timeline", "site-diary", "accepted-quotes-and-signatures", "job-costing-reports"],
+    related: ["snags-and-sign-off", "project-stages-and-tasks", "project-board-and-timeline", "site-diary", "accepted-quotes-and-signatures", "job-costing-reports"],
   },
   {
     slug: "project-stages-and-tasks",
@@ -282,5 +282,49 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
       { type: "tip", text: "Updates posted from the site app always start as team only. Have a quick look each evening and share the best ones." },
     ],
     related: ["client-portal", "site-diary", "project-files", "portal-sign-in"],
+  },
+  {
+    slug: "snags-and-sign-off",
+    title: "Snags, handover and client sign-off",
+    summary: "Keep one snag list for the job, then have the client sign to say it's finished.",
+    category: "projects",
+    plan: "pro",
+    who: "Admins, the office, estimators and site leads. Everyone on site can add and fix snags",
+    keywords: ["snag", "snagging", "defect", "handover", "sign off", "completion", "final payment", "finished"],
+    body: [
+      { type: "p", text: "The last payment is the one that gets argued about, usually over a few small things nobody wrote down. Keep them in one list, put them right, and get a dated signature that the job is done." },
+      { type: "h", text: "Keep the snag list" },
+      {
+        type: "steps",
+        items: [
+          "Open the project and click **Snags & sign-off**.",
+          "Type what needs putting right, where it is, and who's doing it. Add a photo if it helps.",
+          "Tick it when it's fixed. A photo added after that is marked **Fixed**.",
+        ],
+      },
+      { type: "p", text: "On site, the same list is on the job's page in the site app. Anyone given a snag sees the job on their phone, and can mark it fixed with a photo. Snags need a phone signal; site updates don't." },
+      { type: "h", text: "Get it signed off" },
+      {
+        type: "steps",
+        items: [
+          "Click **Ask ... to sign off**. Add a note if there's anything they should know.",
+          "They get an email with a private link, or you copy the link and send it yourself.",
+          "They look round with the list on their phone, and can add anything that isn't right. You get a notification.",
+          "When they're happy, they type their name to sign.",
+        ],
+      },
+      {
+        type: "list",
+        items: [
+          "If the list changes while they're reading it, they're asked to check it again before signing.",
+          "They can sign with things still to do. Those are listed on what they signed, so you both know what's left. The project moves to **Snagging**; with nothing left, it moves to **Complete**.",
+          "The signed record keeps the name, date and exact list. It can't be changed, and either of you can print it.",
+          "Asked too early? **Withdraw** it and ask again later. You can't withdraw it once it's signed.",
+        ],
+      },
+      { type: "note", text: "Signing off doesn't take away your client's legal rights if a fault shows up later. It shows they looked at the work and accepted it on that day." },
+      { type: "tip", text: "Walk the job yourself before you ask. A client who finds nothing pays faster than one who finds six things you'd already spotted." },
+    ],
+    related: ["projects", "retention", "sharing-progress-with-clients", "site-app"],
   },
 ];

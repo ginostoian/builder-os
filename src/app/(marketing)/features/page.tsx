@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   BookCheck,
+  ClipboardCheck,
+  PenLine,
+  PiggyBank,
   CalendarDays,
   ChartColumn,
   Check,
@@ -121,6 +124,7 @@ const jump: [string, LucideIcon, string][] = [
   ["Payments", Receipt, "payments"],
   ["Xero & VAT", BookCheck, "accounts"],
   ["Projects", SquareKanban, "projects"],
+  ["Finishing", ClipboardCheck, "finishing"],
   ["Team", HardHat, "team"],
   ["CRM & reporting", ChartColumn, "crm"],
 ];
@@ -129,6 +133,12 @@ const teamCards = [
   { icon: Users, title: "Employees tab", body: "Get told before a CSCS card or insurance runs out, not when someone's turned away at the gate." },
   { icon: CalendarDays, title: "Who's where this week", body: "See who's free and who's been booked twice before Monday morning does it for you." },
   { icon: Clock, title: "Timesheets", body: "Check-ins become the week's hours, so wages aren't worked out from memory." },
+];
+
+const finishCards = [
+  { icon: ClipboardCheck, title: "One snag list", body: "The office, the lads and the client all add to the same list. Each one gets a name against it and a photo when it's done." },
+  { icon: PenLine, title: "Signed off, dated, done", body: "Your client walks round with the list on their phone and signs. It's hard to hold back the last payment on a job you've signed for." },
+  { icon: PiggyBank, title: "Retention you don't forget", body: "What's held back comes off the invoice and gets a date. On the day, you're told to ask for it." },
 ];
 
 function ModuleSection({ m }: { m: Module }) {
@@ -305,7 +315,35 @@ export default function FeaturesPage() {
         </Container>
       </section>
 
-      {after.slice(1).map((m) => (
+      <ModuleSection m={after[1]} />
+
+      <section id="finishing" className="scroll-mt-[100px] px-6 pt-28">
+        <Container>
+          <div className="mb-11 grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-x-16 gap-y-6">
+            <div className="flex flex-col gap-3.5">
+              <Eyebrow className="flex items-center gap-2">
+                <ClipboardCheck className="size-3.5" />
+                Finishing & final payment
+              </Eyebrow>
+              <H2 className="text-[clamp(30px,3.6vw,44px)] leading-[1.05]">The last 5% is your profit. Go and get it.</H2>
+            </div>
+            <p className="pt-1 text-[17px] leading-[1.6] text-pretty text-ink-2">
+              You&apos;ve moved on to the next job. The client has six small things on their mind and your final invoice in a drawer. Get those six things written down, fixed and signed for, and there&apos;s nothing left to wait for.
+            </p>
+          </div>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-4">
+            {finishCards.map((c) => (
+              <div key={c.title} className="flex flex-col gap-2 rounded-[18px] bg-white p-6 shadow-ring">
+                <c.icon className="size-[19px]" strokeWidth={1.5} />
+                <div className="mt-1.5 text-[16.5px] font-semibold tracking-[-0.01em]">{c.title}</div>
+                <div className="text-[14.5px] leading-[1.55] text-ink-2">{c.body}</div>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {after.slice(2).map((m) => (
         <ModuleSection key={m.id} m={m} />
       ))}
 

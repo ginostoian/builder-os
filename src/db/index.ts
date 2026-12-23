@@ -207,6 +207,14 @@ export async function findOrgsWithExpiringCertificates(until: string): Promise<s
   return rows.map((row) => row.org_id);
 }
 
+/** Companies with retention due by `until` that nobody has been told about. */
+export async function findOrgsWithDueRetentions(until: string): Promise<string[]> {
+  const day = isoDate.parse(until);
+  const database = await checkedDb();
+  const rows = await database.execute<{ org_id: string }>(sql`select org_id from app_orgs_with_due_retentions(${day}::date) as org_id`);
+  return rows.map((row) => row.org_id);
+}
+
 const lookupToken = z.string().regex(/^[A-Za-z0-9_-]{20,64}$/);
 
 /** The company whose public enquiry form this token opens, or null (unknown, switched off, or deleted). */

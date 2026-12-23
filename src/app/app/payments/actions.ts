@@ -2,7 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { can } from "@/core/roles";
-import { createInvoiceInput, id, markPaidInput, paymentSettingsInput } from "@/core/schemas";
+import { createInvoiceInput, id, retentionDateInput, markPaidInput, paymentSettingsInput } from "@/core/schemas";
+import { setReleaseDate } from "@/db/retentions";
 import { InvoiceError, createInvoice as raiseInvoice, getInvoice, markPaid, markSent, markUnpaid, savePaymentSettings, voidInvoice, type InvoiceErrorReason } from "@/db/invoices";
 import { clientContact, ensurePortalToken, memberEmail } from "@/db/sending";
 import { hasFeature, planBlock } from "@/server/plan";
@@ -24,6 +25,8 @@ const MESSAGES: Record<InvoiceErrorReason, string> = {
   no_bank_details: "Add your bank details in Settings → Payments first, so the client knows where to pay.",
   not_paid: "This invoice isn't marked as paid.",
   not_open: "Only unpaid invoices can be changed like that.",
+  unknown_retention: "Some of that retention has already been invoiced. Reload to see the latest.",
+  bad_release_date: "Pick a date in the future for the retention to be paid.",
   unknown_recharge: "A purchase you picked is already invoiced or was marked as paid back. Reload to see the latest.",
 };
 
@@ -78,7 +81,7 @@ export async function createInvoice(input: unknown): Promise<InvoiceActionResult
   if (!parsed.success) return { ok: false, message: MESSAGES.unknown_stage };
   let created: Awaited<ReturnType<typeof raiseInvoice>>;
   try {
-    created = await withSession(session, (tx) => raiseInvoice(tx, session.orgId, { quoteId: parsed.data.quoteId, stageId: parsed.data.stageId, variationIds: parsed.data.variationIds, expenseIds: parsed.data.expenseIds, memberId: session.memberId }));
+    created = await withSession(session, (tx) => raiseInvoice(tx, session.orgId, { quoteId: parsed.data.quoteId, stageId: parsed.data.stageId, variationIds: parsed.data.variationIds, expenseIds: parsed.data.expenseIds, retentionIds: parsed.data.retentionIds, holdBack: parsed.data.holdBack, memberId: session.memberId }));
   } catch (error) {
     if (error instanceof InvoiceError) return { ok: false, message: MESSAGES[error.reason] };
     throw error;
@@ -88,6 +91,18 @@ export async function createInvoice(input: unknown): Promise<InvoiceActionResult
   refresh(created.id, parsed.data.quoteId);
   if (parsed.data.expenseIds?.length) revalidatePath("/app/purchases");
   return { ok: true, invoiceId: created.id, ...mail };
+}
+
+/** Move the date some held retention falls due. */
+export async function setRetentionDate(input: unknown): Promise<InvoiceActionResult> {
+  const session = await manager();
+  if (!session) return { ok: false, message: await refused() };
+  const p = retentionDateInput.safeParse(input);
+  if (!p.success) return { ok: false, message: "Pick a date." };
+  const n = await withSession(session, (tx) => setReleaseDate(tx, session.orgId, p.data.quoteId, [p.data.retentionId], p.data.releaseOn));
+  refresh(undefined, p.data.quoteId);
+  revalidatePath("/app/payments/retention");
+  return n ? { ok: true } : { ok: false, message: MESSAGES.unknown_retention };
 }
 
 export async function sendInvoice(invoiceId: string): Promise<InvoiceActionResult> {

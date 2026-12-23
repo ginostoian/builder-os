@@ -308,10 +308,23 @@ export type PaymentSettingsInput = z.infer<typeof paymentSettingsInput>;
  * variations added to it.
  */
 export const createInvoiceInput = z
-  .strictObject({ quoteId: id, stageId: id.optional(), variationIds: z.array(id).max(50).default([]), expenseIds: z.array(id).max(200).default([]), email: z.boolean() })
-  .refine((i) => i.stageId !== undefined || i.variationIds.length > 0 || i.expenseIds.length > 0, "Choose what to invoice")
+  .strictObject({
+    quoteId: id,
+    stageId: id.optional(),
+    variationIds: z.array(id).max(50).default([]),
+    expenseIds: z.array(id).max(200).default([]),
+    /** Retention held back earlier that's now being asked for. */
+    retentionIds: z.array(id).max(200).default([]),
+    /** Money to hold back from this invoice, and when it falls due (one date, or half on each of two). */
+    holdBack: z.strictObject({ rateBps: z.int().min(1).max(5_000), releaseOn: z.array(isoDate).min(1).max(2) }).optional(),
+    email: z.boolean(),
+  })
+  .refine((i) => i.stageId !== undefined || i.variationIds.length > 0 || i.expenseIds.length > 0 || i.retentionIds.length > 0, "Choose what to invoice")
+  .refine((i) => new Set(i.retentionIds).size === i.retentionIds.length, "Duplicate retention")
   .refine((i) => new Set(i.variationIds).size === i.variationIds.length, "Duplicate variation")
   .refine((i) => new Set(i.expenseIds).size === i.expenseIds.length, "Duplicate purchase");
+
+export const retentionDateInput = z.strictObject({ quoteId: id, retentionId: id, releaseOn: isoDate });
 
 export const markPaidInput = z.strictObject({
   invoiceId: id,

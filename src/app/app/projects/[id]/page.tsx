@@ -8,6 +8,7 @@ import { toExpense } from "@/components/app/costs/to-expense";
 import { ProjectFiles } from "@/components/app/projects/project-files";
 import { ProjectHeader } from "@/components/app/projects/project-header";
 import { PROJECT_VIEWS, type ProjectView } from "@/components/app/projects/types";
+import { SnagsPanel } from "@/components/app/projects/snags-panel";
 import { ProjectOverview } from "@/components/app/projects/project-overview";
 import { SiteDiary } from "@/components/app/projects/site-diary";
 import { TasksWorkspace } from "@/components/app/projects/tasks-workspace";
@@ -18,6 +19,9 @@ import { can } from "@/core/roles";
 import { id as uuid } from "@/core/schemas";
 import { clientOptions } from "@/db/clients";
 import { assignableMembers, assignableWorkers, getProject, listDiary, listFiles, projectMoney } from "@/db/projects";
+import { listSnags, projectHandover } from "@/db/handover";
+import { clientContact } from "@/db/sending";
+import { emailConfigured } from "@/server/email";
 import { costProjects, jobCosting } from "@/db/costs";
 import { requirePermission, withSession } from "@/auth/session";
 import { privateUrl, storageConfigured } from "@/server/storage";
@@ -46,6 +50,9 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
       workers: await assignableWorkers(tx, session.orgId),
       clients: canEdit ? await clientOptions(tx, session.orgId, found.project.clientId) : [],
       diary: await listDiary(tx, session.orgId, id),
+      snags: await listSnags(tx, session.orgId, id),
+      handover: view === "snags" ? await projectHandover(tx, session.orgId, id) : null,
+      client: view === "snags" ? await clientContact(tx, session.orgId, found.project.clientId) : undefined,
       files: await listFiles(tx, session.orgId, id),
       money: q && seesMoney ? await projectMoney(tx, session.orgId, q) : null,
       costing: view === "costs" ? await jobCosting(tx, session.orgId, id) : null,
@@ -68,7 +75,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
         clientName={found.clientName}
         managerName={found.managerName}
         quote={p.quoteId && found.quoteNumber ? { id: p.quoteId, ref: quoteRef(found.quoteNumber) } : null}
-        counts={{ diary: data.diary.length, files: data.files.length, late: tasks.filter((t) => isLate(t, today)).length }}
+        counts={{ diary: data.diary.length, files: data.files.length, snags: data.snags.filter((x) => x.status === "open").length, late: tasks.filter((t) => isLate(t, today)).length }}
         canEdit={canEdit}
         showCosts={seesCosts}
         clients={data.clients}
@@ -97,6 +104,20 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
           canEdit={canEdit}
           storageEnabled={storageConfigured()}
           shareProgress={p.shareProgress}
+        />
+      )}
+      {view === "snags" && (
+        <SnagsPanel
+          projectId={p.id}
+          clientId={p.clientId}
+          clientName={found.clientName}
+          clientEmail={data.client?.email ?? null}
+          emailEnabled={emailConfigured()}
+          snags={data.snags.map((s) => ({ ...s, photos: s.photos.map((ph) => ({ url: privateUrl(ph.key), after: ph.after })) }))}
+          handover={data.handover && { ...data.handover, snapshot: data.handover.snapshot ? { outstanding: data.handover.snapshot.outstanding } : null }}
+          workers={data.workers}
+          canEdit={canEdit}
+          storageEnabled={storageConfigured()}
         />
       )}
       {view === "files" && (
