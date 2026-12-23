@@ -7,6 +7,7 @@
  * - Tenant (`orgId`) is never part of an input schema. It always comes from the session on the server.
  * - Money is integer pence, percentages are basis points, quantities have at most 3 decimals.
  */
+import { LOGGED_KINDS } from "./chase-kinds";
 import { CLIENT_KINDS } from "./client-kind";
 import { VAT_TREATMENTS } from "./vat";
 import { CIS_STATUSES } from "./cis";
@@ -294,6 +295,11 @@ export const cancelContractInput = z.strictObject({ fullName: singleLine(TEXT.na
 
 /** A reply from the team on a sent quote. */
 export const staffReplyInput = z.strictObject({ quoteId: id, body: multiLine(TEXT.note).pipe(z.string().min(1, "Write a reply")) });
+
+/** What happened when someone chased a client for money. */
+export const logChaseInput = z
+  .strictObject({ clientId: id, kind: z.enum(LOGGED_KINDS), body: multiLine(TEXT.note).optional(), promisedOn: isoDate.optional() })
+  .refine((v) => (v.kind === "promise") === (v.promisedOn !== undefined), { path: ["promisedOn"], message: "Pick the date they said they'd pay" });
 
 // ── Payments and invoices ────────────────────────────────────────────────────
 

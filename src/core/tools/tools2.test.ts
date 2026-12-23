@@ -54,7 +54,8 @@ describe("late payment interest", () => {
     expect(referenceRateFor("2025-08-01").ratePct).toBe(4.25);
     expect(referenceRateFor("2025-02-01").ratePct).toBe(4.75);
     expect(referenceRateFor("2026-08-01").estimated).toBe(false);
-    expect(referenceRateFor("2027-03-01").estimated).toBe(true);
+    expect(referenceRateFor("2027-03-01")).toMatchObject({ ratePct: 4, estimated: false });
+    expect(referenceRateFor("2027-08-01").estimated).toBe(true);
   });
 
   it("adds fixed compensation by size", () => {

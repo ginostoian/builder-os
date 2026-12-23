@@ -20,6 +20,7 @@ export const REFERENCE_RATES: { from: string; ratePct: number; setOn: string }[]
   { from: "2025-07-01", ratePct: 4.25, setOn: "30 June 2025" },
   { from: "2026-01-01", ratePct: 3.75, setOn: "31 December 2025" },
   { from: "2026-07-01", ratePct: 3.75, setOn: "30 June 2026" },
+  { from: "2027-01-01", ratePct: 4, setOn: "31 December 2026" },
 ];
 
 export const STATUTORY_MARGIN_PCT = 8;

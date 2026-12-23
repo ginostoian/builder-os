@@ -232,6 +232,10 @@ A new company's Admin is asked once, on the dashboard, whether to add example da
 - `retentions`: money held back from an invoice. The invoice is raised for less (a "Less 5% retention" line) and each part held gets a row with the date it's due. `released_invoice_id` is the invoice that asked for it; a voided invoice doesn't count on either side. The app role can change only the date, the release and the reminder.
 - `app_orgs_with_due_retentions(date)` returns ids for the daily run, like the other lookups.
 
+## Chasing late payment (migration 0030)
+
+`chase_log`: calls, promises, statements and letters before action, per client. A promise needs a date and a letter needs its full text (`letter`) and deadline (`reply_by`). Append-only, but it goes with the client if they're deleted (only possible when they have no quotes).
+
 ## The 14-day right to cancel (migration 0029)
 
 - `clients.kind`: homeowner or business. Homeowners' quotes carry the notice (`snapshot.cancellation`, so it's covered by the signed hash). Reverse charge clients were set to business.

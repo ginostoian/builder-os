@@ -63,6 +63,17 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
           ))}
         </div>
 
+        {totals.overdueCount > 0 && (
+          <Panel className="flex flex-wrap items-center gap-3 px-4 py-3">
+            <span className="flex-1">
+              <span className="font-medium">{formatGBP(totals.overdue)} is overdue.</span> See who owes it, how long it&apos;s been and what to do next.
+            </span>
+            <Link href="/app/payments/chasing" className="font-medium underline underline-offset-2">
+              Chase it
+            </Link>
+          </Panel>
+        )}
+
         {held.length > 0 && (
           <Panel className="flex flex-wrap items-center gap-3 px-4 py-3">
             <span className="flex-1">
