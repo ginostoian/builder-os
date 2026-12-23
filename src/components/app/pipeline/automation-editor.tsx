@@ -64,7 +64,7 @@ export function AutomationEditor({
         name: name.trim(),
         trigger,
         stage: trigger === "stage_entered" ? stage : undefined,
-        steps: steps.map((s) => ({ ...s, subject: s.subject.trim(), delayDays: Math.max(0, Math.min(365, Math.round(s.delayDays) || 0)) })),
+        steps: steps.map((s, i) => ({ ...s, subject: s.subject.trim(), delayDays: Math.max(i === 0 ? 0 : 1, Math.min(365, Math.round(s.delayDays) || 0)) })),
       });
       if (!r.ok) return setMessage({ ok: false, text: r.message });
       if (!automation && r.id) return router.replace(`/app/pipeline/automations/${r.id}`);
@@ -202,7 +202,7 @@ function StepCard({
         <span className="text-[12.5px] text-ink-2">sent</span>
         <input
           type="number"
-          min={0}
+          min={index === 0 ? 0 : 1}
           max={365}
           value={step.delayDays}
           onChange={(e) => onChange({ delayDays: Number(e.target.value) })}
@@ -210,7 +210,7 @@ function StepCard({
           className={cn(control, "w-16 text-right tabular")}
         />
         <span className="text-[12.5px] text-ink-2">
-          {step.delayDays === 0 ? (index === 0 ? "days after it starts (straight away)" : "days after the last one (same day)") : `day${step.delayDays === 1 ? "" : "s"} after ${index === 0 ? "it starts" : "the last one"}`}
+          {step.delayDays === 0 && index === 0 ? "days after it starts (straight away)" : `day${step.delayDays === 1 ? "" : "s"} after ${index === 0 ? "it starts" : "the last one"}`}
           <span className="text-subtle"> · day {elapsed}</span>
         </span>
         <span className="flex-1" />

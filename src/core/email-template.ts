@@ -60,7 +60,7 @@ export function renderEmail(c: EmailContent): { html: string; text: string } {
 }
 
 /**
- * "Better Homes Studio <quotes@example.com>" from the configured sender, so clients see the contractor's
+ * "Hale & Sons <quotes@example.com>" from the configured sender, so clients see the contractor's
  * name while mail still comes from the verified address. Quotes and angle brackets are stripped from the name.
  */
 export function fromWithName(configured: string, displayName: string): string {

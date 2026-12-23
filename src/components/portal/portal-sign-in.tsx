@@ -4,6 +4,7 @@ import * as React from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { LockKeyhole, Mail } from "lucide-react";
 import { sendPortalCodeAction, spendSignInLinkAction, verifyPortalCodeAction } from "@/app/portal/sign-in-actions";
+import { logoSrc } from "@/core/files";
 
 const field = "h-14 w-full rounded-xl bg-surface px-4 text-center text-[24px] font-semibold tracking-[0.3em] tabular shadow-ring-input outline-none focus-visible:shadow-[0_0_0_1.5px_var(--color-ink)]";
 
@@ -120,7 +121,7 @@ export function PortalSignInFrame({ company, logoUrl, children }: { company: str
       <div className="w-full max-w-[420px] rounded-2xl bg-white p-6 shadow-ring sm:p-8">
         {logoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element -- company logo
-          <img src={logoUrl} alt={company} className="mb-5 max-h-12 max-w-[200px] object-contain" />
+          <img src={logoSrc(logoUrl)} alt={company} className="mb-5 max-h-12 max-w-[200px] object-contain" />
         ) : (
           <div className="mb-4 text-[13px] font-semibold text-ink-2">{company}</div>
         )}

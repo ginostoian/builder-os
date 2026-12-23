@@ -14,7 +14,7 @@ export function StorageCheckButton() {
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-3">
         <Button type="button" variant="secondary" disabled={pending} onClick={() => startTransition(async () => setResult(await checkStorageAction()))}>
-          {pending ? "Checking… (up to 20 seconds)" : "Check file storage"}
+          {pending ? "Checking…" : "Check file storage"}
         </Button>
         <span className="text-[12px] text-subtle">Photos or files not showing? This uploads a test photo and checks it can be seen.</span>
       </div>

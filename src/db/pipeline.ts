@@ -475,7 +475,7 @@ export async function claimDueEmails(tx: Tx, orgId: string, now: Date, limit = 2
     const next = d.automation.steps[d.run.step + 1];
     await tx
       .update(automationRuns)
-      .set(next ? { step: d.run.step + 1, nextAt: stepDueAt(now, next.delayDays, londonDay) } : { step: d.run.step + 1, status: "done", nextAt: null, endedReason: "Finished" })
+      .set(next ? { step: d.run.step + 1, nextAt: stepDueAt(now, Math.max(1, next.delayDays), londonDay) } : { step: d.run.step + 1, status: "done", nextAt: null, endedReason: "Finished" })
       .where(eq(automationRuns.id, d.run.id));
     out.push({
       runId: d.run.id,
@@ -488,6 +488,17 @@ export async function claimDueEmails(tx: Tx, orgId: string, now: Date, limit = 2
     });
   }
   return out;
+}
+
+/**
+ * An email that couldn't go out because the email service was down: put its step back, to try again tomorrow
+ * morning. Left alone if the run has moved on or been stopped since.
+ */
+export async function retryStepTomorrow(tx: Tx, orgId: string, runId: string, step: number, now: Date) {
+  await tx
+    .update(automationRuns)
+    .set({ step, status: "active", nextAt: stepDueAt(now, 1, londonDay), endedReason: null })
+    .where(and(eq(automationRuns.orgId, orgId), eq(automationRuns.id, runId), eq(automationRuns.step, step + 1), or(eq(automationRuns.status, "active"), eq(automationRuns.endedReason, "Finished"))));
 }
 
 // ── The web enquiry form ─────────────────────────────────────────────────────

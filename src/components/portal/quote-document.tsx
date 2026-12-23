@@ -7,6 +7,7 @@ import { formatAddress } from "@/core/clients";
 import { formatGBP } from "@/core/money";
 import { longDate, type QuoteSnapshot } from "@/core/quote-snapshot";
 import { cn } from "@/lib/utils";
+import { logoSrc } from "@/core/files";
 
 const KIND: Record<string, string> = { pc_sum: "PC sum", provisional: "Provisional sum" };
 const qty = (n: number) => String(Number(n.toFixed(3)));
@@ -172,7 +173,7 @@ export function CompanyMark({ company }: { company: { name: string; tradingName:
   return company.logoUrl ? (
     // A company's own https logo URL (validated in settings). Plain <img>: we don't proxy arbitrary hosts.
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={company.logoUrl} alt={name} referrerPolicy="no-referrer" className="h-8 max-w-[160px] object-contain" />
+    <img src={logoSrc(company.logoUrl)} alt={name} referrerPolicy="no-referrer" className="h-8 max-w-[160px] object-contain" />
   ) : (
     <span className="flex size-8 flex-none items-center justify-center rounded-lg text-xs font-semibold text-white" style={{ background: company.brandColour ?? "#10100F" }}>
       {initials || "•"}

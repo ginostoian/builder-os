@@ -59,3 +59,26 @@ export function keyFromCdnUrl(url: string | null, cdnBase: string | undefined, o
   // Logos only: a logo link pointed at another of the company's files must never get that file deleted.
   return key.startsWith(`orgs/${orgId}/logo/`) && !key.includes("..") ? key : null;
 }
+
+/** A path that is one of our storage keys (`orgFileKey`), and nothing else: no "..", no other folders. */
+const FILE_KEY = /^orgs\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/(logo|files|photos|receipts)\/[A-Za-z0-9_-]{16,64}\.(png|jpg|webp|pdf)$/;
+
+const MIME: Record<string, string> = { png: "image/png", jpg: "image/jpeg", webp: "image/webp", pdf: "application/pdf" };
+
+/** What a storage key is: its area and content type. Null if it isn't one of our keys. */
+export function parseFileKey(key: string): { area: string; mime: string } | null {
+  const m = FILE_KEY.exec(key);
+  return m ? { area: m[1], mime: MIME[m[2]] } : null;
+}
+
+/** The storage key in an address we recorded for a file, whichever CDN host it was recorded with. */
+export function storedFileKey(url: string): string | null {
+  const m = /^https:\/\/[^/?#]+\/([^?#]+)/.exec(url);
+  return m && parseFileKey(m[1]) ? m[1] : null;
+}
+
+/** Where to show a company's logo from: uploaded ones through our own /files route, pasted links as they are. */
+export function logoSrc(url: string): string {
+  const key = storedFileKey(url);
+  return key && parseFileKey(key)?.area === "logo" ? `/files/${key}` : url;
+}

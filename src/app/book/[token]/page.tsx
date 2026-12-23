@@ -6,6 +6,7 @@ import { OPEN_STAGES, firstName, type LeadStage } from "@/core/pipeline";
 import { postcodeCovered, slotLabels } from "@/core/surveys";
 import { findLeadByLink, withTenant } from "@/db";
 import { bookingPageContext, openSlots, visitPlace } from "@/db/surveys";
+import { logoSrc } from "@/core/files";
 
 export const metadata: Metadata = { title: "Book your survey", robots: { index: false, follow: false }, referrer: "no-referrer" };
 export const dynamic = "force-dynamic";
@@ -40,7 +41,7 @@ export default async function BookingPage({ params }: { params: Promise<{ token:
         <header className="mb-5">
           {data.company.logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- company logo
-            <img src={data.company.logoUrl} alt={company} className="mb-4 max-h-12 max-w-[200px] object-contain" />
+            <img src={logoSrc(data.company.logoUrl)} alt={company} className="mb-4 max-h-12 max-w-[200px] object-contain" />
           ) : (
             <div className="mb-3 text-[13px] font-semibold text-ink-2">{company}</div>
           )}

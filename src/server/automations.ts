@@ -1,7 +1,7 @@
 /**
  * Sending the company's automation emails, and one-off emails to a lead. Due steps are claimed inside the
- * tenant transaction first (see `claimDueEmails`), then sent; a failed send is logged on the lead and not
- * retried, like payment reminders.
+ * tenant transaction first (see `claimDueEmails`), then sent. If the email service is down the step is put
+ * back for the next morning; an email it refuses (a bad address) is logged on the lead and not retried.
  *
  * Runs from the daily cron (8am) for steps due that day, and straight after anything that can start a
  * same-day step (a new lead, a stage change, a quote sent or decided), so "reply at once" emails go at once.
@@ -9,7 +9,7 @@
 import "server-only";
 import { fillMergeFields, firstName, visitWhen, type MergeValues } from "@/core/pipeline";
 import { findOrgsWithDueAutomations, withTenant, type Tx } from "@/db";
-import { claimDueEmails, enquiryAlertContext, logLeadEmail, mergeFacts, type DueEmail } from "@/db/pipeline";
+import { claimDueEmails, enquiryAlertContext, logLeadEmail, mergeFacts, retryStepTomorrow, type DueEmail } from "@/db/pipeline";
 import { ensurePortalToken } from "@/db/sending";
 import { emailConfigured, sendEmail } from "./email";
 import { getSurveySettings } from "@/db/surveys";
@@ -70,7 +70,11 @@ export async function runCompanyAutomations(orgId: string, origin?: string, now 
       },
     });
     const label = `${p.d.automationName} (email ${p.d.stepNo} of ${p.d.stepCount}): ${subject}`;
-    await withTenant(orgId, (tx) => logLeadEmail(tx, orgId, p.d.leadId, "automation_email", result.ok ? `Sent: ${label}\n\n${body}` : `Couldn't send: ${label}`, null));
+    const retry = !result.ok && result.retry === true;
+    await withTenant(orgId, async (tx) => {
+      if (retry) await retryStepTomorrow(tx, orgId, p.d.runId, p.d.stepNo - 1, now);
+      await logLeadEmail(tx, orgId, p.d.leadId, "automation_email", result.ok ? `Sent: ${label}\n\n${body}` : `Couldn't send${retry ? " (trying again tomorrow)" : ""}: ${label}`, null);
+    });
     if (result.ok) sent++;
     else failed++;
   }
