@@ -17,13 +17,14 @@ import {
   Receipt,
   SquareKanban,
 } from "lucide-react";
-import { Avatar, Eyebrow, Placeholder } from "@/components/brand";
+import { Avatar, Eyebrow } from "@/components/brand";
 import { Screenshot } from "@/components/app/screenshot";
 import { siteLinks } from "@/components/marketing/links";
 import { ArrowLink, Container, DarkCtaBand, H1, H2, PrimaryCta } from "@/components/marketing/pieces";
 import { ProductTour } from "@/components/marketing/product-tour";
 import { ReverseChargeInvoice, XeroFlow } from "@/components/marketing/books";
 import { Button } from "@/components/ui/button";
+import { FOUNDER } from "@/lib/content/founder";
 import { plans } from "@/lib/content/pricing";
 import { cn } from "@/lib/utils";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -50,44 +51,26 @@ const pdfPlan = [
 
 const variationFlow = [
   "Log the change on site, with photos",
-  "Client approves in their portal",
-  "Task lands on the right person's phone",
-  "Added to the next stage invoice",
+  "Client sees the price and signs on their phone",
+  "Nobody starts until it's signed",
+  "Tick it onto the next invoice",
+];
+
+const leaks = [
+  { said: "“While you’re here, could you just…”", cost: "You say yes, because you’re decent. A few of those a job, never written down, is a week’s work you did for nothing." },
+  { said: "“We’ll pay the last bit once we’ve lived in it.”", cost: "The final payment is often your profit. Until it lands, you’ve worked for wages." },
+  { said: "“We went with someone else in the end.”", cost: "Not always cheaper. Sometimes they just got their price across while yours was still on a scrap of plasterboard." },
 ];
 
 const modules = [
-  { icon: FileDiff, name: "Variations", desc: "Capture changes on site and get them signed off the same day.", href: "/features#variations" },
-  { icon: Globe, name: "Client portal", desc: "Progress photos, documents and approvals in one tidy link.", href: "/features#portal" },
-  { icon: CalendarRange, name: "Payment plans", desc: "Deposit, stages, retention — set once from the quote.", href: "/features#payments" },
-  { icon: Receipt, name: "Invoicing", desc: "Invoices paid by card or bank, chased for you, and in Xero without retyping.", href: "/features#payments" },
-  { icon: SquareKanban, name: "Projects", desc: "A board for every job, with tasks, files and site diary.", href: "/features#projects" },
-  { icon: HardHat, name: "Team & employee app", desc: "Who's where, what they're doing, hours and certificates.", href: "/features#team" },
-  { icon: ChartColumn, name: "Reporting", desc: "Win rates, cash flow and margin by job, without a spreadsheet.", href: "/features#crm" },
-  { icon: Contact, name: "CRM", desc: "Every enquiry and follow-up, so good leads don't go cold.", href: "/features#crm" },
-];
-
-const testimonials = [
-  {
-    text: "“We used to lose two evenings a week to quotes. Now I do them on the iPad after the site visit, and they're out before I'm home.”",
-    name: "Leanne Hughes",
-    co: "Director, Northgate Lofts · Leeds",
-    initials: "LH",
-    tint: "#E3E0EE",
-  },
-  {
-    text: "“Variations were where we bled money. Now the client signs on their phone and it's on the next invoice. Not one argument since.”",
-    name: "Marcus Reid",
-    co: "Owner, Reid & Co Build · Manchester",
-    initials: "MR",
-    tint: "#DCE5DF",
-  },
-  {
-    text: "“Clients actually comment on how professional the quotes look. Our win rate went up and we haven't dropped our prices.”",
-    name: "Priya Nair",
-    co: "Operations, Fernbrook Interiors · Surrey",
-    initials: "PN",
-    tint: "#E9E3D6",
-  },
+  { icon: FileDiff, name: "Variations", desc: "Extras priced and signed before anyone picks up a tool, so you're paid for all of them.", href: "/features#variations" },
+  { icon: Globe, name: "Client portal", desc: "Clients check progress themselves, so your phone stops ringing for updates.", href: "/features#portal" },
+  { icon: CalendarRange, name: "Payment plans", desc: "Deposit and stages agreed before you start, so you're not funding the job.", href: "/features#payments" },
+  { icon: Receipt, name: "Invoicing", desc: "Late payers get reminded without you making the awkward call.", href: "/features#payments" },
+  { icon: SquareKanban, name: "Projects", desc: "Know what's late on every job without driving round to find out.", href: "/features#projects" },
+  { icon: HardHat, name: "Team & employee app", desc: "The right people on the right site, with their hours and tickets on record.", href: "/features#team" },
+  { icon: ChartColumn, name: "Reporting", desc: "Spot the job that's losing money while you can still do something about it.", href: "/features#crm" },
+  { icon: Contact, name: "CRM", desc: "Every enquiry followed up, so work doesn't go to whoever rang back first.", href: "/features#crm" },
 ];
 
 function FeatureCard({ title, body, children }: { title: string; body: string; children: React.ReactNode }) {
@@ -114,9 +97,9 @@ function MiniGridRow({ code, item, qty, rate, total, selected }: { code: string;
   );
 }
 
-const HOME_TITLE = "Builder OS: quoting and job software for UK renovation firms";
+const HOME_TITLE = "Builder OS: quoting and job software for UK builders";
 const HOME_DESCRIPTION =
-  "Quote in minutes, get clients to sign online, take stage payments and run every job from one place. Software built for UK renovation and building firms. Start free.";
+  "Stop losing money on unsigned extras, slow quotes and late payments. Quotes, variations, stage invoices and jobs in one place for UK renovation firms. Start free.";
 
 export const metadata: Metadata = pageMetadata({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/", absoluteTitle: true });
 
@@ -136,16 +119,16 @@ export default function HomePage() {
             className="inline-flex items-center gap-2 rounded-full bg-white py-[5px] pr-3 pl-1.5 text-[13px] text-ink-3 shadow-[0_0_0_1px_#E2E1DC,0_1px_2px_rgb(16_16_15/0.04)] hover:text-ink"
           >
             <span className="rounded-full bg-ink px-2 py-0.5 text-[11.5px] font-medium text-white">New</span>
-            Variations your clients sign from their phone
+            Extras your client signs before you do the work
             <ArrowRight className="size-[13px] text-subtle" />
           </Link>
           <H1 className="mt-7 text-[clamp(42px,6.6vw,78px)]">
-            Quotes that win the job,
+            Stop doing work
             <br />
-            <span className="text-subtle">built in minutes.</span>
+            <span className="text-subtle">you never get paid for.</span>
           </H1>
           <p className="mt-6 max-w-[640px] text-[clamp(17px,1.6vw,19px)] leading-[1.55] text-pretty text-ink-2">
-            Builder OS is the operating system for UK renovation companies. Spreadsheet-fast quoting, client sign-off, stage payments and invoicing — with your projects, team and pipeline in the same place.
+            The extra sockets nobody wrote down. The quote that went out a week late. The final payment you&apos;re still chasing. Builder OS gets the work priced, signed and invoiced, so the money you&apos;ve earned ends up in your bank.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-2.5">
             <PrimaryCta href={siteLinks.pricing}>Start free</PrimaryCta>
@@ -157,7 +140,7 @@ export default function HomePage() {
             </Button>
           </div>
           <div className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] text-subtle">
-            {["Free plan, forever", "No card needed", "UK VAT built in"].map((t) => (
+            {["Free plan, no card", "One price for the whole firm", "VAT, CIS and reverse charge built in"].map((t) => (
               <span key={t} className="flex items-center gap-1.5">
                 <Check className="size-[13px]" />
                 {t}
@@ -175,24 +158,39 @@ export default function HomePage() {
             </span>
             <div className="text-[13.5px] leading-[1.45]">
               <div className="font-semibold">Sarah Okafor accepted Q-1042</div>
-              <div className="text-subtle">Signed on mobile · deposit invoice sent</div>
+              <div className="text-subtle">Signed on their phone, 9:42pm</div>
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Where it goes */}
+      <section className="px-6 pt-28">
+        <Container>
+          <H2 className="max-w-[720px] text-[clamp(28px,3.4vw,40px)] leading-[1.1]">You can be flat out all year and still wonder where the money went.</H2>
+          <div className="mt-10 grid gap-px overflow-hidden rounded-[18px] bg-hairline shadow-ring md:grid-cols-3">
+            {leaks.map((l) => (
+              <div key={l.said} className="flex flex-col gap-3 bg-white p-7">
+                <p className="text-lg leading-[1.35] font-semibold tracking-[-0.015em]">{l.said}</p>
+                <p className="text-[15px] leading-[1.6] text-ink-2">{l.cost}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
       </section>
 
       {/* 01 Quoting */}
       <section className="px-6 pt-32">
         <Container>
           <div className="flex max-w-[680px] flex-col gap-4">
-            <Eyebrow className="tracking-[0.02em]">01 — Quoting</Eyebrow>
-            <H2 className="text-[clamp(32px,4vw,48px)] leading-[1.05]">Everything you liked about Excel. None of the Sunday nights.</H2>
+            <Eyebrow className="tracking-[0.02em]">01 · Winning the work</Eyebrow>
+            <H2 className="text-[clamp(32px,4vw,48px)] leading-[1.05]">The job often goes to whoever quotes first.</H2>
             <p className="text-[17px] leading-[1.6] text-pretty text-ink-2">
-              Build a quote the way you already think: rows, sections, quantities, rates. Builder OS does the maths, keeps your margins honest, and turns it into something your client actually enjoys reading.
+              While you&apos;re finding a free Sunday to price it, someone else has already sent theirs. Get yours out the same day, with your margin showing before you press send.
             </p>
           </div>
           <div className="mt-12 grid gap-4 md:grid-cols-2">
-            <FeatureCard title="Type, tab, done" body="Keyboard-first grid with formulas, sections and per-line markup. Paste straight in from your old spreadsheet.">
+            <FeatureCard title="Price it like a spreadsheet, without the broken formula" body="Rows, sections, quantities and rates, and it does the sums. No copied-over VAT, no missed line, no finding out in week six that you priced it wrong.">
               <div className="overflow-hidden rounded-xl text-[13px] shadow-ring tabular">
                 <div className="grid grid-cols-[40px_1fr_54px_76px_84px] border-b border-hairline bg-surface px-3 py-2 text-[11.5px] text-subtle">
                   <span>#</span>
@@ -206,7 +204,7 @@ export default function HomePage() {
                 <MiniGridRow code="2.4" item="Roof lantern 2.5 × 1m" qty="1" rate="2,400.00" total="£2,592" />
               </div>
             </FeatureCard>
-            <FeatureCard title="Price it once, reuse it forever" body="Save services and whole bundles to your library. Pull them into any quote, then tweak the rate for that job.">
+            <FeatureCard title="Stop pricing the same bathroom twice" body="Save your rates and whole bundles once, or upload your price list. Next time it's a few clicks and a tweak, not an evening.">
               <div className="flex flex-col gap-2">
                 {library.map((l) => (
                   <div
@@ -221,7 +219,7 @@ export default function HomePage() {
                 ))}
               </div>
             </FeatureCard>
-            <FeatureCard title="Send a link, not an attachment" body="Clients open your quote on any device, ask questions on a line and sign in two taps. You see the moment they open it.">
+            <FeatureCard title="Know whether they've even opened it" body="No more ringing to ask if they got your email. See when they read it, answer their question on the line it's about, and get it signed from their sofa.">
               <div className="flex flex-col gap-2.5">
                 <div className="flex items-center gap-2.5 rounded-xl bg-muted px-3 py-2.5 font-mono text-[12.5px] text-ink-3">
                   <LinkIcon className="size-3.5 text-subtle" />
@@ -237,7 +235,7 @@ export default function HomePage() {
                 ))}
               </div>
             </FeatureCard>
-            <FeatureCard title="PDFs that look like you" body="Your logo, your terms, your payment schedule. Line notes come along too, so nothing gets lost between the visit and the build.">
+            <FeatureCard title="Look like the safe choice" body="Homeowners worry about cowboys. A clear quote with your logo, your terms and when each payment falls due answers that worry before they ask.">
               <div className="flex items-end justify-center gap-3.5 pt-1.5" aria-hidden>
                 <div className="flex h-[190px] w-[150px] -rotate-3 flex-col gap-[7px] rounded-lg bg-white p-3.5 shadow-[0_0_0_1px_#E8E7E3,0_14px_28px_-14px_rgb(16_16_15/0.25)]">
                   <div className="flex items-center justify-between">
@@ -278,11 +276,11 @@ export default function HomePage() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="flex max-w-[620px] flex-col gap-4">
-              <Eyebrow>02 — Take a look around</Eyebrow>
-              <H2 className="text-[clamp(32px,4vw,48px)] leading-[1.05]">One login for the office, the site and the client.</H2>
+              <Eyebrow>02 · See it</Eyebrow>
+              <H2 className="text-[clamp(32px,4vw,48px)] leading-[1.05]">One version of the job, not six WhatsApp groups.</H2>
             </div>
-            <ArrowLink href="/app" icon={ArrowUpRight}>
-              Open the live demo
+            <ArrowLink href={siteLinks.startFree} icon={ArrowUpRight}>
+              Try it with example data
             </ArrowLink>
           </div>
           <ProductTour />
@@ -294,10 +292,10 @@ export default function HomePage() {
         <Container>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-14">
             <div className="flex flex-col gap-[18px]">
-              <Eyebrow>03 — After the yes</Eyebrow>
-              <H2 className="text-[clamp(32px,4vw,48px)] leading-[1.05] text-white">Variations signed before the plaster&apos;s dry.</H2>
+              <Eyebrow>03 · Getting paid for extras</Eyebrow>
+              <H2 className="text-[clamp(32px,4vw,48px)] leading-[1.05] text-white">&ldquo;I never agreed to that.&rdquo;</H2>
               <p className="max-w-[520px] text-[17px] leading-[1.6] text-night-text">
-                Client wants the socket moved? Log it on site in thirty seconds. They get a notification, approve it in their portal, and it lands on the next stage invoice automatically. No more arguments at final account.
+                You did the work. They forgot the conversation. So you knock it off the bill to keep the peace, and the margin goes with it. Price the change while you&apos;re standing in the room, and don&apos;t start until they&apos;ve signed. When the final bill lands, there&apos;s nothing to argue about.
               </p>
               <ol className="mt-2.5 flex flex-col gap-3">
                 {variationFlow.map((t, i) => (
@@ -320,7 +318,7 @@ export default function HomePage() {
           <div className="mt-24 mb-16 h-px bg-night-edge" />
           <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
             <h3 className="max-w-[560px] text-[clamp(26px,3vw,36px)] leading-[1.1] font-semibold tracking-[-0.03em] text-white">
-              The whole job, from first call to final invoice.
+              The other places a good job loses money.
             </h3>
             <ArrowLink href={siteLinks.features} className="text-night-ink hover:text-white">
               All features
@@ -347,21 +345,21 @@ export default function HomePage() {
         <Container>
           <div className="mb-10 flex max-w-[720px] flex-col gap-4">
             <Eyebrow>04 · The paperwork</Eyebrow>
-            <H2 className="text-[clamp(32px,4vw,48px)] leading-[1.05]">Your books, done before you&apos;re home.</H2>
+            <H2 className="text-[clamp(32px,4vw,48px)] leading-[1.05]">Do the invoice once. Then leave it alone.</H2>
             <p className="text-[17px] leading-[1.6] text-ink-2">
-              No more Sunday nights typing invoices into Xero or looking up VAT rules. Raise the invoice once and your accounts, your VAT and your bookkeeper are already up to date.
+              Typing it into Xero again is an evening you don&apos;t get back. Getting the VAT wrong is worse. Raise it here and both are taken care of.
             </p>
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-4">
             <FeatureCard
-              title="Invoices and payments in Xero by themselves"
+              title="Your evenings aren't for typing into Xero"
               body="Every invoice lands in Xero with the right VAT code and its job tagged. Paid in Builder OS, the payment's there too; matched in Xero, it's marked paid here. Nothing typed twice, nothing counted twice."
             >
               <XeroFlow />
             </FeatureCard>
             <FeatureCard
-              title="Main contractor work, invoiced right first time"
-              body="Tick one box on the client and every quote, variation and invoice uses the VAT reverse charge: the VAT shown but not charged, with HMRC's exact wording. No rejected invoices, no awkward credit notes."
+              title="Don't have an invoice bounced over VAT"
+              body="Tick one box on the client and every quote, variation and invoice uses the VAT reverse charge: the VAT shown but not charged, with HMRC's exact wording. So a main contractor has no reason to send it back and pay you a month later."
             >
               <ReverseChargeInvoice />
             </FeatureCard>
@@ -374,58 +372,31 @@ export default function HomePage() {
 
       {/* Founder note */}
       <section className="px-6 pt-32">
-        <div className="mx-auto grid max-w-[1060px] grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-start gap-14">
-          <Placeholder label="founder photo, on site" className="aspect-[4/5] rounded-[18px] shadow-ring" />
-          <div className="flex flex-col gap-[22px] pt-2">
-            <Eyebrow>A note from the founder</Eyebrow>
-            <p className="text-[clamp(22px,2.4vw,28px)] leading-[1.35] font-medium tracking-[-0.02em] text-pretty">
-              &ldquo;I ran a renovation firm for twelve years. The building was the easy part. It was the quotes at midnight, the variations nobody wrote down, and chasing the last 10% that wore me out.&rdquo;
-            </p>
-            <p className="text-base leading-[1.65] text-ink-2">
-              We built Builder OS for firms like the one I had — five to fifty people, great at the work, held together by spreadsheets, WhatsApp groups and a lot of goodwill. It&apos;s the tool I wish I&apos;d had: quick enough to use in the van, and tidy enough that your clients notice.
-            </p>
-            <p className="text-base leading-[1.65] text-ink-2">If you try it and something&apos;s missing, email me. I read every one.</p>
-            <div className="mt-1.5 flex items-center gap-3.5">
-              <Avatar initials="TA" size={44} className="text-base" />
-              <div>
-                <div className="font-semibold">Tom Ashworth</div>
-                <div className="text-sm text-subtle">Co-founder · tom@builder-os.co.uk</div>
-              </div>
+        <div className="mx-auto flex max-w-[780px] flex-col gap-[22px]">
+          <Eyebrow>Why this exists</Eyebrow>
+          <p className="text-[clamp(22px,2.4vw,28px)] leading-[1.35] font-medium tracking-[-0.02em] text-pretty">
+            &ldquo;I co-own a renovation company: 25 employees, around £1.6 million a year. I know what it costs when an extra goes ahead on a handshake, or a quote sits in the van for a week.&rdquo;
+          </p>
+          <p className="text-base leading-[1.65] text-ink-2">
+            My background is software engineering, so I built the system I wanted for a firm like ours. Most tools are made for call-outs and one-day jobs. Renovations run for weeks, change halfway through and get paid in stages. That&apos;s the part Builder OS looks after.
+          </p>
+          <p className="text-base leading-[1.65] text-ink-2">It&apos;s new, and we&apos;re looking for our first 100 companies. You won&apos;t find a wall of five-star reviews here yet. Try it on one real quote and judge it on that.</p>
+          <div className="mt-1.5 flex items-center gap-3.5">
+            <Avatar initials={FOUNDER.initials} size={44} className="text-base" />
+            <div>
+              <div className="font-semibold">{FOUNDER.name}</div>
+              <div className="text-sm text-subtle">{FOUNDER.role}</div>
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="px-6 pt-32">
-        <Container>
-          <H2 className="mb-10 max-w-[560px] text-[clamp(28px,3.4vw,40px)] leading-[1.1]">Firms that switched, in their own words.</H2>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
-            {testimonials.map((q) => (
-              <figure key={q.name} className="flex flex-col gap-6 rounded-[18px] bg-white p-7 shadow-card-soft">
-                <blockquote className="text-[16.5px] leading-[1.55] text-pretty text-ink-4">{q.text}</blockquote>
-                <figcaption className="mt-auto flex items-center gap-3">
-                  <Avatar initials={q.initials} tint={q.tint} size={38} className="text-[13px] text-ink-3" />
-                  <div>
-                    <div className="text-[14.5px] font-semibold">{q.name}</div>
-                    <div className="text-[13.5px] text-subtle">{q.co}</div>
-                  </div>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <ArrowLink href={siteLinks.customers} className="mt-6">
-            Read customer stories
-          </ArrowLink>
-        </Container>
       </section>
 
       {/* Pricing teaser */}
       <section className="px-6 pt-32">
         <Container>
           <div className="mx-auto mb-11 max-w-[620px] text-center">
-            <H2 className="text-[clamp(28px,3.4vw,40px)] leading-[1.1]">Simple pricing. Per company, not per head.</H2>
-            <p className="mt-3.5 text-[16.5px] text-ink-2">Start free. Upgrade when the jobs start rolling in.</p>
+            <H2 className="text-[clamp(28px,3.4vw,40px)] leading-[1.1]">Take on another pair of hands. Pay the same.</H2>
+            <p className="mt-3.5 text-[16.5px] text-ink-2">One price for the whole company. One extra signed off most months should cover it.</p>
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
             {plans.map((p) => (
@@ -446,6 +417,7 @@ export default function HomePage() {
                   <span className="text-[44px] font-semibold tracking-[-0.04em]">{p.price}</span>
                   <span className={cn("text-sm", p.featured ? "text-night-text" : "text-ink-2")}>{p.id === "free" ? "forever" : "/ month"}</span>
                 </div>
+                {p.launch && <div className={cn("-mt-3 text-[13px]", p.featured ? "text-night-text" : "text-ink-2")}>{p.launch}</div>}
                 <div className={cn("min-h-11 text-[14.5px] leading-[1.55]", p.featured ? "text-night-text" : "text-ink-2")}>{p.homeDesc}</div>
                 <Link
                   href={siteLinks.pricing}
@@ -466,8 +438,8 @@ export default function HomePage() {
         <DarkCtaBand
           grid
           className="py-[clamp(48px,7vw,88px)]"
-          title="Your next quote could go out tonight."
-          body="Import your price list, send your first quote, and see what your clients make of it. Free while you try."
+          title="There's a quote you still haven't sent."
+          body="Do that one in Builder OS. It's free, there's no card, and we'll set up your first quote with you if you'd like a hand."
         />
       </section>
     </>

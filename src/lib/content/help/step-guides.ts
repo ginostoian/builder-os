@@ -12,7 +12,6 @@ export const STEP_GUIDES: Record<string, string> = {
   quote_accepted: "accepted-quotes-and-signatures",
   payment_plan: "payment-plans",
   invoice: "raising-invoices",
-  online_payments: "taking-payments-online",
   project: "projects",
   site_app: "site-app",
   variation: "variations",

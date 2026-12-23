@@ -26,7 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/pricing", 0.9, "monthly"),
     page("/tools", 0.8, "monthly"),
     ...TOOLS.map((t) => page(toolPath(t.slug), 0.8, "monthly", new Date(`${t.updated}T12:00:00Z`))),
-    page("/customers", 0.6, "monthly"),
     page("/demo", 0.6, "yearly"),
     page("/about", 0.5, "yearly"),
     page("/blog", 0.6, "weekly"),

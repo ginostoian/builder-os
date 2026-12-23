@@ -25,7 +25,7 @@ import { Badge } from "@/components/ui/badge";
 import { ReverseChargeInvoice, XeroFlow } from "@/components/marketing/books";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({ title: "Features: quoting, invoicing, projects and CRM for builders", description: "Quoting, variations, client portal, payment plans, invoicing, projects, team app, CRM and reporting for UK renovation companies.", path: "/features" });
+export const metadata: Metadata = pageMetadata({ title: "Features: quoting, invoicing, projects and CRM for builders", description: "Get quotes out the same day, extras signed before you start, stages paid on time and every job in view. Built for how UK renovation jobs run.", path: "/features" });
 
 type Module = {
   id: string;
@@ -43,9 +43,9 @@ const before: Module[] = [
     id: "quoting",
     icon: FileSpreadsheet,
     eyebrow: "Quoting",
-    title: "A quote builder that thinks like a spreadsheet.",
-    body: "Sections, quantities, units and rates in a grid you can fly through with the keyboard. Set markup per line or per section, add notes clients can see, and watch your margin update as you type.",
-    points: ["Formulas and per-line markup", "Notes and attachments on any line", "Duplicate past quotes in one click", "Provisional and prime cost sums"],
+    title: "Get the price out while they still want you.",
+    body: "The longer a quote takes, the more time they have to find someone else. Work down a familiar grid of sections, quantities and rates, and see your margin before you send, not after you've built it.",
+    points: ["Your real margin on screen as you price", "Markup set line by line, so risky items are covered", "Copy a similar job instead of starting again", "Notes that say what's included, and what isn't"],
     screen: "quote",
     url: "app.builder-os.co.uk/quotes/Q-1042",
   },
@@ -53,9 +53,9 @@ const before: Module[] = [
     id: "library",
     icon: Library,
     eyebrow: "Service library",
-    title: "Your price list, finally in one place.",
-    body: "Save every service you price — with units, rates and descriptions — and group them into bundles like a standard bathroom refit. Start typing in a quote and the right item appears.",
-    points: ["Services and multi-item bundles", "Import your rates from CSV", "Adjust the rate per job", "See which services win the most work"],
+    title: "Stop carrying your prices in your head.",
+    body: "If only you can price a job, you can never have a night off from it. Save your rates once and anyone you trust can put together a quote at your numbers. Materials gone up? Change it in one place.",
+    points: ["A standard bathroom added as one bundle", "Upload the price list you already have", "Change a rate for one job without touching the rest", "The small items nobody forgets any more"],
     screen: "templates",
     url: "app.builder-os.co.uk/library",
   },
@@ -63,9 +63,9 @@ const before: Module[] = [
     id: "portal",
     icon: Globe,
     eyebrow: "Client links & portal",
-    title: "Quotes your clients can read on the sofa.",
-    body: "Every quote is a private link that looks great on a phone. Clients can expand each section, ask about a line and accept with an e-signature. Once you win the job, the same link becomes their project portal with progress photos.",
-    points: ["Branded link and PDF export", "Know when it's opened", "Comments on individual lines", "Progress photos and documents"],
+    title: "Stop wondering what they thought of it.",
+    body: "You send a PDF, then silence. With a private link you can see they've opened it, answer the question that's holding them up, and get a signature without another visit. Once you're on site, the same link shows them progress, so they don't need to ring.",
+    points: ["See when it's been opened", "Questions answered on the line they're about", "Signed on a phone, with a dated record", "Progress photos instead of “any news?” calls"],
     screen: "client",
     url: "builderos.app/q/hale-sons/1042",
   },
@@ -76,9 +76,9 @@ const after: Module[] = [
     id: "payments",
     icon: Receipt,
     eyebrow: "Payment plans & invoicing",
-    title: "Stage payments that invoice themselves.",
-    body: "Set the payment plan on the quote — deposit, stages, retention — and Builder OS raises each invoice when the stage is ticked off. Clients pay by card or bank transfer, and polite reminders go out for you.",
-    points: ["Deposit, stage and retention plans", "The VAT reverse charge done for you", "Card and open-banking payments", "Automatic payment reminders"],
+    title: "Don't be your client's bank.",
+    body: "Buying materials for a job that hasn't paid you yet is a loan you never agreed to. Settle the deposit and stages on the quote, turn each one into an invoice in one click, and let the reminders do the chasing so you don't have to.",
+    points: ["Stages agreed before you lift a tool", "Each stage becomes an invoice in one click", "Polite reminders before and after it's due", "Paid straight into your bank, no cut taken"],
     screen: "invoices",
     url: "app.builder-os.co.uk/payments",
   },
@@ -86,9 +86,9 @@ const after: Module[] = [
     id: "projects",
     icon: SquareKanban,
     eyebrow: "Project management",
-    title: "Every job on one board.",
-    body: "Turn an accepted quote into a project with tasks already laid out by section. Assign work, set dates, attach drawings and keep a site diary — the office and the site finally see the same thing.",
-    points: ["Board and timeline views", "Tasks created from the quote", "Site diary and photo log", "Files and drawings per job"],
+    title: "Find out what's gone wrong before the client does.",
+    body: "The sparky wasn't booked. The tiles went to the wrong address. You find out at 7:30 with four people standing about. Put each job's stages, tasks, drawings and diary in one place, and late things show up while you can still move them.",
+    points: ["What's late, across every job", "Stages carried over from the signed quote", "A dated diary and photos if there's ever a dispute", "The current drawing, not last month's"],
     screen: "board",
     url: "app.builder-os.co.uk/projects/elm-road",
   },
@@ -96,18 +96,18 @@ const after: Module[] = [
     id: "team",
     icon: HardHat,
     eyebrow: "Team & employee app",
-    title: "Your team knows where to be and what to do.",
-    body: "Each employee gets their own app with today's site, their tasks and anything that changed overnight. They check in, tick things off and upload photos — you see it all in the office.",
-    points: ["Daily site and task list", "Check-in and timesheets", "Photo uploads to the project", "Certificates and holiday tracking"],
+    title: "Fewer 7am phone calls.",
+    body: "Everyone opens their phone and sees where they're going, what they're doing and what they need. They check in, take a photo and crack on. You get their hours without chasing a paper timesheet on Friday.",
+    points: ["Today's site, tasks and directions", "Hours recorded when they check in", "Works in a basement with no signal", "They never see your prices or margins"],
     screen: "phone",
   },
   {
     id: "crm",
     icon: ChartColumn,
     eyebrow: "CRM & reporting",
-    title: "Know which jobs make you money.",
-    body: "Track every enquiry from first call to signed contract, with reminders so nothing goes cold. Then see win rate, cash position and margin by job on a dashboard that updates itself.",
-    points: ["Pipeline by stage and source", "Follow-up reminders and email automations", "Win rate and margin by job type", "Cash flow forecast from payment plans"],
+    title: "Being busy isn't the same as making money.",
+    body: "One bad job can eat the profit from three good ones, and you usually find out from your accountant. See what each job is costing against what you priced, and which enquiries turn into work, while there's still time to act.",
+    points: ["Costs against your estimate, job by job", "Follow-up emails that go without you", "Where your won work really comes from", "Why you lose the ones you lose"],
     screen: "crm",
     url: "app.builder-os.co.uk/clients",
   },
@@ -126,9 +126,9 @@ const jump: [string, LucideIcon, string][] = [
 ];
 
 const teamCards = [
-  { icon: Users, title: "Employees tab", body: "Contact details, day rates, trades, CSCS cards and certificates with expiry reminders." },
-  { icon: CalendarDays, title: "Who's where this week", body: "A simple schedule across all jobs so you can see gaps and double-bookings at a glance." },
-  { icon: Clock, title: "Timesheets", body: "Check-ins become timesheets, ready to export for payroll at the end of the week." },
+  { icon: Users, title: "Employees tab", body: "Get told before a CSCS card or insurance runs out, not when someone's turned away at the gate." },
+  { icon: CalendarDays, title: "Who's where this week", body: "See who's free and who's been booked twice before Monday morning does it for you." },
+  { icon: Clock, title: "Timesheets", body: "Check-ins become the week's hours, so wages aren't worked out from memory." },
 ];
 
 function ModuleSection({ m }: { m: Module }) {
@@ -187,9 +187,9 @@ export default function FeaturesPage() {
       <section className="px-6 pt-[88px] pb-12">
         <Container className="flex flex-col gap-5">
           <Eyebrow>Features</Eyebrow>
-          <H1 className="max-w-[900px] text-[clamp(40px,5.6vw,68px)]">Built around the way a renovation job actually runs.</H1>
+          <H1 className="max-w-[900px] text-[clamp(40px,5.6vw,68px)]">Fix the parts of the job that cost you money.</H1>
           <p className="max-w-[640px] text-lg leading-[1.55] text-ink-2">
-            Quote, agree changes, schedule the work, get paid. Each module works on its own, and they&apos;re better together.
+            Slow quotes, unsigned extras, late payments, and never quite knowing which job is making money. Start with whichever one hurts most.
           </p>
         </Container>
       </section>
@@ -220,12 +220,12 @@ export default function FeaturesPage() {
               <FileDiff className="size-3.5" />
               Variations
             </Eyebrow>
-            <H2 className="text-[clamp(30px,3.6vw,44px)] leading-[1.05] text-white">Every change, priced and agreed in writing.</H2>
+            <H2 className="text-[clamp(30px,3.6vw,44px)] leading-[1.05] text-white">Get paid for the extras. All of them.</H2>
             <p className="text-[17px] leading-[1.6] text-night-text">
-              Add a variation from the office or the van. Your client gets a notification, sees the price and photos, and approves with one tap. Approved variations flow straight into the payment plan.
+              Most arguments over the final bill come down to one thing: nobody wrote it down. Price the change on the spot, send it with a photo, and wait for the signature before you start. It takes a minute, and it&apos;s the difference between an invoice and a favour.
             </p>
             <div className="mt-1.5 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-x-5 gap-y-2.5">
-              {["Create on mobile with photos", "Client approves in their portal", "Full audit trail with timestamps", "Feeds the next stage invoice"].map((p) => (
+              {["Priced on site, with photos", "Signed by the client on their phone", "A dated record of who agreed what", "Added to the next invoice with a tick"].map((p) => (
                 <CheckItem key={p} className="text-night-ink">
                   {p}
                 </CheckItem>
@@ -262,7 +262,7 @@ export default function FeaturesPage() {
             </div>
             <div className="flex items-center gap-2.5 rounded-[14px] bg-[#1A1A18] px-4 py-3 text-sm text-night-text shadow-[inset_0_0_0_1px_#2A2A27]">
               <Receipt className="size-[15px] text-night-ink" />
-              Added to stage 3 invoice when approved
+              Signed, then added to your next invoice
             </div>
           </div>
         </Container>
@@ -278,11 +278,11 @@ export default function FeaturesPage() {
                 <BookCheck className="size-3.5" />
                 Xero & VAT
               </Eyebrow>
-              <H2 className="text-[clamp(30px,3.6vw,44px)] leading-[1.05]">Books that keep themselves.</H2>
+              <H2 className="text-[clamp(30px,3.6vw,44px)] leading-[1.05]">Do it once, not twice.</H2>
             </div>
             <div className="flex flex-col gap-[18px] pt-1">
               <p className="text-[17px] leading-[1.6] text-pretty text-ink-2">
-                Raise an invoice and it&apos;s in Xero seconds later, with the right VAT code and the job it belongs to. Payments go across the moment they&apos;re in, and anything reconciled in Xero is marked paid here. Working for a main contractor? The reverse charge is handled on every quote and invoice, with HMRC&apos;s wording.
+                Every invoice you retype into Xero is a chance to get it wrong. Raise it here and it&apos;s there, with the right VAT code and the job it belongs to. When the money&apos;s matched in Xero, it&apos;s marked paid here and the reminders stop. Working for a main contractor? The reverse charge is handled on every quote and invoice, with HMRC&apos;s wording.
               </p>
               <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-x-5 gap-y-2.5">
                 {["Never type an invoice into Xero again", "Payments matched both ways, never twice", "Reverse charge invoices right first time", "Real profit per job from Xero's figures"].map((p) => (
@@ -312,8 +312,8 @@ export default function FeaturesPage() {
       <section className="px-6 pt-32 pb-28">
         <LightCtaCard className="flex flex-wrap items-center justify-between gap-7 py-[clamp(40px,6vw,72px)]">
           <div className="max-w-[560px]">
-            <H2 className="text-[clamp(28px,3.4vw,40px)] leading-[1.08]">See it with your own jobs.</H2>
-            <p className="mt-3 text-[16.5px] leading-[1.55] text-ink-2">Send us an old quote and we&apos;ll rebuild it in Builder OS on a 20-minute call.</p>
+            <H2 className="text-[clamp(28px,3.4vw,40px)] leading-[1.08]">Bring the quote that went wrong.</H2>
+            <p className="mt-3 text-[16.5px] leading-[1.55] text-ink-2">We&apos;ll rebuild it with you on a 20-minute call and show you where the money got away.</p>
           </div>
           <div className="flex flex-wrap gap-2.5">
             <PrimaryCta href={siteLinks.demo} lifted={false}>

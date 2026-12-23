@@ -7,8 +7,7 @@ import { cn } from "@/lib/utils";
 const RETRIES = [1_500, 4_000, 9_000];
 
 /**
- * A photo from our file storage (Bunny CDN). A just-uploaded photo can take a few seconds to reach the CDN,
- * so a failed load is retried (with a cache-busting query) before it shows as missing. `preview` (a local
+ * A photo from our file storage, served by /files. Site signal comes and goes, so a failed load is retried (with a cache-busting query) before it shows as missing. `preview` (a local
  * object URL) shows the person's own copy straight after they upload it.
  */
 export function StoredImage({ src, preview, alt, className }: { src: string; preview?: string; alt: string; className?: string }) {

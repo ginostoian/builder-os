@@ -6,6 +6,7 @@ import { companyHeader } from "@/db/costs";
 import { getEstimator } from "@/db/estimator";
 import { formToken } from "@/server/rate-limit";
 import { cn } from "@/lib/utils";
+import { logoSrc } from "@/core/files";
 
 export const metadata: Metadata = { title: "Project cost estimator", robots: { index: false, follow: false }, referrer: "no-referrer" };
 
@@ -28,7 +29,7 @@ export default async function EstimatePage({ params, searchParams }: { params: P
           <header className="mb-5">
             {org?.logoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element -- company logo
-              <img src={org.logoUrl} alt={company} className="mb-4 max-h-12 max-w-[200px] object-contain" />
+              <img src={logoSrc(org.logoUrl)} alt={company} className="mb-4 max-h-12 max-w-[200px] object-contain" />
             ) : (
               <div className="mb-3 text-[13px] font-semibold text-ink-2">{company}</div>
             )}

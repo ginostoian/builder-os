@@ -4,6 +4,7 @@ import * as React from "react";
 import { ImageUp, Trash2 } from "lucide-react";
 import { removeLogo, uploadLogo } from "@/app/app/settings/actions";
 import { Button } from "@/components/ui/button";
+import { logoSrc } from "@/core/files";
 
 /** Upload or remove the company logo. Saves straight away (separately from the rest of the form). */
 export function LogoUpload({ logoUrl, onChange, disabled }: { logoUrl: string; onChange: (url: string) => void; disabled: boolean }) {
@@ -18,7 +19,7 @@ export function LogoUpload({ logoUrl, onChange, disabled }: { logoUrl: string; o
           {logoUrl ? (
             // Our own CDN or a link the Admin entered. Plain <img>: no proxying of arbitrary hosts.
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={logoUrl} alt="Company logo" referrerPolicy="no-referrer" className="max-h-10 max-w-[108px] object-contain" />
+            <img src={logoSrc(logoUrl)} alt="Company logo" referrerPolicy="no-referrer" className="max-h-10 max-w-[108px] object-contain" />
           ) : (
             <span className="text-[11.5px] text-subtle">No logo</span>
           )}

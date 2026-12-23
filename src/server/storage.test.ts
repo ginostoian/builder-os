@@ -1,13 +1,14 @@
 import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { freshFileUrl, privateUrl, publicUrl, putObject, signedUrl, storageConfigured } from "./storage";
+import { logoSrc } from "@/core/files";
+import { GET } from "@/app/files/[...key]/route";
+import { checkFileLink, freshFileUrl, privateUrl, publicUrl, putObject, storageConfigured } from "./storage";
 
 beforeEach(() => {
   vi.stubEnv("BUNNY_STORAGE_ZONE", "builderos");
   vi.stubEnv("BUNNY_STORAGE_KEY", "secret-key");
   vi.stubEnv("BUNNY_STORAGE_HOST", "uk.storage.bunnycdn.com");
   vi.stubEnv("BUNNY_CDN_URL", "https://builderos.b-cdn.net/");
-  vi.stubEnv("BUNNY_TOKEN_KEY", "token-key");
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -50,23 +51,39 @@ describe("Bunny storage", () => {
     expect(await putObject("k", new Uint8Array([1]), "image/png")).toEqual({ ok: false, message: expect.stringMatching(/couldn't be stored \(storage error 401\)/) });
   });
 
-  it("builds public and signed CDN URLs", () => {
-    expect(publicUrl("orgs/x/logo/a.png")).toBe("https://builderos.b-cdn.net/orgs/x/logo/a.png");
-    const now = Date.UTC(2026, 9, 3, 12, 0, 0);
-    const expires = now / 1000 + 600;
-    const token = createHash("sha256").update(`token-key/orgs/x/files/a.pdf${expires}`).digest("base64url");
-    expect(signedUrl("orgs/x/files/a.pdf", 600, now)).toBe(`https://builderos.b-cdn.net/orgs/x/files/a.pdf?token=${token}&expires=${expires}`);
+  const KEY = "orgs/00000000-0000-4000-8000-000000000001/photos/abcdefghijklmnopqrstuvwx.jpg";
+  const now = 1_800_000_000_000;
+
+  it("signs links to private files, for that file and a limited time", () => {
+    const url = new URL(privateUrl(KEY, 12, now), "https://app.example");
+    const [e, s] = [url.searchParams.get("e"), url.searchParams.get("s")];
+    expect(url.pathname).toBe(`/files/${KEY}`);
+    expect(checkFileLink(KEY, e, s, now)).toBe(true);
+    expect(checkFileLink(KEY, e, s, now + 14 * 3_600_000)).toBe(false);
+    expect(checkFileLink(KEY.replace("abc", "abd"), e, s, now)).toBe(false);
+    expect(checkFileLink(KEY, String(Number(e) + 1), s, now)).toBe(false);
+    expect(checkFileLink(KEY, e, null, now)).toBe(false);
+    // Stable within the hour, so the browser can reuse its copy.
+    expect(privateUrl(KEY, 12, now + 1_000 * 60)).toBe(privateUrl(KEY, 12, now + 1_000 * 120));
   });
 
-  it("hands out private files as expiring links from the private zone, when set up", () => {
-    const now = 1_800_000_000_000;
-    vi.stubEnv("BUNNY_PRIVATE_CDN_URL", "https://builderos-private.b-cdn.net");
-    expect(privateUrl("orgs/x/photos/a.jpg", 12, now)).toMatch(/^https:\/\/builderos-private\.b-cdn\.net\/orgs\/x\/photos\/a\.jpg\?token=[\w-]+&expires=1800043200$/);
-    // A link frozen into a sent variation is re-signed; other links are left alone.
-    expect(freshFileUrl("https://builderos.b-cdn.net/orgs/x/photos/a.jpg", now)).toBe(privateUrl("orgs/x/photos/a.jpg", 12, now));
+  it("re-signs photos frozen into sent variations, whichever CDN they were recorded with", () => {
+    expect(freshFileUrl(`https://old-zone.b-cdn.net/${KEY}?token=x`, now)).toBe(privateUrl(KEY, 12, now));
     expect(freshFileUrl("https://elsewhere.example/a.jpg", now)).toBe("https://elsewhere.example/a.jpg");
-    vi.stubEnv("BUNNY_TOKEN_KEY", "");
-    expect(privateUrl("orgs/x/photos/a.jpg")).toBe("https://builderos.b-cdn.net/orgs/x/photos/a.jpg");
-    expect(freshFileUrl("https://builderos.b-cdn.net/orgs/x/photos/a.jpg")).toBe("https://builderos.b-cdn.net/orgs/x/photos/a.jpg");
+  });
+
+  it("serves files from storage: signed links only, except logos", async () => {
+    const fetchMock = vi.fn(async () => new Response("photo", { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const get = (path: string) => GET(new Request(`https://app.example${path}`), { params: Promise.resolve({ key: path.split("?")[0].split("/").slice(2) }) });
+    const ok = await get(privateUrl(KEY));
+    expect(ok.status).toBe(200);
+    expect(ok.headers.get("content-type")).toBe("image/jpeg");
+    expect(await ok.text()).toBe("photo");
+    expect((fetchMock.mock.calls[0] as unknown as [string])[0]).toBe(`https://uk.storage.bunnycdn.com/builderos/${KEY}`);
+    expect((await get(`/files/${KEY}`)).status).toBe(403);
+    expect((await get(logoSrc(publicUrl(KEY.replace("/photos/", "/logo/"))))).status).toBe(200);
+    expect((await get("/files/orgs/../secrets.txt")).status).toBe(404);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

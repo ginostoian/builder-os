@@ -1,9 +1,9 @@
 import { OG_SIZE, ogImage } from "@/lib/og-image";
 
-export const alt = "Builder OS: quotes that win the job, built in minutes";
+export const alt = "Builder OS: stop doing work you never get paid for";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
-  return ogImage({ label: "The operating system for renovation companies", title: "Quotes that win the job, built in minutes." });
+  return ogImage({ label: "For UK renovation firms", title: "Stop doing work you never get paid for." });
 }

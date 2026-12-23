@@ -14,7 +14,7 @@ export const LEGAL = {
   privacyEmail: "privacy@builder-os.co.uk",
   supportEmail: "hello@builder-os.co.uk",
   /** Shown as "last updated" on the policies. Change it whenever they change. */
-  updated: "5 October 2026",
+  updated: "23 December 2026",
 } as const;
 
 /**
@@ -27,7 +27,7 @@ export const SUBPROCESSORS: { name: string; purpose: string; location: string }[
   { name: "Clerk", purpose: "Sign-in and team accounts", location: "United States" },
   { name: "Resend", purpose: "Sending email (quotes, invoices, reminders, sign-in codes)", location: "United States and EU" },
   { name: "Bunny.net", purpose: "Storing and serving files (logos, photos, documents, receipts)", location: "United Kingdom (London storage), global CDN" },
-  { name: "Stripe", purpose: "Subscription billing, and card or bank payments of invoices for companies that switch them on", location: "United States and EU" },
+  { name: "Stripe", purpose: "Subscription billing", location: "United States and EU" },
   { name: "Anthropic", purpose: "Reading receipt photos into expense details, when a company uses it", location: "United States" },
   { name: "Sentry", purpose: "Error monitoring (no names, emails or cookies are sent)", location: "United States or EU, as configured" },
 ];

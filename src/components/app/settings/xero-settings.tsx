@@ -311,19 +311,21 @@ function SettingsForm({
               ))}
             </select>
           </Field>
-          <Field
-            label="Online payments (Stripe)"
-            hint={takesOnlinePayments ? "Use a Stripe account in Xero, so the Stripe payout to your bank isn't counted twice." : "If you take payments online later."}
-          >
-            <select value={s.stripeAccountId ?? ""} onChange={(e) => set("stripeAccountId", e.target.value || undefined)} className={control}>
-              <option value="">Same as the bank account</option>
-              {choices.bankAccounts.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.name}
-                </option>
-              ))}
-            </select>
-          </Field>
+          {takesOnlinePayments && (
+            <Field
+              label="Online payments (Stripe)"
+              hint="Use a Stripe account in Xero, so the Stripe payout to your bank isn't counted twice."
+            >
+              <select value={s.stripeAccountId ?? ""} onChange={(e) => set("stripeAccountId", e.target.value || undefined)} className={control}>
+                <option value="">Same as the bank account</option>
+                {choices.bankAccounts.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          )}
           <Field label="New invoices in Xero are" hint="Approved is ready for payments and bank matching.">
             <select value={s.invoiceStatus} onChange={(e) => set("invoiceStatus", e.target.value as XeroSettings["invoiceStatus"])} className={control}>
               <option value="AUTHORISED">Approved</option>

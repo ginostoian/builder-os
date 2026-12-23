@@ -25,7 +25,6 @@ const cols = [
     title: "Company",
     links: [
       ["About", siteLinks.about],
-      ["Customers", siteLinks.customers],
       ["Blog", siteLinks.blog],
       ["Contact", siteLinks.contact],
     ],
@@ -50,7 +49,7 @@ export function SiteFooter() {
           <div className="flex min-w-[220px] flex-col gap-3.5">
             <Logo />
             <p className="max-w-[260px] text-sm leading-[1.55] text-ink-2">
-              The operating system for UK renovation companies. Quote it, build it, get paid.
+              For UK renovation firms who want paying for all the work they do.
             </p>
           </div>
           {cols.map((c) => (

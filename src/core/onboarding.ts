@@ -197,16 +197,6 @@ export const CHAPTERS: Chapter[] = [
         needs: "invoices.manage",
         feature: "invoicing",
       },
-      {
-        id: "online_payments",
-        title: "Take payments online",
-        why: "Clients pay by card or bank straight from the invoice, and it's marked paid for you.",
-        how: ["Connect your own Stripe account in Settings → Payments.", "The money goes to you; Builder OS takes no fee.", "Bank transfer still works as before."],
-        href: "/app/settings/payments",
-        cta: "Set up online payments",
-        needs: "settings.manage",
-        feature: "invoicing",
-      },
     ],
   },
   {

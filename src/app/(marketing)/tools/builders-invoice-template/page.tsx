@@ -28,7 +28,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Is this invoice template free?",
-    a: "Yes. Fill it in, download it as a PDF and send it. Nothing is sent to us: your details stay in your browser. Builder OS can send invoices that clients pay online, and chase them automatically.",
+    a: "Yes. Fill it in, download it as a PDF and send it. Nothing is sent to us: your details stay in your browser. Builder OS can send invoices for you, and chase them automatically.",
   },
 ];
 
@@ -47,8 +47,8 @@ export default function InvoiceTemplatePage() {
       printOnlyCalculator
       cta={{
         title: "Invoices that get paid faster.",
-        body: "Builder OS turns your quote's payment stages into invoices, lets clients pay online by card or bank, and sends polite reminders until they do.",
-        points: ["Invoices straight from your quote", "Online payment by card or bank", "Automatic payment reminders", "In Xero without retyping"],
+        body: "Builder OS turns your quote's payment stages into invoices, and sends polite reminders until they're paid.",
+        points: ["Invoices straight from your quote", "Paid straight into your bank", "Automatic payment reminders", "In Xero without retyping"],
       }}
       faqs={faqs}
     >

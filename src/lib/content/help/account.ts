@@ -30,10 +30,10 @@ export const ACCOUNT_ARTICLES: HelpArticle[] = [
           "[Bundles](/help/bundles).",
           "Your logo and brand colour on quotes and invoices.",
           "[Variations](/help/variations) with client sign-off.",
-          "[Payment plans](/help/payment-plans), [invoices](/help/raising-invoices), [online payments](/help/taking-payments-online) and automatic [payment reminders](/help/payment-reminders).",
+          "[Payment plans](/help/payment-plans), [invoices](/help/raising-invoices) and automatic [payment reminders](/help/payment-reminders).",
         ],
       },
-      { type: "h", text: "Pro: £119 a month plus VAT" },
+      { type: "h", text: "Pro: £89 a month plus VAT for our first 100 companies (then £119)" },
       { type: "p", text: "For running the whole business. Everything in Essentials, plus:" },
       {
         type: "list",
@@ -148,7 +148,7 @@ export const ACCOUNT_ARTICLES: HelpArticle[] = [
         type: "list",
         items: [
           "**Company:** your name, VAT number, logo, brand colour, default markup and VAT, and quote terms. See [Setting up your company](/help/setting-up-your-company).",
-          "**Payments:** your bank details, payment terms, reminders and online payments. See [Bank details and payment terms](/help/bank-details-and-payment-terms).",
+          "**Payments:** your bank details, payment terms and reminders. See [Bank details and payment terms](/help/bank-details-and-payment-terms).",
           "**Plan & billing:** your plan and how you pay for it. See [Changing your plan](/help/changing-your-plan).",
           "**Team:** invite people and choose their roles. See [Logins and roles](/help/logins-and-roles).",
           "**Getting started:** your checklist, and the switch to replay the tour. See [Your getting-started guide](/help/getting-started-guide).",

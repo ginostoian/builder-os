@@ -53,7 +53,7 @@ export default function RevenueProfitPage() {
       }
       calculator={<RevenueProfitCalculator />}
       cta={{
-        title: "Know your numbers every week, not once a year.",
+        title: "Don't wait for your accountant to tell you how the year went.",
         body: "Builder OS tracks every quote, job cost and payment, so you can see your turnover, margins and pipeline as you go, instead of waiting for your accountant.",
         points: ["Win rate and pipeline value at a glance", "Job costing and profit on every project", "Payments and cash coming in", "Quotes that are fast to send, so you send more"],
       }}

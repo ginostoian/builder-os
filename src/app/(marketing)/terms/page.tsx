@@ -110,8 +110,7 @@ export default function TermsPage() {
       <div>
         <h2>7. Payments from your clients</h2>
         <p>
-          If you turn on online payments, your clients pay you through your own Stripe account, under Stripe&apos;s terms. The contract is between you and your client; we&apos;re not a party
-          to it and don&apos;t hold the money. Stripe&apos;s fees are yours. Refunds and disputes are handled in your Stripe account.
+          Your clients pay you directly, by bank transfer to the account details you put on your invoices. The contract is between you and your client; we&apos;re not a party to it, and we never handle or hold the money. Check your bank details are right before you send an invoice.
         </p>
       </div>
 

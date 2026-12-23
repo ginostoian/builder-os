@@ -3,7 +3,7 @@
  * (found by lookup key, so the app needs no price ids), and a billing portal configuration that lets a
  * company switch between them, update its card, see invoices and cancel at the end of the month.
  *
- * Safe to run again: existing prices (by lookup key) are kept.
+ * Safe to run again: existing prices (by lookup key) are kept unless the amount has changed.
  *
  *   STRIPE_SECRET_KEY=sk_test_... pnpm stripe:setup
  */
@@ -22,12 +22,16 @@ async function main() {
   for (const plan of ["essentials", "pro"] as const) {
     const lookup = PLAN_LOOKUP_KEY[plan];
     const existing = (await stripe.prices.list({ lookup_keys: [lookup], active: true, limit: 1 })).data[0];
-    if (existing) {
+    // A changed amount (say, the end of the launch price) needs a new price; the lookup key moves to it, and
+    // companies already subscribed stay on the price they signed up at.
+    if (existing && existing.unit_amount === PLAN_PRICE_PENCE[plan]) {
       console.log(`${PLAN_LABEL[plan]}: already set up (${existing.id}).`);
       prices.push({ product: typeof existing.product === "string" ? existing.product : existing.product.id, price: existing.id });
       continue;
     }
-    const product = await stripe.products.create({ name: `Builder OS ${PLAN_LABEL[plan]}`, tax_code: "txcd_10103001", metadata: { plan } });
+    const product = existing
+      ? { id: typeof existing.product === "string" ? existing.product : existing.product.id }
+      : await stripe.products.create({ name: `Builder OS ${PLAN_LABEL[plan]}`, tax_code: "txcd_10103001", metadata: { plan } });
     const price = await stripe.prices.create({
       product: product.id,
       currency: "gbp",

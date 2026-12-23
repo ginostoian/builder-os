@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, ChevronRight, Lightbulb } from "lucide-react";
-import { Avatar, Placeholder } from "@/components/brand";
+import { Avatar } from "@/components/brand";
 import { ArticleToc } from "@/components/marketing/article-toc";
 import { siteLinks } from "@/components/marketing/links";
 import { ArrowLink, Container, H1, PrimaryCta } from "@/components/marketing/pieces";
 import { Button } from "@/components/ui/button";
 import { featuredPost, posts } from "@/lib/content/blog";
+import { FOUNDER } from "@/lib/content/founder";
 import { quoteSections, VAT_RATE } from "@/lib/demo-data";
 import { formatGBP } from "@/core/money";
 import { quoteTotals, sectionTotal } from "@/core/quote";
@@ -58,12 +60,6 @@ const forgotten = [
   "Skip permits and parking suspensions where the council needs them.",
 ];
 
-const relatedTitles = [
-  "Provisional sums vs PC sums: how to show them so clients get it",
-  "The payment plan that stopped us chasing the last 10%",
-  "Five lines every bathroom quote forgets",
-];
-
 /** Whole-number percentages that always add up to 100 (largest remainder). */
 function wholePercentages(values: number[]): number[] {
   const total = values.reduce((a, b) => a + b, 0);
@@ -104,7 +100,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const { net } = quoteTotals(quoteSections, VAT_RATE);
   const shares = wholePercentages(quoteSections.map(sectionTotal));
   const breakdown = quoteSections.map((s, i) => ({ name: s.name, value: formatGBP(sectionTotal(s), 0), share: `${shares[i]}%` }));
-  const related = relatedTitles.map((t) => posts.find((p) => p.title === t)!).filter(Boolean);
+  const related = posts.slice(0, 3);
 
   return (
     <>
@@ -143,7 +139,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </div>
             </div>
           </div>
-          <Placeholder label="hero image · rear extension, steel going in" className="mx-auto mt-11 aspect-[21/9] max-w-[1200px] rounded-[22px] shadow-ring" />
         </header>
 
         <div className="px-6 pt-16">
@@ -151,8 +146,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <aside className="sticky top-24 hidden w-[220px] flex-none flex-col gap-1 min-[1000px]:flex">
               <ArticleToc items={toc} />
               <div className="mt-6 flex flex-col gap-2.5 rounded-[14px] bg-white p-[18px] shadow-ring">
-                <div className="text-[14.5px] font-semibold">Use this quote as a template</div>
-                <div className="text-[13.5px] leading-normal text-ink-2">Every line below, ready to load into your Builder OS library.</div>
+                <div className="text-[14.5px] font-semibold">Got one of these to price?</div>
+                <div className="text-[13.5px] leading-normal text-ink-2">Build it in Builder OS and see your margin before you send it.</div>
                 <Button asChild className="h-9 rounded-[10px] text-[13.5px] hover:text-white">
                   <Link href={siteLinks.pricing}>Start free</Link>
                 </Button>
@@ -161,10 +156,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
             <div className="max-w-[680px] min-w-0 flex-1 text-[17.5px] leading-[1.72] text-ink-4">
               <P>
-                Most extension quotes I see are priced well on the big stuff — steel, brickwork, the roof — and quietly lose money on everything around it. The spoil removal that turned into three grab lorries. The worktop the client upgraded twice. The building control visit nobody priced.
+                It&apos;s rarely the steel, the brickwork or the roof that sinks an extension quote. It&apos;s everything around them. The spoil removal that turned into three grab lorries. The worktop the client upgraded twice. The building control visit nobody priced.
               </P>
               <P>
-                This guide walks through a real quote we built for a rear kitchen extension in Bristol: roughly 22m², flat roof with a lantern, knock-through to the existing kitchen. Contract value about £35k including VAT.
+                This guide works through an example quote for a rear kitchen extension: roughly 22m², flat roof with a lantern, knock-through to the existing kitchen. Contract value about £35k including VAT.
               </P>
 
               <H2 id="structure">1. Structure it the way it&apos;ll be built</H2>
@@ -199,7 +194,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
               <H2 id="hidden">2. Price the lines everyone forgets</H2>
               <p className="mb-5">
-                These are the items that most often go missing from extension quotes we review. None of them are big on their own. Together they&apos;re often your whole margin.
+                These are the easy ones to miss. None of them are big on their own. Together they&apos;re often your whole margin.
               </p>
               <ul className="mb-6 flex flex-col gap-2.5">
                 {forgotten.map((f) => (
@@ -220,7 +215,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
               <H2 id="markup">4. Mark up per line, not per job</H2>
               <P>
-                A flat 15% across everything sounds tidy, but it over-prices client-supplied items and under-prices the risky ones. On this job we ran 0% on fitting client-supplied units, 8% on the roof lantern (a supplied item with little risk), and 15% on groundworks, where surprises live.
+                A flat 15% across everything sounds tidy, but it over-prices client-supplied items and under-prices the risky ones. In this example it&apos;s 0% on fitting client-supplied units, 8% on the roof lantern (a supplied item with little risk), and 15% on groundworks, where surprises live.
               </P>
               <div className="my-8 flex items-start gap-4 rounded-2xl bg-night px-6 py-[22px] text-night-ink">
                 <Lightbulb className="mt-[3px] size-[18px] flex-none" />
@@ -231,28 +226,27 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
               <H2 id="plan">5. Attach the payment plan to the quote</H2>
               <P>
-                The time to agree how you&apos;ll get paid is before the client signs, not after. We used four stages tied to visible milestones — deposit on booking, groundworks complete, watertight, practical completion — so nobody can argue a stage hasn&apos;t been reached.
+                The time to agree how you&apos;ll get paid is before the client signs, not after. This one has four stages tied to things you can point at: deposit on booking, groundworks complete, watertight, practical completion. Nobody can argue about whether a stage has been reached.
               </P>
 
               <H2 id="send">6. Send it while they&apos;re still excited</H2>
               <P>
-                Speed wins work. A clear quote the evening after the site visit beats a slightly cheaper one a fortnight later. Send it as a link so you can see when it&apos;s been opened, and follow up the day after they&apos;ve read it — not before.
+                A clear quote the evening after the site visit can beat a slightly cheaper one a fortnight later. Send it as a link so you can see when it&apos;s been opened, and follow up the day after they&apos;ve read it, not before.
               </P>
 
               <div className="mt-14 flex flex-wrap items-center justify-between gap-5 rounded-[20px] bg-white p-7 shadow-ring">
                 <div className="max-w-[380px]">
                   <div className="text-lg font-semibold tracking-[-0.015em]">Build your next extension quote in Builder OS</div>
-                  <div className="mt-1.5 text-[15px] leading-normal text-ink-2">Free plan, no card. Load this exact quote as a starting point.</div>
+                  <div className="mt-1.5 text-[15px] leading-normal text-ink-2">Free plan, no card. Forget fewer lines, and see your margin before you send.</div>
                 </div>
                 <PrimaryCta href={siteLinks.pricing} className="h-11 px-[18px]" lifted={false}>
                   Start free
                 </PrimaryCta>
               </div>
               <div className="mt-12 flex items-center gap-3.5 border-t border-hairline pt-7">
-                <Avatar initials="TA" size={48} className="text-base" />
+                <Avatar initials={FOUNDER.initials} size={48} />
                 <div className="text-[15px] leading-normal">
-                  <b className="font-semibold">Tom Ashworth</b> ran a renovation firm in Bristol for twelve years before co-founding Builder OS.{" "}
-                  <span className="text-ink-2">He still prices the odd loft for friends.</span>
+                  <b className="font-semibold">{FOUNDER.name}</b> {FOUNDER.bio}
                 </div>
               </div>
             </div>
@@ -268,8 +262,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5">
             {related.map((p) => (
-              <Link key={p.title} href={siteLinks.article} className="flex flex-col gap-3 text-ink hover:text-ink-2">
-                <Placeholder label={p.image} variant="sm" className="aspect-[16/10] rounded-2xl text-[11.5px] shadow-ring" />
+              <Link key={p.title} href={p.href} className="flex flex-col gap-3 text-ink hover:text-ink-2">
+                <Image src={p.cover.src} alt={p.cover.alt} width={1200} height={750} sizes="(min-width: 1100px) 380px, 100vw" className="aspect-[16/10] rounded-2xl object-cover shadow-ring" />
                 <div className="text-[13px] text-subtle">
                   <span className="font-medium text-ink-3">{p.category}</span> · {p.read}
                 </div>

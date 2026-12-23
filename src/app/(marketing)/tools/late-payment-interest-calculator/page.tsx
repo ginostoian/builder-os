@@ -56,9 +56,9 @@ export default function LatePaymentPage() {
       }
       calculator={<LatePaymentCalculator />}
       cta={{
-        title: "Get paid on time without the awkward calls.",
-        body: "Builder OS sends polite, automatic reminders before and after invoices fall due, and clients can pay online by card or bank the moment they open them.",
-        points: ["Automatic payment reminders", "Online payment by card or bank", "Every overdue invoice in one place", "Stage payments agreed up front"],
+        title: "You did the work. You shouldn't have to beg for the money.",
+        body: "Builder OS sends polite, automatic reminders before and after invoices fall due, so nobody can say they forgot, and you don't have to make the call.",
+        points: ["Automatic payment reminders", "Your bank details on every reminder", "Every overdue invoice in one place", "Stage payments agreed up front"],
       }}
       faqs={faqs}
       disclaimer="This calculator follows the Late Payment of Commercial Debts (Interest) Act 1998 and the Bank of England reference rates as of October 2026. It's a guide, not legal advice: your contract may set its own fair rate for late payment."

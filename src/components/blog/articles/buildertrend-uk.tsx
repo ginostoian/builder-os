@@ -207,7 +207,7 @@ export default function BuildertrendUk() {
         alt="Scorecard showing Buildertrend’s fit for UK firm types: strong fit for £3 million plus design-and-build firms with high-spec projects and heavy selections; possible fit for £1 million to £3 million firms with a finance team handling CIS; weak fit for 3 to 15 person renovation firms doing extensions, lofts and refurbishments; poor fit for sole traders and reactive repair businesses."
       />
       <p className={styles.p}>
-        From 12 years running a UK renovation company, here’s the test I’d use. Add up your projects from last year and divide your turnover by the number of jobs. If your average job is above £250,000 and clients make dozens of
+        I co-own a UK renovation company, and here’s the test I’d use. Add up your projects from last year and divide your turnover by the number of jobs. If your average job is above £250,000 and clients make dozens of
         finish selections, book the demo. If your average is £25,000 to £80,000 (a single-storey rear extension, a dormer loft, a full kitchen-diner), you’ll use perhaps a fifth
         of the platform. At £5,000-plus a year, that fifth is expensive.
       </p>
@@ -227,7 +227,7 @@ export default function BuildertrendUk() {
         caption="Prices before VAT, October 2026. Check current pricing with each vendor."
         head={["Tool", "Built in", "Price", "Best for", "Watch out for"]}
         rows={[
-          ["Builder OS", "UK", "£49 or £119 a month per company", "Renovation firms, 3–15 people: quotes, variations, stage payments, CIS", "No Xero sync yet; no takeoffs"],
+          ["Builder OS", "UK", "£49 or £119 a month per company (£89 for the first 100)", "Renovation firms, 3–15 people: quotes, variations, stage payments, CIS", "No takeoffs from drawings; no QuickBooks sync"],
           ["Buildxact", "Australia (UK since 2022)", "£99–£179 a month", "Estimating and takeoffs from drawings", "Learning curve"],
           ["JobTread", "US", "From about $199 a month plus users (third-party estimate)", "US-style remodeler workflow at lower cost", "USD pricing, US terms"],
           ["Houzz Pro", "US", "From about £54 a month plus users", "Design-led kitchen and bath firms who want Houzz leads", "Billing and contract complaints"],
@@ -237,8 +237,7 @@ export default function BuildertrendUk() {
       <p className={styles.p}>
         <strong>Builder OS</strong> (ours) covers the parts of Buildertrend a UK renovation firm uses daily: a spreadsheet-fast{" "}
         <In href="/features#quoting">quote builder</In>, client e-signatures, variations signed in the client portal,{" "}
-        <In href="/features#payments">stage payments that invoice themselves</In>, CIS for subcontractors, a project board and a site app. It costs one price per company: £119 a
-        month on Pro, or £1,428 a year, about the same as six months of Buildertrend’s entry plan. It doesn’t do Gantt dependencies or selections management at
+        <In href="/features#payments">one-click stage invoices</In>, CIS for subcontractors, a project board and a site app. It costs one price per company: £119 a month on Pro, or £1,428 a year, about the same as six months of Buildertrend’s entry plan. The first 100 companies pay £89. It doesn’t do Gantt dependencies or selections management at
         Buildertrend’s depth.
       </p>
       <p className={styles.p}>
@@ -295,8 +294,7 @@ export default function BuildertrendUk() {
       <p className={styles.p}>
         If you’re a large design-and-build firm with high-spec projects and a finance team, that trade can make sense. Book the demo and get the quote in writing. If you’re one
         of the thousands of UK firms doing £20,000 to £150,000 extensions, lofts and refurbs with a small office, you need the core of what Buildertrend does, done the UK way:
-        quotes clients can sign, variations agreed before the work goes in, stage payments that invoice themselves, and CIS handled. That’s what Builder OS is for, at £119 a
-        month for the whole company, with a Free plan to try it on a real job first.
+        quotes clients can sign, variations agreed before the work goes in, stage payments invoiced in a click, and CIS handled. That’s what Builder OS is for, at £119 a month for the whole company (£89 for the first 100), with a Free plan to try it on a real job first.
       </p>
 
       <ArticleCta title="See the UK way of doing it" body="Price your next extension in Builder OS. Free plan, no card, no sales call." />

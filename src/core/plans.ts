@@ -2,9 +2,9 @@
  * Plans and what each one unlocks (the Pricing page). Plans are per company, not per seat:
  *
  * - Free: quoting only. 3 sent quotes a month, 25 library items.
- * - Essentials (£49 + VAT): getting paid. Unlimited quotes, variations, payment plans, invoicing and online
- *   payments, reminders, bundles, your branding.
- * - Pro (£119 + VAT): running the business. Projects, client portal progress, team and site app, job
+ * - Essentials (£49 + VAT): getting paid. Unlimited quotes, variations, payment plans, invoicing,
+ *   reminders, bundles, your branding.
+ * - Pro (£89 + VAT for the first 100 companies, then £119): running the business. Projects, client portal progress, team and site app, job
  *   costing, pipeline and automations, online survey booking, calendar, full reports.
  *
  * New companies get Pro free for 14 days, no card. Companies can be "complimentary" (Pro for free, set by
@@ -16,7 +16,19 @@ export type Plan = (typeof PLANS)[number];
 
 export const PLAN_LABEL: Record<Plan, string> = { free: "Free", essentials: "Essentials", pro: "Pro" };
 /** Monthly price in pence, excluding VAT. */
-export const PLAN_PRICE_PENCE: Record<Exclude<Plan, "free">, number> = { essentials: 4_900, pro: 11_900 };
+export const PLAN_PRICE_PENCE: Record<Exclude<Plan, "free">, number> = { essentials: 4_900, pro: 8_900 };
+/**
+ * Pro's launch price is for the first 100 paying companies. After that, set PLAN_PRICE_PENCE.pro to this and
+ * run `pnpm stripe:setup` again: new subscriptions pay it, existing ones stay on the price they signed up at.
+ */
+export const PRO_STANDARD_PENCE = 11_900;
+export const LAUNCH_COMPANIES = 100;
+
+/**
+ * Whether companies can take card and bank payments from their clients through Builder OS (Stripe Connect).
+ * Off: clients pay by bank transfer to the details on the invoice. The code stays, so it can come back.
+ */
+export const CLIENT_ONLINE_PAYMENTS = false;
 /** Stripe price lookup keys (created by `pnpm stripe:setup`). */
 export const PLAN_LOOKUP_KEY: Record<Exclude<Plan, "free">, string> = { essentials: "builderos_essentials_monthly", pro: "builderos_pro_monthly" };
 
@@ -33,7 +45,7 @@ export const FEATURES = {
   bundles: "essentials",
   branding: "essentials",
   variations: "essentials",
-  /** Payment plans, invoices, online payments and payment reminders. */
+  /** Payment plans, invoices and payment reminders. */
   invoicing: "essentials",
   projects: "pro",
   team: "pro",
@@ -51,7 +63,7 @@ export const FEATURE_LABEL: Record<Feature, string> = {
   bundles: "Bundles",
   branding: "Your branding on quotes and invoices",
   variations: "Variations",
-  invoicing: "Payment plans, invoices and online payments",
+  invoicing: "Payment plans, invoices and reminders",
   projects: "Projects",
   team: "Team, timesheets and certificates",
   site_app: "The site app",

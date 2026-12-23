@@ -62,7 +62,7 @@ Used for company logos, site and variation photos, project files and receipts.
 
 1. In Bunny: create a **Storage Zone**. The region should be London (`uk`) to keep data in the UK.
 2. Connect a **Pull Zone** to it. Its hostname (`https://….b-cdn.net`, or a custom one) is the CDN URL.
-3. Leave this pull zone's **Security** settings open (for private files, add a second zone: see Private files below): **Token Authentication off**, no "Allowed referrers", and "Block no referrer" unticked. The app links to files directly (their names are long and random, so they can't be guessed), and any of those settings makes photos show as broken even though they uploaded.
+3. Nothing to set under the pull zone's Security: pages don't load files from it (see below).
 4. In Vercel:
    - `BUNNY_STORAGE_ZONE`: the zone name.
    - `BUNNY_STORAGE_KEY`: Storage Zone → FTP & API Access → Password.
@@ -70,6 +70,8 @@ Used for company logos, site and variation photos, project files and receipts.
    - `BUNNY_CDN_URL`: the pull zone URL. It must be `https://`.
 
 How files are handled:
+- Pages show files through the app's own `/files/…` address, which reads them from storage with the same password that uploaded them. If a photo uploads, it shows, whatever the pull zone's settings. (Until December 2026 pages linked to the pull zone directly, and a wrong setting there showed every photo as missing.)
+- Photos, project files and receipts need a signed link that stops working after about 12 hours; pages hand out fresh ones each time they load. Logos are public.
 - Files are stored under `orgs/{companyId}/…` with random names, so a new upload always gets a new URL.
 - Uploads are checked by their actual bytes (PNG, JPEG or WebP) and size. SVG is refused because it can carry scripts.
 - Replacing or removing a logo deletes the old file.
@@ -81,10 +83,7 @@ If an upload fails with "The file couldn't be stored", the message ends with a c
 - **storage error 404**: the zone name is wrong. `BUNNY_STORAGE_ZONE` is the zone's name exactly as Bunny shows it.
 - **storage unreachable**: the host name doesn't exist. It should look like `uk.storage.bunnycdn.com`.
 
-**Uploads work but photos show as broken?** Go to Settings → Company → **Check file storage**. It uploads a test photo, fetches it back through your CDN link, and says what to change:
-- **error 403**: Token Authentication or hotlink protection is on in the pull zone (step 3).
-- **can't find files**: the pull zone isn't connected to this storage zone, or `BUNNY_CDN_URL` is another pull zone.
-- **takes a few seconds**: normal. A just-uploaded photo can take a moment to reach the CDN, and the app shows your own copy and retries until it does.
+**Photos not showing?** Go to Settings → Company → **Check file storage**. It uploads a test photo, reads it back the way pages do, and says what to change. A read-only or wrong-region password is the usual cause.
 
 Vercel's logs (Logs, filter "Bunny") show the same explanation for failed uploads. Settings pasted with spaces, a trailing slash or an `https://` prefix are tidied automatically. After changing a setting, redeploy.
 
@@ -121,8 +120,12 @@ Turn it on under Pipeline → Online booking. Set how long a visit takes, the tr
 
 ## Plans and online payments: Stripe
 
+**Online payment of clients' invoices is switched off** (`CLIENT_ONLINE_PAYMENTS` in `src/core/plans.ts`): clients pay by bank transfer. Everything below about connected accounts applies only if it's switched on again.
+
+**Changing the Pro price after the launch offer:** set `PLAN_PRICE_PENCE.pro` in `src/core/plans.ts` and run `pnpm stripe:setup`. It makes a new price for new subscribers; existing ones keep the price they signed up at.
+
 Two separate things, both through Stripe:
-- **Plans.** Companies subscribe to Essentials (£49 a month) or Pro (£119 a month), plus VAT, by Stripe Checkout, and manage cards, invoices and cancelling in Stripe's billing portal (Settings → Plan & billing). New companies get 14 days of Pro with no card; after that, without a subscription, they're on Free: 3 sent quotes a month, 25 library items, 1 user, quote links and e-signature. Screens their plan doesn't include show what it would unlock instead.
+- **Plans.** Companies subscribe to Essentials (£49 a month) or Pro (£89 a month for the first 100 companies, then £119), plus VAT, by Stripe Checkout, and manage cards, invoices and cancelling in Stripe's billing portal (Settings → Plan & billing). New companies get 14 days of Pro with no card; after that, without a subscription, they're on Free: 3 sent quotes a month, 25 library items, 1 user, quote links and e-signature. Screens their plan doesn't include show what it would unlock instead.
 - **Clients paying invoices online.** Each company connects its own Stripe account (Settings → Payments → Take payments online, Stripe Express). Invoice emails and the portal then get a "Pay now" button. The money goes straight to the company's account (a direct charge); Builder OS takes no fee. The invoice is marked paid automatically and admins and office are notified. Bank transfer still works as before.
 
 Setup:
@@ -167,15 +170,9 @@ Tokens: access tokens last 30 minutes, refresh tokens 60 days unused. Each refre
 
 Code: `src/core/xero.ts` (payloads, VAT codes, errors, report parsing), `src/server/xero/*` (client, setup, sync, reports, daily run), `src/db/xero.ts`, `src/app/api/xero/callback`, `src/app/api/webhooks/xero`, `src/app/app/settings/xero`, migration 0025.
 
-## Private files: expiring links (recommended)
+## Private files
 
-By default, photos, project files and receipts are served from the same CDN links as logos. Those links are long and random, so they can't be guessed, but anyone who has one can open it for good. To make private files open only through links that expire (after 12 hours; pages hand out fresh ones each time they load):
-
-1. In Bunny, add a **second pull zone** on the same storage zone, e.g. `builderos-private`. Under Security, turn on **Token Authentication** and copy its key.
-2. On the **first** (public) pull zone, add an Edge Rule that blocks every request whose path doesn't match `/orgs/*/logo/*`. Logos stay public, because they go out in emails and on quotes; nothing else can be fetched through that zone.
-3. In Vercel, set `BUNNY_PRIVATE_CDN_URL` to the private zone's URL and `BUNNY_TOKEN_KEY` to its key, then redeploy.
-
-Photos frozen into variations that were already sent are re-signed when the page is shown, so they keep working.
+Photos, project files and receipts open only through signed links that expire (`privateUrl` in `src/server/storage.ts`). There's nothing to set up. To also close the old, permanent CDN addresses, add an Edge Rule in Bunny on the pull zone that blocks every request.
 
 ## Error monitoring: Sentry
 

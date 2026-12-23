@@ -17,13 +17,13 @@ export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESC
 const outcomes = [
   {
     icon: ReceiptText,
-    title: "Nothing typed twice",
+    title: "Get the evening back",
     body: "Raise an invoice and it's in Xero seconds later: the client, every line, the VAT and the due date. Your existing Xero contacts are reused, not duplicated.",
   },
   {
     icon: Landmark,
     title: "Bank reconciliation in minutes",
-    body: "Payments you mark, and card payments clients make online, are recorded in Xero against the right account. Online payments go through a Stripe account, so the payout is never counted twice.",
+    body: "Mark an invoice paid here and the payment is recorded in Xero against your bank account, ready to match to the line on your statement.",
   },
   {
     icon: BadgeCheck,
@@ -42,14 +42,14 @@ const outcomes = [
   },
   {
     icon: ShieldCheck,
-    title: "Your accountant stays happy",
+    title: "No nasty surprises for your accountant",
     body: "Send invoices approved or as drafts for review. Lock dates are respected, nothing in Xero is ever deleted, and every sync is logged with a plain-English fix if something needs you.",
   },
 ];
 
 const steps = [
   ["Click Connect to Xero", "In Settings, sign in to Xero and pick your organisation."],
-  ["Check the choices", "We set your sales account, bank account, Stripe account and a Jobs tracking category for you."],
+  ["Check the choices", "We suggest your sales account and bank account, and add a Jobs tracking category for you."],
   ["Carry on as normal", "From now on, invoices and payments look after themselves. Send older invoices across in one click if you like."],
 ];
 
@@ -61,10 +61,6 @@ const faqs = [
   {
     q: "Will it duplicate anything in my Xero?",
     a: "No. Builder OS checks Xero before every step. Existing contacts are matched by email or name, an invoice that's already there is linked rather than created again, and a payment is only recorded if the invoice still has money owing.",
-  },
-  {
-    q: "I already take card payments through Stripe. Won't they be counted twice?",
-    a: "Not if you choose a Stripe account in Xero for online payments (Builder OS picks one for you if it finds it). The payment is recorded there, and the Stripe payout to your bank is a transfer between the two.",
   },
   {
     q: "What about the VAT domestic reverse charge?",
@@ -103,7 +99,7 @@ export default function XeroIntegrationPage() {
             <H1 className="text-[clamp(40px,5.2vw,64px)]">Stop typing invoices into Xero.</H1>
             <p className="max-w-[560px] text-lg leading-[1.55] text-ink-2">
               Raise an invoice in Builder OS and it&apos;s in Xero seconds later, with the right VAT and the job it belongs to. Payments follow, and anything paid in Xero is marked
-              paid here. Your books stay up to date while you&apos;re on site.
+              paid here. You don&apos;t sit down to do it on Sunday.
             </p>
             <div className="flex flex-wrap gap-2.5">
               <PrimaryCta href={siteLinks.pricing}>Start free</PrimaryCta>
@@ -118,7 +114,7 @@ export default function XeroIntegrationPage() {
 
       <section className="px-6 pt-20">
         <Container>
-          <H2 className="mb-10 max-w-[640px] text-[clamp(28px,3.4vw,40px)] leading-[1.1]">Less admin, fewer mistakes, and you always know where the money is.</H2>
+          <H2 className="mb-10 max-w-[640px] text-[clamp(28px,3.4vw,40px)] leading-[1.1]">Every invoice you retype is another chance to get it wrong.</H2>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
             {outcomes.map((o) => (
               <div key={o.title} className="flex flex-col gap-2 rounded-[18px] bg-white p-6 shadow-ring">
@@ -175,7 +171,7 @@ export default function XeroIntegrationPage() {
       </section>
 
       <section className="px-6 pt-28 pb-28">
-        <DarkCtaBand className="py-[clamp(56px,8vw,96px)]" title="Get your evenings back." body="Quote, invoice and get paid in Builder OS. Your Xero keeps itself up to date." />
+        <DarkCtaBand className="py-[clamp(56px,8vw,96px)]" title="Type it once." body="Quote, invoice and get paid in Builder OS. Your Xero keeps itself up to date." />
       </section>
     </>
   );

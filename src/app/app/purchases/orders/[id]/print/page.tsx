@@ -8,6 +8,7 @@ import { longDate } from "@/core/quote-snapshot";
 import { id as uuid } from "@/core/schemas";
 import { companyHeader, getPurchaseOrder } from "@/db/costs";
 import { requirePermission, withSession } from "@/auth/session";
+import { logoSrc } from "@/core/files";
 
 export const metadata: Metadata = { title: "Purchase order" };
 
@@ -35,7 +36,7 @@ export default async function PrintPurchaseOrderPage({ params }: { params: Promi
           <div>
             {data.org?.logoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element -- company logo
-              <img src={data.org.logoUrl} alt={company} className="mb-2 max-h-12 max-w-[200px] object-contain" />
+              <img src={logoSrc(data.org.logoUrl)} alt={company} className="mb-2 max-h-12 max-w-[200px] object-contain" />
             ) : (
               <div className="text-lg font-semibold">{company}</div>
             )}

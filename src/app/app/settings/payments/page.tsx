@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LiveAppShell } from "@/components/app/live-app-shell";
 import { PaymentSettingsForm } from "@/components/app/settings/payment-settings-form";
 import { SettingsFrame } from "@/components/app/settings/settings-frame";
+import { CLIENT_ONLINE_PAYMENTS } from "@/core/plans";
 import { can } from "@/core/roles";
 import { paymentSettings } from "@/db/invoices";
 import { requirePermission, withSession } from "@/auth/session";
@@ -27,9 +28,11 @@ export default async function PaymentSettingsPage({ searchParams }: { searchPara
     <LiveAppShell active="settings" crumbs={["Settings", "Payments"]}>
       <SettingsFrame active="payments" title="Payments" subtitle="Bank transfer details for invoices, payment terms and reminders.">
         <PaymentSettingsForm initial={settings} canEdit={can(session.role, "settings.manage")} emailEnabled={emailConfigured()} />
-        <div className="mt-4">
-          <OnlinePayments state={online} canEdit={can(session.role, "settings.manage")} planOk={await hasFeature("invoicing")} stripeReady={stripeConfigured()} />
-        </div>
+        {CLIENT_ONLINE_PAYMENTS && (
+          <div className="mt-4">
+            <OnlinePayments state={online} canEdit={can(session.role, "settings.manage")} planOk={await hasFeature("invoicing")} stripeReady={stripeConfigured()} />
+          </div>
+        )}
       </SettingsFrame>
     </LiveAppShell>
   );

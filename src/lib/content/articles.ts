@@ -4,6 +4,7 @@
  * bodies, which live in src/components/blog/articles/{slug}.tsx.
  */
 import type { BlogCategory } from "./blog";
+import { FOUNDER } from "./founder";
 
 export type BlogAuthor = {
   name: string;
@@ -41,11 +42,11 @@ export type BlogArticle = {
 };
 
 const GINO: BlogAuthor = {
-  name: "Gino Stoian",
-  initials: "GS",
-  role: "Founder, Builder OS · 12 years running a UK renovation company",
-  bio: "ran a UK home renovation company for 12 years before founding Builder OS, the software he wished he’d had. He writes about quoting, pricing and getting paid.",
-  description: "Gino Stoian ran a UK home renovation company for 12 years before founding Builder OS.",
+  name: FOUNDER.name,
+  initials: FOUNDER.initials,
+  role: FOUNDER.role,
+  bio: FOUNDER.bio + " Writes about quoting, pricing and getting paid.",
+  description: "Founder of Builder OS and co-owner of a UK renovation company, with a background in software engineering.",
 };
 
 export const BLOG_ARTICLES: BlogArticle[] = [
@@ -59,7 +60,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     keywords: ["best quoting software for builders uk", "builders quoting software", "quoting app for builders", "estimating software uk"],
     author: GINO,
     published: "2026-10-12",
-    modified: "2026-10-12",
+    modified: "2026-12-23",
     readMins: 17,
     hero: {
       src: "/blog/images/best-quoting-software-for-builders-uk/quoting-software-monthly-cost-6-person-firm.png",
@@ -91,7 +92,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
       {
         q: "How much does quoting software for builders cost in the UK?",
-        a: "Per-user tools such as Tradify and Powered Now cost £28 to £40 per user a month, so about £170 to £240 for six people. Builder OS costs £49 or £119 per company. Buildxact is £99 to £179 a month, and Buildertrend is estimated at £230 to £845 a month. All prices are before VAT.",
+        a: "Per-user tools such as Tradify and Powered Now cost £28 to £40 per user a month, so about £170 to £240 for six people. Builder OS costs £49 or, on Pro, £89 per company for the first 100 companies (£119 after that). Buildxact is £99 to £179 a month, and Buildertrend is estimated at £230 to £845 a month. All prices are before VAT.",
       },
       {
         q: "Can I import my Excel price list into quoting software?",
@@ -128,7 +129,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     keywords: ["tradify alternative", "tradify pricing", "tradify vs powered now"],
     author: GINO,
     published: "2026-10-12",
-    modified: "2026-10-12",
+    modified: "2026-12-23",
     readMins: 13,
     hero: {
       src: "/blog/images/tradify-alternatives-for-builders/tradify-vs-alternatives-cost-by-team-size.png",
@@ -151,7 +152,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     faqs: [
       {
         q: "What is the cheapest alternative to Tradify in the UK?",
-        a: "For one or two users, Powered Now (from £28 per user a month) and YourTradebase (from about £31 a month) cost less. From four users up, Builder OS Pro at £119 per company, or Essentials at £49, works out cheaper because it isn’t priced per user.",
+        a: "For one or two users, Powered Now (from £28 per user a month) and YourTradebase (from about £31 a month) cost less. From four users up, Builder OS Pro at £119 per company (£89 for the first 100), or Essentials at £49, works out cheaper because it isn’t priced per user.",
       },
       {
         q: "How much does Tradify cost per user in the UK?",
@@ -163,7 +164,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
       {
         q: "Is there a Tradify alternative without per-user pricing?",
-        a: "Yes. Builder OS charges one price per company: £49 a month on Essentials or £119 on Pro, plus VAT, whatever the size of your team. YourTradebase also lists flat monthly pricing for smaller firms.",
+        a: "Yes. Builder OS charges one price per company: £49 a month on Essentials or £119 on Pro (£89 for the first 100 companies), plus VAT, whatever the size of your team. YourTradebase also lists flat monthly pricing for smaller firms.",
       },
       {
         q: "Does Tradify work for building and renovation companies?",
@@ -195,7 +196,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     keywords: ["buildertrend uk", "buildertrend alternative", "buildertrend pricing"],
     author: GINO,
     published: "2026-10-12",
-    modified: "2026-10-12",
+    modified: "2026-12-23",
     readMins: 13,
     hero: {
       src: "/blog/images/buildertrend-uk/buildertrend-pricing-in-pounds.png",
@@ -230,7 +231,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
       {
         q: "What is the best Buildertrend alternative for UK builders?",
-        a: "For renovation firms of 3 to 15 people, a UK tool such as Builder OS (£49 or £119 a month per company) covers quoting, variations, stage payments and CIS. Buildxact suits estimating from drawings, and Archdesk suits larger main contractors.",
+        a: "For renovation firms of 3 to 15 people, a UK tool such as Builder OS (£49 a month, or £89 on Pro for the first 100 companies and £119 after) covers quoting, variations, stage payments and CIS. Buildxact suits estimating from drawings, and Archdesk suits larger main contractors.",
       },
       {
         q: "Do I pay VAT on a Buildertrend subscription?",

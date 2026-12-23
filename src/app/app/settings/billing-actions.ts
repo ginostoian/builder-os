@@ -2,7 +2,7 @@
 
 import { and, eq } from "drizzle-orm";
 import { can } from "@/core/roles";
-import { PLAN_LABEL, type Plan } from "@/core/plans";
+import { CLIENT_ONLINE_PAYMENTS, PLAN_LABEL, type Plan } from "@/core/plans";
 import { getSession, withSession } from "@/auth/session";
 import { billingFacts, setConnectAccount, setStripeCustomer } from "@/db/billing";
 import { members, organizations } from "@/db/schema";
@@ -84,6 +84,7 @@ export async function openBillingPortalAction(): Promise<BillingRedirect> {
 export async function connectOnboardingAction(): Promise<BillingRedirect> {
   const s = await getSession();
   if (!can(s.role, "settings.manage")) return { ok: false, message: "Only Admins can set up online payments." };
+  if (!CLIENT_ONLINE_PAYMENTS) return { ok: false, message: "Online payments aren't available. Clients pay by bank transfer." };
   if (!stripeConfigured()) return { ok: false, message: NOT_SET_UP };
   if (!(await hasFeature("invoicing"))) return { ok: false, message: upgradeMessage("invoicing") };
   const { facts, org, email } = await withSession(s, async (tx) => ({

@@ -25,7 +25,7 @@ export default function BestQuotingSoftwareForBuildersUk() {
       <AnswerCapsule>
         For a UK renovation firm with 3 to 15 people, the best quoting software turns your price list into a signed quote, stage payments and invoices without retyping
         anything. Tradify and Powered Now suit reactive trade work at £28 to £40 per user a month. Buildxact and EstimatorXpress suit takeoff-heavy estimating. Builder OS
-        charges £49 or £119 per company.
+        charges £49 or £119 per company (£89 for the first 100).
       </AnswerCapsule>
 
       <TakeawayList
@@ -51,8 +51,7 @@ export default function BestQuotingSoftwareForBuildersUk() {
       </p>
       <p className={styles.p}>
         Most “best quoting software” lists ranking on Google are written by a vendor that puts itself first and buries the price comparison. We make Builder OS, so treat our
-        enthusiasm for it with the same suspicion. I ran a UK home renovation company for 12 years before building it, so I’ve quoted, priced variations and
-        chased stage payments the hard way. That’s the lens here, and we show our working. Prices below come from each vendor’s published pricing or UK listings on Capterra, GetApp
+        enthusiasm for it with the same suspicion. I co-own a UK renovation company, so slow quotes, unpriced variations and late stage payments are my problems too. That’s the lens here, and we show our working. Prices below come from each vendor’s published pricing or UK listings on Capterra, GetApp
         and the Sage marketplace, checked in October 2026, and they’re shown before VAT. Where a vendor doesn’t publish UK prices we say so rather than guess.
       </p>
       <p className={styles.p}>We judged every tool against the same five questions:</p>
@@ -170,11 +169,11 @@ export default function BestQuotingSoftwareForBuildersUk() {
         Full disclosure: this is ours. We built Builder OS for firms doing extensions, lofts, kitchens and full refurbs. The quote builder is a spreadsheet-style grid fed by your{" "}
         <In href="/features#library">service library</In>, which you can import from Excel. Clients get a link they can read on a phone and sign with a typed signature. We record
         their name, the time, their IP address and the exact version they accepted. After that, the same quote drives everything else. You attach a payment plan, raise stage
-        invoices from it, take card or bank payments, and send automatic reminders. Variations are priced on site, carry photos and get signed by the client in their portal.
+        invoices from it, send automatic reminders, and have it all in Xero. Clients pay by bank transfer; it doesn’t take card payments. Variations are priced on site, carry photos and get signed by the client in their portal.
       </p>
       <p className={styles.p}>
-        <strong>Price:</strong> Free (3 quotes a month, 1 user), Essentials £49 or Pro £119 a month per company, plus VAT. <strong>Where it falls short:</strong> it’s new, so
-        it has fewer reviews than the established names. It doesn’t do digital takeoffs from drawings, and it doesn’t sync with Xero yet. If you need gas or electrical
+        <strong>Price:</strong> Free (3 quotes a month, 1 user), Essentials £49 or Pro £119 a month per company, plus VAT (Pro is £89 for the first 100 companies). <strong>Where it falls short:</strong> it’s new, so
+        it has fewer reviews than the established names. It doesn’t do digital takeoffs from drawings, and it syncs with Xero but not QuickBooks. If you need gas or electrical
         certificates, look at Powered Now or YourTradebase.
       </p>
 
@@ -411,7 +410,7 @@ export default function BestQuotingSoftwareForBuildersUk() {
         your spreadsheet you’ve lost half an hour.
       </p>
 
-      <ArticleCta title="Price your next job in Builder OS" body="Free plan, no card. Import your rates from Excel and send a signable quote in under half an hour." />
+      <ArticleCta title="Price your next job in Builder OS" body="Free plan, no card. Upload your rates and send a signable quote in under half an hour." />
 
       <p className={styles.p}>
         <strong>Over to you:</strong> what are you quoting in right now, and what would make you switch? Tell us at{" "}

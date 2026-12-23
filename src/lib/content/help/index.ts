@@ -20,7 +20,7 @@ export const CATEGORIES: { id: HelpCategory; title: string; description: string 
   { id: "getting-started", title: "Getting started", description: "Set up your company and find your way around." },
   { id: "quotes", title: "Quotes and prices", description: "Your price library, building quotes and sending them." },
   { id: "clients", title: "Clients and the portal", description: "Your clients, and the page where they see everything." },
-  { id: "getting-paid", title: "Getting paid", description: "Payment plans, invoices, reminders and online payments." },
+  { id: "getting-paid", title: "Getting paid", description: "Payment plans, invoices and reminders." },
   { id: "variations", title: "Variations", description: "Pricing changes and extra work, approved before you start." },
   { id: "projects", title: "Projects", description: "Plan the job, keep a site diary and share progress." },
   { id: "team", title: "Team and site app", description: "Your people, certificates, timesheets and the site app." },

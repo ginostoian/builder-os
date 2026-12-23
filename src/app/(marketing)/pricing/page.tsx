@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { breadcrumbSchema, faqSchema, graph, pageMetadata, softwareSchema, webPageSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 
-export const metadata: Metadata = pageMetadata({ title: "Pricing: one price for the whole company", description: "One price for the whole company. Free, Essentials £49 and Pro £119 a month, plus VAT. No per-seat maths.", path: "/pricing" });
+export const metadata: Metadata = pageMetadata({ title: "Pricing: one price for the whole company", description: "One price for the whole company. Free, Essentials £49 and Pro £89 a month plus VAT for our first 100 companies. Add your whole team at no extra cost.", path: "/pricing" });
 
 function CompareCell({ value }: { value: Cell }) {
   if (value === true)
@@ -45,8 +45,8 @@ export default function PricingPage() {
       <section className="px-6 pt-[88px] text-center">
         <div className="mx-auto flex max-w-[760px] flex-col items-center gap-[18px]">
           <Eyebrow>Pricing</Eyebrow>
-          <H1 className="text-[clamp(40px,5.6vw,64px)]">One price for the whole company.</H1>
-          <p className="max-w-[560px] text-lg leading-[1.55] text-ink-2">No per-seat maths. Start free, upgrade when you need more, cancel any time.</p>
+          <H1 className="text-[clamp(40px,5.6vw,64px)]">Growing your team shouldn&apos;t grow your software bill.</H1>
+          <p className="max-w-[560px] text-lg leading-[1.55] text-ink-2">One price covers the office and everyone on site. Start free, and cancel any month you like.</p>
         </div>
       </section>
 
@@ -72,6 +72,7 @@ export default function PricingPage() {
                     <span className={cn("text-[14.5px]", dark ? "text-night-text" : "text-ink-2")}>/ month</span>
                   </div>
                   <div className={cn("mt-2 text-[13px]", dark ? "text-night-text" : "text-ink-2")}>{p.vat}</div>
+                  {p.launch && <div className="mt-1 text-[13px] font-medium">{p.launch}</div>}
                 </div>
                 <div className={cn("text-[15px] leading-[1.55]", dark ? "text-night-text" : "text-ink-2")}>{p.desc}</div>
                 <Link
@@ -99,8 +100,8 @@ export default function PricingPage() {
         </Container>
         <Container className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-white px-8 py-6 shadow-ring">
           <div>
-            <div className="text-base font-semibold">Moving from spreadsheets or another tool?</div>
-            <div className="mt-1 text-[14.5px] text-ink-2">We&apos;ll import your price list, clients and open jobs for free on any paid plan.</div>
+            <div className="text-base font-semibold">Dreading moving everything across?</div>
+            <div className="mt-1 text-[14.5px] text-ink-2">Send us your price list and clients and we&apos;ll put them in for you, free on any paid plan. We&apos;ll set up your first quote with you too.</div>
           </div>
           <Link
             href={siteLinks.demo}
@@ -167,7 +168,7 @@ export default function PricingPage() {
               <Link href={siteLinks.contact} className="text-ink underline">
                 hello@builder-os.co.uk
               </Link>{" "}
-              — a real person replies, usually within the hour.
+              and a person will reply, usually within one working day.
             </p>
           </div>
           <Accordion type="single" collapsible defaultValue="0" className="border-t border-border">
@@ -185,8 +186,8 @@ export default function PricingPage() {
         <DarkCtaBand
           className="py-[clamp(48px,7vw,80px)] [&>div]:gap-[18px]"
           titleClassName="text-[clamp(32px,4.6vw,54px)]"
-          title="Start with your next quote."
-          body="Free plan, no card. Takes about five minutes."
+          title="Start with the quote you&apos;re putting off."
+          body="Free, with no card. If it doesn't save you an evening, you've lost nothing."
           primaryHref={siteLinks.startFree}
         />
       </section>
