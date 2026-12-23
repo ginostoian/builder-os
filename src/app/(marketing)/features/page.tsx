@@ -69,7 +69,7 @@ const before: Module[] = [
     eyebrow: "Client links & portal",
     title: "Stop wondering what they thought of it.",
     body: "You send a PDF, then silence. With a private link you can see they've opened it, answer the question that's holding them up, and get a signature without another visit. Once you're on site, the same link shows them progress, so they don't need to ring.",
-    points: ["See when it's been opened", "Questions answered on the line they're about", "Signed on a phone, with a dated record", "Progress photos instead of “any news?” calls"],
+    points: ["See when it's been opened", "Questions answered on the line they're about", "Signed on a phone, with a dated record", "The 14-day cancellation notice homeowners must get, sent with the quote", "Progress photos instead of “any news?” calls"],
     screen: "client",
     url: "builderos.app/q/hale-sons/1042",
   },

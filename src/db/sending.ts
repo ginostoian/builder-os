@@ -59,7 +59,7 @@ export type SendResult = { versionId: string; versionNo: number; token: string; 
  * Freeze a draft into the next version and mark it sent. Claims the draft's version like an autosave, so a
  * send can't race an edit. Throws QuoteError for a stale version, a non-draft, or an empty quote.
  */
-export async function sendQuote(tx: Tx, orgId: string, input: { quoteId: string; baseVersion: number; memberId: string }): Promise<SendResult> {
+export async function sendQuote(tx: Tx, orgId: string, input: { quoteId: string; baseVersion: number; memberId: string; cancellationNotice?: boolean }): Promise<SendResult> {
   // A reverse charge invoice must show the supplier's VAT number: check before anything changes.
   const [rc] = await tx
     .select({ treatment: quotes.vatTreatment, vatNumber: organizations.vatNumber })
@@ -80,12 +80,15 @@ export async function sendQuote(tx: Tx, orgId: string, input: { quoteId: string;
   if (!loaded.sections.some((s) => s.lines.length > 0)) throw new QuoteError("empty");
 
   const [found] = await tx
-    .select({ name: organizations.name, tradingName: organizations.tradingName, vatNumber: organizations.vatNumber, logoUrl: organizations.logoUrl, brandColour: organizations.brandColour, terms: organizations.quoteTerms })
+    .select({ name: organizations.name, tradingName: organizations.tradingName, vatNumber: organizations.vatNumber, logoUrl: organizations.logoUrl, brandColour: organizations.brandColour, terms: organizations.quoteTerms, address: organizations.contactAddress, email: organizations.contactEmail, phone: organizations.contactPhone })
     .from(organizations)
     .where(eq(organizations.id, orgId));
   // Your own logo and colours on quotes are an Essentials feature; Free quotes go out in Builder OS's style.
   const branded = planHas(entitlement(await billingFacts(tx, orgId), new Date()).plan, "branding");
-  const org = found && (branded ? found : { ...found, logoUrl: null, brandColour: null });
+  const { address, email, phone, ...identity } = found;
+  const org = branded ? identity : { ...identity, logoUrl: null, brandColour: null };
+  // Homeowners get the 14-day right to cancel, unless whoever sends it says it doesn't apply to this job.
+  const cancellable = loaded.quote.vatTreatment !== "reverse_charge" && (input.cancellationNotice ?? loaded.client?.kind === "homeowner");
   const [{ last }] = await tx
     .select({ last: max(quoteVersions.versionNo) })
     .from(quoteVersions)
@@ -101,6 +104,7 @@ export async function sendQuote(tx: Tx, orgId: string, input: { quoteId: string;
     versionNo,
     paymentPlan: q.paymentPlan?.length ? q.paymentPlan : DEFAULT_PLAN(randomUUID()),
     sections: loaded.sections,
+    cancellation: cancellable ? { address, email: email ?? (await memberEmail(tx, orgId, input.memberId)), phone } : undefined,
     });
   } catch (error) {
     if (error instanceof PlanError) throw new QuoteError("bad_plan");
@@ -164,7 +168,7 @@ export async function quoteActivity(tx: Tx, orgId: string, quoteId: string) {
     .where(and(eq(quoteComments.orgId, orgId), eq(quoteComments.quoteId, quoteId)))
     .orderBy(asc(quoteComments.createdAt));
   const decisions = await tx
-    .select({ versionId: quoteDecisions.versionId, decision: quoteDecisions.decision, fullName: quoteDecisions.fullName, signature: quoteDecisions.signature, reason: quoteDecisions.reason, ip: quoteDecisions.ip, userAgent: quoteDecisions.userAgent, contentHash: quoteDecisions.contentHash, createdAt: quoteDecisions.createdAt })
+    .select({ versionId: quoteDecisions.versionId, decision: quoteDecisions.decision, fullName: quoteDecisions.fullName, signature: quoteDecisions.signature, reason: quoteDecisions.reason, ip: quoteDecisions.ip, userAgent: quoteDecisions.userAgent, contentHash: quoteDecisions.contentHash, startEarly: quoteDecisions.startEarly, createdAt: quoteDecisions.createdAt })
     .from(quoteDecisions)
     .where(and(eq(quoteDecisions.orgId, orgId), eq(quoteDecisions.quoteId, quoteId)));
   const views = events.filter((e) => e.kind === "viewed");

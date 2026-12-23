@@ -14,6 +14,7 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   quote_comment: MessageSquare,
   quote_accepted: FileCheck2,
   quote_declined: CircleX,
+  contract_cancelled: CircleX,
   variation_approved: BadgeCheck,
   variation_rejected: CircleX,
   enquiry: Inbox,

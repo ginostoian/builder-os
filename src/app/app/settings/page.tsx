@@ -29,6 +29,9 @@ export default async function CompanySettingsPage() {
         defaultMarkupBps: organizations.defaultMarkupBps,
         defaultVatRateBps: organizations.defaultVatRateBps,
         quoteTerms: organizations.quoteTerms,
+        contactAddress: organizations.contactAddress,
+        contactEmail: organizations.contactEmail,
+        contactPhone: organizations.contactPhone,
         portalSignIn: organizations.portalSignIn,
       })
       .from(organizations)

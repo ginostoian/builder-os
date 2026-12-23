@@ -11,10 +11,13 @@ import { TEXT } from "@/core/limits";
 import { formatGBP } from "@/core/money";
 import { cn } from "@/lib/utils";
 import { longDate, type QuoteSnapshot } from "@/core/quote-snapshot";
+import { START_EARLY } from "@/core/cancellation";
+import { CancelContract } from "./cancellation";
 import { CompanyMark, QuoteDocument } from "./quote-document";
 
 export type PortalComment = { id: string; lineId: string | null; authorKind: string; authorName: string; body: string; createdAt: Date };
-export type PortalDecision = { decision: string; fullName: string; signature: string | null; reason: string | null; createdAt: Date; contentHash: string } | null;
+export type PortalDecision = { decision: string; fullName: string; signature: string | null; reason: string | null; createdAt: Date; contentHash: string; startEarly: boolean | null } | null;
+export type PortalCancelled = { createdAt: Date; startEarly: boolean | null } | null;
 
 const input =
   "h-10 w-full rounded-lg bg-white px-3 text-[14px] shadow-ring-input outline-none placeholder:text-subtle focus-visible:shadow-[0_0_0_1.5px_var(--color-ink),0_0_0_4px_rgb(16_16_15/0.08)]";
@@ -29,6 +32,7 @@ export function PortalQuote({
   snapshot,
   version,
   decision,
+  cancelled,
   comments,
   revising,
   expired,
@@ -37,6 +41,7 @@ export function PortalQuote({
   snapshot: QuoteSnapshot;
   version: { versionNo: number; sentAt: Date; contentHash: string };
   decision: PortalDecision;
+  cancelled: PortalCancelled;
   comments: PortalComment[];
   revising: boolean;
   expired: boolean;
@@ -123,7 +128,8 @@ export function PortalQuote({
               {formatGBP(snapshot.totals.net)} + {formatGBP(snapshot.totals.vat)} VAT
             </div>
             <DecisionArea
-              decision={decision}
+              decision={cancelled ? null : decision}
+              cancelled={cancelled !== null}
               revising={revising}
               expired={expired}
               open={open}
@@ -132,6 +138,7 @@ export function PortalQuote({
               onAccept={() => setDialog("accept")}
               onDecline={() => setDialog("decline")}
             />
+            {decision?.decision === "accepted" && <CancelContract token={token} snapshot={snapshot} decision={decision} cancelled={cancelled} />}
           </section>
 
           <Conversation
@@ -184,8 +191,14 @@ export function PortalQuote({
                 exact version you sign.
               </>
             }
-            onSubmit={async (fullName, signature) => {
-              const r = await decideQuote(token, number, { decision: "accepted", fullName, signature, agree: true });
+            request={
+              snapshot.cancellation && {
+                intro: "You can cancel within 14 days of signing, without giving a reason. So work won't start until those 14 days are up, unless you ask for it to.",
+                label: START_EARLY,
+              }
+            }
+            onSubmit={async (fullName, signature, startEarly) => {
+              const r = await decideQuote(token, number, { decision: "accepted", fullName, signature, agree: true, ...(snapshot.cancellation ? { startEarly } : {}) });
               if (r.ok) router.refresh();
               return r;
             }}
@@ -208,6 +221,7 @@ export function PortalQuote({
 
 function DecisionArea({
   decision,
+  cancelled,
   revising,
   expired,
   open,
@@ -217,6 +231,7 @@ function DecisionArea({
   onDecline,
 }: {
   decision: PortalDecision;
+  cancelled: boolean;
   revising: boolean;
   expired: boolean;
   open: boolean;
@@ -225,6 +240,7 @@ function DecisionArea({
   onAccept: () => void;
   onDecline: () => void;
 }) {
+  if (cancelled) return null;
   if (decision?.decision === "accepted") {
     return (
       <div className="mt-4 rounded-[10px] bg-success-soft px-3.5 py-3 text-success">
@@ -373,6 +389,7 @@ export function AcceptDialog({
   description,
   agreement = "I accept this quote and its terms. I understand that typing my name above is my electronic signature.",
   submitLabel = "Sign and accept",
+  request,
   onSubmit,
 }: {
   open: boolean;
@@ -381,11 +398,14 @@ export function AcceptDialog({
   description: React.ReactNode;
   agreement?: string;
   submitLabel?: string;
-  onSubmit: (fullName: string, signature: string) => Promise<{ ok: boolean; message?: string }>;
+  /** An extra, optional tick box: never ticked for them. */
+  request?: { intro: string; label: string };
+  onSubmit: (fullName: string, signature: string, requested: boolean) => Promise<{ ok: boolean; message?: string }>;
 }) {
   const [fullName, setFullName] = React.useState("");
   const [signature, setSignature] = React.useState("");
   const [agree, setAgree] = React.useState(false);
+  const [requested, setRequested] = React.useState(false);
   const [error, setError] = React.useState<string>();
   const [pending, startTransition] = React.useTransition();
   return (
@@ -398,7 +418,7 @@ export function AcceptDialog({
           onSubmit={(e) => {
             e.preventDefault();
             startTransition(async () => {
-              const r = await onSubmit(fullName.trim(), signature.trim());
+              const r = await onSubmit(fullName.trim(), signature.trim(), requested);
               if (r.ok) onOpenChange(false);
               else setError(r.message);
             });
@@ -406,12 +426,24 @@ export function AcceptDialog({
         >
           <label className="flex flex-col gap-1.5 text-[12.5px] font-medium">
             Your full name
-            <input value={fullName} onChange={(e) => setFullName(e.target.value)} onBlur={() => !signature && setSignature(fullName.trim())} maxLength={TEXT.name} autoComplete="name" required autoFocus className={input} />
+            <input value={fullName} onChange={(e) => setFullName(e.target.value)} maxLength={TEXT.name} autoComplete="name" required autoFocus className={input} />
           </label>
           <label className="flex flex-col gap-1.5 text-[12.5px] font-medium">
             Signature (type your name)
             <input value={signature} onChange={(e) => setSignature(e.target.value)} maxLength={TEXT.name} required className={cn(input, "h-12 font-signature text-[22px]")} />
           </label>
+          {request && (
+            <div className="rounded-lg bg-surface px-3.5 py-3 text-[12.5px] leading-normal text-ink-2">
+              <p>{request.intro}</p>
+              <label className="mt-2.5 flex items-start gap-2.5">
+                <input type="checkbox" checked={requested} onChange={(e) => setRequested(e.target.checked)} className="mt-0.5" />
+                <span>
+                  <span className="font-medium text-ink">Optional: </span>
+                  {request.label}
+                </span>
+              </label>
+            </div>
+          )}
           <label className="flex items-start gap-2.5 text-[12.5px] leading-normal text-ink-2">
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5" />
             {agreement}

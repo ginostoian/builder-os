@@ -232,6 +232,13 @@ A new company's Admin is asked once, on the dashboard, whether to add example da
 - `retentions`: money held back from an invoice. The invoice is raised for less (a "Less 5% retention" line) and each part held gets a row with the date it's due. `released_invoice_id` is the invoice that asked for it; a voided invoice doesn't count on either side. The app role can change only the date, the release and the reminder.
 - `app_orgs_with_due_retentions(date)` returns ids for the daily run, like the other lookups.
 
+## The 14-day right to cancel (migration 0029)
+
+- `clients.kind`: homeowner or business. Homeowners' quotes carry the notice (`snapshot.cancellation`, so it's covered by the signed hash). Reverse charge clients were set to business.
+- `organizations.contact_address`, `contact_email` and `contact_phone`: shown on the notice and on invoices.
+- `quote_decisions.start_early`: whether they asked for work to start inside the 14 days. Null when the quote had no notice.
+- `contract_cancellations`: who cancelled an accepted quote and when, by the client in their portal or recorded by the team (`member_id`). Append-only. The quote's status becomes `cancelled`, and its unpaid invoices are voided unless they had asked for an early start.
+
 ## Site safety (migration 0028)
 
 - `safety_documents`: the draft of a risk assessment and method statement or a construction phase plan. Can be deleted until it's issued.

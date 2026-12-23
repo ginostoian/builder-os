@@ -9,7 +9,11 @@ import { allow, perIp } from "@/server/rate-limit";
 import { revalidatePath } from "next/cache";
 import { runCompanyAutomations } from "@/server/automations";
 import { after } from "next/server";
-import { portalCommentInput, portalDecisionInput } from "@/core/schemas";
+import { refundBy } from "@/core/cancellation";
+import { CancelError, cancelContract } from "@/db/cancellations";
+import { emailAccepted, emailCancelled } from "@/server/contract-mail";
+import { xeroLater } from "@/server/xero/sync";
+import { cancelContractInput, portalCommentInput, portalDecisionInput } from "@/core/schemas";
 import { withTenant, type Tx } from "@/db";
 import { requirePortal } from "@/server/portal-auth";
 import { and, eq } from "drizzle-orm";
@@ -70,9 +74,39 @@ export async function decideQuote(token: string, number: number, input: unknown)
   const d = parsed.data;
   return runIn(token, number, (tx, orgId, clientId, n) => decide(tx, orgId, clientId, n, d, evidence), async (orgId, quoteId) => {
     await notifyTeam(orgId, quoteId, d.decision === "accepted" ? { kind: "accepted", signer: d.signature } : { kind: "declined", name: d.fullName, reason: d.reason });
+    if (d.decision === "accepted") await emailAccepted(orgId, quoteId, token);
     // Won or lost: start any same-day automation for that stage (a welcome email, say).
     await runCompanyAutomations(orgId).catch(() => undefined);
   });
+}
+
+/** The client uses their 14-day right to cancel. */
+export async function cancelContractAction(token: string, number: number, input: unknown): Promise<PortalActionResult> {
+  const parsed = cancelContractInput.safeParse(input);
+  if (!parsed.success) return { ok: false, message: MESSAGES.invalid };
+  if (!(await allow(await perIp("portal_decide_ip", 20, 3_600)))) return { ok: false, message: BUSY };
+  const evidence = await requestEvidence();
+  let voided: string[] = [];
+  try {
+    return await runIn(
+      token,
+      number,
+      async (tx, orgId, clientId, n) => {
+        const r = await cancelContract(tx, orgId, { number: n }, { ...parsed.data, clientId, ...evidence });
+        voided = r.voided;
+        return r.quoteId;
+      },
+      async (orgId, quoteId) => {
+        for (const invoiceId of voided) xeroLater(orgId, invoiceId);
+        await notifyTeam(orgId, quoteId, { kind: "cancelled", name: parsed.data.fullName, note: parsed.data.note, refundBy: refundBy(new Date()) });
+        await emailCancelled(orgId, quoteId);
+        await runCompanyAutomations(orgId).catch(() => undefined);
+      },
+    );
+  } catch (error) {
+    if (error instanceof CancelError) return { ok: false, message: error.reason === "too_late" ? "The 14 days to cancel have passed. Leave a comment below to talk to them about it." : "This contract can't be cancelled here any more. Reload the page." };
+    throw error;
+  }
 }
 
 /** Resolve the token, run `fn` in that company's tenant, then (after responding) `afterwards` with the quote id. */

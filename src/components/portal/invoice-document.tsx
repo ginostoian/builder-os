@@ -45,6 +45,8 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceView }) {
             <div>
               <div className="font-semibold">{company}</div>
               {s.company.tradingName && s.company.tradingName !== s.company.name && <div className="text-[12px] text-subtle">{s.company.name}</div>}
+              {s.company.contact?.address && <div className="text-[12px] whitespace-pre-line text-subtle">{s.company.contact.address}</div>}
+              {(s.company.contact?.phone || s.company.contact?.email) && <div className="text-[12px] text-subtle">{[s.company.contact.phone, s.company.contact.email].filter(Boolean).join(" · ")}</div>}
               {s.company.vatNumber && <div className="text-[12px] text-subtle">VAT {s.company.vatNumber}</div>}
             </div>
           </div>

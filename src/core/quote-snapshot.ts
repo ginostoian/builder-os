@@ -3,6 +3,7 @@
  * rates or markups) and only the notes marked "show to client". The portal and any future PDF render from
  * this, never from the live draft, so what a client signs is exactly what they were sent.
  */
+import type { Contact } from "./cancellation";
 import type { Address } from "./schemas";
 import { computePlan, type DueKind, type PlanStage } from "./payment-plan";
 import { lineTotal, quoteRef, quoteTotals, sellRate } from "./quote";
@@ -22,6 +23,8 @@ export type QuoteSnapshot = {
   totals: { net: number; vat: number; total: number; reverseChargeVat?: number };
   /** How the client will pay: amounts worked out at send time, adding up to the total. */
   paymentPlan?: SnapshotStage[];
+  /** Set when the quote carries the 14-day right to cancel: who to tell. */
+  cancellation?: Contact;
 };
 
 export type SnapshotStage = { id: string; label: string; amount: number; dueKind: DueKind; dueDate: string | null };
@@ -33,6 +36,7 @@ export type SnapshotInput = {
   versionNo: number;
   /** The quote's plan; buildSnapshot throws PlanError if it doesn't add up. Empty means the default. */
   paymentPlan: PlanStage[];
+  cancellation?: Contact;
   sections: {
     id: string;
     name: string;
@@ -74,6 +78,7 @@ export function buildSnapshot(input: SnapshotInput): QuoteSnapshot {
     sections,
     totals: { net: totals.net, vat: totals.vat, total: totals.total, ...(totals.reverseChargeVat ? { reverseChargeVat: totals.reverseChargeVat } : {}) },
     paymentPlan: plan.stages.map((st) => ({ id: st.id, label: st.label, amount: st.amount, dueKind: st.dueKind, dueDate: st.dueKind === "date" ? (st.dueDate ?? null) : null })),
+    ...(input.cancellation ? { cancellation: input.cancellation } : {}),
   };
 }
 

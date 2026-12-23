@@ -27,6 +27,7 @@ const STATUS: Record<string, { label: string; className: string }> = {
   viewed: { label: "Awaiting your reply", className: "bg-info-soft text-info" },
   accepted: { label: "Accepted", className: "bg-success-soft text-success" },
   declined: { label: "Declined", className: "bg-line text-ink-2" },
+  cancelled: { label: "Cancelled", className: "bg-line text-ink-2" },
   draft: { label: "Being updated", className: "bg-warning-soft text-warning" },
   expired: { label: "Expired", className: "bg-line text-ink-2" },
 };

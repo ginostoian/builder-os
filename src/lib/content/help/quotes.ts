@@ -305,7 +305,8 @@ export const QUOTE_ARTICLES: HelpArticle[] = [
         items: [
           "They open the quote from their email or link and click **Accept & sign**.",
           "They type their full name and their signature, and tick to confirm that typing their name is their electronic signature.",
-          "They click **Sign and accept**.",
+          "Homeowners can also ask you to start within their [14-day right to cancel](/help/right-to-cancel). That box is optional.",
+          "They click **Sign and accept**. They get an email confirming it.",
         ],
       },
       { type: "p", text: "If they'd rather not go ahead, they click **Decline** and can give a reason. A reason is optional." },
@@ -374,5 +375,54 @@ export const QUOTE_ARTICLES: HelpArticle[] = [
       { type: "tip", text: "Keep a tidy 'master' quote for jobs you price often, and duplicate it whenever a similar enquiry comes in." },
     ],
     related: ["building-a-quote", "bundles", "revising-a-quote"],
+  },
+  {
+    slug: "right-to-cancel",
+    title: "The 14-day right to cancel",
+    summary: "Give homeowners the notice the law asks for, know when it's safe to start, and what to do if they cancel.",
+    category: "quotes",
+    keywords: ["cancel", "cancellation", "14 days", "cooling off", "consumer contracts regulations", "homeowner", "start early", "deposit", "refund", "notice"],
+    body: [
+      { type: "p", text: "A homeowner who signs at home, or online without meeting you, can usually cancel within 14 days and doesn't have to say why. It's the law (the Consumer Contracts Regulations 2013), and it's on you to tell them in writing. If you don't, they get up to a year longer. And if you start before the 14 days are up without them asking you to, you can't charge for that work if they cancel." },
+      { type: "h", text: "Set it up once" },
+      {
+        type: "steps",
+        items: [
+          "In **Settings**, fill in your **Business address**, phone and email. The notice has to say who to write to.",
+          "On each client, choose **A homeowner** or **A business**. New clients start as homeowners.",
+        ],
+      },
+      { type: "h", text: "What happens then" },
+      {
+        type: "list",
+        items: [
+          "Quotes to homeowners carry the notice and the cancellation form. You can switch it off in the **Send quote** window.",
+          "When they sign, they can tick a box asking you to start before the 14 days are up. It's never ticked for them.",
+          "They get an email confirming what they agreed, with the notice in it.",
+          "The quote and its project tell you when you can start.",
+        ],
+      },
+      { type: "h", text: "If they cancel" },
+      {
+        type: "list",
+        items: [
+          "They can do it with the button on their quote until the end of day 14. You're told straight away.",
+          "If they do it by letter, email or phone, open the quote and click **Client cancelled?**",
+          "Their unpaid invoices are cancelled for you, unless they'd asked for an early start. Then check which are owed: you can charge for the work done up to when they told you.",
+          "Refund anything else they've paid within 14 days. The quote shows how much and by when.",
+        ],
+      },
+      { type: "h", text: "When it doesn't apply" },
+      {
+        type: "list",
+        items: [
+          "The client is a business, including another builder.",
+          "They called you out for an urgent repair. Extra work you agree while you're there is still covered.",
+          "You're building a new home, or converting a building so much that it's effectively new. Extensions are covered.",
+        ],
+      },
+      { type: "tip", text: "This is a guide, not legal advice. For large or unusual jobs, ask a solicitor or your trade body to look over your terms." },
+    ],
+    related: ["sending-a-quote", "accepted-quotes-and-signatures", "raising-invoices"],
   },
 ];

@@ -5,6 +5,8 @@
  * invoice. An invoice freezes its amounts, dates and the company's bank details in `snapshot` when raised;
  * afterwards only its payment status changes (the database enforces that, migration 0008).
  */
+import type { Contact } from "@/core/cancellation";
+import { contractCancellation } from "./cancellations";
 import "server-only";
 import { and, asc, desc, eq, inArray, lte, ne, sql } from "drizzle-orm";
 import { chargedVatBps, vatFor, type VatTreatment } from "@/core/vat";
@@ -31,7 +33,7 @@ export class InvoiceError extends Error {
 export type InvoiceSnapshot = {
   v: 1;
   ref: string;
-  company: { name: string; tradingName: string | null; vatNumber: string | null; logoUrl: string | null; brandColour: string | null };
+  company: { name: string; tradingName: string | null; vatNumber: string | null; logoUrl: string | null; brandColour: string | null; contact?: Contact };
   client: { name: string; email: string | null; address: { line1: string; line2?: string; town: string; postcode: string } | null };
   quote: { ref: string; title: string } | null;
   description: string;
@@ -133,6 +135,9 @@ export async function createInvoice(
   if (input.holdBack?.releaseOn.some((d) => d <= today)) throw new InvoiceError("bad_release_date");
   if (!input.stageId && variationIds.length === 0 && expenseIds.length === 0 && retentionIds.length === 0) throw new InvoiceError("unknown_stage");
   const accepted = await acceptedVersion(tx, orgId, input.quoteId);
+  // After a cancellation, only work the client asked for early can be charged.
+  const off = accepted && (await contractCancellation(tx, orgId, input.quoteId));
+  if (off && !off.startEarly) throw new InvoiceError("not_accepted");
   if (!accepted) throw new InvoiceError("not_accepted");
   const stage = input.stageId ? accepted.snapshot.paymentPlan?.find((st) => st.id === input.stageId) : undefined;
   if (input.stageId && !stage) throw new InvoiceError("unknown_stage");
@@ -210,7 +215,7 @@ export async function createInvoice(
   const snapshot: InvoiceSnapshot = {
     v: 1,
     ref: invoiceRef(next),
-    company: { name: org.name, tradingName: org.tradingName, vatNumber: org.vatNumber, logoUrl: org.logoUrl, brandColour: org.brandColour },
+    company: { name: org.name, tradingName: org.tradingName, vatNumber: org.vatNumber, logoUrl: org.logoUrl, brandColour: org.brandColour, contact: { address: org.contactAddress, email: org.contactEmail, phone: org.contactPhone } },
     client: { name: client.name, email: client.email, address: client.address },
     quote: { ref: s.quote.ref, title: s.quote.title },
     description: `${headline}: ${s.quote.title} (${s.quote.ref})`,

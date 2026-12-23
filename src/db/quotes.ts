@@ -120,7 +120,7 @@ export async function getQuote(tx: Tx, orgId: string, quoteId: string) {
     .where(and(eq(quotes.orgId, orgId), eq(quotes.id, quoteId)));
   if (!quote) return undefined;
   const [client] = await tx
-    .select({ id: clients.id, name: clients.name, email: clients.email, phone: clients.phone, address: clients.address })
+    .select({ id: clients.id, name: clients.name, email: clients.email, phone: clients.phone, address: clients.address, kind: clients.kind })
     .from(clients)
     .where(and(eq(clients.orgId, orgId), eq(clients.id, quote.clientId)));
   const sections = await tx

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check, Lock } from "lucide-react";
 import { saveClient, type ClientFormState } from "@/app/app/clients/actions";
 import { Button } from "@/components/ui/button";
+import type { ClientKind } from "@/core/client-kind";
 import { CLIENT_SOURCES, type ClientField } from "@/core/clients";
 import { TEXT } from "@/core/limits";
 import type { Address } from "@/core/schemas";
@@ -21,6 +22,7 @@ export type ClientValues = {
   source: string | null;
   notes: string | null;
   vatTreatment?: VatTreatment;
+  kind?: ClientKind;
 };
 
 type FormValues = Record<ClientField, string>;
@@ -45,6 +47,7 @@ export function ClientForm({ clientId, initial, canEdit }: { clientId?: string; 
   // the user typed when the server sends back an error.
   const [values, setValues] = React.useState<FormValues>(() => toForm(initial));
   const [reverseCharge, setReverseCharge] = React.useState(initial?.vatTreatment === "reverse_charge");
+  const [kind, setKind] = React.useState<ClientKind>(initial?.kind ?? "homeowner");
   const set = (key: ClientField) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setValues((v) => ({ ...v, [key]: e.target.value }));
     if (state.status === "saved") setState({ status: "idle" });
@@ -77,6 +80,34 @@ export function ClientForm({ clientId, initial, canEdit }: { clientId?: string; 
             <Field label="Name" hint="A person or a company." error={error("name")} required className="sm:col-span-2">
               <input name="name" value={values.name} onChange={set("name")} maxLength={TEXT.name} autoFocus={isNew} autoComplete="off" className={control} />
             </Field>
+            <fieldset className="flex flex-col gap-2 sm:col-span-2">
+              <legend className="mb-1.5 text-[12.5px] font-medium">Who are they?</legend>
+              {(
+                [
+                  ["homeowner", "A homeowner", "Or anyone having work done for themselves. Their quotes carry the 14-day right to cancel."],
+                  ["business", "A business", "A landlord company, developer, shop or another builder. No right to cancel, and you can charge statutory interest if they pay late."],
+                ] as const
+              ).map(([value, label, hint]) => (
+                <label key={value} className="flex items-start gap-2.5">
+                  <input
+                    type="radio"
+                    name="kind"
+                    value={value}
+                    checked={(reverseCharge ? "business" : kind) === value}
+                    disabled={reverseCharge && value === "homeowner"}
+                    onChange={() => {
+                      setKind(value);
+                      if (state.status === "saved") setState({ status: "idle" });
+                    }}
+                    className="mt-0.5"
+                  />
+                  <span>
+                    <span className="font-medium">{label}</span>
+                    <span className="block text-[12.5px] text-ink-2">{hint}</span>
+                  </span>
+                </label>
+              ))}
+            </fieldset>
             <Field label="Email" error={error("email")}>
               <input name="email" type="email" value={values.email} onChange={set("email")} maxLength={TEXT.email} autoComplete="off" className={control} />
             </Field>

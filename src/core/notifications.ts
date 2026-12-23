@@ -7,6 +7,7 @@ export const NOTIFICATION_KINDS = [
   "quote_comment",
   "quote_accepted",
   "quote_declined",
+  "contract_cancelled",
   "variation_approved",
   "variation_rejected",
   "enquiry",

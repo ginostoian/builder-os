@@ -3,6 +3,7 @@
  * `findPortalAccess` resolved from the token, plus that token's client, and only ever touches that client's
  * sent quotes. Clients see snapshots (what they were sent), never live drafts, costs or markups.
  */
+import { contractCancellation } from "./cancellations";
 import "server-only";
 import { and, count, desc, eq, gt, inArray } from "drizzle-orm";
 import { isExpired, type QuoteSnapshot } from "@/core/quote-snapshot";
@@ -67,7 +68,7 @@ export async function portalQuote(tx: Tx, orgId: string, clientId: string, numbe
     .limit(1);
   if (!version) return undefined; // never sent: invisible to the client
   const [decision] = await tx
-    .select({ decision: quoteDecisions.decision, fullName: quoteDecisions.fullName, signature: quoteDecisions.signature, reason: quoteDecisions.reason, createdAt: quoteDecisions.createdAt, contentHash: quoteDecisions.contentHash })
+    .select({ decision: quoteDecisions.decision, fullName: quoteDecisions.fullName, signature: quoteDecisions.signature, reason: quoteDecisions.reason, createdAt: quoteDecisions.createdAt, contentHash: quoteDecisions.contentHash, startEarly: quoteDecisions.startEarly })
     .from(quoteDecisions)
     .where(and(eq(quoteDecisions.orgId, orgId), eq(quoteDecisions.versionId, version.id)));
   const comments = await tx
@@ -83,6 +84,7 @@ export async function portalQuote(tx: Tx, orgId: string, clientId: string, numbe
     expired: isExpired(snapshot.quote.validUntil),
     version: { ...version, snapshot },
     decision: decision ?? null,
+    cancelled: quote.status === "cancelled" ? ((await contractCancellation(tx, orgId, quote.id)) ?? null) : null,
     comments,
   };
 }
@@ -161,6 +163,7 @@ export async function decide(
     fullName: input.fullName,
     signature: accepted ? input.signature : null,
     reason: !accepted ? (input.reason ?? null) : null,
+    startEarly: accepted && q.version.snapshot.cancellation ? (input.startEarly ?? false) : null,
     contentHash: q.version.contentHash,
     ip: evidence.ip?.slice(0, 64) ?? null,
     userAgent: evidence.userAgent?.slice(0, 500) ?? null,

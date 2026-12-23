@@ -4,6 +4,7 @@
  */
 import "server-only";
 import { formatGBP } from "@/core/money";
+import { longDate } from "@/core/quote-snapshot";
 import { withTenant } from "@/db";
 import { notify } from "@/db/notifications";
 import { alertContext } from "@/db/sending";
@@ -11,7 +12,7 @@ import type { NewNotification } from "@/core/notifications";
 import { emailConfigured, sendEmail } from "./email";
 import { appOrigin } from "./origin";
 
-export type ClientActivity = { kind: "opened" } | { kind: "commented"; author: string; body: string } | { kind: "accepted"; signer: string } | { kind: "declined"; name: string; reason?: string };
+export type ClientActivity = { kind: "opened" } | { kind: "commented"; author: string; body: string } | { kind: "accepted"; signer: string } | { kind: "declined"; name: string; reason?: string } | { kind: "cancelled"; name: string; note?: string; refundBy: string };
 
 export async function notifyTeam(orgId: string, quoteId: string, activity: ClientActivity): Promise<void> {
   try {
@@ -27,6 +28,7 @@ export async function notifyTeam(orgId: string, quoteId: string, activity: Clien
       opened: { subject: `${ctx.clientName} opened ${what}`, heading: `${ctx.clientName} opened your quote`, paragraphs: [`${ctx.clientName} is looking at ${what} (${formatGBP(ctx.total)} inc. VAT) right now. A good moment to follow up.`] },
       commented: { subject: `New comment on ${what}`, heading: `${activity.kind === "commented" ? activity.author : ctx.clientName} commented`, paragraphs: activity.kind === "commented" ? [`On ${what}:`, `“${activity.body.slice(0, 1_000)}”`, "Reply on the quote and they'll see it in their portal."] : [] },
       accepted: { subject: `Accepted: ${what}`, heading: `${ctx.clientName} accepted your quote`, paragraphs: [`${what} for ${formatGBP(ctx.total)} inc. VAT was accepted and signed by ${activity.kind === "accepted" ? activity.signer : ctx.clientName}.`, "The signature and its evidence are on the quote."] },
+      cancelled: { subject: `Cancelled: ${what}`, heading: `${ctx.clientName} cancelled within 14 days`, paragraphs: [`${activity.kind === "cancelled" ? activity.name : ctx.clientName} used their right to cancel ${what}. Stop any work and orders for it.`, ...(activity.kind === "cancelled" && activity.note ? [`What they said: “${activity.note.slice(0, 1_000)}”`] : []), activity.kind === "cancelled" ? `If they've paid you anything, refund it by ${longDate(activity.refundBy)}. The quote shows how much.` : ""] },
       declined: { subject: `Declined: ${what}`, heading: `${ctx.clientName} declined your quote`, paragraphs: [`${what} was declined by ${activity.kind === "declined" ? activity.name : ctx.clientName}.`, ...(activity.kind === "declined" && activity.reason ? [`Their reason: “${activity.reason.slice(0, 1_000)}”`] : []), "You can revise the quote and send an update."] },
     }[activity.kind];
     const result = await sendEmail({
@@ -102,6 +104,8 @@ function quoteNotification(a: ClientActivity, c: { quoteRef: string; title: stri
       return { kind: "quote_comment", title: `${a.author} commented on ${what}`, body: `“${a.body.slice(0, 300)}”`, href };
     case "accepted":
       return { kind: "quote_accepted", title: `${c.clientName} accepted ${what}`, body: `${formatGBP(c.total)} inc. VAT, signed by ${a.signer}.`, href };
+    case "cancelled":
+      return { kind: "contract_cancelled", title: `${c.clientName} cancelled ${what}`, body: `Stop any work and orders. Refund what they've paid by ${longDate(a.refundBy)}.`, href };
     case "declined":
       return { kind: "quote_declined", title: `${c.clientName} declined ${what}`, body: a.reason ? `“${a.reason.slice(0, 300)}”` : null, href };
   }
