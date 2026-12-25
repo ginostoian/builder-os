@@ -26,7 +26,7 @@ export default function SupportPage() {
 
         <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-4">
           {ways.map((w) => (
-            <Link key={w.title} href={w.href} className="flex flex-col gap-2 rounded-[18px] bg-white p-6 shadow-ring transition-shadow hover:shadow-card">
+            <Link key={w.title} href={w.href} className="flex flex-col gap-2 rounded-[18px] bg-card p-6 shadow-ring transition-shadow hover:shadow-card">
               <w.icon className="size-5 text-ink-2" />
               <div className="mt-2 text-[17px] font-semibold tracking-[-0.01em]">{w.title}</div>
               <p className="text-[15px] leading-[1.55] text-ink-2">{w.body}</p>
@@ -47,7 +47,7 @@ export default function SupportPage() {
               </li>
             </ul>
           </div>
-          <div className="rounded-[22px] bg-white p-6 shadow-ring sm:p-8">
+          <div className="rounded-[22px] bg-card p-6 shadow-ring sm:p-8">
             <SupportForm />
           </div>
         </div>

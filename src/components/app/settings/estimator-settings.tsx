@@ -112,7 +112,7 @@ export function EstimatorSettingsForm({ url, initial, canEdit, companyName, pipe
                 </select>
               </Field>
               <Field label={`Your prices vs typical: ${s.adjustPct > 0 ? "+" : ""}${s.adjustPct}%`} hint="Dearer or cheaper than most firms in your area?">
-                <input type="range" min={-40} max={100} step={5} value={s.adjustPct} disabled={!canEdit} onChange={(e) => setS((x) => ({ ...x, adjustPct: Number(e.target.value) }))} className="h-8 w-full accent-[#111110]" />
+                <input type="range" min={-40} max={100} step={5} value={s.adjustPct} disabled={!canEdit} onChange={(e) => setS((x) => ({ ...x, adjustPct: Number(e.target.value) }))} className="h-8 w-full accent-ink" />
               </Field>
               <Field label="VAT">
                 <label className="flex h-8 items-center gap-2">

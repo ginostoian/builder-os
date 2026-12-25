@@ -28,8 +28,8 @@ export function ClientQuoteScreen({ embedded = false }: { embedded?: boolean }) 
   const stages = stageAmounts(totals.total, paymentPlan);
 
   return (
-    <div className={cn("@container flex flex-col bg-muted font-sans text-[13px] leading-[1.4] text-ink antialiased", embedded ? "h-full" : "min-h-screen")}>
-      <header className="flex h-[60px] flex-none items-center gap-3 border-b border-hairline bg-white px-4 @[900px]:px-10">
+    <div className={cn("@container flex flex-col bg-muted dark:bg-background font-sans text-[13px] leading-[1.4] text-ink antialiased", embedded ? "h-full" : "min-h-screen")}>
+      <header className="flex h-[60px] flex-none items-center gap-3 border-b border-hairline bg-card px-4 @[900px]:px-10">
         <div
           className="flex size-8 items-center justify-center rounded-lg text-xs font-semibold text-white"
           style={{ background: company.brandColour }}
@@ -50,7 +50,7 @@ export function ClientQuoteScreen({ embedded = false }: { embedded?: boolean }) 
 
       <div className="flex min-h-0 flex-1 flex-col gap-6 px-4 py-5 @[1000px]:flex-row @[1000px]:justify-center @[1000px]:px-10 @[1000px]:py-7">
         <div className="flex w-full flex-col gap-3.5 @[1000px]:w-[720px]">
-          <section className="rounded-[14px] bg-white px-[26px] py-6 shadow-ring">
+          <section className="rounded-[14px] bg-card px-[26px] py-6 shadow-ring">
             <div className="text-[12.5px] text-subtle">
               Prepared for {quote.client} · {quote.siteAddress}
             </div>
@@ -65,7 +65,7 @@ export function ClientQuoteScreen({ embedded = false }: { embedded?: boolean }) 
             </div>
           </section>
 
-          <section className="overflow-hidden rounded-[14px] bg-white shadow-ring">
+          <section className="overflow-hidden rounded-[14px] bg-card shadow-ring">
             {quoteSections.map((s) => {
               const isOpen = open.has(s.id);
               return (
@@ -101,7 +101,7 @@ export function ClientQuoteScreen({ embedded = false }: { embedded?: boolean }) 
                           </div>
                           {l.note && (
                             <div className="mt-1.5 flex gap-2 rounded-lg bg-surface px-2.5 py-2 text-xs text-ink-2">
-                              <StickyNote className="size-[13px] flex-none text-[oklch(0.6_0.17_42)]" />
+                              <StickyNote className="size-[13px] flex-none text-brand" />
                               {l.note}
                             </div>
                           )}
@@ -116,7 +116,7 @@ export function ClientQuoteScreen({ embedded = false }: { embedded?: boolean }) 
         </div>
 
         <div className="flex w-full flex-col gap-3.5 @[1000px]:w-[320px]">
-          <section className="rounded-[14px] bg-white px-[22px] py-5 shadow-[0_0_0_1px_#E8E7E3,0_12px_32px_-16px_rgb(16_16_15/0.16)]">
+          <section className="rounded-[14px] bg-card px-[22px] py-5 shadow-[0_0_0_1px_var(--border),0_12px_32px_-16px_rgb(16_16_15/0.16)]">
             <div className="text-[12.5px] text-subtle">Total inc. VAT</div>
             <div className="mt-0.5 mb-1 text-[32px] font-semibold tracking-[-0.03em] tabular">{formatGBP(totals.total)}</div>
             <div className="text-xs text-subtle tabular">
@@ -140,7 +140,7 @@ export function ClientQuoteScreen({ embedded = false }: { embedded?: boolean }) 
               </Button>
             </div>
           </section>
-          <section className="rounded-[14px] bg-white px-[22px] py-[18px] shadow-ring">
+          <section className="rounded-[14px] bg-card px-[22px] py-[18px] shadow-ring">
             <h2 className="mb-2 font-semibold">How you&apos;ll pay</h2>
             {paymentPlan.map((p, i) => (
               <div key={p.label} className="flex gap-2.5 border-t border-muted py-2 tabular">

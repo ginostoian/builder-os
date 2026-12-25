@@ -27,7 +27,7 @@ export function TabStrip({
             onClick={() => onSelect?.(t.label)}
             className={cn(
               "flex gap-1.5 px-2.5 py-[9px] font-medium transition-colors duration-[120ms]",
-              isActive ? "text-ink shadow-[inset_0_-2px_0_var(--color-ink)]" : "text-subtle hover:text-ink",
+              isActive ? "text-ink shadow-[inset_0_-2px_0_var(--ink)]" : "text-subtle hover:text-ink",
             )}
           >
             {t.label}

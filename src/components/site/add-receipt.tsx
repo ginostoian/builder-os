@@ -77,7 +77,7 @@ export function AddReceipt({ projectId, projectName, photosEnabled }: { projectI
   if (!open) {
     return (
       <div className="flex flex-col gap-1.5">
-        <button type="button" onClick={() => setOpen(true)} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-white font-semibold shadow-ring">
+        <button type="button" onClick={() => setOpen(true)} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-card font-semibold shadow-ring">
           <Receipt className="size-[17px]" />
           Add a receipt
         </button>
@@ -88,7 +88,7 @@ export function AddReceipt({ projectId, projectName, photosEnabled }: { projectI
 
   return (
     <form
-      className="flex flex-col gap-2.5 rounded-2xl bg-white p-3.5 shadow-ring"
+      className="flex flex-col gap-2.5 rounded-2xl bg-card p-3.5 shadow-ring"
       onSubmit={(e) => {
         e.preventDefault();
         submit();
@@ -156,7 +156,7 @@ export function AddReceipt({ projectId, projectName, photosEnabled }: { projectI
         <input type="checkbox" checked={v.forClient} onChange={(e) => setV((x) => ({ ...x, forClient: e.target.checked }))} className="size-5" />
         <span>Bought for the client (they&apos;ll pay it back)</span>
       </label>
-      <button type="submit" disabled={pending || !v.description.trim() || !v.total.trim()} className="h-12 rounded-xl bg-ink font-semibold text-white disabled:opacity-50">
+      <button type="submit" disabled={pending || !v.description.trim() || !v.total.trim()} className="h-12 rounded-xl bg-ink font-semibold text-on-ink disabled:opacity-50">
         {pending ? "Saving…" : "Save receipt"}
       </button>
       {status && <p className={status.ok ? "text-[13px] text-success" : "text-[13px] text-danger"}>{status.text}</p>}

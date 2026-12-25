@@ -102,7 +102,7 @@ export function DocumentTemplate({ kind }: { kind: DocKind }) {
     () => true,
     () => false,
   );
-  if (!inBrowser) return <div className="h-[720px] rounded-[24px] bg-white shadow-ring" aria-busy="true" />;
+  if (!inBrowser) return <div className="h-[720px] rounded-[24px] bg-card shadow-ring" aria-busy="true" />;
   return <Editor kind={kind} />;
 }
 
@@ -143,13 +143,13 @@ function Editor({ kind }: { kind: DocKind }) {
     reader.readAsDataURL(file);
   };
 
-  const input = "h-11 w-full min-w-0 rounded-xl bg-white px-3 text-[15px] text-ink shadow-ring-input outline-none placeholder:text-faint focus:shadow-[0_0_0_1.5px_var(--color-ink),0_0_0_4px_rgb(16_16_15/0.08)]";
+  const input = "h-11 w-full min-w-0 rounded-xl bg-card px-3 text-[15px] text-ink shadow-ring-input outline-none placeholder:text-faint focus:shadow-[0_0_0_1.5px_var(--ink),0_0_0_4px_var(--halo)]";
   const area = cn(input, "h-auto min-h-[76px] py-2.5 leading-[1.45]");
   const label = kind === "quote" ? "Quote" : "Invoice";
 
   return (
     <div className="grid gap-6 xl:grid-cols-[minmax(0,440px)_minmax(0,1fr)]">
-      <div className="flex flex-col gap-5 rounded-[24px] bg-white p-5 shadow-ring sm:p-6 print:hidden">
+      <div className="flex flex-col gap-5 rounded-[24px] bg-card p-5 shadow-ring sm:p-6 print:hidden">
         <Section title="Your business">
           <div className="flex items-center gap-3">
             {business.logo ? (
@@ -310,7 +310,7 @@ function Editor({ kind }: { kind: DocKind }) {
         )}
 
         <div className="flex flex-wrap gap-2 border-t border-hairline pt-4">
-          <button type="button" onClick={() => window.print()} className="inline-flex h-11 items-center gap-2 rounded-xl bg-ink px-4 text-[15px] font-medium text-white hover:bg-ink-2">
+          <button type="button" onClick={() => window.print()} className="inline-flex h-11 items-center gap-2 rounded-xl bg-ink px-4 text-[15px] font-medium text-on-ink hover:bg-ink-2">
             <Printer className="size-4" />
             Download PDF
           </button>
@@ -372,7 +372,7 @@ function Preview({
         <span>Preview</span>
         <span>A4</span>
       </div>
-      <article className="doc-print mx-auto w-full max-w-[794px] overflow-hidden rounded-[6px] bg-white px-[clamp(20px,5vw,56px)] py-[clamp(24px,5vw,56px)] font-sans text-[12.5px] leading-[1.5] text-ink shadow-[0_0_0_1px_#E8E7E3,0_16px_48px_-24px_rgb(16_16_15/0.35)] print:max-w-none print:rounded-none print:p-0 print:shadow-none">
+      <article className="light doc-print mx-auto w-full max-w-[794px] overflow-hidden rounded-[6px] bg-card px-[clamp(20px,5vw,56px)] py-[clamp(24px,5vw,56px)] font-sans text-[12.5px] leading-[1.5] text-ink shadow-[0_0_0_1px_var(--border),0_16px_48px_-24px_rgb(16_16_15/0.35)] print:max-w-none print:rounded-none print:p-0 print:shadow-none">
         <header className="flex flex-wrap items-start justify-between gap-6">
           <div className="min-w-0">
             {business.logo && (

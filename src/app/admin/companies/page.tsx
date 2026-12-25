@@ -50,7 +50,7 @@ export default async function AdminCompaniesPage({ searchParams }: { searchParam
         <form action="/admin/companies" className="flex">
           {sort !== "mrr" && <input type="hidden" name="sort" value={sort} />}
           {show && <input type="hidden" name="show" value={show} />}
-          <input name="q" defaultValue={q} placeholder="Find a company" aria-label="Find a company" className="h-8 w-[220px] rounded-md bg-white px-2.5 shadow-ring-input outline-none" />
+          <input name="q" defaultValue={q} placeholder="Find a company" aria-label="Find a company" className="h-8 w-[220px] rounded-md bg-card px-2.5 shadow-ring-input outline-none" />
         </form>
       </ScreenTitle>
         <Panel className="overflow-hidden">
@@ -62,7 +62,7 @@ export default async function AdminCompaniesPage({ searchParams }: { searchParam
                   key={b ?? "all"}
                   href={href({ show: b })}
                   aria-current={show === b ? "true" : undefined}
-                  className={cn("rounded-full px-2.5 py-1", show === b ? "bg-ink text-white" : "bg-surface text-ink-2 hover:text-ink")}
+                  className={cn("rounded-full px-2.5 py-1", show === b ? "bg-ink text-on-ink" : "bg-surface text-ink-2 hover:text-ink")}
                 >
                   {b === null ? `All ${d.counts.total}` : b === "deleted" ? `Deleted ${d.counts.deleted}` : `${BUCKET_LABEL[b]} ${d.counts[b]}`}
                 </Link>

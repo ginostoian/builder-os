@@ -50,7 +50,7 @@ export function SupportForm() {
         </Label>
         <Label>
           What&apos;s it about?
-          <select name="topic" required defaultValue={SUPPORT_TOPICS[0]} className="h-10 rounded-[10px] bg-white px-3 text-[15px] shadow-ring-input outline-none">
+          <select name="topic" required defaultValue={SUPPORT_TOPICS[0]} className="h-10 rounded-[10px] bg-card px-3 text-[15px] shadow-ring-input outline-none">
             {SUPPORT_TOPICS.map((t) => (
               <option key={t}>{t}</option>
             ))}

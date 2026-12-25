@@ -12,7 +12,7 @@ const statusTone: Record<InvoiceStatus, BadgeTone> = { Paid: "green", Due: "ambe
 const stageTone = { success: "text-success", warning: "text-warning", subtle: "text-subtle", brand: "text-brand-ink" } as const;
 const stageFill = {
   paid: "bg-ink",
-  invoiced: "bg-[repeating-linear-gradient(135deg,#111110_0_4px,#5C5B57_4px_8px)]",
+  invoiced: "bg-[repeating-linear-gradient(135deg,var(--ink)_0_4px,var(--ink-2)_4px_8px)]",
   scheduled: "bg-hairline",
   variation: "bg-brand",
 } as const;
@@ -77,7 +77,7 @@ export function PaymentsScreen() {
                 role="tab"
                 aria-selected={f === filter}
                 onClick={() => setFilter(f)}
-                className={cn("px-2 py-2.5", f === filter ? "font-medium shadow-[inset_0_-2px_0_var(--color-ink)]" : "text-subtle hover:text-ink")}
+                className={cn("px-2 py-2.5", f === filter ? "font-medium shadow-[inset_0_-2px_0_var(--ink)]" : "text-subtle hover:text-ink")}
               >
                 {f}
               </button>
@@ -91,7 +91,7 @@ export function PaymentsScreen() {
               aria-pressed={i.number === inv.number}
               className={cn(
                 "grid w-full grid-cols-[84px_minmax(0,1fr)_92px_92px] items-center gap-2.5 border-b border-line px-4 py-[11px] text-left",
-                i.number === inv.number ? "bg-surface-2" : "bg-white hover:bg-surface-2",
+                i.number === inv.number ? "bg-surface-2" : "bg-card hover:bg-hover-2",
               )}
             >
               <span className="font-mono text-[11.5px] text-ink-2">{i.number}</span>
@@ -107,7 +107,7 @@ export function PaymentsScreen() {
           ))}
         </Panel>
 
-        <div className="flex flex-col gap-3.5 rounded-xl bg-white px-6 py-[22px] shadow-[0_0_0_1px_#E8E7E3,0_8px_24px_-12px_rgb(16_16_15/0.12)]">
+        <div className="flex flex-col gap-3.5 rounded-xl bg-card px-6 py-[22px] shadow-[0_0_0_1px_var(--border),0_8px_24px_-12px_rgb(16_16_15/0.12)]">
           <div className="flex items-start justify-between">
             <div>
               <div className="text-[15px] font-semibold">{company.legalName}</div>

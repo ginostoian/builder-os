@@ -65,9 +65,9 @@ export function Estimator({ company, embedded = false, preview = false }: { comp
                 type="button"
                 aria-pressed={on}
                 onClick={() => setType(t)}
-                className={cn("flex min-h-[64px] items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[14px] leading-[1.25] font-medium transition-colors", on ? "bg-ink text-white" : "bg-white text-ink shadow-ring hover:bg-muted")}
+                className={cn("flex min-h-[64px] items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[14px] leading-[1.25] font-medium transition-colors", on ? "bg-ink text-on-ink" : "bg-card text-ink shadow-ring hover:bg-muted")}
               >
-                <Icon className={cn("size-5 flex-none", on ? "text-white" : "text-ink-2")} />
+                <Icon className={cn("size-5 flex-none", on ? "text-on-ink" : "text-ink-2")} />
                 {PROJECTS[t].label}
               </button>
             );
@@ -89,7 +89,7 @@ export function Estimator({ company, embedded = false, preview = false }: { comp
               step={1}
               value={size}
               onChange={(ev) => setSizes((s) => ({ ...s, [type]: Number(ev.target.value) }))}
-              className="h-11 w-full accent-[#111110]"
+              className="h-11 w-full accent-ink"
             />
             <div className="flex justify-between text-[12px] text-subtle">
               <span>{spec.minSize} m²</span>
@@ -105,7 +105,7 @@ export function Estimator({ company, embedded = false, preview = false }: { comp
               id="est-variant"
               value={variant}
               onChange={(ev) => setVariants((s) => ({ ...s, [type]: ev.target.value }))}
-              className="h-11 rounded-xl bg-white px-3 text-[15px] shadow-ring-input outline-none"
+              className="h-11 rounded-xl bg-card px-3 text-[15px] shadow-ring-input outline-none"
             >
               {spec.variants?.map((v) => (
                 <option key={v.id} value={v.id}>
@@ -120,7 +120,7 @@ export function Estimator({ company, embedded = false, preview = false }: { comp
             <label htmlFor="est-region" className="text-[14px] font-medium">
               Where you live
             </label>
-            <select id="est-region" value={region} onChange={(ev) => setRegion(ev.target.value)} className="h-11 rounded-xl bg-white px-3 text-[15px] shadow-ring-input outline-none">
+            <select id="est-region" value={region} onChange={(ev) => setRegion(ev.target.value)} className="h-11 rounded-xl bg-card px-3 text-[15px] shadow-ring-input outline-none">
               {REGIONS.map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.label}
@@ -141,7 +141,7 @@ export function Estimator({ company, embedded = false, preview = false }: { comp
               role="radio"
               aria-checked={f === finish}
               onClick={() => setFinish(f)}
-              className={cn("flex min-h-11 flex-col items-center justify-center rounded-[9px] px-2 py-1.5 text-[13.5px] leading-[1.2] font-medium", f === finish ? "bg-white text-ink shadow-ring" : "text-ink-2")}
+              className={cn("flex min-h-11 flex-col items-center justify-center rounded-[9px] px-2 py-1.5 text-[13.5px] leading-[1.2] font-medium", f === finish ? "bg-card text-ink shadow-ring" : "text-ink-2")}
             >
               {FINISH_LABEL[f].label}
               <span className="mt-0.5 text-[11.5px] font-normal text-subtle">{FINISH_LABEL[f].sub}</span>
@@ -162,7 +162,7 @@ export function Estimator({ company, embedded = false, preview = false }: { comp
           </div>
           {!company && (
             <label className="mt-3 flex items-center gap-2 text-[13.5px] text-ink-2">
-              <input type="checkbox" checked={vat} onChange={(ev) => setVat(ev.target.checked)} className="size-4 accent-[#111110]" />
+              <input type="checkbox" checked={vat} onChange={(ev) => setVat(ev.target.checked)} className="size-4 accent-ink" />
               Include VAT (most builders are VAT registered)
             </label>
           )}
@@ -186,7 +186,7 @@ export function Estimator({ company, embedded = false, preview = false }: { comp
 function QuoteRequest({ company, project, preview }: { company: Company; project: { type: ProjectType; size?: number; variant?: string; finish: Finish }; preview: boolean }) {
   const [v, setV] = React.useState({ name: "", email: "", phone: "", postcode: "", message: "", website: "" });
   const [state, setState] = React.useState<{ status: "idle" | "sending" | "sent" | "error"; message?: string }>({ status: "idle" });
-  const field = "h-11 w-full min-w-0 rounded-xl bg-white px-3 text-[15px] shadow-ring-input outline-none placeholder:text-faint focus:shadow-[0_0_0_1.5px_var(--color-ink),0_0_0_4px_rgb(16_16_15/0.08)]";
+  const field = "h-11 w-full min-w-0 rounded-xl bg-card px-3 text-[15px] shadow-ring-input outline-none placeholder:text-faint focus:shadow-[0_0_0_1.5px_var(--ink),0_0_0_4px_var(--halo)]";
 
   if (state.status === "sent") {
     return (
@@ -202,7 +202,7 @@ function QuoteRequest({ company, project, preview }: { company: Company; project
 
   return (
     <form
-      className="relative flex flex-col gap-2.5 rounded-2xl bg-white p-4 shadow-ring"
+      className="relative flex flex-col gap-2.5 rounded-2xl bg-card p-4 shadow-ring"
       onSubmit={async (ev) => {
         ev.preventDefault();
         if (preview) return setState({ status: "error", message: "This is a preview: on your website, this sends you the enquiry." });
@@ -238,7 +238,7 @@ function QuoteRequest({ company, project, preview }: { company: Company; project
       </div>
       <textarea aria-label="Anything else" placeholder="Anything else they should know? (optional)" className={cn(field, "h-auto min-h-[76px] py-2.5")} value={v.message} onChange={(ev) => setV({ ...v, message: ev.target.value })} />
       {state.status === "error" && <p className="text-[14px] text-danger">{state.message}</p>}
-      <button type="submit" disabled={state.status === "sending"} className="h-12 rounded-xl bg-ink text-[15px] font-semibold text-white disabled:opacity-60">
+      <button type="submit" disabled={state.status === "sending"} className="h-12 rounded-xl bg-ink text-[15px] font-semibold text-on-ink disabled:opacity-60">
         {state.status === "sending" ? "Sending…" : "Ask for a quote"}
       </button>
       <p className="text-[12px] text-subtle">Your details go to {company.name} only, to reply to you.</p>

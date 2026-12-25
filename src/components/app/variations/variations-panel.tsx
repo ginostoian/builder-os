@@ -31,7 +31,7 @@ export function VariationsPanel({ quoteId, rows, canEdit }: { quoteId: string; r
             const s = VARIATION_STATUS[r.status] ?? VARIATION_STATUS.draft;
             return (
               <li key={r.id}>
-                <Link href={`/app/variations/${r.id}`} className="flex flex-col gap-1 px-3 py-2.5 hover:bg-surface">
+                <Link href={`/app/variations/${r.id}`} className="flex flex-col gap-1 px-3 py-2.5 hover:bg-hover">
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="min-w-0 truncate font-medium">
                       <span className="mr-1.5 font-mono text-[11.5px] text-subtle">V{r.number}</span>

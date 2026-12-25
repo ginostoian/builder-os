@@ -6,9 +6,8 @@
  * shadcn/ui reads the semantic variables; the Builder OS palette below adds the
  * warm neutrals, dark-section and status colours the designs use.
  */
-:root {
-  --radius: 0.625rem; /* 10px base: sm 6, md 8, lg 10, xl 14 */
-
+:root,
+.light {
   --background: #ffffff;
   --foreground: #111110;
   --card: #ffffff;
@@ -42,19 +41,142 @@
   --danger-soft: #fbe9e5;
   --info: #2f5da8;
   --info-soft: #e7eef9;
+
+  /* Text and fills: ink is the strongest text and the primary button; on-ink is what sits on top of it. */
+  --ink: #111110;
+  --ink-2: #5c5b57;
+  --ink-3: #3e3d39;
+  --ink-4: #262624;
+  --on-ink: #ffffff;
+  --faint: #c9c8c2;
+  --faint-2: #b5b4ae;
+  --grip: #d6d5cf;
+  --pebble: #deddd8;
+  --hairline: #ecebe7;
+  --line: #f1f0ed;
+  --hover: #fafaf9; /* hover on a card or row; lighter than the card in dark mode */
+  --hover-2: #fcfcfb;
+  --backdrop: #edece8; /* behind the site app's column on a desktop */
+  --slab: #111110; /* emphasis panels with white text (featured plan, toasts): dark in both themes */
+  --night: #111110; /* marketing's dark sections: dark in both themes */
+
+  --brand-tint: #fffaf6;
+  --brand-deep: #8a3a15;
+
+  --av-sand: #e6e1d8;
+  --av-sage: #dce5df;
+  --av-lilac: #e3e0ee;
+  --av-oat: #e9e3d6;
+  --tint-strength: 100%; /* how much of an avatar's pastel shows; the rest is the card colour */
+
+  --halo: rgb(16 16 15 / 0.08); /* the soft outer focus ring */
+  --selection: oklch(0.9 0.06 42);
+  --stripe-a: #eeede9;
+  --stripe-b: #f5f4f1;
+  --shade-card: rgb(16 16 15 / 0.04);
+  --shade-pop: rgb(16 16 15 / 0.18);
+  --shade-shot: rgb(16 16 15 / 0.22);
+  --edge-shot: rgb(16 16 15 / 0.08);
+
+  color-scheme: light;
 }
 
-.dark,
-[data-surface="dark"] {
-  --background: #111110;
-  --foreground: #ffffff;
-  --card: #1b1b19;
-  --muted: #1f1f1d;
-  --muted-foreground: #a3a29c;
-  --border: #262624;
-  --input: #34342f;
-  --primary: #ffffff;
-  --primary-foreground: #111110;
+:root {
+  --radius: 0.625rem; /* 10px base: sm 6, md 8, lg 10, xl 14 */
+}
+
+/* A light island inside a dark page: client documents (quotes, invoices, letters) stay paper white. */
+.light {
+  color: var(--ink);
+}
+
+/*
+ * Dark mode: the class goes on <html> (src/lib/theme.ts). The same warm neutrals, turned round: panels get
+ * lighter as they come forward, and status colours lift so they stay readable. Screen only, so anything
+ * printed or saved as PDF always uses the light palette.
+ */
+@media screen {
+  .dark {
+    --background: #131312;
+    --foreground: #f0efeb;
+    --card: #1d1d1b;
+    --card-foreground: #f0efeb;
+    --popover: #232321;
+    --popover-foreground: #f0efeb;
+    --primary: #f0efeb;
+    --primary-foreground: #111110;
+    --secondary: #272725;
+    --secondary-foreground: #f0efeb;
+    --muted: #272725;
+    --muted-foreground: #b3b2ac;
+    --accent: #2a2a27;
+    --accent-foreground: #f0efeb;
+    --destructive: #ee8a74;
+    --border: #30302d;
+    --input: #3b3b37;
+    --ring: #f0efeb;
+
+    --surface: #171716;
+    --surface-2: #1a1a18;
+    --subtle: #979690;
+    --brand: oklch(0.71 0.165 44);
+    --brand-soft: #3b2419;
+    --brand-ink: #f5a27e;
+    --success: #6cc090;
+    --success-soft: #1b3024;
+    --warning: #dfae55;
+    --warning-soft: #352a15;
+    --danger: #ee8a74;
+    --danger-soft: #3c201a;
+    --info: #8ab0ee;
+    --info-soft: #1c2a40;
+
+    --ink: #f0efeb;
+    --ink-2: #b3b2ac;
+    --ink-3: #cfcec8;
+    --ink-4: #dfded9;
+    --on-ink: #111110;
+    --faint: #5b5a55;
+    --faint-2: #75746e;
+    --grip: #4b4a46;
+    --pebble: #3f3e3a;
+    --hairline: #2b2b28;
+    --line: #272725;
+    --hover: #262624;
+    --hover-2: #222220;
+    --backdrop: #0f0f0e;
+    --slab: #2a2a27;
+    --night: #0c0c0b;
+
+    --brand-tint: #2a1e17;
+    --brand-deep: #f7b698;
+
+    --av-sand: #3b372f;
+    --av-sage: #2c3a32;
+    --av-lilac: #36334a;
+    --av-oat: #3d3728;
+    --tint-strength: 20%;
+
+    --halo: rgb(255 255 255 / 0.1);
+    --selection: oklch(0.45 0.1 42);
+    --stripe-a: #232321;
+    --stripe-b: #292926;
+    --shade-card: rgb(0 0 0 / 0.3);
+    --shade-pop: rgb(0 0 0 / 0.65);
+    --shade-shot: rgb(0 0 0 / 0.7);
+    --edge-shot: rgb(255 255 255 / 0.1);
+
+    color-scheme: dark;
+  }
+}
+
+/* `dark:` follows the switch, not the device, and skips light islands and print. */
+@custom-variant dark {
+  @media screen {
+    &:where(.dark, .dark *):not(:where(.dark .light, .dark .light *)) {
+      @slot;
+    }
+  }
 }
 
 @theme inline {
@@ -97,30 +219,47 @@
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
 
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-on-ink: var(--on-ink);
+  --color-faint: var(--faint);
+  --color-faint-2: var(--faint-2);
+  --color-grip: var(--grip);
+  --color-pebble: var(--pebble);
+  --color-hairline: var(--hairline);
+  --color-line: var(--line);
+  --color-hover: var(--hover);
+  --color-hover-2: var(--hover-2);
+  --color-backdrop: var(--backdrop);
+  --color-slab: var(--slab);
+  --color-night: var(--night);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-deep: var(--brand-deep);
+  --color-av-sand: var(--av-sand);
+  --color-av-sage: var(--av-sage);
+  --color-av-lilac: var(--av-lilac);
+  --color-av-oat: var(--av-oat);
+
+  /* Inline, so a light island gets its own rings rather than the page's. */
+  --shadow-ring: 0 0 0 1px var(--border);
+  --shadow-ring-input: 0 0 0 1px var(--input);
+  --shadow-card: 0 0 0 1px var(--border), 0 1px 2px var(--shade-card);
+  --shadow-card-soft: 0 0 0 1px var(--border), 0 1px 2px var(--shade-card);
+  --shadow-pop: 0 0 0 1px var(--border), 0 12px 32px -8px var(--shade-pop);
+  --shadow-shot: 0 0 0 1px var(--edge-shot), 0 2px 4px var(--shade-card), 0 24px 60px -24px var(--shade-shot);
+  --shadow-selected: 0 0 0 1.5px var(--ink);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* Fixed palette (Design Guidelines §02). Named so they never collide with shadcn's semantic tokens. */
+/* Fixed palette (Design Guidelines §02): the same in both themes. */
 @theme {
-  --color-ink: #111110;
-  --color-ink-2: #5c5b57;
-  --color-ink-3: #3e3d39;
-  --color-ink-4: #262624;
-  --color-faint: #c9c8c2;
-  --color-faint-2: #b5b4ae;
-  --color-grip: #d6d5cf;
-  --color-pebble: #deddd8;
-  --color-hairline: #ecebe7;
-  --color-line: #f1f0ed;
-
-  --color-brand-tint: #fffaf6;
-  --color-brand-deep: #8a3a15;
-
-  /* Marketing dark sections */
-  --color-night: #111110;
+  /* Details inside marketing's dark sections and on slabs */
   --color-night-tile: #151514;
   --color-night-raised: #1b1b19;
   --color-night-well: #1f1f1d;
@@ -130,20 +269,7 @@
   --color-night-text: #a3a29c;
   --color-night-ink: #ededea;
 
-  /* Avatar tints */
-  --color-av-sand: #e6e1d8;
-  --color-av-sage: #dce5df;
-  --color-av-lilac: #e3e0ee;
-  --color-av-oat: #e9e3d6;
-
-  --shadow-ring: 0 0 0 1px #e8e7e3;
-  --shadow-ring-input: 0 0 0 1px #e2e1dc;
-  --shadow-card: 0 0 0 1px #e8e7e3, 0 1px 2px rgb(16 16 15 / 0.04);
-  --shadow-card-soft: 0 0 0 1px #e8e7e3, 0 1px 2px rgb(16 16 15 / 0.03);
-  --shadow-pop: 0 0 0 1px #e8e7e3, 0 12px 32px -8px rgb(16 16 15 / 0.18);
-  --shadow-shot: 0 0 0 1px rgb(16 16 15 / 0.08), 0 2px 4px rgb(16 16 15 / 0.04), 0 24px 60px -24px rgb(16 16 15 / 0.22);
   --shadow-cta: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 6px 16px -6px rgb(16 16 15 / 0.4);
-  --shadow-selected: 0 0 0 1.5px #111110;
 
   --font-weight-medium: 500;
 }
@@ -157,12 +283,12 @@
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: oklch(0.9 0.06 42);
+    background: var(--selection);
   }
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 1px;
-    box-shadow: 0 0 0 4px rgb(16 16 15 / 0.08);
+    box-shadow: 0 0 0 4px var(--halo);
   }
   button {
     cursor: pointer;
@@ -191,13 +317,13 @@
 
 /* 135° stripe used for every photo placeholder until real assets exist. */
 @utility stripes {
-  background: repeating-linear-gradient(135deg, #eeede9 0 8px, #f5f4f1 8px 16px);
+  background: repeating-linear-gradient(135deg, var(--stripe-a) 0 8px, var(--stripe-b) 8px 16px);
 }
 @utility stripes-sm {
-  background: repeating-linear-gradient(135deg, #eeede9 0 7px, #f5f4f1 7px 14px);
+  background: repeating-linear-gradient(135deg, var(--stripe-a) 0 7px, var(--stripe-b) 7px 14px);
 }
 @utility stripes-xs {
-  background: repeating-linear-gradient(135deg, #eeede9 0 6px, #f6f5f2 6px 12px);
+  background: repeating-linear-gradient(135deg, var(--stripe-a) 0 6px, var(--stripe-b) 6px 12px);
 }
 @utility stripes-night {
   background: repeating-linear-gradient(135deg, #1c1c1a 0 8px, #222220 8px 16px);

@@ -95,7 +95,7 @@ export function TaskBoard({
                   }}
                   onClick={() => onOpen(t)}
                   className={cn(
-                    "flex w-full flex-col gap-1.5 rounded-[10px] bg-white px-3 py-2.5 text-left shadow-ring transition-shadow hover:shadow-[0_0_0_1px_var(--color-faint),0_2px_6px_rgb(16_16_15/0.06)]",
+                    "flex w-full flex-col gap-1.5 rounded-[10px] bg-card px-3 py-2.5 text-left shadow-ring transition-shadow hover:shadow-[0_0_0_1px_var(--faint),0_2px_6px_rgb(16_16_15/0.06)]",
                     canEdit && "cursor-grab active:cursor-grabbing",
                     dragging === t.id && "opacity-40",
                     t.status === "done" && "text-ink-2",
@@ -139,7 +139,7 @@ export function QuickAdd({ placeholder, onAdd, className }: { placeholder: strin
   const [open, setOpen] = React.useState(false);
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className={cn("flex h-8 items-center gap-1.5 rounded-md px-2 text-subtle hover:bg-white hover:text-ink", className)}>
+      <button type="button" onClick={() => setOpen(true)} className={cn("flex h-8 items-center gap-1.5 rounded-md px-2 text-subtle hover:bg-card hover:text-ink", className)}>
         <Plus className="size-3.5" />
         {placeholder.replace(/…$/, "")}
       </button>
@@ -167,7 +167,7 @@ export function QuickAdd({ placeholder, onAdd, className }: { placeholder: strin
           if (ok) setText("");
         }
       }}
-      className={cn("h-8 w-full rounded-md bg-white px-2.5 shadow-ring-input outline-none placeholder:text-subtle focus-visible:shadow-[0_0_0_1.5px_var(--color-ink)]", className)}
+      className={cn("h-8 w-full rounded-md bg-card px-2.5 shadow-ring-input outline-none placeholder:text-subtle focus-visible:shadow-[0_0_0_1.5px_var(--ink)]", className)}
     />
   );
 }

@@ -29,7 +29,7 @@ export function SiteDiary({ projectId, entries, today, canEdit, storageEnabled, 
       <div className="mx-auto flex max-w-[760px] flex-col gap-4">
         {canEdit && <Composer projectId={projectId} today={today} storageEnabled={storageEnabled} shareProgress={shareProgress} />}
         {entries.length === 0 ? (
-          <p className="rounded-[12px] bg-white px-5 py-8 text-center text-subtle shadow-ring">No diary entries yet. Note what happened on site each day: who was there, deliveries, problems, and photos of progress.</p>
+          <p className="rounded-[12px] bg-card px-5 py-8 text-center text-subtle shadow-ring">No diary entries yet. Note what happened on site each day: who was there, deliveries, problems, and photos of progress.</p>
         ) : (
           [...byDate.entries()].map(([date, list]) => (
             <section key={date} className="flex flex-col gap-2">
@@ -51,7 +51,7 @@ function Entry({ projectId, entry, canEdit }: { projectId: string; entry: DiaryE
   const [confirm, setConfirm] = React.useState(false);
   const W = entry.weather && (WEATHER as readonly string[]).includes(entry.weather) ? WEATHER_ICON[entry.weather as Weather] : null;
   return (
-    <article className="rounded-[12px] bg-white px-4 py-3.5 shadow-ring">
+    <article className="rounded-[12px] bg-card px-4 py-3.5 shadow-ring">
       <header className="mb-1.5 flex items-center gap-2 text-[12px] text-subtle">
         <span className="font-medium text-ink-2">{entry.authorName ?? "Team"}</span>
         {W && (
@@ -153,7 +153,7 @@ function Composer({ projectId, today, storageEnabled, shareProgress }: { project
 
   return (
     <form
-      className="flex flex-col gap-2.5 rounded-[12px] bg-white px-4 py-3.5 shadow-ring"
+      className="flex flex-col gap-2.5 rounded-[12px] bg-card px-4 py-3.5 shadow-ring"
       onSubmit={(e) => {
         e.preventDefault();
         if (body.trim()) void post();
@@ -173,7 +173,7 @@ function Composer({ projectId, today, storageEnabled, shareProgress }: { project
                 aria-pressed={weather === w}
                 title={WEATHER_LABEL[w]}
                 onClick={() => setWeather((cur) => (cur === w ? null : w))}
-                className={cn("flex h-7 items-center gap-1 rounded-full px-2 text-[12px]", weather === w ? "bg-ink text-white" : "bg-surface text-ink-2 hover:bg-muted")}
+                className={cn("flex h-7 items-center gap-1 rounded-full px-2 text-[12px]", weather === w ? "bg-ink text-on-ink" : "bg-surface text-ink-2 hover:bg-muted")}
               >
                 <Icon className="size-3.5" />
                 <span className="hidden sm:inline">{WEATHER_LABEL[w]}</span>
@@ -197,7 +197,7 @@ function Composer({ projectId, today, storageEnabled, shareProgress }: { project
               {/* Local preview of a picked photo. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={f.preview} alt="" className="size-full object-cover" />
-              <button type="button" aria-label="Remove photo" onClick={() => (URL.revokeObjectURL(f.preview), setFiles((fs) => fs.filter((_, j) => j !== i)))} className="absolute top-0.5 right-0.5 grid size-5 place-items-center rounded-full bg-ink/70 text-white [&_svg]:size-3">
+              <button type="button" aria-label="Remove photo" onClick={() => (URL.revokeObjectURL(f.preview), setFiles((fs) => fs.filter((_, j) => j !== i)))} className="absolute top-0.5 right-0.5 grid size-5 place-items-center rounded-full bg-night/70 text-white [&_svg]:size-3">
                 <X />
               </button>
             </div>

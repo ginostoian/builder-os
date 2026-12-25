@@ -49,7 +49,7 @@ function londonZone(y: number, m: number, d: number) {
 /** The page is built ahead of time, so today's date is only known in the browser. */
 export function DemoBooking() {
   const iso = React.useSyncExternalStore(never, londonToday, () => null);
-  if (!iso) return <div className="min-h-[460px] rounded-[22px] bg-white shadow-ring" aria-hidden />;
+  if (!iso) return <div className="min-h-[460px] rounded-[22px] bg-card shadow-ring" aria-hidden />;
   const [y, m, d] = iso.split("-").map(Number);
   return <Booking today={{ y, m: m - 1, d }} />;
 }
@@ -83,7 +83,7 @@ function Booking({ today }: { today: Day }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-[22px] bg-white shadow-[0_0_0_1px_#E8E7E3,0_30px_60px_-30px_rgb(16_16_15/0.22)]">
+    <div className="overflow-hidden rounded-[22px] bg-card shadow-[0_0_0_1px_var(--border),0_30px_60px_-30px_rgb(16_16_15/0.22)]">
       <div className="flex items-center gap-3.5 border-b border-hairline px-6 py-[22px]">
         <Avatar initials="G" tint="#DCE5DF" size={44} className="text-sm text-ink-3" />
         <div className="flex-1">
@@ -154,11 +154,11 @@ function Booking({ today }: { today: Day }) {
                     }}
                     className={cn(
                       "relative aspect-square rounded-[10px] text-sm font-medium transition-colors duration-[120ms]",
-                      selected ? "bg-ink text-white" : avail ? "bg-line text-ink hover:bg-border" : "cursor-default text-faint",
+                      selected ? "bg-ink text-on-ink" : avail ? "bg-line text-ink hover:bg-border" : "cursor-default text-faint",
                     )}
                   >
                     {d}
-                    {isToday && <span className={cn("absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full", selected ? "bg-white" : "bg-ink")} />}
+                    {isToday && <span className={cn("absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full", selected ? "bg-card" : "bg-ink")} />}
                   </button>
                 );
               })}
@@ -174,7 +174,7 @@ function Booking({ today }: { today: Day }) {
                   setTime(t);
                   setStep("details");
                 }}
-                className="flex h-[42px] items-center justify-center gap-2 rounded-[10px] bg-white text-[14.5px] font-medium shadow-ring-input transition-colors duration-[120ms] hover:bg-surface"
+                className="flex h-[42px] items-center justify-center gap-2 rounded-[10px] bg-card text-[14.5px] font-medium shadow-ring-input transition-colors duration-[120ms] hover:bg-hover"
               >
                 <span className="size-1.5 rounded-full bg-success" />
                 {t}

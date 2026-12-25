@@ -42,7 +42,7 @@ export default function HelpPage() {
             const list = articlesIn(c.id);
             if (list.length === 0) return null;
             return (
-              <div key={c.id} id={c.id} className="flex flex-col rounded-[20px] bg-white p-6 shadow-ring">
+              <div key={c.id} id={c.id} className="flex flex-col rounded-[20px] bg-card p-6 shadow-ring">
                 <h2 className="text-[19px] font-semibold tracking-[-0.01em]">{c.title}</h2>
                 <p className="mt-1 text-[14.5px] text-ink-2">{c.description}</p>
                 <ul className="mt-4 flex flex-col">
@@ -59,7 +59,7 @@ export default function HelpPage() {
             );
           })}
         </Container>
-        <Container className="mt-10 flex max-w-[760px] flex-col items-center gap-2 rounded-[20px] bg-white px-6 py-8 text-center shadow-ring">
+        <Container className="mt-10 flex max-w-[760px] flex-col items-center gap-2 rounded-[20px] bg-card px-6 py-8 text-center shadow-ring">
           <Mail className="size-5 text-subtle" />
           <h2 className="text-[19px] font-semibold">Can&apos;t find what you need?</h2>
           <p className="text-ink-2">

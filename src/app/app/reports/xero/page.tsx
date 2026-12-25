@@ -116,7 +116,7 @@ export default async function XeroReportPage() {
 
 function Kpi({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: string }) {
   return (
-    <div className="rounded-xl bg-white px-4 py-3.5 shadow-ring">
+    <div className="rounded-xl bg-card px-4 py-3.5 shadow-ring">
       <div className="text-[12.5px] text-ink-2">{label}</div>
       <div className={cn("mt-1.5 mb-1 text-2xl font-semibold tracking-[-0.02em]", tone)}>{value}</div>
       {sub && <div className="truncate text-xs text-subtle">{sub}</div>}

@@ -41,7 +41,7 @@ export function BillingPlans({
 
   return (
     <div className="flex flex-col gap-4">
-      <Panel className={cn("flex items-start gap-3 p-5", warn && "shadow-[0_0_0_1.5px_var(--color-warning)]")}>
+      <Panel className={cn("flex items-start gap-3 p-5", warn && "shadow-[0_0_0_1.5px_var(--warning)]")}>
         <Sparkles className="mt-0.5 size-4 flex-none text-brand" />
         <div className="min-w-0 flex-1">
           <div className="font-semibold">
@@ -63,7 +63,7 @@ export function BillingPlans({
         {plans.map((p) => {
           const isCurrent = p.id === current && why !== "trial" && why !== "comped";
           return (
-            <Panel key={p.id} className={cn("flex flex-col gap-3 p-5", p.id === current && "shadow-[0_0_0_1.5px_var(--color-ink)]")}>
+            <Panel key={p.id} className={cn("flex flex-col gap-3 p-5", p.id === current && "shadow-[0_0_0_1.5px_var(--ink)]")}>
               <div className="flex items-baseline justify-between">
                 <h2 className="text-[15px] font-semibold">{p.name}</h2>
                 <div>

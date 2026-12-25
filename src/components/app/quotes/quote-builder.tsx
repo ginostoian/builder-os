@@ -413,7 +413,7 @@ export function QuoteBuilder({
             </p>
           )}
         </div>
-        <div className="rounded-[10px] bg-white px-3.5 py-3 shadow-ring">
+        <div className="rounded-[10px] bg-card px-3.5 py-3 shadow-ring">
           <div className="flex justify-between text-[12.5px]">
             <span className="font-medium">Gross margin</span>
             <span className="font-medium tabular">{totals.net === 0 ? "–" : formatBps(totals.margin)}</span>
@@ -575,7 +575,7 @@ function LineRow({
     onUpdate({ [change.field]: change.field === "note" && change.value === "" ? null : change.value } as Partial<BuilderLine>, { op: "updateLine", lineId: line.id, change });
 
   return (
-    <div className="border-b border-line bg-white">
+    <div className="border-b border-line bg-card">
       <div className={cn(GRID, "group h-[34px] items-center tabular")}>
         <span className="pl-3 font-mono text-[11.5px] text-subtle">{number}</span>
         <span className="flex min-w-0 items-center gap-1.5 pr-2">
@@ -669,7 +669,7 @@ function moveFocus(from: HTMLElement, dir: -1 | 1) {
 }
 
 const cellInput =
-  "h-[26px] w-full min-w-0 rounded-[5px] bg-transparent px-1.5 outline-none hover:shadow-[inset_0_0_0_1px_var(--color-line)] focus:bg-white focus:shadow-[inset_0_0_0_1.5px_var(--color-brand)] disabled:hover:shadow-none";
+  "h-[26px] w-full min-w-0 rounded-[5px] bg-transparent px-1.5 outline-none hover:shadow-[inset_0_0_0_1px_var(--line)] focus:bg-card focus:shadow-[inset_0_0_0_1.5px_var(--brand)] disabled:hover:shadow-none";
 
 /**
  * An inline cell. Uncontrolled and keyed on the committed value, so the screen shows what's saved; typing
@@ -722,7 +722,7 @@ function CellInput({
           moveFocus(el, e.key === "ArrowDown" ? 1 : -1);
         }
       }}
-      className={cn(cellInput, invalid && "shadow-[inset_0_0_0_1.5px_var(--color-danger)]", className)}
+      className={cn(cellInput, invalid && "shadow-[inset_0_0_0_1.5px_var(--danger)]", className)}
     />
   );
 }
@@ -810,7 +810,7 @@ function AddLineRow({ library, quoteMarkup, next, onAdd }: { library: LibraryOpt
   };
 
   return (
-    <div className={cn(GRID, "relative h-[38px] items-center border-b border-line bg-white")}>
+    <div className={cn(GRID, "relative h-[38px] items-center border-b border-line bg-card")}>
       <span className="pl-3 font-mono text-[11.5px] text-subtle">{next}</span>
       <span className="col-span-6 pr-3">
         <input
@@ -844,12 +844,12 @@ function AddLineRow({ library, quoteMarkup, next, onAdd }: { library: LibraryOpt
               setOpen(false);
             }
           }}
-          className="h-[28px] w-full rounded-[5px] px-2 shadow-[inset_0_0_0_1px_var(--color-line)] outline-none placeholder:text-subtle focus:shadow-[inset_0_0_0_1.5px_var(--color-ink)]"
+          className="h-[28px] w-full rounded-[5px] px-2 shadow-[inset_0_0_0_1px_var(--line)] outline-none placeholder:text-subtle focus:shadow-[inset_0_0_0_1.5px_var(--ink)]"
         />
       </span>
       <span />
       {showList && (
-        <div id={listId} role="listbox" className="absolute top-[36px] left-[44px] z-20 w-[520px] rounded-[10px] bg-white p-1.5 shadow-pop">
+        <div id={listId} role="listbox" className="absolute top-[36px] left-[44px] z-20 w-[520px] rounded-[10px] bg-card p-1.5 shadow-pop">
           {suggestions.length > 0 && <div className="px-2 py-1.5 text-[11px] font-medium text-subtle">From your service library</div>}
           {suggestions.map((s, i) => (
             <div
@@ -916,7 +916,7 @@ function RowMenu({ label, items, danger }: { label: string; items: MenuItem[]; d
         <MoreHorizontal className="size-4" />
       </button>
       {open && (
-        <div role="menu" className="absolute top-8 right-2 z-30 w-[180px] rounded-[10px] bg-white p-1 font-normal shadow-pop">
+        <div role="menu" className="absolute top-8 right-2 z-30 w-[180px] rounded-[10px] bg-card p-1 font-normal shadow-pop">
           {items.map((it) => (
             <button
               key={it.label}

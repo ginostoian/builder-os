@@ -47,7 +47,7 @@ export function SiteSnags({ projectId, snags, photosEnabled }: { projectId: stri
   return (
     <div className="flex flex-col gap-2">
       {snags.length > 0 && (
-        <ul className="overflow-hidden rounded-2xl bg-white shadow-ring">
+        <ul className="overflow-hidden rounded-2xl bg-card shadow-ring">
           {snags.map((s) => (
             <li key={s.id} className="flex flex-col gap-2 border-b border-line px-4 py-3 last:border-0">
               <div>
@@ -91,7 +91,7 @@ export function SiteSnags({ projectId, snags, photosEnabled }: { projectId: stri
         </ul>
       )}
       <form
-        className="flex flex-col gap-2.5 rounded-2xl bg-white p-3.5 shadow-ring"
+        className="flex flex-col gap-2.5 rounded-2xl bg-card p-3.5 shadow-ring"
         onSubmit={(e) => {
           e.preventDefault();
           startTransition(async () => {
@@ -125,7 +125,7 @@ export function SiteSnags({ projectId, snags, photosEnabled }: { projectId: stri
               />
             </label>
           )}
-          <button type="submit" disabled={pending || !title.trim()} className="h-12 flex-1 rounded-xl bg-ink font-semibold text-white disabled:opacity-50">
+          <button type="submit" disabled={pending || !title.trim()} className="h-12 flex-1 rounded-xl bg-ink font-semibold text-on-ink disabled:opacity-50">
             {pending ? "Saving…" : "Add snag"}
           </button>
         </div>

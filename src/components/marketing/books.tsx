@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export function XeroFlow({ className }: { className?: string }) {
   return (
     <div className={cn("flex flex-col gap-2.5 text-[13.5px]", className)} aria-hidden>
-      <div className="rounded-[14px] bg-white p-4 shadow-ring">
+      <div className="rounded-[14px] bg-card p-4 shadow-ring">
         <div className="flex items-center justify-between">
           <span className="font-mono text-[11.5px] text-subtle">INV-0042 · Builder OS</span>
           <span className="rounded-full bg-line px-2 py-0.5 text-[11px] text-ink-2">Just raised</span>
@@ -18,7 +18,7 @@ export function XeroFlow({ className }: { className?: string }) {
         </div>
       </div>
       <ArrowDown className="mx-auto size-4 text-subtle" />
-      <div className="rounded-[14px] bg-white p-4 shadow-ring">
+      <div className="rounded-[14px] bg-card p-4 shadow-ring">
         <div className="flex items-center justify-between">
           <span className="font-mono text-[11.5px] text-subtle">In Xero, seconds later</span>
           <span className="flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-[11px] text-success">
@@ -43,7 +43,7 @@ export function XeroFlow({ className }: { className?: string }) {
 /** The bottom of a reverse charge invoice: VAT shown, not charged, with HMRC's wording. */
 export function ReverseChargeInvoice({ className }: { className?: string }) {
   return (
-    <div className={cn("rounded-[14px] bg-white p-4 text-[13.5px] shadow-ring", className)} aria-hidden>
+    <div className={cn("rounded-[14px] bg-card p-4 text-[13.5px] shadow-ring", className)} aria-hidden>
       <div className="flex items-center justify-between">
         <span className="font-mono text-[11.5px] text-subtle">INV-0043 · to Main Contractor Ltd</span>
         <span className="rounded-full bg-line px-2 py-0.5 text-[11px] text-ink-2">Reverse charge</span>

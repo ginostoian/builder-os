@@ -13,7 +13,7 @@ const badgeVariants = cva("inline-flex items-center whitespace-nowrap font-mediu
       blue: "bg-info-soft text-info",
       brand: "bg-brand-soft text-brand-ink",
       muted: "bg-muted text-ink-2",
-      ink: "bg-ink text-white",
+      ink: "bg-ink text-on-ink",
     },
     shape: {
       pill: "rounded-full px-2 py-0.5 text-[11.5px]",

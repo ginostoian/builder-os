@@ -81,12 +81,12 @@ export function PaymentPlanEditor({ plan, total, disabled, onChange }: { plan: P
         </div>
 
         {plan.length === 0 ? (
-          <div className="rounded-[10px] bg-white px-4 py-6 text-center shadow-ring">
+          <div className="rounded-[10px] bg-card px-4 py-6 text-center shadow-ring">
             <p className="font-medium">No payment plan yet</p>
             <p className="mt-1 text-subtle">Without one, the quote asks for the full {formatGBP(total)} on completion. Pick a preset above or add payments.</p>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-[10px] bg-white shadow-ring">
+          <div className="overflow-x-auto rounded-[10px] bg-card shadow-ring">
             <div className="grid min-w-[860px] grid-cols-[minmax(0,1fr)_150px_104px_244px_104px_76px] items-center gap-2 border-b border-hairline bg-surface-2 px-3 py-2 text-[11.5px] font-medium text-subtle">
               <span>Payment</span>
               <span>Amount as</span>
@@ -228,7 +228,7 @@ function ValueInput({ kind, value, onCommit }: { kind: "percent" | "fixed"; valu
             if (v !== value) onCommit(v);
           }
         }}
-        className={cn(control, "text-right tabular", kind === "fixed" ? "pl-6" : "pr-7", bad && "shadow-[0_0_0_1.5px_var(--color-danger)]")}
+        className={cn(control, "text-right tabular", kind === "fixed" ? "pl-6" : "pr-7", bad && "shadow-[0_0_0_1.5px_var(--danger)]")}
       />
       {kind === "percent" && <span className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-subtle">%</span>}
     </div>

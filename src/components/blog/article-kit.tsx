@@ -40,7 +40,7 @@ export function In({ href, children }: { href: string; children: React.ReactNode
 /** The 40–60 word answer at the top of the article. No links inside, so it lifts cleanly into a snippet. */
 export function AnswerCapsule({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-10 rounded-2xl bg-white p-6 shadow-ring">
+    <div className="mb-10 rounded-2xl bg-card p-6 shadow-ring">
       <div className="mb-2 font-mono text-[12.5px] text-subtle">The short answer</div>
       <p className="text-[18px] leading-[1.6] text-ink">{children}</p>
     </div>
@@ -95,7 +95,7 @@ export function Figure({ src, alt, width = 1200, height, caption }: { src: strin
 /** A plain data table that scrolls sideways on a phone instead of squashing. */
 export function DataTable({ head, rows, caption }: { head: string[]; rows: React.ReactNode[][]; caption?: string }) {
   return (
-    <div className="my-8 overflow-x-auto rounded-2xl bg-white shadow-ring">
+    <div className="my-8 overflow-x-auto rounded-2xl bg-card shadow-ring">
       <table className="w-full min-w-[560px] border-collapse text-left text-[14.5px] leading-[1.45] tabular">
         {caption && <caption className="px-[18px] pt-4 text-left text-[13px] text-subtle">{caption}</caption>}
         <thead>
@@ -179,7 +179,7 @@ export function References({ items }: { items: BlogArticle["references"] }) {
 
 export function ArticleCta({ title, body, href = siteLinks.startFree, label = "Start free" }: { title: string; body: string; href?: string; label?: string }) {
   return (
-    <div className="my-12 flex flex-wrap items-center justify-between gap-5 rounded-[20px] bg-white p-7 shadow-ring">
+    <div className="my-12 flex flex-wrap items-center justify-between gap-5 rounded-[20px] bg-card p-7 shadow-ring">
       <div className="max-w-[400px]">
         <div className="text-lg font-semibold tracking-[-0.015em]">{title}</div>
         <div className="mt-1.5 text-[15px] leading-normal text-ink-2">{body}</div>

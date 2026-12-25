@@ -108,7 +108,7 @@ export function SentQuote({
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-auto lg:flex-row lg:overflow-visible">
       <div className="flex min-w-0 flex-none flex-col bg-surface-2 lg:flex-1 lg:overflow-auto">
-        <div className="flex flex-col items-stretch gap-3 border-b border-hairline bg-white px-4 pt-4 pb-3.5 lg:flex-row lg:flex-wrap lg:items-start lg:gap-4 lg:px-6 lg:pt-[18px]">
+        <div className="flex flex-col items-stretch gap-3 border-b border-hairline bg-card px-4 pt-4 pb-3.5 lg:flex-row lg:flex-wrap lg:items-start lg:gap-4 lg:px-6 lg:pt-[18px]">
           <div className="min-w-0 flex-1 lg:min-w-[340px]">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <span className="font-mono text-[12px] text-subtle">{snapshot.quote.ref}</span>
@@ -185,7 +185,7 @@ export function SentQuote({
         </div>
       </div>
 
-      <aside className="flex w-full flex-none flex-col gap-4 border-t border-hairline bg-white p-4 lg:w-[340px] lg:overflow-auto lg:border-t-0 lg:border-l lg:p-[18px]">
+      <aside className="flex w-full flex-none flex-col gap-4 border-t border-hairline bg-card p-4 lg:w-[340px] lg:overflow-auto lg:border-t-0 lg:border-l lg:p-[18px]">
         <div>
           <div className="text-[12.5px] text-subtle">Total {vatLabel(snapshot.quote.vatTreatment)}</div>
           <div className="text-[24px] font-semibold tracking-[-0.02em] tabular">{formatGBP(snapshot.totals.total)}</div>

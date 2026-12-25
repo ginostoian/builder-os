@@ -36,7 +36,7 @@ export function ServiceLibraryScreen() {
             onClick={() => setCategory(c)}
             className={cn(
               "flex justify-between rounded-[7px] px-2.5 py-[7px] text-left transition-colors duration-[120ms]",
-              c === category ? "bg-line font-medium" : "hover:bg-surface",
+              c === category ? "bg-line font-medium" : "hover:bg-hover",
             )}
           >
             <span>{c}</span>
@@ -56,7 +56,7 @@ export function ServiceLibraryScreen() {
           </Button>
         </ScreenTitle>
         <div className="flex items-center gap-2">
-          <label className="flex h-[34px] max-w-[360px] flex-1 items-center gap-2 rounded-md bg-white px-2.5 text-subtle shadow-ring">
+          <label className="flex h-[34px] max-w-[360px] flex-1 items-center gap-2 rounded-md bg-card px-2.5 text-subtle shadow-ring">
             <Search className="size-3.5" />
             <input
               value={query}
@@ -72,7 +72,7 @@ export function ServiceLibraryScreen() {
                 type="button"
                 aria-pressed={k === kind}
                 onClick={() => setKind(k)}
-                className={cn("flex h-[34px] items-center rounded-md px-3", k === kind ? "bg-ink text-white" : "bg-white shadow-ring hover:bg-surface")}
+                className={cn("flex h-[34px] items-center rounded-md px-3", k === kind ? "bg-ink text-on-ink" : "bg-card shadow-ring hover:bg-hover")}
               >
                 {k}
               </button>
@@ -89,8 +89,8 @@ export function ServiceLibraryScreen() {
               onClick={() => setSelected(s.id)}
               aria-pressed={s.id === selected}
               className={cn(
-                "flex flex-col gap-2.5 rounded-xl bg-white px-4 py-3.5 text-left transition-shadow duration-[120ms]",
-                s.id === selected ? "shadow-[0_0_0_1.5px_#111110,0_8px_20px_-10px_rgb(16_16_15/0.2)]" : "shadow-card-soft hover:shadow-pop",
+                "flex flex-col gap-2.5 rounded-xl bg-card px-4 py-3.5 text-left transition-shadow duration-[120ms]",
+                s.id === selected ? "shadow-[0_0_0_1.5px_var(--ink),0_8px_20px_-10px_rgb(16_16_15/0.2)]" : "shadow-card-soft hover:shadow-pop",
               )}
             >
               <div className="flex items-center justify-between">
@@ -111,7 +111,7 @@ export function ServiceLibraryScreen() {
             </button>
           ))}
           {visible.length === 0 && (
-            <div className="col-span-3 flex flex-col items-center gap-2.5 rounded-xl bg-white py-12 shadow-ring">
+            <div className="col-span-3 flex flex-col items-center gap-2.5 rounded-xl bg-card py-12 shadow-ring">
               <div className="font-medium">No services match that yet.</div>
               <Button
                 variant="secondary"

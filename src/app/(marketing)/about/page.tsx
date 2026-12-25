@@ -48,7 +48,7 @@ export default function AboutPage() {
           <H2 className="mb-9 text-[clamp(28px,3.4vw,40px)] leading-[1.1]">What we care about</H2>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-px overflow-hidden rounded-[18px] bg-border shadow-ring">
             {values.map(([n, t, b]) => (
-              <div key={n} className="flex flex-col gap-2.5 bg-white px-7 py-8">
+              <div key={n} className="flex flex-col gap-2.5 bg-card px-7 py-8">
                 <Eyebrow>{n}</Eyebrow>
                 <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.015em]">{t}</h3>
                 <p className="text-[15.5px] leading-[1.6] text-ink-2">{b}</p>
@@ -84,7 +84,7 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
-          <div className="rounded-[20px] bg-white p-[clamp(24px,4vw,36px)] shadow-[0_0_0_1px_#E8E7E3,0_20px_40px_-24px_rgb(16_16_15/0.18)]">
+          <div className="rounded-[20px] bg-card p-[clamp(24px,4vw,36px)] shadow-[0_0_0_1px_var(--border),0_20px_40px_-24px_rgb(16_16_15/0.18)]">
             <ContactForm />
           </div>
         </Container>

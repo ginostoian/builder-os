@@ -58,7 +58,7 @@ export default function ToolsPage() {
           {TOOLS.map((t) => {
             const Icon = ICONS[t.slug] ?? Calculator;
             return (
-              <Link key={t.slug} href={toolPath(t.slug)} className="group flex flex-col gap-3 rounded-[20px] bg-white p-7 shadow-ring transition-shadow hover:shadow-[0_0_0_1px_#E2E1DC,0_12px_32px_-16px_rgb(16_16_15/0.25)]">
+              <Link key={t.slug} href={toolPath(t.slug)} className="group flex flex-col gap-3 rounded-[20px] bg-card p-7 shadow-ring transition-shadow hover:shadow-[0_0_0_1px_var(--input),0_12px_32px_-16px_rgb(16_16_15/0.25)]">
                 <span className="flex size-11 items-center justify-center rounded-xl bg-brand-soft text-brand">
                   <Icon className="size-5" />
                 </span>

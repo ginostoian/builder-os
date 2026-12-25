@@ -58,7 +58,7 @@ export default async function QuotesPage({ searchParams }: { searchParams: Searc
             placeholder="Search title, client or number"
             aria-label="Search quotes"
             maxLength={100}
-            className="h-8 w-full rounded-md bg-white pr-2.5 pl-8 shadow-ring-input outline-none placeholder:text-subtle focus-visible:shadow-[0_0_0_1.5px_var(--color-ink),0_0_0_4px_rgb(16_16_15/0.08)]"
+            className="h-8 w-full rounded-md bg-card pr-2.5 pl-8 shadow-ring-input outline-none placeholder:text-subtle focus-visible:shadow-[0_0_0_1.5px_var(--ink),0_0_0_4px_var(--halo)]"
           />
         </form>
 
@@ -100,10 +100,10 @@ export default async function QuotesPage({ searchParams }: { searchParams: Searc
               </thead>
               <tbody>
                 {quotes.map((q) => (
-                  <tr key={q.id} className="relative border-b border-hairline last:border-0 hover:bg-surface">
+                  <tr key={q.id} className="relative border-b border-hairline last:border-0 hover:bg-hover">
                     <td className="px-4 py-2.5 font-mono text-[12px] text-ink-2">{quoteRef(q.number)}</td>
                     <td className="truncate px-4 py-2.5 font-medium">
-                      <Link href={`/app/quotes/${q.id}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
+                      <Link href={`/app/quotes/${q.id}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:shadow-[inset_0_0_0_1.5px_var(--ink)]">
                         {q.title}
                       </Link>
                     </td>

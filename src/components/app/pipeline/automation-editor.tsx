@@ -74,7 +74,7 @@ export function AutomationEditor({
 
   return (
     <div className="flex flex-col gap-4">
-      <section className="flex flex-col gap-3.5 rounded-[12px] bg-white p-5 shadow-ring">
+      <section className="flex flex-col gap-3.5 rounded-[12px] bg-card p-5 shadow-ring">
         <div className="flex items-start gap-4">
           <Field label="Name" className="flex-1">
             <input value={name} onChange={(e) => setName(e.target.value)} maxLength={TEXT.name} placeholder="e.g. Follow up a sent quote" className={control} />
@@ -136,7 +136,7 @@ export function AutomationEditor({
         <button
           type="button"
           onClick={() => setSteps((x) => [...x, { id: crypto.randomUUID(), delayDays: 3, subject: "", body: "Hi {{first_name}},\n\n\n\n{{my_name}}" }])}
-          className="flex items-center justify-center gap-1.5 rounded-[12px] border border-dashed border-faint py-3 text-ink-2 hover:bg-white hover:text-ink"
+          className="flex items-center justify-center gap-1.5 rounded-[12px] border border-dashed border-faint py-3 text-ink-2 hover:bg-card hover:text-ink"
         >
           <Plus className="size-4" />
           Add another email
@@ -196,7 +196,7 @@ function StepCard({
     });
   };
   return (
-    <section className="rounded-[12px] bg-white shadow-ring">
+    <section className="rounded-[12px] bg-card shadow-ring">
       <div className="flex flex-wrap items-center gap-2 border-b border-hairline px-4 py-2.5">
         <span className="font-semibold">Email {index + 1}</span>
         <span className="text-[12.5px] text-ink-2">sent</span>
@@ -214,7 +214,7 @@ function StepCard({
           <span className="text-subtle"> · day {elapsed}</span>
         </span>
         <span className="flex-1" />
-        <button type="button" onClick={() => setPreview((p) => !p)} className={cn("flex items-center gap-1 rounded px-2 py-1 text-[12px]", preview ? "bg-ink text-white" : "text-ink-2 hover:bg-accent")}>
+        <button type="button" onClick={() => setPreview((p) => !p)} className={cn("flex items-center gap-1 rounded px-2 py-1 text-[12px]", preview ? "bg-ink text-on-ink" : "text-ink-2 hover:bg-accent")}>
           <Eye className="size-3.5" />
           Preview
         </button>

@@ -40,7 +40,7 @@ export default async function RetentionPage() {
               </thead>
               <tbody>
                 {held.map((h) => (
-                  <tr key={h.id} className="relative border-b border-hairline last:border-0 hover:bg-surface">
+                  <tr key={h.id} className="relative border-b border-hairline last:border-0 hover:bg-hover">
                     <td className="px-4 py-2.5 font-medium">
                       <Link href={`/app/quotes/${h.quoteId}`} className="after:absolute after:inset-0">
                         {h.quoteTitle}

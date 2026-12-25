@@ -33,7 +33,7 @@ export function AutomationSwitch({ id, enabled, disabled }: { id: string; enable
         }
         className={cn("relative h-6 w-11 flex-none rounded-full transition-colors disabled:opacity-60", on ? "bg-success" : "bg-faint")}
       >
-        <span className={cn("absolute top-0.5 size-5 rounded-full bg-white shadow transition-[left]", on ? "left-[22px]" : "left-0.5")} />
+        <span className={cn("absolute top-0.5 size-5 rounded-full bg-card shadow transition-[left]", on ? "left-[22px]" : "left-0.5")} />
       </button>
     </span>
   );

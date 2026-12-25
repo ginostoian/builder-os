@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand";
+import { ThemeRow, ThemeSwitch } from "@/components/theme";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { siteLinks } from "./links";
@@ -47,18 +48,19 @@ export function SiteNav() {
           })}
         </nav>
         <div className="hidden items-center gap-2 min-[1024px]:flex">
+          <ThemeSwitch className="mr-1" />
           <Link href={siteLinks.signIn} className="px-[11px] py-[7px] text-sm font-medium text-ink-2 hover:text-ink">
             Sign in
           </Link>
-          <Button asChild variant="outline" size="nav" className="shadow-[0_0_0_1px_#E2E1DC,0_1px_2px_rgb(16_16_15/0.05)]">
+          <Button asChild variant="outline" size="nav" className="shadow-[0_0_0_1px_var(--input),0_1px_2px_rgb(16_16_15/0.05)]">
             <Link href={siteLinks.demo}>Book a demo</Link>
           </Button>
-          <Button asChild size="nav" className="shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] hover:text-white">
+          <Button asChild size="nav" className="shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] hover:text-on-ink">
             <Link href={siteLinks.pricing}>Start free</Link>
           </Button>
         </div>
         <div className="flex flex-1 justify-end gap-2 min-[1024px]:hidden">
-          <Button asChild size="nav" className="hover:text-white">
+          <Button asChild size="nav" className="hover:text-on-ink">
             <Link href={siteLinks.pricing}>Start free</Link>
           </Button>
           <button
@@ -66,7 +68,7 @@ export function SiteNav() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpenOn(open ? null : pathname)}
-            className="flex size-[38px] flex-col items-center justify-center gap-1 rounded-[10px] bg-white shadow-ring-input"
+            className="flex size-[38px] flex-col items-center justify-center gap-1 rounded-[10px] bg-card shadow-ring-input"
           >
             <span className="h-[1.5px] w-4 bg-ink" />
             <span className="h-[1.5px] w-4 bg-ink" />
@@ -80,6 +82,7 @@ export function SiteNav() {
               {l.label}
             </Link>
           ))}
+          <ThemeRow touch className="border-b border-line py-1 pl-1 text-base font-medium text-ink" />
           <Button asChild variant="outline" className="mt-3 h-11 rounded-[10px] text-[15px]">
             <Link href={siteLinks.demo}>Book a demo</Link>
           </Button>

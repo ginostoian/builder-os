@@ -13,9 +13,9 @@ export type MyTask = { id: string; title: string; notes: string | null; status: 
 
 /** My tasks: tap the box when it's done; start it, or say why it's waiting. Big targets for site use. */
 export function MyTasks({ tasks, showJob }: { tasks: MyTask[]; showJob: boolean }) {
-  if (tasks.length === 0) return <p className="rounded-2xl bg-white px-4 py-5 text-center text-subtle shadow-ring">Nothing on your list. Ask the office if you&apos;re not sure what&apos;s next.</p>;
+  if (tasks.length === 0) return <p className="rounded-2xl bg-card px-4 py-5 text-center text-subtle shadow-ring">Nothing on your list. Ask the office if you&apos;re not sure what&apos;s next.</p>;
   return (
-    <ul className="overflow-hidden rounded-2xl bg-white shadow-ring">
+    <ul className="overflow-hidden rounded-2xl bg-card shadow-ring">
       {tasks.map((t) => (
         <TaskRow key={t.id} task={t} showJob={showJob} />
       ))}
@@ -67,7 +67,7 @@ function TaskRow({ task, showJob }: { task: MyTask; showJob: boolean }) {
           onClick={() => change(done ? "in_progress" : "done")}
           className="flex size-[52px] flex-none items-center justify-center"
         >
-          <span className={cn("flex size-[24px] items-center justify-center rounded-[7px] text-white", done ? "bg-success" : "bg-white shadow-[inset_0_0_0_1.5px_#D6D5CF]")}>
+          <span className={cn("flex size-[24px] items-center justify-center rounded-[7px]", done ? "bg-success text-on-ink" : "bg-card text-transparent shadow-[inset_0_0_0_1.5px_var(--grip)]")}>
             <Check className="size-[14px]" />
           </span>
         </button>
@@ -113,7 +113,7 @@ function TaskRow({ task, showJob }: { task: MyTask; showJob: boolean }) {
             placeholder="Waiting on what? e.g. plasterboard delivery"
             className="h-11 min-w-0 flex-1 rounded-xl bg-surface px-3 text-[15px] shadow-ring-input outline-none"
           />
-          <button type="submit" disabled={pending} className="h-11 flex-none rounded-xl bg-ink px-4 font-semibold text-white disabled:opacity-60">
+          <button type="submit" disabled={pending} className="h-11 flex-none rounded-xl bg-ink px-4 font-semibold text-on-ink disabled:opacity-60">
             Save
           </button>
         </form>

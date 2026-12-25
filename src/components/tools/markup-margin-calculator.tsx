@@ -97,7 +97,7 @@ export function MarkupMarginCalculator() {
         }
       />
 
-      <div className="overflow-hidden rounded-[24px] bg-white shadow-ring print:hidden">
+      <div className="overflow-hidden rounded-[24px] bg-card shadow-ring print:hidden">
         <div className="px-5 pt-5 sm:px-7">
           <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-ink">Markup to margin, at a glance</h2>
           <p className="mt-1 text-[14px] text-ink-2">The same profit, described two ways. Your figure is highlighted.</p>

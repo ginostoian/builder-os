@@ -83,7 +83,7 @@ export function ReverseChargeChecker() {
                     key={o.value}
                     type="button"
                     onClick={() => answer(step.next.id, o.value)}
-                    className="h-11 min-w-[96px] rounded-xl bg-ink px-5 text-[15px] font-medium text-white hover:bg-ink-2"
+                    className="h-11 min-w-[96px] rounded-xl bg-ink px-5 text-[15px] font-medium text-on-ink hover:bg-ink-2"
                   >
                     {o.label}
                   </button>
@@ -148,7 +148,7 @@ export function ReverseChargeChecker() {
             {outcome.kind === "applies" && (
               <div>
                 <div className="text-[14px] font-medium text-ink">Put this on your invoice</div>
-                <div className="mt-2 rounded-xl bg-white px-4 py-3 font-mono text-[14px] text-ink shadow-ring select-all">{DRC_WORDING}</div>
+                <div className="mt-2 rounded-xl bg-card px-4 py-3 font-mono text-[14px] text-ink shadow-ring select-all">{DRC_WORDING}</div>
                 <p className="mt-2 text-[13px] leading-[1.5] text-subtle">
                   Show the VAT rate and the amount of VAT too, as above. Don&apos;t add the VAT to the total, and don&apos;t include it in the output VAT on your own return.
                 </p>

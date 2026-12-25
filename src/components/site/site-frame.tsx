@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, LayoutDashboard } from "lucide-react";
 import { NotificationBell } from "@/components/app/shell/notification-bell";
+import { ThemeRow } from "@/components/theme";
 import { SiteSync } from "./offline/site-sync";
 
 /**
@@ -24,7 +25,7 @@ export function SiteFrame({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-dvh justify-center bg-[#EDECE8] font-sans text-sm leading-[1.4] text-ink antialiased">
+    <div className="flex min-h-dvh justify-center bg-backdrop font-sans text-sm leading-[1.4] text-ink antialiased">
       <div className="flex w-full max-w-[460px] flex-col bg-surface sm:my-6 sm:min-h-[calc(100dvh-48px)] sm:rounded-[28px] sm:shadow-ring">
         <header className="flex items-center gap-3 px-5 pt-[max(16px,env(safe-area-inset-top))] pb-3">
           {back && (
@@ -36,9 +37,9 @@ export function SiteFrame({
             {eyebrow && <div className="truncate text-[13px] text-subtle">{eyebrow}</div>}
             <h1 className="truncate text-[22px] font-semibold tracking-[-0.025em]">{title}</h1>
           </div>
-          <NotificationBell className="size-11 rounded-full bg-white shadow-ring hover:bg-white" />
+          <NotificationBell className="size-11 rounded-full bg-card shadow-ring hover:bg-card" />
           {office && (
-            <Link href="/app" className="flex h-9 flex-none items-center gap-1.5 rounded-full bg-white px-3 text-[13px] font-medium text-ink-2 shadow-ring hover:text-ink">
+            <Link href="/app" className="flex h-9 flex-none items-center gap-1.5 rounded-full bg-card px-3 text-[13px] font-medium text-ink-2 shadow-ring hover:text-ink">
               <LayoutDashboard className="size-3.5" />
               Office
             </Link>
@@ -52,6 +53,7 @@ export function SiteFrame({
           ) : (
             children
           )}
+          <ThemeRow touch className="mt-auto px-1 pt-3 text-[13px] text-ink-2" />
         </main>
       </div>
     </div>

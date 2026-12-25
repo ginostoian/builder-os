@@ -75,7 +75,7 @@ const modules = [
 
 function FeatureCard({ title, body, children }: { title: string; body: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-[22px] overflow-hidden rounded-[18px] bg-white p-7 shadow-card-soft">
+    <div className="flex flex-col gap-[22px] overflow-hidden rounded-[18px] bg-card p-7 shadow-card-soft">
       <div>
         <h3 className="text-lg font-semibold tracking-[-0.015em]">{title}</h3>
         <p className="mt-1.5 text-[15px] leading-[1.55] text-ink-2">{body}</p>
@@ -90,7 +90,7 @@ function MiniGridRow({ code, item, qty, rate, total, selected }: { code: string;
     <div className={cn("grid grid-cols-[40px_1fr_54px_76px_84px] border-b border-line px-3 py-[9px] last:border-0", selected && "bg-brand-tint")}>
       <span className="font-mono text-[11.5px] text-subtle">{code}</span>
       <span>{item}</span>
-      <span className={cn("text-right", selected && "rounded-[3px] bg-white shadow-[0_0_0_2px_var(--color-brand)]")}>{qty}</span>
+      <span className={cn("text-right", selected && "rounded-[3px] bg-card shadow-[0_0_0_2px_var(--brand)]")}>{qty}</span>
       <span className="text-right">{rate}</span>
       <span className="text-right font-medium">{total}</span>
     </div>
@@ -111,14 +111,14 @@ export default function HomePage() {
       <section className="relative px-6 pt-[88px]">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-[720px] bg-[linear-gradient(#ECEBE7_1px,transparent_1px),linear-gradient(90deg,#ECEBE7_1px,transparent_1px)] bg-[size:56px_56px] bg-[position:center_-1px] opacity-70 [mask-image:radial-gradient(ellipse_60%_70%_at_50%_0%,#000_30%,transparent_75%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[720px] bg-[linear-gradient(var(--hairline)_1px,transparent_1px),linear-gradient(90deg,var(--hairline)_1px,transparent_1px)] bg-[size:56px_56px] bg-[position:center_-1px] opacity-70 [mask-image:radial-gradient(ellipse_60%_70%_at_50%_0%,#000_30%,transparent_75%)]"
         />
         <div className="relative mx-auto flex max-w-[900px] flex-col items-center text-center">
           <Link
             href="/features#variations"
-            className="inline-flex items-center gap-2 rounded-full bg-white py-[5px] pr-3 pl-1.5 text-[13px] text-ink-3 shadow-[0_0_0_1px_#E2E1DC,0_1px_2px_rgb(16_16_15/0.04)] hover:text-ink"
+            className="inline-flex items-center gap-2 rounded-full bg-card py-[5px] pr-3 pl-1.5 text-[13px] text-ink-3 shadow-[0_0_0_1px_var(--input),0_1px_2px_rgb(16_16_15/0.04)] hover:text-ink"
           >
-            <span className="rounded-full bg-ink px-2 py-0.5 text-[11.5px] font-medium text-white">New</span>
+            <span className="rounded-full bg-ink px-2 py-0.5 text-[11.5px] font-medium text-on-ink">New</span>
             Extras your client signs before you do the work
             <ArrowRight className="size-[13px] text-subtle" />
           </Link>
@@ -132,7 +132,7 @@ export default function HomePage() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-2.5">
             <PrimaryCta href={siteLinks.pricing}>Start free</PrimaryCta>
-            <Button asChild variant="outline" size="lg" className="shadow-[0_0_0_1px_#E2E1DC,0_1px_2px_rgb(16_16_15/0.05)]">
+            <Button asChild variant="outline" size="lg" className="shadow-[0_0_0_1px_var(--input),0_1px_2px_rgb(16_16_15/0.05)]">
               <Link href={siteLinks.demo}>
                 <Calendar className="text-ink-2" />
                 Book a 20-min demo
@@ -149,10 +149,10 @@ export default function HomePage() {
           </div>
         </div>
         <div className="relative mx-auto mt-16 max-w-[1200px]">
-          <div className="rounded-[22px] bg-white/60 p-2.5 shadow-[0_0_0_1px_rgb(16_16_15/0.06)]">
+          <div className="rounded-[22px] bg-card/60 p-2.5 shadow-[0_0_0_1px_rgb(16_16_15/0.06)]">
             <Screenshot screen="quote" url="app.builder-os.co.uk/quotes/Q-1042" />
           </div>
-          <div className="absolute bottom-14 -left-2 flex w-[300px] max-w-[70%] items-start gap-3 rounded-[14px] bg-white px-4 py-3.5 shadow-[0_0_0_1px_#E8E7E3,0_20px_40px_-16px_rgb(16_16_15/0.25)]">
+          <div className="absolute bottom-14 -left-2 flex w-[300px] max-w-[70%] items-start gap-3 rounded-[14px] bg-card px-4 py-3.5 shadow-[0_0_0_1px_var(--border),0_20px_40px_-16px_rgb(16_16_15/0.25)]">
             <span className="flex size-8 flex-none items-center justify-center rounded-full bg-success-soft text-success">
               <PenLine className="size-[15px]" />
             </span>
@@ -170,7 +170,7 @@ export default function HomePage() {
           <H2 className="max-w-[720px] text-[clamp(28px,3.4vw,40px)] leading-[1.1]">You can be flat out all year and still wonder where the money went.</H2>
           <div className="mt-10 grid gap-px overflow-hidden rounded-[18px] bg-hairline shadow-ring md:grid-cols-3">
             {leaks.map((l) => (
-              <div key={l.said} className="flex flex-col gap-3 bg-white p-7">
+              <div key={l.said} className="flex flex-col gap-3 bg-card p-7">
                 <p className="text-lg leading-[1.35] font-semibold tracking-[-0.015em]">{l.said}</p>
                 <p className="text-[15px] leading-[1.6] text-ink-2">{l.cost}</p>
               </div>
@@ -209,7 +209,7 @@ export default function HomePage() {
                 {library.map((l) => (
                   <div
                     key={l.name}
-                    className={cn("flex items-center gap-3 rounded-xl bg-white px-3.5 py-[11px] text-sm", l.selected ? "shadow-selected" : "shadow-ring")}
+                    className={cn("flex items-center gap-3 rounded-xl bg-card px-3.5 py-[11px] text-sm", l.selected ? "shadow-selected" : "shadow-ring")}
                   >
                     <Library className="size-[15px] text-subtle" />
                     <span className="flex-1 font-medium">{l.name}</span>
@@ -237,7 +237,7 @@ export default function HomePage() {
             </FeatureCard>
             <FeatureCard title="Look like the safe choice" body="Homeowners worry about cowboys. A clear quote with your logo, your terms and when each payment falls due answers that worry before they ask.">
               <div className="flex items-end justify-center gap-3.5 pt-1.5" aria-hidden>
-                <div className="flex h-[190px] w-[150px] -rotate-3 flex-col gap-[7px] rounded-lg bg-white p-3.5 shadow-[0_0_0_1px_#E8E7E3,0_14px_28px_-14px_rgb(16_16_15/0.25)]">
+                <div className="flex h-[190px] w-[150px] -rotate-3 flex-col gap-[7px] rounded-lg bg-card p-3.5 shadow-[0_0_0_1px_var(--border),0_14px_28px_-14px_rgb(16_16_15/0.25)]">
                   <div className="flex items-center justify-between">
                     <span className="size-[22px] rounded-[5px] bg-[#2B3A33]" />
                     <span className="font-mono text-[8px] text-subtle">Q-1042</span>
@@ -253,7 +253,7 @@ export default function HomePage() {
                     <span className="text-[10px] font-semibold">£34,851</span>
                   </div>
                 </div>
-                <div className="flex h-[190px] w-[150px] translate-y-[-8px] rotate-2 flex-col gap-[7px] rounded-lg bg-white p-3.5 shadow-[0_0_0_1px_#E8E7E3,0_14px_28px_-14px_rgb(16_16_15/0.25)]">
+                <div className="flex h-[190px] w-[150px] translate-y-[-8px] rotate-2 flex-col gap-[7px] rounded-lg bg-card p-3.5 shadow-[0_0_0_1px_var(--border),0_14px_28px_-14px_rgb(16_16_15/0.25)]">
                   <div className="text-[9px] font-semibold">Payment schedule</div>
                   {pdfPlan.map(([l, a]) => (
                     <div key={l} className="flex justify-between border-b border-line py-[3px] text-[8.5px] text-ink-2">
@@ -288,7 +288,7 @@ export default function HomePage() {
       </section>
 
       {/* 03 After the yes */}
-      <section className="mt-32 bg-night px-6 py-28 text-night-ink" data-surface="dark">
+      <section className="mt-32 bg-night px-6 py-28 text-night-ink">
         <Container>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-14">
             <div className="flex flex-col gap-[18px]">
@@ -404,12 +404,12 @@ export default function HomePage() {
                 key={p.id}
                 className={cn(
                   "flex flex-col gap-[18px] rounded-[18px] p-7",
-                  p.featured ? "bg-ink text-white shadow-[0_20px_40px_-20px_rgb(16_16_15/0.45)]" : "bg-white text-ink shadow-ring",
+                  p.featured ? "bg-slab text-white shadow-[0_20px_40px_-20px_rgb(16_16_15/0.45)]" : "bg-card text-ink shadow-ring",
                 )}
               >
                 <div className="flex items-center justify-between">
                   <span className="text-base font-semibold">{p.name}</span>
-                  <span className={cn("rounded-full px-[9px] py-[3px] text-xs font-medium", p.featured ? "bg-night-edge text-night-ink" : "bg-line text-ink-2")}>
+                  <span className={cn("rounded-full px-[9px] py-[3px] text-xs font-medium", p.featured ? "bg-white/[0.09] text-night-ink" : "bg-line text-ink-2")}>
                     {p.homeTag}
                   </span>
                 </div>
@@ -423,7 +423,7 @@ export default function HomePage() {
                   href={siteLinks.pricing}
                   className={cn(
                     "flex h-[42px] items-center justify-center rounded-[11px] text-[14.5px] font-medium",
-                    p.featured ? "bg-white text-ink hover:text-ink" : "bg-ink text-white hover:text-white",
+                    p.featured ? "bg-white text-night hover:text-night" : "bg-ink text-on-ink hover:text-on-ink",
                   )}
                 >
                   {p.homeCta}

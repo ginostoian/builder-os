@@ -57,7 +57,7 @@ export function PipelineBoard({ leads, today, canEdit }: { leads: LeadCard[]; to
           e.preventDefault();
           drop(stage);
         }}
-        className={cn("flex min-h-0 flex-col rounded-[12px] bg-surface p-2 transition-shadow", closed ? "min-h-0 flex-1" : "min-w-[170px] flex-1", over === stage && "shadow-[0_0_0_2px_var(--color-ink)]")}
+        className={cn("flex min-h-0 flex-col rounded-[12px] bg-surface p-2 transition-shadow", closed ? "min-h-0 flex-1" : "min-w-[170px] flex-1", over === stage && "shadow-[0_0_0_2px_var(--ink)]")}
       >
         <div className="flex items-center gap-2 px-1.5 pt-1 pb-2">
           <span className={cn("size-2 rounded-full", STAGE_DOT[stage])} />
@@ -101,7 +101,7 @@ function Card({ lead: l, today, closed, canEdit, onDrag, dragging }: { lead: Lea
         onDrag(l.id);
       }}
       onDragEnd={() => onDrag(null)}
-      className={cn("flex flex-col gap-1 rounded-[10px] bg-white p-2.5 shadow-ring hover:shadow-[0_0_0_1px_var(--color-faint),0_2px_6px_rgb(16_16_15/0.06)]", dragging && "opacity-50")}
+      className={cn("flex flex-col gap-1 rounded-[10px] bg-card p-2.5 shadow-ring hover:shadow-[0_0_0_1px_var(--faint),0_2px_6px_rgb(16_16_15/0.06)]", dragging && "opacity-50")}
     >
       <div className="flex items-start gap-2">
         <span className="min-w-0 flex-1">

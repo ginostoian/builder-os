@@ -44,7 +44,7 @@ export function SnagsPanel(props: Props) {
         <SignOff {...props} openCount={open.length} />
         {canEdit && <AddSnag projectId={projectId} workers={workers} storageEnabled={storageEnabled} />}
         {snags.length === 0 ? (
-          <p className="rounded-[12px] bg-white px-5 py-8 text-center text-subtle shadow-ring">No snags yet. Walk the job before the client does, and note anything you&apos;d pick up yourself.</p>
+          <p className="rounded-[12px] bg-card px-5 py-8 text-center text-subtle shadow-ring">No snags yet. Walk the job before the client does, and note anything you&apos;d pick up yourself.</p>
         ) : (
           <>
             {open.length > 0 && <SnagList title={`To put right (${open.length})`} {...props} snags={open} />}
@@ -90,7 +90,7 @@ function SignOff({ projectId, clientId, clientName, clientEmail, emailEnabled, h
   };
 
   return (
-    <section className="flex flex-col gap-3 rounded-[12px] bg-white px-5 py-4 shadow-ring">
+    <section className="flex flex-col gap-3 rounded-[12px] bg-card px-5 py-4 shadow-ring">
       <div className="flex flex-wrap items-center gap-3">
         <div className="min-w-[220px] flex-1">
           <h2 className="font-semibold">{handover ? `Waiting for ${first} to sign off` : "Get it signed off"}</h2>
@@ -213,7 +213,7 @@ function AddSnag({ projectId, workers, storageEnabled }: { projectId: string; wo
   const [pending, startTransition] = React.useTransition();
   return (
     <form
-      className="flex flex-wrap items-center gap-2 rounded-[12px] bg-white p-3 shadow-ring"
+      className="flex flex-wrap items-center gap-2 rounded-[12px] bg-card p-3 shadow-ring"
       onSubmit={(e) => {
         e.preventDefault();
         startTransition(async () => {
@@ -258,7 +258,7 @@ function SnagList({ title, snags, ...props }: { title: string } & Props) {
   return (
     <section className="flex flex-col gap-2">
       <h2 className="px-1 text-[12.5px] font-semibold text-ink-2">{title}</h2>
-      <ul className="overflow-hidden rounded-[12px] bg-white shadow-ring">
+      <ul className="overflow-hidden rounded-[12px] bg-card shadow-ring">
         {snags.map((s) => (
           <SnagRow key={s.id} {...props} snag={s} />
         ))}
@@ -300,7 +300,7 @@ function SnagRow({ snag, projectId, clientName, workers, canEdit, storageEnabled
             {snag.photos.map((p, i) => (
               <a key={p.url} href={p.url} target="_blank" rel="noreferrer noopener" className="relative block size-16 overflow-hidden rounded-[8px] bg-muted">
                 <StoredImage src={p.url} alt={`${snag.title}, photo ${i + 1}`} className="size-full object-cover" />
-                {p.after && <span className="absolute inset-x-0 bottom-0 bg-success text-center text-[10px] font-medium text-white">Fixed</span>}
+                {p.after && <span className="absolute inset-x-0 bottom-0 bg-success text-center text-[10px] font-medium text-on-ink">Fixed</span>}
               </a>
             ))}
           </div>

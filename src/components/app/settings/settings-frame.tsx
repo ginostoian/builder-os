@@ -37,7 +37,7 @@ export function SettingsFrame({
             aria-current={t.id === active ? "page" : undefined}
             className={cn(
               "flex-none rounded-[7px] px-2.5 py-[7px] whitespace-nowrap transition-colors duration-[120ms]",
-              t.id === active ? "bg-line font-medium text-ink" : "text-ink hover:bg-surface",
+              t.id === active ? "bg-line font-medium text-ink" : "text-ink hover:bg-hover",
             )}
           >
             {t.label}

@@ -30,7 +30,7 @@ export function CheckItem({ children, className, iconClassName }: { children: Re
 /** Marketing primary CTA: ink fill, soft drop shadow, trailing arrow. */
 export function PrimaryCta({ href, children, className, lifted = true }: { href: string; children: React.ReactNode; className?: string; lifted?: boolean }) {
   return (
-    <Button asChild size="lg" cta={lifted} className={cn("hover:text-white", className)}>
+    <Button asChild size="lg" cta={lifted} className={cn("hover:text-on-ink", className)}>
       <Link href={href}>
         {children}
         <ArrowRight />
@@ -85,7 +85,7 @@ export function DarkCtaBand({
         <H2 className={cn("text-[clamp(34px,5vw,60px)] leading-none tracking-[-0.045em]", titleClassName)}>{title}</H2>
         <p className="m-0 max-w-[520px] text-[17px] text-night-text">{body}</p>
         <div className="mt-2 flex flex-wrap justify-center gap-2.5">
-          <Button asChild variant="inverse" size="lg" className="hover:text-ink">
+          <Button asChild variant="inverse" size="lg" className="hover:text-night">
             <Link href={primaryHref}>
               Start free
               <ArrowRight />
@@ -102,5 +102,5 @@ export function DarkCtaBand({
 
 /** White closing card with two CTAs (Features, Customers). */
 export function LightCtaCard({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn("mx-auto max-w-[1200px] rounded-[28px] bg-white px-8 shadow-ring", className)}>{children}</div>;
+  return <div className={cn("mx-auto max-w-[1200px] rounded-[28px] bg-card px-8 shadow-ring", className)}>{children}</div>;
 }

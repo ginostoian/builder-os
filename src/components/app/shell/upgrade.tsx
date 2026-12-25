@@ -19,7 +19,7 @@ export function UpgradePanel({ feature }: { feature: Feature }) {
   const plan = PLAN_LABEL[planFor(feature)];
   return (
     <div className="flex flex-1 items-center justify-center bg-surface-2 p-6">
-      <div className="max-w-[440px] rounded-[14px] bg-white p-7 text-center shadow-ring">
+      <div className="max-w-[440px] rounded-[14px] bg-card p-7 text-center shadow-ring">
         <span className="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-brand/10 text-brand">
           <Lock className="size-4" />
         </span>

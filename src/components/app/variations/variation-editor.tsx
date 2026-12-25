@@ -103,7 +103,7 @@ export function VariationEditor({
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-visible">
       <div className="flex min-w-0 flex-1 flex-col bg-surface-2 lg:overflow-auto">
-        <div className="flex flex-wrap items-start gap-4 border-b border-hairline bg-white px-4 pt-[18px] pb-3.5 lg:px-6">
+        <div className="flex flex-wrap items-start gap-4 border-b border-hairline bg-card px-4 pt-[18px] pb-3.5 lg:px-6">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2.5">
               <span className="font-mono text-[12px] text-subtle">{variation.ref}</span>
@@ -149,7 +149,7 @@ export function VariationEditor({
             </Field>
           </div>
 
-          <div className="overflow-x-auto rounded-[10px] bg-white shadow-ring">
+          <div className="overflow-x-auto rounded-[10px] bg-card shadow-ring">
             <div className="grid min-w-[720px] grid-cols-[minmax(0,1fr)_76px_72px_100px_76px_92px_104px_36px] items-center gap-2 border-b border-hairline bg-surface-2 px-3 py-2 text-[11.5px] font-medium text-subtle">
               <span>Item</span>
               <span className="text-right">Qty</span>
@@ -164,7 +164,7 @@ export function VariationEditor({
               const line = parsed[i];
               return (
                 <div key={r.id} className="grid min-w-[720px] grid-cols-[minmax(0,1fr)_76px_72px_100px_76px_92px_104px_36px] items-center gap-2 border-b border-hairline px-3 py-1.5 last:border-b-0">
-                  <input aria-label="Item" value={r.name} maxLength={TEXT.line} placeholder="e.g. Extra double socket" onChange={(e) => edit(i, { name: e.target.value })} className={cn(control, !r.name.trim() && dirty && "shadow-[0_0_0_1.5px_var(--color-danger)]")} />
+                  <input aria-label="Item" value={r.name} maxLength={TEXT.line} placeholder="e.g. Extra double socket" onChange={(e) => edit(i, { name: e.target.value })} className={cn(control, !r.name.trim() && dirty && "shadow-[0_0_0_1.5px_var(--danger)]")} />
                   <input aria-label="Quantity" value={r.qty} inputMode="decimal" onChange={(e) => edit(i, { qty: e.target.value })} className={cn(control, "text-right tabular")} />
                   <input aria-label="Unit" value={r.unit} maxLength={TEXT.short} onChange={(e) => edit(i, { unit: e.target.value })} className={control} />
                   <input aria-label="Cost rate in pounds" value={r.rate} inputMode="decimal" onChange={(e) => edit(i, { rate: e.target.value })} className={cn(control, "text-right tabular")} />
@@ -237,7 +237,7 @@ export function VariationEditor({
           </dl>
         </div>
         {totals.net > 0 && (
-          <div className="rounded-[10px] bg-white px-3.5 py-3 shadow-ring">
+          <div className="rounded-[10px] bg-card px-3.5 py-3 shadow-ring">
             <div className="flex justify-between text-[12.5px]">
               <span className="font-medium">Gross margin</span>
               <span className="font-medium tabular">{formatBps(totals.margin)}</span>
@@ -412,7 +412,7 @@ function LibraryPicker({ library, disabled, onPick }: { library: LibraryPickOpti
         className={cn(control, "pl-8")}
       />
       {show && (
-        <div id={listId} role="listbox" className="absolute top-[36px] left-0 z-20 w-[520px] rounded-[10px] bg-white p-1.5 shadow-pop">
+        <div id={listId} role="listbox" className="absolute top-[36px] left-0 z-20 w-[520px] rounded-[10px] bg-card p-1.5 shadow-pop">
           {hits.length === 0 ? (
             <div className="px-2 py-2 text-subtle">Nothing in your library matches. Use &ldquo;Custom line&rdquo; instead.</div>
           ) : (
@@ -503,7 +503,7 @@ function Photos({ variationId, initial, enabled }: { variationId: string; initia
                   if (r.ok) setPhotos((ps) => ps.filter((x) => x.key !== p.key));
                   else setError(r.message);
                 }}
-                className="absolute top-1.5 right-1.5 grid size-7 place-items-center rounded-full bg-ink/70 text-white opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [&_svg]:size-3.5"
+                className="absolute top-1.5 right-1.5 grid size-7 place-items-center rounded-full bg-night/70 text-white opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [&_svg]:size-3.5"
               >
                 <X />
               </button>
@@ -518,7 +518,7 @@ function Photos({ variationId, initial, enabled }: { variationId: string; initia
             <button
               type="button"
               onClick={() => input.current?.click()}
-              className="grid aspect-square place-items-center rounded-[10px] border border-dashed border-faint text-ink-2 hover:bg-white hover:text-ink"
+              className="grid aspect-square place-items-center rounded-[10px] border border-dashed border-faint text-ink-2 hover:bg-card hover:text-ink"
             >
               <span className="flex flex-col items-center gap-1.5 text-[12.5px]">
                 <Camera className="size-5" />

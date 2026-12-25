@@ -56,7 +56,7 @@ export function ProjectFiles({ projectId, files, canEdit, storageEnabled, shareP
               setDragOver(false);
               void upload(Array.from(e.dataTransfer.files));
             }}
-            className={cn("flex items-center gap-3 rounded-[12px] border border-dashed border-faint bg-white px-4 py-3.5", dragOver && "border-ink bg-surface")}
+            className={cn("flex items-center gap-3 rounded-[12px] border border-dashed border-faint bg-card px-4 py-3.5", dragOver && "border-ink bg-surface")}
           >
             <Upload className="size-4 text-subtle" />
             <span className="flex-1 text-ink-2">Drop drawings, specs or certificates here. PDFs and images, up to 4 MB each.</span>
@@ -81,9 +81,9 @@ export function ProjectFiles({ projectId, files, canEdit, storageEnabled, shareP
         {!storageEnabled && <p className="text-subtle">File storage isn&apos;t set up yet, so files can&apos;t be uploaded.</p>}
         {error && <p className="text-danger">{error}</p>}
         {files.length === 0 ? (
-          <p className="rounded-[12px] bg-white px-5 py-8 text-center text-subtle shadow-ring">No files yet.</p>
+          <p className="rounded-[12px] bg-card px-5 py-8 text-center text-subtle shadow-ring">No files yet.</p>
         ) : (
-          <ul className="overflow-hidden rounded-[12px] bg-white shadow-ring">
+          <ul className="overflow-hidden rounded-[12px] bg-card shadow-ring">
             {files.map((f) => (
               <FileRow key={f.id} projectId={projectId} file={f} canEdit={canEdit} shareProgress={shareProgress} />
             ))}

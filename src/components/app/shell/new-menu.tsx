@@ -21,7 +21,7 @@ export function NewMenu({ actions }: { actions: QuickAction[] }) {
         </Button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content align="end" sideOffset={6} className="z-50 min-w-[210px] rounded-[10px] bg-white p-1 text-[13px] text-ink shadow-pop">
+        <DropdownMenu.Content align="end" sideOffset={6} className="z-50 min-w-[210px] rounded-[10px] bg-card p-1 text-[13px] text-ink shadow-pop">
           {items.map((a) => {
             const Icon = QUICK_ICONS[a.icon];
             return (

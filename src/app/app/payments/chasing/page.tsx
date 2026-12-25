@@ -42,7 +42,7 @@ export default async function ChasingPage() {
             <Panel className="overflow-hidden">
               <ul>
                 {rows.map((r) => (
-                  <li key={r.clientId} className="relative flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-hairline px-4 py-3 last:border-0 hover:bg-surface">
+                  <li key={r.clientId} className="relative flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-hairline px-4 py-3 last:border-0 hover:bg-hover">
                     <div className="min-w-0 flex-1 basis-[260px]">
                       <Link href={`/app/payments/chasing/${r.clientId}`} className="font-medium after:absolute after:inset-0">
                         {r.clientName}

@@ -68,7 +68,7 @@ export default async function ClientsPage({ searchParams }: { searchParams: Sear
                 aria-current={view === tab.target ? "page" : undefined}
                 className={cn(
                   "flex h-8 items-center gap-1.5 rounded-md px-2.5",
-                  view === tab.target ? "bg-white font-medium text-ink shadow-ring" : "text-ink-2 hover:bg-accent hover:text-ink",
+                  view === tab.target ? "bg-card font-medium text-ink shadow-ring" : "text-ink-2 hover:bg-accent hover:text-ink",
                 )}
               >
                 {tab.label}
@@ -87,7 +87,7 @@ export default async function ClientsPage({ searchParams }: { searchParams: Sear
               placeholder="Search name, email, phone, address or postcode"
               aria-label="Search clients"
               maxLength={100}
-              className="h-8 w-full rounded-md bg-white pr-2.5 pl-8 text-[13px] shadow-ring-input outline-none placeholder:text-subtle focus-visible:shadow-[0_0_0_1.5px_var(--color-ink),0_0_0_4px_rgb(16_16_15/0.08)]"
+              className="h-8 w-full rounded-md bg-card pr-2.5 pl-8 text-[13px] shadow-ring-input outline-none placeholder:text-subtle focus-visible:shadow-[0_0_0_1.5px_var(--ink),0_0_0_4px_var(--halo)]"
             />
           </form>
         </div>
@@ -133,10 +133,10 @@ export default async function ClientsPage({ searchParams }: { searchParams: Sear
               </thead>
               <tbody>
                 {clients.map((c) => (
-                  <tr key={c.id} className="group relative border-b border-hairline last:border-0 hover:bg-surface">
+                  <tr key={c.id} className="group relative border-b border-hairline last:border-0 hover:bg-hover">
                     <td className="truncate px-4 py-2.5 font-medium">
                       {/* The link covers the whole row, so any cell opens the client. */}
-                      <Link href={`/app/clients/${c.id}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
+                      <Link href={`/app/clients/${c.id}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:shadow-[inset_0_0_0_1.5px_var(--ink)]">
                         {c.name}
                       </Link>
                     </td>

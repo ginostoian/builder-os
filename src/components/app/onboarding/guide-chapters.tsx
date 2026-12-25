@@ -23,12 +23,12 @@ export function GuideChapters({ chapters, onNavigate }: { chapters: ChapterState
       {chapters.map((c, i) => {
         const isOpen = open === c.id;
         return (
-          <li key={c.id} className={cn("rounded-[10px] bg-white shadow-ring", c.id === current && "shadow-[0_0_0_1.5px_var(--color-brand)]")}>
+          <li key={c.id} className={cn("rounded-[10px] bg-card shadow-ring", c.id === current && "shadow-[0_0_0_1.5px_var(--brand)]")}>
             <button type="button" onClick={() => setOpen(isOpen ? null : c.id)} aria-expanded={isOpen} className="flex w-full items-center gap-3 px-3.5 py-3 text-left">
               <span
                 className={cn(
                   "flex size-8 flex-none items-center justify-center rounded-full text-[12px] font-semibold",
-                  c.complete ? "bg-success text-white" : c.locked ? "bg-surface text-faint-2" : c.id === current ? "bg-brand text-white" : "bg-surface text-ink-2",
+                  c.complete ? "bg-success text-on-ink" : c.locked ? "bg-surface text-faint-2" : c.id === current ? "bg-brand text-white" : "bg-surface text-ink-2",
                 )}
               >
                 {c.complete ? <Check className="size-4" strokeWidth={2.5} /> : c.locked ? <Lock className="size-3.5" /> : i + 1}
@@ -78,11 +78,11 @@ function StepItem({ step, onNavigate }: { step: StepState; onNavigate?: () => vo
     });
   return (
     <li className="rounded-lg">
-      <button type="button" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} className="flex w-full items-center gap-2.5 rounded-lg px-1.5 py-2 text-left hover:bg-surface">
+      <button type="button" onClick={() => setExpanded(!expanded)} aria-expanded={expanded} className="flex w-full items-center gap-2.5 rounded-lg px-1.5 py-2 text-left hover:bg-hover">
         <span
           className={cn(
             "flex size-[18px] flex-none items-center justify-center rounded-full",
-            step.state === "done" ? "bg-success text-white" : step.state === "skipped" ? "bg-line text-subtle" : step.state === "locked" ? "text-faint-2" : "shadow-[inset_0_0_0_1.5px_var(--color-faint)]",
+            step.state === "done" ? "bg-success text-on-ink" : step.state === "skipped" ? "bg-line text-subtle" : step.state === "locked" ? "text-faint-2" : "shadow-[inset_0_0_0_1.5px_var(--faint)]",
           )}
         >
           {step.state === "done" ? <Check className="size-3" strokeWidth={3} /> : step.state === "skipped" ? <ArrowRight className="size-3" /> : step.state === "locked" ? <Lock className="size-3" /> : null}
@@ -104,7 +104,7 @@ function StepItem({ step, onNavigate }: { step: StepState; onNavigate?: () => vo
           </ul>
           <div className="mt-2.5 flex items-center gap-2">
             {step.state === "locked" ? (
-              <Link href="/app/settings/billing" onClick={onNavigate} className="inline-flex h-7 items-center gap-1.5 rounded-md bg-ink px-2.5 text-[12px] font-medium text-white hover:bg-ink/90">
+              <Link href="/app/settings/billing" onClick={onNavigate} className="inline-flex h-7 items-center gap-1.5 rounded-md bg-ink px-2.5 text-[12px] font-medium text-on-ink hover:bg-ink/90">
                 See plans
               </Link>
             ) : (
@@ -113,7 +113,7 @@ function StepItem({ step, onNavigate }: { step: StepState; onNavigate?: () => vo
                 onClick={onNavigate}
                 className={cn(
                   "inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-[12px] font-medium",
-                  finished ? "bg-white text-ink shadow-ring hover:bg-surface" : "bg-ink text-white hover:bg-ink/90",
+                  finished ? "bg-card text-ink shadow-ring hover:bg-hover" : "bg-ink text-on-ink hover:bg-ink/90",
                 )}
               >
                 {step.cta}
@@ -121,12 +121,12 @@ function StepItem({ step, onNavigate }: { step: StepState; onNavigate?: () => vo
               </Link>
             )}
             {HELP[step.id] && (
-              <a href={`/help/${HELP[step.id]}`} target="_blank" rel="noopener" className="inline-flex h-7 items-center rounded-md px-2 text-[12px] text-ink-2 underline-offset-2 hover:bg-surface hover:text-ink hover:underline">
+              <a href={`/help/${HELP[step.id]}`} target="_blank" rel="noopener" className="inline-flex h-7 items-center rounded-md px-2 text-[12px] text-ink-2 underline-offset-2 hover:bg-hover hover:text-ink hover:underline">
                 Read the guide
               </a>
             )}
             {(step.state === "todo" || step.state === "skipped") && (
-              <button type="button" onClick={toggleSkip} disabled={pending} className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[12px] text-ink-2 hover:bg-surface hover:text-ink disabled:opacity-60">
+              <button type="button" onClick={toggleSkip} disabled={pending} className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[12px] text-ink-2 hover:bg-hover hover:text-ink disabled:opacity-60">
                 {step.state === "skipped" ? (
                   <>
                     <RotateCcw className="size-3" />

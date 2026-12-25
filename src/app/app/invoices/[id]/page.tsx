@@ -48,7 +48,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
     <LiveAppShell active="invoices" crumbs={["Payments", invoice.snapshot.ref]}>
       <div className="flex min-h-0 flex-1 flex-col overflow-auto lg:flex-row lg:overflow-visible">
         <div className="flex min-w-0 flex-none flex-col bg-surface-2 lg:flex-1 lg:overflow-auto">
-          <div className="flex flex-col items-stretch gap-3 border-b border-hairline bg-white px-4 pt-4 pb-3.5 lg:flex-row lg:items-start lg:gap-4 lg:px-6 lg:pt-[18px] print:hidden">
+          <div className="flex flex-col items-stretch gap-3 border-b border-hairline bg-card px-4 pt-4 pb-3.5 lg:flex-row lg:items-start lg:gap-4 lg:px-6 lg:pt-[18px] print:hidden">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                 <span className="font-mono text-[12px] text-subtle">{invoice.snapshot.ref}</span>
@@ -81,7 +81,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
           </div>
         </div>
 
-        <aside className="flex w-full flex-none flex-col gap-4 border-t border-hairline bg-white p-4 lg:w-[300px] lg:overflow-auto lg:border-t-0 lg:border-l lg:p-[18px] print:hidden">
+        <aside className="flex w-full flex-none flex-col gap-4 border-t border-hairline bg-card p-4 lg:w-[300px] lg:overflow-auto lg:border-t-0 lg:border-l lg:p-[18px] print:hidden">
           <div>
             <div className="mb-2 text-xs font-medium text-subtle">History</div>
             <ol className="flex flex-col gap-2 text-[12.5px]">

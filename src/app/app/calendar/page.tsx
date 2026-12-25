@@ -32,7 +32,7 @@ const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 function chip(item: CalendarItem) {
   if (item.kind === "visit") return "bg-brand-soft text-brand-ink";
   if (item.kind === "job_start" || item.kind === "job_end") return "bg-info-soft text-ink";
-  return item.status === "done" ? "bg-surface text-subtle line-through" : "bg-white text-ink shadow-ring";
+  return item.status === "done" ? "bg-surface text-subtle line-through" : "bg-card text-ink shadow-ring";
 }
 
 /** The same colours as a dot, for the phone's month grid. */
@@ -102,7 +102,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
             <form action="/app/calendar" className="flex items-center">
               {view === "week" && <input type="hidden" name="view" value="week" />}
               {anchor !== today && <input type="hidden" name="d" value={anchor} />}
-              <AutoSubmitSelect name="worker" defaultValue={workerId ?? ""} aria-label="Whose tasks" className="h-8 rounded-md bg-white px-2 text-[13px] shadow-ring-input">
+              <AutoSubmitSelect name="worker" defaultValue={workerId ?? ""} aria-label="Whose tasks" className="h-8 rounded-md bg-card px-2 text-[13px] shadow-ring-input">
                 <option value="">Everyone and everything</option>
                 {workers.map((w) => (
                   <option key={w.id} value={w.id}>
@@ -118,7 +118,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
             </form>
             <div className="flex rounded-md bg-surface p-0.5 shadow-ring">
               {(["month", "week"] as const).map((v) => (
-                <Link key={v} href={href({ view: v })} aria-current={v === view ? "page" : undefined} className={cn("rounded-[5px] px-2.5 py-1 text-[12.5px] capitalize", v === view ? "bg-white font-medium shadow-ring" : "text-ink-2 hover:text-ink")}>
+                <Link key={v} href={href({ view: v })} aria-current={v === view ? "page" : undefined} className={cn("rounded-[5px] px-2.5 py-1 text-[12.5px] capitalize", v === view ? "bg-card font-medium shadow-ring" : "text-ink-2 hover:text-ink")}>
                   {v}
                 </Link>
               ))}
@@ -152,7 +152,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
               </span>
             )}
             <span className="flex items-center gap-1.5">
-              <span className="size-2.5 rounded-sm bg-white shadow-ring" />
+              <span className="size-2.5 rounded-sm bg-card shadow-ring" />
               Task
             </span>
           </div>
@@ -173,7 +173,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
                 const shown = list.slice(0, MAX_IN_CELL);
                 return (
                   <div key={d} className={cn("flex min-h-[56px] min-w-0 flex-col gap-1 border-hairline p-1 lg:min-h-[112px] lg:p-1.5", i % 7 !== 6 && "border-r", i < days.length - 7 && "border-b", d.slice(0, 7) !== month && "bg-surface/60")}>
-                    <Link href={href({ view: "week", d })} className={cn("flex size-6 items-center justify-center self-start rounded-full text-[12px] tabular hover:bg-accent", d === today ? "bg-ink font-semibold text-white hover:bg-ink" : d.slice(0, 7) !== month ? "text-faint" : "text-ink-2")}>
+                    <Link href={href({ view: "week", d })} className={cn("flex size-6 items-center justify-center self-start rounded-full text-[12px] tabular hover:bg-accent", d === today ? "bg-ink font-semibold text-on-ink hover:bg-ink" : d.slice(0, 7) !== month ? "text-faint" : "text-ink-2")}>
                       {Number(d.slice(8))}
                     </Link>
                     {list.length > 0 && (

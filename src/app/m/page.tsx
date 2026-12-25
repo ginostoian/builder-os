@@ -51,7 +51,7 @@ export default async function SiteTodayPage() {
     return (
       <SiteFrame eyebrow={longToday(today)} title={`${greeting()}, ${firstName}`} office={office}>
         {surveyList}
-        <div className="flex flex-col items-center gap-2 rounded-2xl bg-white px-6 py-10 text-center shadow-ring">
+        <div className="flex flex-col items-center gap-2 rounded-2xl bg-card px-6 py-10 text-center shadow-ring">
           <HardHat className="size-6 text-subtle" strokeWidth={1.5} />
           <p className="font-medium">You&apos;re not on the team list</p>
           <p className="text-subtle">Ask the office to add you under Team and link your login. Then your jobs and tasks show up here.</p>
@@ -85,9 +85,9 @@ export default async function SiteTodayPage() {
 
       <SiteHeading title="My jobs" />
       {data.jobs.length === 0 ? (
-        <p className="rounded-2xl bg-white px-4 py-5 text-center text-subtle shadow-ring">No current jobs. When the office gives you a task on a job, it shows up here.</p>
+        <p className="rounded-2xl bg-card px-4 py-5 text-center text-subtle shadow-ring">No current jobs. When the office gives you a task on a job, it shows up here.</p>
       ) : (
-        <ul className="overflow-hidden rounded-2xl bg-white shadow-ring">
+        <ul className="overflow-hidden rounded-2xl bg-card shadow-ring">
           {data.jobs.map((j) => (
             <li key={j.id} className="border-b border-line last:border-0">
               <Link href={`/m/jobs/${j.id}`} className="flex min-h-[64px] items-center gap-3 px-4 py-2.5">

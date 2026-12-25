@@ -22,7 +22,7 @@ export default function CookiesPage() {
     >
       <div>
         <h2>The cookies we set</h2>
-        <div className="mt-3 overflow-x-auto rounded-xl bg-white shadow-ring">
+        <div className="mt-3 overflow-x-auto rounded-xl bg-card shadow-ring">
           <table className="w-full text-left text-[14px]">
             <thead className="bg-surface text-[13px] text-subtle">
               <tr>
@@ -51,7 +51,7 @@ export default function CookiesPage() {
       <div>
         <h2>Other storage on your device</h2>
         <p>
-          The app keeps a couple of conveniences in your browser&apos;s local storage: which getting-started chapters you&apos;ve already been congratulated on, and, in the client
+          The site and app keep a few conveniences in your browser&apos;s local storage: whether you chose light or dark mode, which getting-started chapters you&apos;ve already been congratulated on, and, in the client
           portal, the name you typed so you don&apos;t have to type it again. They never leave your device.
         </p>
       </div>

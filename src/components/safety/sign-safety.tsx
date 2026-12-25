@@ -23,7 +23,7 @@ export function SignSafety({ issueId, myName, signed }: { issueId: string; myNam
   };
   return (
     <form
-      className="flex flex-col gap-2.5 rounded-2xl bg-white p-3.5 shadow-ring"
+      className="flex flex-col gap-2.5 rounded-2xl bg-card p-3.5 shadow-ring"
       onSubmit={(e) => {
         e.preventDefault();
         startTransition(async () => {
@@ -49,7 +49,7 @@ export function SignSafety({ issueId, myName, signed }: { issueId: string; myNam
         <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 size-5 flex-none" />
         I&apos;ve read this, I understand it and I&apos;ll work to it. If something changes or looks unsafe, I&apos;ll stop and say.
       </label>
-      <button type="submit" disabled={pending || !agree || !name.trim()} className="h-12 rounded-xl bg-ink font-semibold text-white disabled:opacity-50">
+      <button type="submit" disabled={pending || !agree || !name.trim()} className="h-12 rounded-xl bg-ink font-semibold text-on-ink disabled:opacity-50">
         {pending ? "Signing…" : "Sign"}
       </button>
       {!signed && (

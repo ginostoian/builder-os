@@ -46,7 +46,7 @@ export default async function CisStatementPage({ params, searchParams }: { param
       <div className="mx-auto mb-4 flex max-w-[760px] justify-end px-4 print:hidden">
         <PrintButton />
       </div>
-      <article className="mx-auto max-w-[760px] bg-white p-6 text-[13px] text-ink shadow-ring sm:p-10 print:shadow-none">
+      <article className="light mx-auto max-w-[760px] bg-card p-6 text-[13px] text-ink shadow-ring sm:p-10 print:shadow-none">
         <header className="flex flex-wrap items-start justify-between gap-6">
           <div>
             <div className="text-lg font-semibold">{company}</div>

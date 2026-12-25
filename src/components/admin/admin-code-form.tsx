@@ -57,7 +57,7 @@ export function AdminCodeForm(props: { mode: "setup"; secret: string; token: str
           className="font-mono tracking-[0.2em]"
         />
       </label>
-      <button type="submit" disabled={pending || code.length !== 6} className="h-10 rounded-[10px] bg-ink font-medium text-white disabled:opacity-60">
+      <button type="submit" disabled={pending || code.length !== 6} className="h-10 rounded-[10px] bg-ink font-medium text-on-ink disabled:opacity-60">
         {pending ? "Checking…" : props.mode === "setup" ? "Turn on and continue" : "Continue"}
       </button>
     </form>

@@ -59,7 +59,7 @@ export function ProjectHeader({
   const tone = STATUS_STYLE[PROJECT_TONE[values.status]] ?? STATUS_STYLE.grey;
 
   return (
-    <div className="flex-none border-b border-hairline bg-white">
+    <div className="flex-none border-b border-hairline bg-card">
       <div className="flex flex-wrap items-start gap-4 px-4 pt-[18px] lg:px-6">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2.5">

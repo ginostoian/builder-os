@@ -32,7 +32,7 @@ export function GuideCard({ percent, level, levels, chapter, next }: { percent: 
           See all steps
         </button>
         {next && (
-          <Link href={next.href} className="flex h-8 items-center gap-1.5 rounded-md bg-ink px-3 font-medium whitespace-nowrap text-white hover:bg-ink/90">
+          <Link href={next.href} className="flex h-8 items-center gap-1.5 rounded-md bg-ink px-3 font-medium whitespace-nowrap text-on-ink hover:bg-ink/90">
             {next.cta}
             <ArrowRight className="size-3.5" />
           </Link>

@@ -4,7 +4,7 @@ import * as React from "react";
 import { MailCheck } from "lucide-react";
 import { requestPortalLinksAction } from "@/app/portal/sign-in-actions";
 
-const field = "h-12 w-full rounded-xl bg-surface px-3.5 text-[15px] shadow-ring-input outline-none focus-visible:shadow-[0_0_0_1.5px_var(--color-ink)]";
+const field = "h-12 w-full rounded-xl bg-surface px-3.5 text-[15px] shadow-ring-input outline-none focus-visible:shadow-[0_0_0_1.5px_var(--ink)]";
 
 export function FindMyPortal({ formToken }: { formToken: string }) {
   const [email, setEmail] = React.useState("");
@@ -46,7 +46,7 @@ export function FindMyPortal({ formToken }: { formToken: string }) {
       {/* People never fill this in; bots do. */}
       <input value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" name="website" />
       {error && <p className="text-[14px] text-danger">{error}</p>}
-      <button type="submit" disabled={pending} className="h-12 rounded-xl bg-ink font-semibold text-white disabled:opacity-60">
+      <button type="submit" disabled={pending} className="h-12 rounded-xl bg-ink font-semibold text-on-ink disabled:opacity-60">
         {pending ? "Sending…" : "Email me a link"}
       </button>
     </form>

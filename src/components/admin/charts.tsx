@@ -40,9 +40,9 @@ export function BarChart({
     <div>
       <svg viewBox={`0 0 ${width} ${height}`} className="block h-auto w-full" role="img" aria-label={barLabel}>
         {[0.25, 0.5, 0.75, 1].map((f) => (
-          <line key={f} x1={pad.left} x2={width - pad.right} y1={y(max * f)} y2={y(max * f)} stroke="#EFEEEA" strokeWidth={1} />
+          <line key={f} x1={pad.left} x2={width - pad.right} y1={y(max * f)} y2={y(max * f)} stroke="var(--line)" strokeWidth={1} />
         ))}
-        <text x={width - pad.right} y={y(max) - 3} textAnchor="end" className="fill-[#8A8A85] text-[12px]">
+        <text x={width - pad.right} y={y(max) - 3} textAnchor="end" className="fill-subtle text-[12px]">
           {format(max)}
         </text>
         {points.map((p, i) => (
@@ -51,13 +51,13 @@ export function BarChart({
               <title>{p.title ?? `${p.label}: ${format(p.value)}${p.line !== undefined && lineLabel ? ` · ${lineLabel} ${format(p.line)}` : ""}`}</title>
             </rect>
             {i % tickEvery === 0 && (
-              <text x={x(i)} y={height - 6} textAnchor="middle" className="fill-[#8A8A85] text-[12px]">
+              <text x={x(i)} y={height - 6} textAnchor="middle" className="fill-subtle text-[12px]">
                 {p.label}
               </text>
             )}
           </g>
         ))}
-        {hasLine && <path d={line} fill="none" stroke="#10100F" strokeWidth={1.5} strokeLinejoin="round" />}
+        {hasLine && <path d={line} fill="none" stroke="var(--ink)" strokeWidth={1.5} strokeLinejoin="round" />}
       </svg>
       {(barLabel || lineLabel) && (
         <div className="mt-1.5 flex gap-4 text-[11.5px] text-subtle">
@@ -108,7 +108,7 @@ export function ShareBar({ parts }: { parts: Share[] }) {
 /** A headline number with a label and a quiet note under it. */
 export function Kpi({ label, value, note, tone }: { label: string; value: string; note?: React.ReactNode; tone?: "good" | "bad" }) {
   return (
-    <div className="rounded-xl bg-white p-3.5 shadow-ring">
+    <div className="rounded-xl bg-card p-3.5 shadow-ring">
       <div className="text-[12px] text-subtle">{label}</div>
       <div className="mt-1 text-[22px] font-semibold tracking-[-0.02em] tabular">{value}</div>
       {note && <div className={cn("mt-0.5 text-[12px]", tone === "good" ? "text-success" : tone === "bad" ? "text-danger" : "text-subtle")}>{note}</div>}

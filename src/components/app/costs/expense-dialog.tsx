@@ -322,7 +322,7 @@ export function ExpenseDialog({
                 </span>
               ))}
               {storageEnabled && room > 0 && (
-                <label className="flex h-16 cursor-pointer items-center gap-1.5 rounded-lg border border-dashed border-faint px-3 text-[12.5px] text-ink-2 hover:bg-surface">
+                <label className="flex h-16 cursor-pointer items-center gap-1.5 rounded-lg border border-dashed border-faint px-3 text-[12.5px] text-ink-2 hover:bg-hover">
                   <Paperclip className="size-3.5" />
                   Add photo or PDF
                   <input
@@ -386,7 +386,7 @@ export function ReceiptThumb({ url, pdf, onRemove, disabled }: { url: string; pd
         )}
       </a>
       {onRemove && (
-        <button type="button" onClick={onRemove} disabled={disabled} aria-label="Remove receipt" className="absolute -top-1.5 -right-1.5 hidden size-5 items-center justify-center rounded-full bg-ink text-white group-hover:flex">
+        <button type="button" onClick={onRemove} disabled={disabled} aria-label="Remove receipt" className="absolute -top-1.5 -right-1.5 hidden size-5 items-center justify-center rounded-full bg-ink text-on-ink group-hover:flex">
           <X className="size-3" />
         </button>
       )}

@@ -92,7 +92,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
               key={f.key}
               href={f.key === "outstanding" ? "/app/payments" : `/app/payments?filter=${f.key}`}
               aria-current={f.key === filter ? "page" : undefined}
-              className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", f.key === filter ? "bg-ink text-white" : "bg-white text-ink-2 shadow-ring hover:text-ink")}
+              className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", f.key === filter ? "bg-ink text-on-ink" : "bg-card text-ink-2 shadow-ring hover:text-ink")}
             >
               {f.label}
             </Link>
@@ -122,10 +122,10 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
                 {invoices.map((inv) => {
                   const state = INVOICE_STATE[invoiceState(inv.status, inv.dueDate, today)];
                   return (
-                    <tr key={inv.id} className="relative border-b border-hairline last:border-0 hover:bg-surface">
+                    <tr key={inv.id} className="relative border-b border-hairline last:border-0 hover:bg-hover">
                       <td className="px-4 py-2.5 font-mono text-[12px] text-ink-2">{invoiceRef(inv.number)}</td>
                       <td className="truncate px-4 py-2.5 font-medium">
-                        <Link href={`/app/invoices/${inv.id}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
+                        <Link href={`/app/invoices/${inv.id}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:shadow-[inset_0_0_0_1.5px_var(--ink)]">
                           {inv.description}
                         </Link>
                       </td>

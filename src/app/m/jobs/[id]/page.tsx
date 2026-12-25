@@ -50,7 +50,7 @@ export default async function SiteJobPage({ params }: { params: Promise<{ id: st
   return (
     <SiteFrame eyebrow={job.clientName} title={job.name} back="/m" office={can(session.role, "app.office")} sync={{ memberId: session.memberId }}>
       {(address || job.clientPhone) && (
-        <section className="flex flex-col gap-2 rounded-2xl bg-white p-3.5 shadow-ring">
+        <section className="flex flex-col gap-2 rounded-2xl bg-card p-3.5 shadow-ring">
           {address && (
             <div className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 size-4 flex-none text-subtle" />
@@ -87,7 +87,7 @@ export default async function SiteJobPage({ params }: { params: Promise<{ id: st
       <CheckIn open={data.open ? { projectId: data.open.projectId, projectName: data.open.projectName, checkedInAt: data.open.checkedInAt.toISOString() } : null} jobs={[{ id: job.id, name: job.name }]} here={job.id} />
 
       {data.safety.length > 0 && (
-        <ul className="overflow-hidden rounded-2xl bg-white shadow-ring">
+        <ul className="overflow-hidden rounded-2xl bg-card shadow-ring">
           {data.safety.map((d) => (
             <li key={d.id} className="border-b border-line last:border-0">
               <Link href={`/m/safety/${d.id}`} className="flex items-center gap-3 px-4 py-3">
@@ -119,7 +119,7 @@ export default async function SiteJobPage({ params }: { params: Promise<{ id: st
       <SiteHeading title="Receipts" aside={data.receipts.length > 0 ? `${data.receipts.length} from you` : undefined} />
       <AddReceipt projectId={job.id} projectName={job.name} photosEnabled={storageConfigured()} />
       {data.receipts.length > 0 && (
-        <ul className="overflow-hidden rounded-2xl bg-white shadow-ring">
+        <ul className="overflow-hidden rounded-2xl bg-card shadow-ring">
           {data.receipts.slice(0, 5).map((r) => (
             <li key={r.id} className="flex items-center gap-3 border-b border-line px-4 py-2.5 last:border-0">
               <span className="min-w-0 flex-1">
@@ -139,7 +139,7 @@ export default async function SiteJobPage({ params }: { params: Promise<{ id: st
           <SiteHeading title="Latest from site" />
           <ul className="flex flex-col gap-2">
             {job.diary.map((d) => (
-              <li key={d.id} className="rounded-2xl bg-white p-3.5 shadow-ring">
+              <li key={d.id} className="rounded-2xl bg-card p-3.5 shadow-ring">
                 <div className="text-xs text-subtle">{d.entryDate === today ? "Today" : longDate(d.entryDate)}</div>
                 <p className="mt-0.5 whitespace-pre-line">{d.body}</p>
                 {d.photos.length > 0 && (

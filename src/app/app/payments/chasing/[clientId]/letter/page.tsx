@@ -54,14 +54,14 @@ export default async function LetterPage({ params, searchParams }: { params: Pro
                   ["person", "A sole trader"],
                 ] as const
               ).map(([k, label]) => (
-                <Link key={k} href={`${here}/letter?to=${k}`} aria-current={to === k ? "page" : undefined} className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", to === k ? "bg-ink text-white" : "bg-white text-ink-2 shadow-ring hover:text-ink")}>
+                <Link key={k} href={`${here}/letter?to=${k}`} aria-current={to === k ? "page" : undefined} className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", to === k ? "bg-ink text-on-ink" : "bg-card text-ink-2 shadow-ring hover:text-ink")}>
                   {label}
                 </Link>
               ))}
             </nav>
           )}
           {missing.length > 0 && !data.sent && <p className="rounded-[10px] bg-warning-soft px-4 py-2.5 text-warning">Before you can send this, add {missing.join(" and ")}.</p>}
-          <div className="rounded-[10px] bg-white px-4 py-3 text-ink-2 shadow-ring">
+          <div className="rounded-[10px] bg-card px-4 py-3 text-ink-2 shadow-ring">
             <p className="font-medium text-ink">{data.sent ? `Posted ${longDate(letter.date)}. They have until ${longDate(letter.replyBy)}.` : "Before you post it"}</p>
             <ul className="mt-1 list-disc pl-4">
               {data.sent ? null : <li>Check every figure and the address. This is the last step before court, so ring them first if you haven&apos;t.</li>}

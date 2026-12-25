@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { ActivityBeacon } from "@/components/activity-beacon";
 import { AuthProvider } from "@/components/auth/auth-provider";
+import { THEME_BAR } from "@/lib/theme";
 
 export const metadata: Metadata = {
   title: { default: "Site app", template: "%s · Site app" },
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   icons: { apple: "/site-icon?size=180" },
 };
 
-export const viewport: Viewport = { themeColor: "#FAFAF9", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: THEME_BAR.light, width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function SiteAppLayout({ children }: { children: React.ReactNode }) {
   return (

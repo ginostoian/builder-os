@@ -64,7 +64,7 @@ export default function RenovationCostPage() {
         </p>
       }
       calculator={
-        <div className="mx-auto max-w-[760px] rounded-[24px] bg-white p-5 shadow-ring sm:p-7">
+        <div className="mx-auto max-w-[760px] rounded-[24px] bg-card p-5 shadow-ring sm:p-7">
           <Estimator />
         </div>
       }

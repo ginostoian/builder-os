@@ -87,7 +87,7 @@ function RoleRow({ login, editable, me }: { login: TeamLogin; editable: boolean;
               router.refresh();
             });
           }}
-          className="h-8 rounded-md bg-white px-2.5 text-[13px] shadow-ring-input"
+          className="h-8 rounded-md bg-card px-2.5 text-[13px] shadow-ring-input"
         >
           {ASSIGNABLE_ROLES.map((r) => (
             <option key={r} value={r}>

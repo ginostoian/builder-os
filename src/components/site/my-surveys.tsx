@@ -25,7 +25,7 @@ export function MySurveys({ surveys, today, canOpenLead }: { surveys: MySurvey[]
         const when = slotLabels(s.startsAt);
         const place = formatAddress(s.address) || s.postcode;
         return (
-          <li key={s.id} className="rounded-2xl bg-white p-4 shadow-ring">
+          <li key={s.id} className="rounded-2xl bg-card p-4 shadow-ring">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-[17px] font-semibold tabular">{when.time}</span>
               <span className="text-[13px] text-subtle">{londonParts(s.startsAt).day === today ? "Survey" : `Survey · ${when.dayShort}`}</span>
@@ -43,7 +43,7 @@ export function MySurveys({ surveys, today, canOpenLead }: { surveys: MySurvey[]
             {(s.description || s.budget) && <p className="mt-2 line-clamp-3 rounded-xl bg-surface px-3 py-2 text-[14px] text-ink-2">{[s.description, s.budget ? `Budget: ${s.budget}` : null].filter(Boolean).join(" · ")}</p>}
             <div className="mt-3 grid grid-cols-2 gap-2">
               {place && (
-                <a href={mapsLink(place)} target="_blank" rel="noopener noreferrer" className="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-ink font-semibold text-white">
+                <a href={mapsLink(place)} target="_blank" rel="noopener noreferrer" className="flex h-11 items-center justify-center gap-1.5 rounded-xl bg-ink font-semibold text-on-ink">
                   <Navigation className="size-4" />
                   Directions
                 </a>
@@ -55,7 +55,7 @@ export function MySurveys({ surveys, today, canOpenLead }: { surveys: MySurvey[]
                 </a>
               )}
               {canOpenLead && (
-                <Link href={`/app/pipeline/${s.leadId}`} className="col-span-2 flex h-11 items-center justify-center gap-1.5 rounded-xl bg-white font-semibold shadow-ring">
+                <Link href={`/app/pipeline/${s.leadId}`} className="col-span-2 flex h-11 items-center justify-center gap-1.5 rounded-xl bg-card font-semibold shadow-ring">
                   <ClipboardList className="size-4" />
                   Open the lead (notes, start the quote)
                 </Link>

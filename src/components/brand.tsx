@@ -13,8 +13,8 @@ const markSizes = {
 
 export function LogoMark({ size = "sm", inverse = false, className }: { size?: keyof typeof markSizes; inverse?: boolean; className?: string }) {
   const s = markSizes[size];
-  const tile = inverse ? "#FFFFFF" : "#111110";
-  const course = inverse ? "#111110" : "#FFFFFF";
+  const tile = inverse ? "#FFFFFF" : "var(--ink)";
+  const course = inverse ? "#111110" : "var(--on-ink)";
   const bar = { height: s.bar, background: course, borderRadius: s.barRadius };
   return (
     <span
@@ -81,7 +81,7 @@ export function Avatar({
         rounded === "full" ? "rounded-full" : rounded === "md" ? "rounded-lg" : "rounded-[10px]",
         className,
       )}
-      style={{ width: size, height: size, background: tint }}
+      style={{ width: size, height: size, background: `color-mix(in oklab, ${tint} var(--tint-strength), var(--card))` }}
     >
       {initials}
     </span>

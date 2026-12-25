@@ -174,8 +174,8 @@ function ModuleSection({ m }: { m: Module }) {
         </div>
         {m.screen === "phone" ? (
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] items-stretch gap-4">
-            <div className="flex justify-center overflow-hidden rounded-[22px] bg-line px-5 pt-10 shadow-[inset_0_0_0_1px_#E8E7E3]">
-              <div className="h-[520px] w-[300px] overflow-hidden rounded-t-[46px] bg-ink px-[9px] pt-[9px]">
+            <div className="flex justify-center overflow-hidden rounded-[22px] bg-line px-5 pt-10 shadow-[inset_0_0_0_1px_var(--border)]">
+              <div className="h-[520px] w-[300px] overflow-hidden rounded-t-[46px] bg-night px-[9px] pt-[9px]">
                 <div className="overflow-hidden rounded-t-[38px]">
                   <Screenshot screen="mobile" chrome={false} baseWidth={390} baseHeight={844} />
                 </div>
@@ -183,7 +183,7 @@ function ModuleSection({ m }: { m: Module }) {
             </div>
             <div className="flex flex-col gap-4">
               {teamCards.map((t) => (
-                <div key={t.title} className="flex flex-1 flex-col gap-2 rounded-[18px] bg-white p-6 shadow-ring">
+                <div key={t.title} className="flex flex-1 flex-col gap-2 rounded-[18px] bg-card p-6 shadow-ring">
                   <t.icon className="size-[19px]" strokeWidth={1.5} />
                   <div className="mt-1.5 text-[16.5px] font-semibold tracking-[-0.01em]">{t.title}</div>
                   <div className="text-[14.5px] leading-[1.55] text-ink-2">{t.body}</div>
@@ -218,7 +218,7 @@ export default function FeaturesPage() {
             <Link
               key={id}
               href={`#${id}`}
-              className="flex h-8 flex-none items-center gap-[7px] rounded-[9px] bg-white px-3 text-[13.5px] font-medium text-ink-3 shadow-ring hover:text-ink"
+              className="flex h-8 flex-none items-center gap-[7px] rounded-[9px] bg-card px-3 text-[13.5px] font-medium text-ink-3 shadow-ring hover:text-ink"
             >
               <Icon className="size-3.5 text-subtle" />
               {label}
@@ -251,7 +251,7 @@ export default function FeaturesPage() {
             </div>
           </div>
           <div className="flex w-full max-w-[460px] flex-col gap-3 justify-self-center">
-            <div className="rounded-[18px] bg-white p-[22px] text-ink shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)]">
+            <div className="rounded-[18px] bg-card p-[22px] text-ink shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)]">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs text-subtle">V-03 · 14 Elm Road</span>
                 <Badge tone="amber" className="px-[9px] py-[3px] text-xs">
@@ -271,7 +271,7 @@ export default function FeaturesPage() {
                 <span className="text-[22px] font-semibold tracking-[-0.02em]">+£102.00</span>
               </div>
               <div className="flex gap-2">
-                <span className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[11px] bg-ink font-medium text-white">
+                <span className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[11px] bg-ink font-medium text-on-ink">
                   <Check className="size-4" />
                   Approve
                 </span>
@@ -311,11 +311,11 @@ export default function FeaturesPage() {
               </div>
             </div>
           </div>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] items-start gap-4 rounded-[22px] bg-line p-[clamp(16px,3vw,32px)] shadow-[inset_0_0_0_1px_#E8E7E3]">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] items-start gap-4 rounded-[22px] bg-line p-[clamp(16px,3vw,32px)] shadow-[inset_0_0_0_1px_var(--border)]">
             <XeroFlow />
             <div className="flex flex-col gap-3">
               <ReverseChargeInvoice />
-              <Link href="/integrations/xero" className="rounded-[14px] bg-white px-4 py-3 text-[14px] font-medium shadow-ring hover:bg-surface">
+              <Link href="/integrations/xero" className="rounded-[14px] bg-card px-4 py-3 text-[14px] font-medium shadow-ring hover:bg-hover">
                 How Builder OS works with Xero →
               </Link>
             </div>
@@ -341,7 +341,7 @@ export default function FeaturesPage() {
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-4">
             {safetyCards.map((c) => (
-              <div key={c.title} className="flex flex-col gap-2 rounded-[18px] bg-white p-6 shadow-ring">
+              <div key={c.title} className="flex flex-col gap-2 rounded-[18px] bg-card p-6 shadow-ring">
                 <c.icon className="size-[19px]" strokeWidth={1.5} />
                 <div className="mt-1.5 text-[16.5px] font-semibold tracking-[-0.01em]">{c.title}</div>
                 <div className="text-[14.5px] leading-[1.55] text-ink-2">{c.body}</div>
@@ -367,7 +367,7 @@ export default function FeaturesPage() {
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-4">
             {finishCards.map((c) => (
-              <div key={c.title} className="flex flex-col gap-2 rounded-[18px] bg-white p-6 shadow-ring">
+              <div key={c.title} className="flex flex-col gap-2 rounded-[18px] bg-card p-6 shadow-ring">
                 <c.icon className="size-[19px]" strokeWidth={1.5} />
                 <div className="mt-1.5 text-[16.5px] font-semibold tracking-[-0.01em]">{c.title}</div>
                 <div className="text-[14.5px] leading-[1.55] text-ink-2">{c.body}</div>

@@ -54,7 +54,7 @@ export function CheckIn({ open: fromServer, jobs, here }: { open: Open; jobs: { 
   const target = here ?? pick;
 
   return (
-    <section className={cn("rounded-[18px] px-[18px] py-4", open && !elsewhere ? "bg-ink text-white" : "bg-white shadow-ring")}>
+    <section className={cn("rounded-[18px] px-[18px] py-4", open && !elsewhere ? "bg-slab text-white" : "bg-card shadow-ring")}>
       {open && since ? (
         <>
           <div className={cn("flex items-center justify-between text-[12.5px]", elsewhere ? "text-subtle" : "text-night-text")}>
@@ -83,7 +83,7 @@ export function CheckIn({ open: fromServer, jobs, here }: { open: Open; jobs: { 
       )}
       <div className="mt-3.5 flex gap-2">
         {open && !elsewhere ? (
-          <button type="button" disabled={pending} onClick={() => act((geo) => ({ kind: "check_out", geo }))} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-white text-[15px] font-semibold text-ink disabled:opacity-60">
+          <button type="button" disabled={pending} onClick={() => act((geo) => ({ kind: "check_out", geo }))} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-white text-[15px] font-semibold text-night disabled:opacity-60">
             <LogOut className="size-4" />
             {pending ? "Checking out…" : "Check out"}
           </button>
@@ -92,7 +92,7 @@ export function CheckIn({ open: fromServer, jobs, here }: { open: Open; jobs: { 
             type="button"
             disabled={pending || !target}
             onClick={() => act((geo) => ({ kind: "check_in", projectId: target, projectName: jobName(target), geo }))}
-            className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-ink text-[15px] font-semibold text-white disabled:opacity-60"
+            className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-ink text-[15px] font-semibold text-on-ink disabled:opacity-60"
           >
             <LogIn className="size-4" />
             {pending ? "Checking in…" : elsewhere ? "Check in here instead" : "Check in"}

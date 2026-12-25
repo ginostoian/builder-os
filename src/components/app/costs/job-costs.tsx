@@ -60,7 +60,7 @@ export function JobCosts({
         </div>
         {estimate !== null && estimate > 0 && (
           <div className="flex items-center gap-3">
-            <div className="h-2 flex-1 overflow-hidden rounded-full bg-white shadow-ring" aria-hidden>
+            <div className="h-2 flex-1 overflow-hidden rounded-full bg-card shadow-ring" aria-hidden>
               <div className={cn("h-full rounded-full", left !== null && left < 0 ? "bg-danger" : used > 85 ? "bg-warning" : "bg-success")} style={{ width: `${used}%` }} />
             </div>
             <span className="text-[12px] text-subtle tabular">{Math.round(((spent + c.committed) / estimate) * 100)}% of the estimate used</span>
@@ -68,7 +68,7 @@ export function JobCosts({
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-start gap-4">
-          <section className="rounded-[12px] bg-white p-5 shadow-ring">
+          <section className="rounded-[12px] bg-card p-5 shadow-ring">
             <h2 className="mb-2 font-semibold">Where the money&apos;s gone</h2>
             <dl className="flex flex-col gap-1.5 tabular">
               {EXPENSE_CATEGORIES.filter((k) => c.byCategory[k]).map((k) => (
@@ -115,7 +115,7 @@ export function JobCosts({
           </section>
 
           <div className="flex flex-col gap-4">
-            <section className={cn("rounded-[12px] p-5 shadow-ring", c.recharges.outstanding > 0 ? "bg-warning-soft/40" : "bg-white")}>
+            <section className={cn("rounded-[12px] p-5 shadow-ring", c.recharges.outstanding > 0 ? "bg-warning-soft/40" : "bg-card")}>
               <h2 className="mb-1 font-semibold">Bought for the client</h2>
               {c.recharges.count === 0 ? (
                 <p className="text-[12.5px] text-subtle">Nothing yet. When you buy something on the client&apos;s behalf (a boiler, the tiles they chose), tick &ldquo;Bought for the client&rdquo; on the expense to bill it back.</p>
@@ -137,7 +137,7 @@ export function JobCosts({
               )}
             </section>
 
-            <section className="overflow-hidden rounded-[12px] bg-white shadow-ring">
+            <section className="overflow-hidden rounded-[12px] bg-card shadow-ring">
               <div className="flex items-center gap-3 border-b border-hairline px-4 py-2.5">
                 <h2 className="flex-1 font-semibold">Purchase orders</h2>
                 {canEdit && (
@@ -155,7 +155,7 @@ export function JobCosts({
                 <ul>
                   {c.purchaseOrders.map((o) => (
                     <li key={o.id}>
-                      <Link href={`/app/purchases/orders/${o.id}`} className="flex items-center gap-3 border-b border-muted px-4 py-2 last:border-0 hover:bg-surface-2">
+                      <Link href={`/app/purchases/orders/${o.id}`} className="flex items-center gap-3 border-b border-muted px-4 py-2 last:border-0 hover:bg-hover-2">
                         <span className="min-w-0 flex-1">
                           <span className="block truncate font-medium">
                             {poRef(o.number)} · {o.supplierName}
@@ -185,7 +185,7 @@ export function JobCosts({
 
 function Kpi({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: string }) {
   return (
-    <div className="rounded-xl bg-white px-4 py-3.5 shadow-ring">
+    <div className="rounded-xl bg-card px-4 py-3.5 shadow-ring">
       <div className="text-[12.5px] text-ink-2">{label}</div>
       <div className={cn("mt-1.5 mb-1 text-2xl font-semibold tracking-[-0.02em] tabular", tone)}>{value}</div>
       {sub && <div className="text-xs text-subtle">{sub}</div>}

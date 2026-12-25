@@ -51,8 +51,8 @@ export function TaskTimeline({
       <div ref={scroller} className="min-h-0 flex-1 overflow-auto">
         <div className="relative" style={{ width: LABEL + range.days * DAY }}>
           {/* Header: weeks and days */}
-          <div className="sticky top-0 z-20 flex border-b border-hairline bg-white">
-            <div className="sticky left-0 z-10 flex-none border-r border-hairline bg-white" style={{ width: LABEL }} />
+          <div className="sticky top-0 z-20 flex border-b border-hairline bg-card">
+            <div className="sticky left-0 z-10 flex-none border-r border-hairline bg-card" style={{ width: LABEL }} />
             <div>
               <div className="flex">
                 {weeks.map((w) => (
@@ -73,7 +73,7 @@ export function TaskTimeline({
 
           {/* Weekend shading and the "today" line, behind the rows */}
           <div className="pointer-events-none absolute top-0 bottom-0" style={{ left: LABEL }} aria-hidden>
-            {days.map((d, i) => (i % 7 >= 5 ? <div key={d} className="absolute top-0 bottom-0 bg-black/[0.025]" style={{ left: i * DAY, width: DAY }} /> : null))}
+            {days.map((d, i) => (i % 7 >= 5 ? <div key={d} className="absolute top-0 bottom-0 bg-ink/[0.025]" style={{ left: i * DAY, width: DAY }} /> : null))}
             {todayOffset >= 0 && todayOffset < range.days && <div className="absolute top-0 bottom-0 z-10 w-0.5 bg-brand/70" style={{ left: todayOffset * DAY + DAY / 2 }} />}
           </div>
 
@@ -88,8 +88,8 @@ export function TaskTimeline({
             const bar = span ? timelineBar(span, range.start) : null;
             return (
               <div key={g.phase?.id ?? "none"}>
-                <div className="relative flex h-8 items-center border-b border-hairline bg-white/70">
-                  <div className="sticky left-0 z-10 flex h-full flex-none items-center truncate border-r border-hairline bg-white px-4 font-semibold" style={{ width: LABEL }}>
+                <div className="relative flex h-8 items-center border-b border-hairline bg-card/70">
+                  <div className="sticky left-0 z-10 flex h-full flex-none items-center truncate border-r border-hairline bg-card px-4 font-semibold" style={{ width: LABEL }}>
                     {g.phase?.name ?? "No stage"}
                   </div>
                   {bar && <div className="absolute h-1.5 rounded-full bg-ink/25" style={{ left: LABEL + bar.offset * DAY + 2, width: bar.length * DAY - 4 }} />}
@@ -102,7 +102,7 @@ export function TaskTimeline({
                     const late = isLate(t, today);
                     return (
                       <div key={t.id} className="relative flex h-9 items-center border-b border-muted">
-                        <button type="button" onClick={() => onOpen(t)} className="sticky left-0 z-10 flex h-full flex-none flex-col justify-center truncate border-r border-hairline bg-white px-4 pl-6 text-left hover:bg-surface-2" style={{ width: LABEL }}>
+                        <button type="button" onClick={() => onOpen(t)} className="sticky left-0 z-10 flex h-full flex-none flex-col justify-center truncate border-r border-hairline bg-card px-4 pl-6 text-left hover:bg-hover-2" style={{ width: LABEL }}>
                           <span className={cn("truncate text-[12.5px]", t.status === "done" && "text-subtle line-through decoration-faint-2")}>{t.title}</span>
                           {(t.workerName || t.trade) && <span className="truncate text-[11px] text-subtle">{[t.workerName, t.trade].filter(Boolean).join(" · ")}</span>}
                         </button>
@@ -122,7 +122,7 @@ export function TaskTimeline({
         </div>
       </div>
 
-      <div className="flex flex-none flex-wrap items-center gap-x-4 gap-y-1 border-t border-hairline bg-white px-6 py-2 text-[12px] text-subtle">
+      <div className="flex flex-none flex-wrap items-center gap-x-4 gap-y-1 border-t border-hairline bg-card px-6 py-2 text-[12px] text-subtle">
         <Legend dot="bg-faint" label="To do" />
         <Legend dot="bg-info" label="In progress" />
         <Legend dot="bg-warning" label="Waiting" />
@@ -138,7 +138,7 @@ export function TaskTimeline({
       </div>
 
       {unscheduled.length > 0 && (
-        <div className="max-h-[30%] flex-none overflow-auto border-t border-hairline bg-white px-6 py-3">
+        <div className="max-h-[30%] flex-none overflow-auto border-t border-hairline bg-card px-6 py-3">
           <div className="mb-1.5 text-xs font-medium text-subtle">Not scheduled ({unscheduled.length})</div>
           <div className="flex flex-wrap gap-1.5">
             {unscheduled.map((t) => (

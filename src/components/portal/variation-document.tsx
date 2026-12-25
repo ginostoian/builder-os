@@ -14,8 +14,8 @@ const qty = (n: number) => String(Number(n.toFixed(3)));
 export function VariationDocument({ snapshot, sentAt }: { snapshot: VariationSnapshot; sentAt: Date }) {
   const credit = snapshot.totals.total < 0;
   return (
-    <div className="flex flex-col gap-3.5">
-      <section className="rounded-[14px] bg-white px-6 py-6 shadow-ring print:shadow-none">
+    <div className="light flex flex-col gap-3.5">
+      <section className="rounded-[14px] bg-card px-6 py-6 shadow-ring print:shadow-none">
         <div className="text-[12.5px] text-subtle">
           Variation {snapshot.ref} · to quote {snapshot.quote.ref}, {snapshot.quote.title} · {longDate(sentAt)}
         </div>
@@ -24,7 +24,7 @@ export function VariationDocument({ snapshot, sentAt }: { snapshot: VariationSna
       </section>
 
       {snapshot.photos && snapshot.photos.length > 0 && (
-        <section className="rounded-[14px] bg-white px-5 py-4 shadow-ring print:shadow-none print:break-inside-avoid">
+        <section className="rounded-[14px] bg-card px-5 py-4 shadow-ring print:shadow-none print:break-inside-avoid">
           <h2 className="mb-2.5 font-semibold">Photos</h2>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {snapshot.photos.map((p, i) => (
@@ -36,7 +36,7 @@ export function VariationDocument({ snapshot, sentAt }: { snapshot: VariationSna
         </section>
       )}
 
-      <section className="overflow-hidden rounded-[14px] bg-white shadow-ring print:shadow-none">
+      <section className="overflow-hidden rounded-[14px] bg-card shadow-ring print:shadow-none">
         <div className="flex flex-col px-5 py-2">
           {snapshot.lines.map((l) => (
             <div key={l.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 border-t border-muted py-2.5 first:border-0">

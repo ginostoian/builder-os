@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export type SlotOption = { day: string; dayShort: string; time: string; iso: string };
 
-const field = "h-12 w-full rounded-xl bg-surface px-3.5 text-[15px] shadow-ring-input outline-none focus-visible:shadow-[0_0_0_1.5px_var(--color-ink)]";
+const field = "h-12 w-full rounded-xl bg-surface px-3.5 text-[15px] shadow-ring-input outline-none focus-visible:shadow-[0_0_0_1.5px_var(--ink)]";
 
 /** Pick a day, then a time, check how to reach you, book. Or move/cancel a booked visit. */
 export function BookingPicker({ token, slots, booked, company, details }: { token: string; slots: SlotOption[]; booked: boolean; company: string; details: { phone: string; addressLine: string; postcode: string } }) {
@@ -57,11 +57,11 @@ export function BookingPicker({ token, slots, booked, company, details }: { toke
         {booked && (
           <div className="flex flex-wrap gap-2">
             {slots.length > 0 && (
-              <button type="button" onClick={() => setPicking(true)} className="h-12 rounded-xl bg-ink px-5 font-semibold text-white">
+              <button type="button" onClick={() => setPicking(true)} className="h-12 rounded-xl bg-ink px-5 font-semibold text-on-ink">
                 Move it
               </button>
             )}
-            <button type="button" onClick={cancel} disabled={pending} className="h-12 rounded-xl bg-white px-5 font-semibold shadow-ring">
+            <button type="button" onClick={cancel} disabled={pending} className="h-12 rounded-xl bg-card px-5 font-semibold shadow-ring">
               Cancel the visit
             </button>
           </div>
@@ -90,11 +90,11 @@ export function BookingPicker({ token, slots, booked, company, details }: { toke
                 setSlot(null);
               }}
               aria-pressed={d === day}
-              className={cn("flex min-w-[88px] flex-none flex-col items-center rounded-xl px-3 py-2.5 shadow-ring", d === day ? "bg-ink text-white" : "bg-white hover:bg-surface")}
+              className={cn("flex min-w-[88px] flex-none flex-col items-center rounded-xl px-3 py-2.5 shadow-ring", d === day ? "bg-ink text-on-ink" : "bg-card hover:bg-hover")}
             >
               <span className="text-[13px] font-semibold">{list[0].dayShort.split(" ")[0]}</span>
               <span className="text-[15px] tabular">{list[0].dayShort.split(" ").slice(1).join(" ")}</span>
-              <span className={cn("text-[11.5px]", d === day ? "text-white/70" : "text-subtle")}>{list.length} free</span>
+              <span className={cn("text-[11.5px]", d === day ? "text-on-ink/70" : "text-subtle")}>{list.length} free</span>
             </button>
           ))}
         </div>
@@ -108,7 +108,7 @@ export function BookingPicker({ token, slots, booked, company, details }: { toke
               type="button"
               onClick={() => setSlot(t)}
               aria-pressed={slot?.iso === t.iso}
-              className={cn("h-12 rounded-xl font-semibold tabular shadow-ring", slot?.iso === t.iso ? "bg-ink text-white" : "bg-white hover:bg-surface")}
+              className={cn("h-12 rounded-xl font-semibold tabular shadow-ring", slot?.iso === t.iso ? "bg-ink text-on-ink" : "bg-card hover:bg-hover")}
             >
               {t.time}
             </button>
@@ -128,19 +128,19 @@ export function BookingPicker({ token, slots, booked, company, details }: { toke
           </div>
           <label className="flex flex-col gap-1">
             <span className="text-[13px] font-medium">Address of the property</span>
-            <input value={v.addressLine} onChange={(e) => setV((x) => ({ ...x, addressLine: e.target.value }))} required maxLength={300} autoComplete="street-address" className={cn(field, "bg-white")} />
+            <input value={v.addressLine} onChange={(e) => setV((x) => ({ ...x, addressLine: e.target.value }))} required maxLength={300} autoComplete="street-address" className={cn(field, "bg-card")} />
           </label>
           <div className="grid grid-cols-2 gap-3">
             <label className="flex flex-col gap-1">
               <span className="text-[13px] font-medium">Postcode</span>
-              <input value={v.postcode} onChange={(e) => setV((x) => ({ ...x, postcode: e.target.value }))} required maxLength={10} autoComplete="postal-code" className={cn(field, "bg-white uppercase")} />
+              <input value={v.postcode} onChange={(e) => setV((x) => ({ ...x, postcode: e.target.value }))} required maxLength={10} autoComplete="postal-code" className={cn(field, "bg-card uppercase")} />
             </label>
             <label className="flex flex-col gap-1">
               <span className="text-[13px] font-medium">Phone</span>
-              <input type="tel" value={v.phone} onChange={(e) => setV((x) => ({ ...x, phone: e.target.value }))} required maxLength={30} autoComplete="tel" className={cn(field, "bg-white")} />
+              <input type="tel" value={v.phone} onChange={(e) => setV((x) => ({ ...x, phone: e.target.value }))} required maxLength={30} autoComplete="tel" className={cn(field, "bg-card")} />
             </label>
           </div>
-          <button type="submit" disabled={pending} className="h-12 rounded-xl bg-ink font-semibold text-white disabled:opacity-60">
+          <button type="submit" disabled={pending} className="h-12 rounded-xl bg-ink font-semibold text-on-ink disabled:opacity-60">
             {pending ? "Booking…" : booked ? "Move my visit to this time" : "Book this time"}
           </button>
         </form>

@@ -31,7 +31,7 @@ export default async function PrintPurchaseOrderPage({ params }: { params: Promi
       <div className="mx-auto mb-4 flex max-w-[760px] justify-end print:hidden">
         <PrintButton />
       </div>
-      <article className="mx-auto max-w-[760px] bg-white p-10 text-[13px] text-ink shadow-ring print:shadow-none">
+      <article className="light mx-auto max-w-[760px] bg-card p-10 text-[13px] text-ink shadow-ring print:shadow-none">
         <header className="flex items-start justify-between gap-6">
           <div>
             {data.org?.logoUrl ? (

@@ -253,7 +253,7 @@ export const boardColumns: BoardColumn[] = [
   {
     id: "next",
     name: "Up next",
-    dot: "#C9C8C2",
+    dot: "var(--faint)",
     cards: [
       { id: "c1", title: "Order roof lantern, 6 wk lead", tag: "Procurement", tone: "grey", due: "9 Oct", subtasks: "0/2", who: "JH" },
       { id: "c2", title: "Book Building Control: foundations", tag: "Compliance", tone: "blue", due: "12 Oct", subtasks: "0/1", who: "JH" },
@@ -262,7 +262,7 @@ export const boardColumns: BoardColumn[] = [
   {
     id: "week",
     name: "This week",
-    dot: "#2F5DA8",
+    dot: "var(--info)",
     cards: [
       { id: "c3", title: "Dig & pour strip foundations", tag: "Groundworks", tone: "grey", due: "8 Oct", subtasks: "1/4", who: "DR" },
       { id: "c4", title: "Blockwork to DPC", tag: "Groundworks", tone: "grey", due: "10 Oct", subtasks: "0/3", who: "MK" },
@@ -271,7 +271,7 @@ export const boardColumns: BoardColumn[] = [
   {
     id: "doing",
     name: "In progress",
-    dot: "#93630F",
+    dot: "var(--warning)",
     cards: [
       { id: "c5", title: "Set out & excavate", tag: "Groundworks", tone: "grey", due: "Today", subtasks: "3/4", who: "DR", photo: true },
       { id: "c6", title: "Move island socket 600mm", tag: "Variation V-03", tone: "brand", due: "14 Oct", subtasks: "0/1", who: "AL", highlight: true },
@@ -280,7 +280,7 @@ export const boardColumns: BoardColumn[] = [
   {
     id: "client",
     name: "Waiting on client",
-    dot: "oklch(0.66 0.17 42)",
+    dot: "var(--brand)",
     cards: [
       { id: "c7", title: "Choose worktop slab", tag: "Client", tone: "amber", due: "16 Oct", subtasks: "—", who: "JH" },
       { id: "c8", title: "Confirm bi-fold RAL colour", tag: "Client", tone: "amber", due: "18 Oct", subtasks: "—", who: "JH" },
@@ -289,7 +289,7 @@ export const boardColumns: BoardColumn[] = [
   {
     id: "done",
     name: "Done",
-    dot: "#2F7A4B",
+    dot: "var(--success)",
     cards: [
       { id: "c9", title: "Party wall notice served", tag: "Compliance", tone: "green", due: "28 Sep", subtasks: "2/2", who: "JH" },
       { id: "c10", title: "Strip out & skip", tag: "Prep", tone: "green", due: "5 Oct", subtasks: "4/4", who: "MK" },
@@ -418,7 +418,7 @@ export const pipeline = {
   stages: [
     {
       name: "New enquiry",
-      dot: "#C9C8C2",
+      dot: "var(--faint)",
       total: "£96,000",
       deals: [
         { name: "Priya Shah", job: "Side return extension", value: "£45k", source: "Website", next: "Call today", late: true },
@@ -428,7 +428,7 @@ export const pipeline = {
     },
     {
       name: "Site visit",
-      dot: "#2F5DA8",
+      dot: "var(--info)",
       total: "£134,500",
       deals: [
         { name: "Laura Bennett", job: "Loft dormer", value: "£58k", source: "Referral", next: "Thu 10:00" },
@@ -437,7 +437,7 @@ export const pipeline = {
     },
     {
       name: "Quote sent",
-      dot: "#93630F",
+      dot: "var(--warning)",
       total: "£112,350",
       deals: [
         { name: "Sarah & Ben Okafor", job: "Kitchen extension", value: "£34.9k", source: "Referral", next: "Opened 3×" },
@@ -447,7 +447,7 @@ export const pipeline = {
     },
     {
       name: "Negotiating",
-      dot: "oklch(0.66 0.17 42)",
+      dot: "var(--brand)",
       total: "£69,750",
       deals: [
         { name: "Chris Doyle", job: "Rear extension", value: "£61k", source: "Referral", next: "Revised Q" },
@@ -456,7 +456,7 @@ export const pipeline = {
     },
     {
       name: "Won",
-      dot: "#2F7A4B",
+      dot: "var(--success)",
       total: "£186,300",
       deals: [
         { name: "Raj Patel", job: "Loft conversion", value: "£52.4k", source: "Referral", next: "Started" },

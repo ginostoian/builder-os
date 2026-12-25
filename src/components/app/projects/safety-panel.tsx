@@ -30,7 +30,7 @@ export function SafetyPanel({ projectId, docs, copies, canEdit }: { projectId: s
           </p>
         )}
         {docs.map((d) => (
-          <section key={d.id} className="rounded-[12px] bg-white px-5 py-4 shadow-ring">
+          <section key={d.id} className="rounded-[12px] bg-card px-5 py-4 shadow-ring">
             <div className="flex flex-wrap items-start gap-3">
               <div className="min-w-[220px] flex-1">
                 <div className="text-[12px] text-subtle">{SAFETY_LABEL[d.kind]}</div>
@@ -100,7 +100,7 @@ function NewDocument({ projectId, copies, hasPlan }: { projectId: string; copies
   const mine = copies.filter((c) => c.kind === kind);
   return (
     <form
-      className="flex flex-col gap-3 rounded-[12px] bg-white px-5 py-4 shadow-ring"
+      className="flex flex-col gap-3 rounded-[12px] bg-card px-5 py-4 shadow-ring"
       onSubmit={(e) => {
         e.preventDefault();
         startTransition(async () => {
@@ -161,7 +161,7 @@ function F10Check() {
   const ready = [days, most, average].every((v) => Number(v) > 0);
   const notify = ready && needsF10({ workingDays: Number(days), mostAtOnce: Number(most), averageOnSite: Number(average) });
   return (
-    <details className="rounded-[12px] bg-white px-5 py-4 shadow-ring">
+    <details className="rounded-[12px] bg-card px-5 py-4 shadow-ring">
       <summary className="cursor-pointer font-semibold">Do you need to tell HSE? (F10)</summary>
       <div className="mt-3 flex flex-wrap gap-3">
         {(

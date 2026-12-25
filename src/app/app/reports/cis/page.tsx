@@ -55,10 +55,10 @@ export default async function CisReportPage({ searchParams }: { searchParams: Pr
         )}
 
         <div className="flex flex-wrap items-center gap-2">
-          <Link href={`/app/reports/cis?month=${prev}`} aria-label="Previous month" className="flex size-8 items-center justify-center rounded-md bg-white shadow-ring hover:bg-accent">
+          <Link href={`/app/reports/cis?month=${prev}`} aria-label="Previous month" className="flex size-8 items-center justify-center rounded-md bg-card shadow-ring hover:bg-accent">
             <ChevronLeft className="size-4" />
           </Link>
-          <Link href={`/app/reports/cis?month=${next}`} aria-label="Next month" className="flex size-8 items-center justify-center rounded-md bg-white shadow-ring hover:bg-accent">
+          <Link href={`/app/reports/cis?month=${next}`} aria-label="Next month" className="flex size-8 items-center justify-center rounded-md bg-card shadow-ring hover:bg-accent">
             <ChevronRight className="size-4" />
           </Link>
           <h2 className="ml-1.5 text-[15px] font-semibold">{m.label}</h2>
@@ -129,7 +129,7 @@ export default async function CisReportPage({ searchParams }: { searchParams: Pr
 
 function Kpi({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-white px-4 py-3.5 shadow-ring">
+    <div className="rounded-xl bg-card px-4 py-3.5 shadow-ring">
       <div className="text-[12.5px] text-ink-2">{label}</div>
       <div className="mt-1.5 text-2xl font-semibold tracking-[-0.02em]">{value}</div>
     </div>

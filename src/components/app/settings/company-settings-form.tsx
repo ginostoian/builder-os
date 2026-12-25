@@ -103,7 +103,7 @@ export function CompanySettingsForm({ initial, canEdit, storageEnabled }: { init
   return (
     <form onSubmit={submit} className="flex max-w-[720px] flex-col gap-4" noValidate>
       {!canEdit && (
-        <div className="flex items-center gap-2 rounded-lg bg-white px-3 py-2.5 text-ink-2 shadow-ring">
+        <div className="flex items-center gap-2 rounded-lg bg-card px-3 py-2.5 text-ink-2 shadow-ring">
           <Lock className="size-3.5" />
           Only an Admin can change company settings.
         </div>

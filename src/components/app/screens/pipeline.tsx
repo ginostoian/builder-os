@@ -35,7 +35,7 @@ export function PipelineScreen() {
               <div className="mt-0.5 text-xs text-subtle tabular">{col.total}</div>
             </div>
             {col.deals.map((d) => (
-              <article key={d.name} className="flex flex-col gap-2 rounded-[10px] bg-white px-3 py-[11px] shadow-card-soft">
+              <article key={d.name} className="flex flex-col gap-2 rounded-[10px] bg-card px-3 py-[11px] shadow-card-soft">
                 <div className="flex justify-between gap-2">
                   <span className="truncate font-semibold">{d.name}</span>
                   <span className="font-medium tabular">{d.value}</span>

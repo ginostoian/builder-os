@@ -174,7 +174,7 @@ export default async function DashboardPage() {
           {kpis.map((k) => (
             <div
               key={k.label}
-              className="rounded-xl bg-white px-4 py-3.5 shadow-card"
+              className="rounded-xl bg-card px-4 py-3.5 shadow-card"
             >
               <div className="text-[12.5px] text-ink-2">{k.label}</div>
               <div className="mt-1.5 mb-1 text-2xl font-semibold tracking-[-0.02em] tabular">
@@ -190,7 +190,7 @@ export default async function DashboardPage() {
         {money && money.outstanding > 0 && (
           <Link
             href="/app/payments"
-            className="flex flex-wrap items-center gap-x-6 gap-y-1 rounded-xl bg-white px-4 py-3 shadow-card hover:bg-surface"
+            className="flex flex-wrap items-center gap-x-6 gap-y-1 rounded-xl bg-card px-4 py-3 shadow-card hover:bg-hover"
           >
             <span className="font-medium">Payments</span>
             <span className="tabular">
@@ -215,7 +215,7 @@ export default async function DashboardPage() {
         )}
 
         {due.length > 0 && (
-          <Link href="/app/pipeline" className="flex items-center gap-3 rounded-xl bg-white px-4 py-3 shadow-card hover:bg-surface">
+          <Link href="/app/pipeline" className="flex items-center gap-3 rounded-xl bg-card px-4 py-3 shadow-card hover:bg-hover">
             <Phone className={`size-4 ${due.some((l) => l.nextActionOn! < ukToday()) ? "text-danger" : "text-warning"}`} />
             <span className="font-medium">Follow-ups due</span>
             <span className="min-w-0 flex-1 truncate text-ink-2">
@@ -227,7 +227,7 @@ export default async function DashboardPage() {
         )}
 
         {certs.length > 0 && (
-          <Link href="/app/team" className="flex items-center gap-3 rounded-xl bg-white px-4 py-3 shadow-card hover:bg-surface">
+          <Link href="/app/team" className="flex items-center gap-3 rounded-xl bg-card px-4 py-3 shadow-card hover:bg-hover">
             <AlertTriangle className={`size-4 ${certs.some((c) => c.expiresOn! < ukToday()) ? "text-danger" : "text-warning"}`} />
             <span className="font-medium">Team certificates</span>
             <span className="min-w-0 flex-1 truncate text-ink-2">
@@ -256,7 +256,7 @@ export default async function DashboardPage() {
                     <li key={q.id} className="border-t border-hairline">
                       <Link
                         href={`/app/quotes/${q.id}`}
-                        className="flex items-center gap-3 px-[18px] py-2.5 hover:bg-surface"
+                        className="flex items-center gap-3 px-[18px] py-2.5 hover:bg-hover"
                       >
                         <span className="font-mono text-[11.5px] text-subtle">
                           {quoteRef(q.number)}
@@ -301,7 +301,7 @@ export default async function DashboardPage() {
                     <li key={q.id} className="border-t border-hairline">
                       <Link
                         href={`/app/quotes/${q.id}`}
-                        className="flex items-center gap-3 px-[18px] py-2.5 hover:bg-surface"
+                        className="flex items-center gap-3 px-[18px] py-2.5 hover:bg-hover"
                       >
                         <FilePen className="size-3.5 text-subtle" />
                         <span className="min-w-0 flex-1 truncate">

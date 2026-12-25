@@ -29,7 +29,7 @@ export default async function PlanLimitPage() {
   // Upgraded since: straight back in.
   if (info.seated) redirect("/app");
   return (
-    <div className="w-full max-w-[440px] rounded-2xl bg-white p-6 text-[15px] text-ink shadow-ring sm:p-8">
+    <div className="w-full max-w-[440px] rounded-2xl bg-card p-6 text-[15px] text-ink shadow-ring sm:p-8">
       <h1 className="text-[22px] font-semibold tracking-[-0.02em]">{info.company} is on the Free plan</h1>
       <p className="mt-2 text-ink-2">
         The Free plan includes one login{info.holder ? `, which ${info.holder} uses` : ""}. To get back into Builder OS, ask {info.holder ?? "your company's Admin"} to choose a plan in{" "}
@@ -37,11 +37,11 @@ export default async function PlanLimitPage() {
       </p>
       <p className="mt-2 text-ink-2">Nothing is lost: your quotes, jobs and everything else are all still there, and you&apos;ll go straight back in once the plan changes.</p>
       <div className="mt-5 flex flex-wrap gap-2">
-        <Link href={SELECT_COMPANY_PATH} className="inline-flex h-10 items-center rounded-xl bg-ink px-4 font-semibold text-white hover:bg-ink/90">
+        <Link href={SELECT_COMPANY_PATH} className="inline-flex h-10 items-center rounded-xl bg-ink px-4 font-semibold text-on-ink hover:bg-ink/90">
           Switch company
         </Link>
         <SignOutButton redirectUrl="/">
-          <button type="button" className="inline-flex h-10 items-center rounded-xl bg-white px-4 font-semibold text-ink shadow-ring hover:bg-surface">
+          <button type="button" className="inline-flex h-10 items-center rounded-xl bg-card px-4 font-semibold text-ink shadow-ring hover:bg-hover">
             Sign out
           </button>
         </SignOutButton>

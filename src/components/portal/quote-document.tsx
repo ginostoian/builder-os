@@ -34,8 +34,8 @@ export function QuoteDocument({
   const [closed, setClosed] = React.useState<Set<string>>(() => new Set());
   const q = snapshot.quote;
   return (
-    <div className="flex flex-col gap-3.5">
-      <section className="rounded-[14px] bg-white px-6 py-6 shadow-ring print:shadow-none">
+    <div className="light flex flex-col gap-3.5">
+      <section className="rounded-[14px] bg-card px-6 py-6 shadow-ring print:shadow-none">
         <div className="text-[12.5px] text-subtle">
           {q.ref}
           {q.versionNo > 1 && ` · version ${q.versionNo}`} · Prepared for {snapshot.client.name} · {longDate(sentAt)}
@@ -52,7 +52,7 @@ export function QuoteDocument({
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-[14px] bg-white shadow-ring print:shadow-none">
+      <section className="overflow-hidden rounded-[14px] bg-card shadow-ring print:shadow-none">
         {snapshot.sections.map((s) => {
           const open = !closed.has(s.id);
           return (
@@ -134,7 +134,7 @@ export function QuoteDocument({
       </section>
 
       {snapshot.paymentPlan && snapshot.paymentPlan.length > 0 && (
-        <section className="rounded-[14px] bg-white px-6 py-5 shadow-ring print:shadow-none print:break-inside-avoid">
+        <section className="rounded-[14px] bg-card px-6 py-5 shadow-ring print:shadow-none print:break-inside-avoid">
           <h2 className="font-semibold">How you&apos;ll pay</h2>
           <p className="mt-0.5 text-[12.5px] text-subtle">By bank transfer. You&apos;ll get an invoice for each payment, with the bank details.</p>
           <ol className="mt-3 flex flex-col">
@@ -153,7 +153,7 @@ export function QuoteDocument({
       )}
 
       {snapshot.company.terms && (
-        <section className="rounded-[14px] bg-white px-6 py-5 shadow-ring print:shadow-none">
+        <section className="rounded-[14px] bg-card px-6 py-5 shadow-ring print:shadow-none">
           <h2 className="mb-2 font-semibold">Terms</h2>
           <p className="leading-[1.6] whitespace-pre-line text-ink-2">{snapshot.company.terms}</p>
         </section>

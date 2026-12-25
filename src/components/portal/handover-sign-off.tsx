@@ -20,7 +20,7 @@ export function HandoverSignOff({ token, handoverId, contentHash, statement, com
   return (
     <>
       <form
-        className="flex flex-col gap-2.5 rounded-[14px] bg-white px-5 py-4 shadow-ring"
+        className="flex flex-col gap-2.5 rounded-[14px] bg-card px-5 py-4 shadow-ring"
         onSubmit={(e) => {
           e.preventDefault();
           startTransition(async () => {
@@ -43,7 +43,7 @@ export function HandoverSignOff({ token, handoverId, contentHash, statement, com
         </div>
         {error && <p className="text-danger">{error}</p>}
       </form>
-      <section className="rounded-[14px] bg-white px-5 py-4 shadow-ring">
+      <section className="rounded-[14px] bg-card px-5 py-4 shadow-ring">
         <h2 className="font-semibold">{openCount ? "Happy to sign with those still to do?" : "All good?"}</h2>
         <p className="mt-1 text-ink-2">{openCount ? `Your list is saved with your signature, so ${company} still has to put everything on it right. You can also wait until it's done.` : `Signing tells ${company} the work is finished.`} It doesn&apos;t take away any of your legal rights if a problem shows up later.</p>
         <Button className="mt-3 h-11 w-full rounded-[9px]" onClick={() => setSigning(true)}>

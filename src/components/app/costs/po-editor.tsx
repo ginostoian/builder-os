@@ -155,7 +155,7 @@ export function PoEditor({
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] items-start gap-4">
         <div className="flex flex-col gap-4">
-          <section className="rounded-[12px] bg-white p-5 shadow-ring">
+          <section className="rounded-[12px] bg-card p-5 shadow-ring">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <Field label="Supplier" required>
                 <input value={v.supplierName} onChange={set("supplierName")} maxLength={TEXT.name} disabled={!editable} placeholder="e.g. Travis Perkins, Leyton" className={control} />
@@ -181,7 +181,7 @@ export function PoEditor({
             </div>
           </section>
 
-          <section className="overflow-hidden rounded-[12px] bg-white shadow-ring">
+          <section className="overflow-hidden rounded-[12px] bg-card shadow-ring">
             <table className="w-full">
               <thead className="border-b border-hairline text-left text-[12px] text-subtle">
                 <tr>
@@ -225,7 +225,7 @@ export function PoEditor({
               </tbody>
             </table>
             {editable && (
-              <button type="button" onClick={() => setRows((x) => [...x, blank()])} className="flex w-full items-center gap-1.5 px-4 py-2.5 text-left text-ink-2 hover:bg-surface-2 hover:text-ink">
+              <button type="button" onClick={() => setRows((x) => [...x, blank()])} className="flex w-full items-center gap-1.5 px-4 py-2.5 text-left text-ink-2 hover:bg-hover-2 hover:text-ink">
                 <Plus className="size-3.5" />
                 Add a line
               </button>
@@ -234,7 +234,7 @@ export function PoEditor({
         </div>
 
         <aside className="flex flex-col gap-4">
-          <section className="rounded-[12px] bg-white p-5 shadow-ring">
+          <section className="rounded-[12px] bg-card p-5 shadow-ring">
             <dl className="flex flex-col gap-1.5 tabular">
               <div className="flex justify-between">
                 <dt className="text-ink-2">Subtotal</dt>
@@ -285,7 +285,7 @@ export function PoEditor({
           </section>
 
           {initial.id && initial.status !== "draft" && (
-            <section className="rounded-[12px] bg-white p-5 shadow-ring">
+            <section className="rounded-[12px] bg-card p-5 shadow-ring">
               <h2 className="mb-1 flex items-center gap-2 font-semibold">
                 <Receipt className="size-4 text-ink-2" />
                 Supplier&apos;s bill

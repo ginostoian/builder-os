@@ -6,7 +6,7 @@ import { LockKeyhole, Mail } from "lucide-react";
 import { sendPortalCodeAction, spendSignInLinkAction, verifyPortalCodeAction } from "@/app/portal/sign-in-actions";
 import { logoSrc } from "@/core/files";
 
-const field = "h-14 w-full rounded-xl bg-surface px-4 text-center text-[24px] font-semibold tracking-[0.3em] tabular shadow-ring-input outline-none focus-visible:shadow-[0_0_0_1.5px_var(--color-ink)]";
+const field = "h-14 w-full rounded-xl bg-surface px-4 text-center text-[24px] font-semibold tracking-[0.3em] tabular shadow-ring-input outline-none focus-visible:shadow-[0_0_0_1.5px_var(--ink)]";
 
 /**
  * "Check it's you": the portal's sign-in on a new device. With a one-time link from an email it's one tap;
@@ -59,7 +59,7 @@ export function PortalSignInForm({ token, emailHint, company }: { token: string;
     return (
       <div className="flex flex-col gap-3">
         <p className="text-ink-2">Tap below to open your quotes and invoices from {company} on this device.</p>
-        <button type="button" onClick={useLink} disabled={pending} className="h-12 rounded-xl bg-ink font-semibold text-white disabled:opacity-60">
+        <button type="button" onClick={useLink} disabled={pending} className="h-12 rounded-xl bg-ink font-semibold text-on-ink disabled:opacity-60">
           {pending ? "Opening…" : "Continue"}
         </button>
       </div>
@@ -73,7 +73,7 @@ export function PortalSignInForm({ token, emailHint, company }: { token: string;
           To keep your quotes and invoices private, we&apos;ll email a 6-digit code to <span className="font-medium text-ink">{emailHint}</span>. You only need to do this once on each device.
         </p>
         {message && <p className={message.ok ? "text-[14px] text-success" : "text-[14px] text-danger"}>{message.text}</p>}
-        <button type="button" onClick={send} disabled={pending} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-ink font-semibold text-white disabled:opacity-60">
+        <button type="button" onClick={send} disabled={pending} className="flex h-12 items-center justify-center gap-2 rounded-xl bg-ink font-semibold text-on-ink disabled:opacity-60">
           <Mail className="size-4" />
           {pending ? "Sending…" : "Email me a code"}
         </button>
@@ -104,7 +104,7 @@ export function PortalSignInForm({ token, emailHint, company }: { token: string;
           className={field}
         />
       </label>
-      <button type="submit" disabled={pending || code.length !== 6} className="h-12 rounded-xl bg-ink font-semibold text-white disabled:opacity-60">
+      <button type="submit" disabled={pending || code.length !== 6} className="h-12 rounded-xl bg-ink font-semibold text-on-ink disabled:opacity-60">
         {pending ? "Checking…" : "Sign in"}
       </button>
       <button type="button" onClick={send} disabled={pending} className="text-[14px] text-ink-2 underline underline-offset-2">
@@ -118,7 +118,7 @@ export function PortalSignInForm({ token, emailHint, company }: { token: string;
 export function PortalSignInFrame({ company, logoUrl, children }: { company: string; logoUrl: string | null; children: React.ReactNode }) {
   return (
     <main className="flex min-h-dvh items-center justify-center bg-muted px-4 py-10 font-sans text-[15px] text-ink antialiased">
-      <div className="w-full max-w-[420px] rounded-2xl bg-white p-6 shadow-ring sm:p-8">
+      <div className="w-full max-w-[420px] rounded-2xl bg-card p-6 shadow-ring sm:p-8">
         {logoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element -- company logo
           <img src={logoSrc(logoUrl)} alt={company} className="mb-5 max-h-12 max-w-[200px] object-contain" />

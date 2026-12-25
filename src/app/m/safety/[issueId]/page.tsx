@@ -40,7 +40,7 @@ export default async function SiteSafetyPage({ params }: { params: Promise<{ iss
           .
         </p>
       )}
-      <div className="rounded-2xl bg-white p-4 shadow-ring">
+      <div className="light rounded-2xl bg-card p-4 shadow-ring">
         <SafetyDocument snapshot={issue.snapshot} issuedAt={issue.issuedAt} />
       </div>
       {issue.latest && <SignSafety issueId={issue.id} myName={worker.name} signed={issue.signatures.some((s) => s.workerId === worker.id)} />}

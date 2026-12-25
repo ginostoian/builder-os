@@ -41,7 +41,7 @@ export function BlogIndex() {
               What things cost, what to put in a quote, and how to get paid for it.
             </p>
           </div>
-          <label className="flex h-[42px] w-[300px] max-w-full items-center gap-2 rounded-xl bg-white px-3.5 shadow-ring-input focus-within:shadow-[0_0_0_1.5px_var(--color-ink),0_0_0_4px_rgb(16_16_15/0.08)]">
+          <label className="flex h-[42px] w-[300px] max-w-full items-center gap-2 rounded-xl bg-card px-3.5 shadow-ring-input focus-within:shadow-[0_0_0_1.5px_var(--ink),0_0_0_4px_var(--halo)]">
             <Search className="size-[15px] text-subtle" />
             <input
               type="search"
@@ -67,7 +67,7 @@ export function BlogIndex() {
                 onClick={() => setCategory(c)}
                 className={cn(
                   "flex h-[34px] items-center gap-[7px] rounded-full px-3.5 text-sm font-medium transition-colors duration-[120ms]",
-                  active ? "bg-ink text-white" : "bg-white text-ink-3 shadow-ring-input hover:bg-surface",
+                  active ? "bg-ink text-on-ink" : "bg-card text-ink-3 shadow-ring-input hover:bg-hover",
                 )}
               >
                 {c}
@@ -82,11 +82,11 @@ export function BlogIndex() {
         <section className="px-6 pt-10">
           <Link
             href={siteLinks.article}
-            className="mx-auto block max-w-[1200px] rounded-[22px] bg-white p-[clamp(24px,4vw,44px)] text-ink shadow-ring hover:text-ink"
+            className="mx-auto block max-w-[1200px] rounded-[22px] bg-card p-[clamp(24px,4vw,44px)] text-ink shadow-ring hover:text-ink"
           >
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2.5 text-[13px] text-subtle">
-                <span className="rounded-full bg-ink px-2.5 py-[3px] font-medium text-white">Featured</span>
+                <span className="rounded-full bg-ink px-2.5 py-[3px] font-medium text-on-ink">Featured</span>
                 {featuredPost.category} · {featuredPost.read}
               </div>
               <H2 className="text-[clamp(28px,3.2vw,40px)] leading-[1.08]">{featuredPost.title}</H2>
@@ -115,7 +115,7 @@ export function BlogIndex() {
             <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,330px),1fr))] gap-x-5 gap-y-9">
               {visible.map((p) => (
                 <Link key={p.title} href={p.href} className="group flex flex-col gap-3.5 text-ink hover:text-ink">
-                  <Image src={p.cover.src} alt={p.cover.alt} width={1200} height={750} sizes="(min-width: 1100px) 380px, 100vw" className="aspect-[16/10] rounded-2xl bg-white object-cover object-top shadow-ring" />
+                  <Image src={p.cover.src} alt={p.cover.alt} width={1200} height={750} sizes="(min-width: 1100px) 380px, 100vw" className="aspect-[16/10] rounded-2xl bg-card object-cover object-top shadow-ring" />
                   <div className="flex items-center gap-2 text-[13px] text-subtle">
                     <span className="font-medium text-ink-3">{p.category}</span>·<span>{p.read}</span>
                   </div>
@@ -128,7 +128,7 @@ export function BlogIndex() {
               ))}
             </div>
           ) : (
-            <div className="flex flex-col items-center gap-2.5 rounded-[18px] bg-white px-6 py-16 text-center shadow-ring">
+            <div className="flex flex-col items-center gap-2.5 rounded-[18px] bg-card px-6 py-16 text-center shadow-ring">
               <SearchX className="size-[22px] text-subtle" />
               <div className="font-semibold">Nothing matches that yet</div>
               <Button

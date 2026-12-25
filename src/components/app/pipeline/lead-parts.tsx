@@ -44,7 +44,7 @@ export function StageTrack({ leadId, name, stage, visitAt, canEdit }: { leadId: 
                 aria-current={s === stage ? "step" : undefined}
                 className={cn(
                   "flex h-8 items-center gap-1.5 border-r border-hairline px-3 text-[12.5px] last:border-0",
-                  s === stage ? "bg-ink font-medium text-white" : at >= 0 && i < at ? "bg-surface text-ink-2" : "bg-white text-subtle hover:text-ink",
+                  s === stage ? "bg-ink font-medium text-on-ink" : at >= 0 && i < at ? "bg-surface text-ink-2" : "bg-card text-subtle hover:text-ink",
                 )}
               >
                 {LEAD_STAGE_LABEL[s]}
@@ -84,7 +84,7 @@ export function FollowUp({ leadId, on, action, today, canEdit }: { leadId: strin
       router.refresh();
     });
   return (
-    <section className="rounded-[12px] bg-white p-4 shadow-ring">
+    <section className="rounded-[12px] bg-card p-4 shadow-ring">
       <h2 className="mb-1 flex items-center gap-2 font-semibold">
         <CalendarClock className="size-4 text-ink-2" />
         Next step
@@ -157,7 +157,7 @@ export function Composer({ leadId, email, emailEnabled, canEdit }: { leadId: str
     { key: "email" as const, label: "Email", icon: Mail },
   ];
   return (
-    <section className="rounded-[12px] bg-white shadow-ring">
+    <section className="rounded-[12px] bg-card shadow-ring">
       <div className="flex gap-1 border-b border-hairline px-2 pt-2">
         {tabs.map((t) => (
           <button key={t.key} type="button" onClick={() => setTab(t.key)} className={cn("-mb-px flex items-center gap-1.5 border-b-2 px-2.5 pb-2 text-[12.5px] font-medium", tab === t.key ? "border-ink text-ink" : "border-transparent text-subtle hover:text-ink-2")}>
@@ -213,7 +213,7 @@ export function QuoteCard({ leadId, quote, canQuote }: { leadId: string; quote: 
   const [error, setError] = React.useState<string>();
   const [pending, startTransition] = React.useTransition();
   return (
-    <section className="rounded-[12px] bg-white p-4 shadow-ring">
+    <section className="rounded-[12px] bg-card p-4 shadow-ring">
       <h2 className="mb-1 flex items-center gap-2 font-semibold">
         <FileSpreadsheet className="size-4 text-ink-2" />
         Quote
@@ -257,7 +257,7 @@ export function Automations({ leadId, runs, optedOut, hasEmail, canEdit }: { lea
   const router = useRouter();
   const [pending, startTransition] = React.useTransition();
   return (
-    <section className="rounded-[12px] bg-white p-4 shadow-ring">
+    <section className="rounded-[12px] bg-card p-4 shadow-ring">
       <div className="mb-1 flex items-baseline justify-between">
         <h2 className="font-semibold">Automatic emails</h2>
         <Link href="/app/pipeline/automations" className="text-[12px] text-ink-2 hover:text-ink">

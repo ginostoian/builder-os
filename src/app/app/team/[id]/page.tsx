@@ -151,7 +151,7 @@ export default async function WorkerPage({ params }: { params: Promise<{ id: str
                 <ul className="mt-2 flex flex-col">
                   {data.tasks.map((t) => (
                     <li key={t.id}>
-                      <Link href={`/app/projects/${t.projectId}?view=list`} className="flex items-center gap-3 border-b border-muted py-2 last:border-0 hover:bg-surface-2">
+                      <Link href={`/app/projects/${t.projectId}?view=list`} className="flex items-center gap-3 border-b border-muted py-2 last:border-0 hover:bg-hover-2">
                         <span className="min-w-0 flex-1">
                           <span className="block truncate">{t.title}</span>
                           <span className="block truncate text-[11.5px] text-subtle">{t.projectName}</span>

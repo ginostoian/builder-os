@@ -108,7 +108,7 @@ function PhaseGroup({
   const [menu, setMenu] = React.useState(false);
   const [confirmDelete, setConfirmDelete] = React.useState(false);
   return (
-    <section className="overflow-hidden rounded-[12px] bg-white shadow-ring">
+    <section className="overflow-hidden rounded-[12px] bg-card shadow-ring">
       <header className="flex items-center gap-3 border-b border-hairline px-4 py-2.5">
         {renaming && phase ? (
           <form
@@ -145,7 +145,7 @@ function PhaseGroup({
                   <MoreHorizontal className="size-4" />
                 </button>
                 {menu && (
-                  <div className="absolute top-8 right-0 z-20 flex w-[200px] flex-col rounded-[10px] bg-white p-1 shadow-pop">
+                  <div className="absolute top-8 right-0 z-20 flex w-[200px] flex-col rounded-[10px] bg-card p-1 shadow-pop">
                     <MenuItem icon={Pencil} label="Rename" onSelect={() => (setMenu(false), setName(phase.name), setRenaming(true))} />
                     <MenuItem icon={ArrowUp} label="Move up" disabled={first} onSelect={() => (setMenu(false), void onPhase({ kind: "move", id: phase.id, dir: -1 }))} />
                     <MenuItem icon={ArrowDown} label="Move down" disabled={last} onSelect={() => (setMenu(false), void onPhase({ kind: "move", id: phase.id, dir: 1 }))} />
@@ -171,13 +171,13 @@ function PhaseGroup({
         {tasks.map((t) => {
           const late = isLate(t, today);
           return (
-            <li key={t.id} className="flex items-center gap-3 border-b border-muted px-4 py-2 last:border-b-0 hover:bg-surface-2">
+            <li key={t.id} className="flex items-center gap-3 border-b border-muted px-4 py-2 last:border-b-0 hover:bg-hover-2">
               <button
                 type="button"
                 disabled={!canEdit}
                 aria-label={t.status === "done" ? `Mark "${t.title}" not done` : `Mark "${t.title}" done`}
                 onClick={() => onStatus(t, t.status === "done" ? "todo" : "done")}
-                className={cn("grid size-5 flex-none place-items-center rounded-[6px] border", t.status === "done" ? "border-success bg-success text-white" : "border-faint-2 bg-white hover:border-ink")}
+                className={cn("grid size-5 flex-none place-items-center rounded-[6px] border", t.status === "done" ? "border-success bg-success text-on-ink" : "border-faint-2 bg-card hover:border-ink")}
               >
                 {t.status === "done" && <Check className="size-3.5" strokeWidth={3} />}
               </button>

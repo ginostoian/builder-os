@@ -59,7 +59,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Sear
                 key={c.label}
                 href={href({ category: c.category, view: "" })}
                 aria-current={active && !archived ? "page" : undefined}
-                className={cn("flex justify-between gap-2 rounded-[7px] px-2.5 py-[7px]", active && !archived ? "bg-line font-medium" : "hover:bg-surface")}
+                className={cn("flex justify-between gap-2 rounded-[7px] px-2.5 py-[7px]", active && !archived ? "bg-line font-medium" : "hover:bg-hover")}
               >
                 <span className="truncate">{c.label}</span>
                 <span className="text-subtle tabular">{c.n}</span>
@@ -70,7 +70,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Sear
             <Link
               href={href({ view: "archived", category: "" })}
               aria-current={archived ? "page" : undefined}
-              className={cn("mt-3 flex justify-between gap-2 rounded-[7px] px-2.5 py-[7px] text-ink-2", archived ? "bg-line font-medium text-ink" : "hover:bg-surface")}
+              className={cn("mt-3 flex justify-between gap-2 rounded-[7px] px-2.5 py-[7px] text-ink-2", archived ? "bg-line font-medium text-ink" : "hover:bg-hover")}
             >
               <span>Archived</span>
               <span className="text-subtle tabular">{counts.archived}</span>
@@ -111,14 +111,14 @@ export default async function LibraryPage({ searchParams }: { searchParams: Sear
             {[{ category: "", label: "All", n: counts.active }, ...counts.categories.map((c) => ({ category: c.category, label: c.category, n: c.n }))].map((c) => {
               const active = !archived && current.category.toLowerCase() === c.category.toLowerCase();
               return (
-                <Link key={c.label} href={href({ category: c.category, view: "" })} aria-current={active ? "page" : undefined} className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", active ? "bg-ink text-white" : "bg-white text-ink-2 shadow-ring")}>
-                  {c.label} <span className={active ? "text-white/70" : "text-subtle"}>{c.n}</span>
+                <Link key={c.label} href={href({ category: c.category, view: "" })} aria-current={active ? "page" : undefined} className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", active ? "bg-ink text-on-ink" : "bg-card text-ink-2 shadow-ring")}>
+                  {c.label} <span className={active ? "text-on-ink/70" : "text-subtle"}>{c.n}</span>
                 </Link>
               );
             })}
             {counts.archived > 0 && (
-              <Link href={href({ view: "archived", category: "" })} aria-current={archived ? "page" : undefined} className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", archived ? "bg-ink text-white" : "bg-white text-ink-2 shadow-ring")}>
-                Archived <span className={archived ? "text-white/70" : "text-subtle"}>{counts.archived}</span>
+              <Link href={href({ view: "archived", category: "" })} aria-current={archived ? "page" : undefined} className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", archived ? "bg-ink text-on-ink" : "bg-card text-ink-2 shadow-ring")}>
+                Archived <span className={archived ? "text-on-ink/70" : "text-subtle"}>{counts.archived}</span>
               </Link>
             )}
           </nav>
@@ -137,7 +137,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Sear
                 placeholder='Search, e.g. "skim"'
                 aria-label="Search the library"
                 maxLength={100}
-                className="h-[34px] w-full rounded-md bg-white pr-2.5 pl-8 shadow-ring outline-none placeholder:text-subtle focus-visible:shadow-[0_0_0_1.5px_var(--color-ink),0_0_0_4px_rgb(16_16_15/0.08)]"
+                className="h-[34px] w-full rounded-md bg-card pr-2.5 pl-8 shadow-ring outline-none placeholder:text-subtle focus-visible:shadow-[0_0_0_1.5px_var(--ink),0_0_0_4px_var(--halo)]"
               />
             </form>
             <div className="flex gap-1.5" role="group" aria-label="Show">
@@ -146,7 +146,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Sear
                   key={k.id}
                   href={href({ kind: k.id })}
                   aria-current={k.id === kind ? "page" : undefined}
-                  className={cn("flex h-[34px] items-center rounded-md px-3", k.id === kind ? "bg-ink text-white" : "bg-white shadow-ring hover:bg-surface")}
+                  className={cn("flex h-[34px] items-center rounded-md px-3", k.id === kind ? "bg-ink text-on-ink" : "bg-card shadow-ring hover:bg-hover")}
                 >
                   {k.label}
                 </Link>
@@ -199,7 +199,7 @@ export default async function LibraryPage({ searchParams }: { searchParams: Sear
                 <Link
                   key={s.id}
                   href={`/app/library/${s.id}`}
-                  className="flex flex-col gap-2.5 rounded-xl bg-white px-4 py-3.5 shadow-card-soft transition-shadow duration-[120ms] hover:shadow-pop focus-visible:shadow-[0_0_0_1.5px_var(--color-ink)] focus-visible:outline-none"
+                  className="flex flex-col gap-2.5 rounded-xl bg-card px-4 py-3.5 shadow-card-soft transition-shadow duration-[120ms] hover:shadow-pop focus-visible:shadow-[0_0_0_1.5px_var(--ink)] focus-visible:outline-none"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="truncate rounded-full bg-muted px-2 py-0.5 text-[11.5px] text-ink-2">{s.category}</span>

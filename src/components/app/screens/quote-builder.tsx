@@ -325,7 +325,7 @@ export function QuoteBuilderScreen() {
 
         {tab === "Payment plan" && (
           <div className="flex-1 bg-surface-2 p-6">
-            <div className="max-w-[560px] rounded-xl bg-white shadow-ring">
+            <div className="max-w-[560px] rounded-xl bg-card shadow-ring">
               {paymentPlan.map((p, i) => (
                 <div key={p.label} className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-0">
                   <StageNumber n={i + 1} />
@@ -345,7 +345,7 @@ export function QuoteBuilderScreen() {
               Terms shown to the client
               <textarea
                 defaultValue="Prices exclude VAT unless stated. Provisional sums are adjusted to actual cost once confirmed. This quote is valid for 30 days."
-                className="min-h-[140px] rounded-md bg-white p-3 text-[13px] font-normal text-ink shadow-ring outline-none focus-visible:shadow-[0_0_0_1.5px_var(--color-ink)]"
+                className="min-h-[140px] rounded-md bg-card p-3 text-[13px] font-normal text-ink shadow-ring outline-none focus-visible:shadow-[0_0_0_1.5px_var(--ink)]"
               />
             </label>
           </div>
@@ -385,7 +385,7 @@ export function QuoteBuilderScreen() {
             </div>
           </dl>
         </div>
-        <div className="rounded-[10px] bg-white px-3.5 py-3 shadow-ring">
+        <div className="rounded-[10px] bg-card px-3.5 py-3 shadow-ring">
           <div className="flex justify-between text-[12.5px]">
             <span className="font-medium">Gross margin</span>
             <span className={cn("font-medium", marginTone)}>{Math.round(totals.margin / 100)}%</span>
@@ -411,7 +411,7 @@ export function QuoteBuilderScreen() {
             ))}
           </div>
         </div>
-        <div className="mt-auto flex items-center gap-2 rounded-[10px] bg-white px-3 py-2.5 shadow-ring">
+        <div className="mt-auto flex items-center gap-2 rounded-[10px] bg-card px-3 py-2.5 shadow-ring">
           <LinkIcon className="size-3.5 text-subtle" />
           <span className="flex-1 truncate font-mono text-[11.5px] text-ink-2">{quote.link}</span>
           <button type="button" onClick={copyLink} className="text-xs font-medium hover:text-ink-2">
@@ -421,7 +421,7 @@ export function QuoteBuilderScreen() {
       </aside>
 
       {toast && (
-        <div role="status" className="absolute bottom-5 left-1/2 z-20 -translate-x-1/2 rounded-[10px] bg-ink px-4 py-2.5 text-white shadow-pop animate-in fade-in-0 slide-in-from-bottom-1">
+        <div role="status" className="absolute bottom-5 left-1/2 z-20 -translate-x-1/2 rounded-[10px] bg-slab px-4 py-2.5 text-white shadow-pop animate-in fade-in-0 slide-in-from-bottom-1">
           {toast}
         </div>
       )}
@@ -440,7 +440,7 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
 
 function StageNumber({ n }: { n: number }) {
   return (
-    <span className="flex size-[18px] items-center justify-center rounded-full text-[10px] font-semibold text-ink-2 shadow-[inset_0_0_0_1.5px_#D6D5CF]">
+    <span className="flex size-[18px] items-center justify-center rounded-full text-[10px] font-semibold text-ink-2 shadow-[inset_0_0_0_1.5px_var(--grip)]">
       {n}
     </span>
   );
@@ -480,7 +480,7 @@ function LineRow({
         className={cn(
           "flex h-full cursor-cell items-center",
           className,
-          isSel && "bg-white shadow-[inset_0_0_0_2px_var(--color-brand)]",
+          isSel && "bg-card shadow-[inset_0_0_0_2px_var(--brand)]",
         )}
       >
         {editing === field ? (
@@ -495,7 +495,7 @@ function LineRow({
   return (
     <div
       role="row"
-      className={cn(GRID, "relative h-[34px] items-center border-b border-line tabular", selected ? "bg-brand-tint" : "bg-white")}
+      className={cn(GRID, "relative h-[34px] items-center border-b border-line tabular", selected ? "bg-brand-tint" : "bg-card")}
     >
       <GripVertical className="size-[13px] justify-self-center text-grip" aria-hidden />
       <span className="font-mono text-[11.5px] text-subtle">{line.id}</span>
@@ -515,7 +515,7 @@ function LineRow({
         <StickyNote className={cn("size-3.5", line.note ? "text-brand" : "text-grip")} />
       </button>
       {noteOpen && (
-        <div className="absolute top-[38px] right-[30px] z-10 w-[280px] rounded-[10px] bg-white px-3.5 py-3 shadow-pop">
+        <div className="absolute top-[38px] right-[30px] z-10 w-[280px] rounded-[10px] bg-card px-3.5 py-3 shadow-pop">
           <div className="mb-1.5 flex items-center justify-between">
             <span className="text-xs font-semibold">Note · visible to client</span>
             <Eye className="size-[13px] text-subtle" />
@@ -602,7 +602,7 @@ function DraftRow({
     <div className={cn(GRID, "relative h-[34px] items-center border-b border-line")}>
       <span />
       <span className="font-mono text-[11.5px] text-subtle">{code}</span>
-      <span className="mr-2 flex h-[26px] items-center rounded-[5px] px-2 shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
+      <span className="mr-2 flex h-[26px] items-center rounded-[5px] px-2 shadow-[inset_0_0_0_1.5px_var(--ink)]">
         <input
           value={text}
           onChange={(e) => onChange(e.target.value)}
@@ -638,7 +638,7 @@ function DraftRow({
       <span />
       <span />
       {open && (
-        <div id={listId} role="listbox" className="absolute top-[34px] left-[72px] z-10 w-[420px] rounded-[10px] bg-white p-1.5 shadow-pop">
+        <div id={listId} role="listbox" className="absolute top-[34px] left-[72px] z-10 w-[420px] rounded-[10px] bg-card p-1.5 shadow-pop">
           <div className="px-2 py-1.5 text-[11px] font-medium text-subtle">From your service library</div>
           {suggestions.map((s, i) => (
             <div

@@ -12,12 +12,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-ink text-white hover:bg-ink/90",
-        secondary: "bg-white text-ink shadow-ring hover:bg-surface",
-        outline: "bg-white text-ink shadow-ring-input hover:bg-surface",
+        primary: "bg-ink text-on-ink hover:bg-ink/90",
+        secondary: "bg-card text-ink shadow-ring hover:bg-hover",
+        outline: "bg-card text-ink shadow-ring-input hover:bg-hover",
         ghost: "text-ink-2 hover:bg-accent hover:text-ink",
         destructive: "bg-danger-soft text-danger hover:bg-danger-soft/80",
-        inverse: "bg-white text-ink hover:bg-white/90",
+        inverse: "bg-white text-night hover:bg-white/90",
         night: "bg-night-well text-white shadow-[inset_0_0_0_1px_var(--color-night-ring)] hover:bg-night-line",
       },
       size: {

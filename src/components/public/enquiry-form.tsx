@@ -5,7 +5,7 @@ import { CheckCircle2 } from "lucide-react";
 import { submitEnquiry } from "@/app/enquire/actions";
 import { BUDGETS, LEAD_SOURCES, LEAD_SOURCE_LABEL, PROJECT_TYPES } from "@/core/pipeline";
 
-const field = "h-12 w-full rounded-xl bg-surface px-3.5 text-[15px] shadow-ring-input outline-none focus-visible:shadow-[0_0_0_1.5px_var(--color-ink)]";
+const field = "h-12 w-full rounded-xl bg-surface px-3.5 text-[15px] shadow-ring-input outline-none focus-visible:shadow-[0_0_0_1.5px_var(--ink)]";
 
 /** The enquiry form people fill in on a company's website. Big, plain, works on a phone. */
 export function EnquiryForm({ token, company, formToken }: { token: string; company: string; formToken: string }) {
@@ -25,7 +25,7 @@ export function EnquiryForm({ token, company, formToken }: { token: string; comp
         <p className="max-w-[380px] text-ink-2">Your enquiry is with {company}. {booking ? "Want to get a visit in the diary now?" : "They'll be in touch soon."}</p>
         {booking && (
           // A new tab, so it works the same when the form is embedded in a website.
-          <a href={booking} target="_blank" rel="noopener" className="mt-2 flex h-12 items-center rounded-xl bg-ink px-6 font-semibold text-white">
+          <a href={booking} target="_blank" rel="noopener" className="mt-2 flex h-12 items-center rounded-xl bg-ink px-6 font-semibold text-on-ink">
             Book your free survey
           </a>
         )}
@@ -118,7 +118,7 @@ export function EnquiryForm({ token, company, formToken }: { token: string; comp
       {/* People never see this; bots fill it in. */}
       <input type="text" name="website" value={v.website} onChange={set("website")} tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-px w-px opacity-0" />
       {error && <p className="text-danger">{error}</p>}
-      <button type="submit" disabled={pending} className="mt-1 h-12 rounded-xl bg-ink text-[15px] font-semibold text-white disabled:opacity-60">
+      <button type="submit" disabled={pending} className="mt-1 h-12 rounded-xl bg-ink text-[15px] font-semibold text-on-ink disabled:opacity-60">
         {pending ? "Sending…" : "Send enquiry"}
       </button>
       <p className="text-center text-[12.5px] text-subtle">

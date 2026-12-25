@@ -54,7 +54,7 @@ export function ExpensesPanel({
   };
 
   return (
-    <section className="overflow-hidden rounded-[12px] bg-white shadow-ring">
+    <section className="overflow-hidden rounded-[12px] bg-card shadow-ring">
       <div className="flex items-center gap-3 border-b border-hairline px-4 py-2.5">
         <h2 className="flex-1 font-semibold">{title}</h2>
         {canEdit && projects.length > 0 && (
@@ -83,7 +83,7 @@ export function ExpensesPanel({
           </thead>
           <tbody>
             {expenses.map((e) => (
-              <tr key={e.id} onClick={() => canEdit && open(e, null)} className={cn("border-b border-muted last:border-0", canEdit && "cursor-pointer hover:bg-surface-2")}>
+              <tr key={e.id} onClick={() => canEdit && open(e, null)} className={cn("border-b border-muted last:border-0", canEdit && "cursor-pointer hover:bg-hover-2")}>
                 <td className="px-4 py-2 text-ink-2 tabular">{shortDay(e.spentOn)}</td>
                 <td className="max-w-0 px-2 py-2">
                   <div className="truncate font-medium">{e.description}</div>

@@ -149,9 +149,9 @@ export function SurveyHoursEditor({ people, hours }: { people: { id: string; nam
         {people.map((p) => {
           const n = hours.filter((h) => h.memberId === p.id).length;
           return (
-            <button key={p.id} type="button" onClick={() => choose(p.id)} className={cn("rounded-full px-3 py-1 text-[12.5px] shadow-ring", p.id === memberId ? "bg-ink text-white" : "bg-white hover:bg-surface")}>
+            <button key={p.id} type="button" onClick={() => choose(p.id)} className={cn("rounded-full px-3 py-1 text-[12.5px] shadow-ring", p.id === memberId ? "bg-ink text-on-ink" : "bg-card hover:bg-hover")}>
               {p.name}
-              {n > 0 && <span className={cn("ml-1.5", p.id === memberId ? "text-white/70" : "text-subtle")}>· surveys</span>}
+              {n > 0 && <span className={cn("ml-1.5", p.id === memberId ? "text-on-ink/70" : "text-subtle")}>· surveys</span>}
             </button>
           );
         })}

@@ -68,7 +68,7 @@ export function ClientForm({ clientId, initial, canEdit }: { clientId?: string; 
   return (
     <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
       {!canEdit && (
-        <div className="flex items-center gap-2 rounded-lg bg-white px-3 py-2.5 text-ink-2 shadow-ring">
+        <div className="flex items-center gap-2 rounded-lg bg-card px-3 py-2.5 text-ink-2 shadow-ring">
           <Lock className="size-3.5" />
           Your role can view clients but not change them.
         </div>

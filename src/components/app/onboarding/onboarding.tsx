@@ -84,7 +84,7 @@ export function Onboarding({ guide, autoTour, offerSample = false }: { guide: Gu
           type="button"
           data-tour="guide"
           onClick={() => setOpen(true)}
-          className="flex h-8 items-center gap-2 rounded-full bg-white pr-3 pl-2 text-[12px] font-medium text-ink shadow-ring hover:bg-surface"
+          className="flex h-8 items-center gap-2 rounded-full bg-card pr-3 pl-2 text-[12px] font-medium text-ink shadow-ring hover:bg-hover"
           aria-label={`Getting started, ${guide.percent}% done`}
         >
           <ProgressRing percent={guide.percent} className="text-brand" />
@@ -137,8 +137,8 @@ function SampleDataQuestion({ firstName, onDone }: { firstName: string; onDone: 
   return (
     <Dialog.Root open onOpenChange={(o) => !o && !pending && answer("decline")}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/30 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 w-[min(480px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 text-[13.5px] text-ink shadow-pop outline-none">
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-night/30 dark:bg-black/60 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 w-[min(480px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-card p-6 text-[13.5px] text-ink shadow-pop outline-none">
           <Sparkles className="size-5 text-brand" />
           <Dialog.Title className="mt-3 text-[19px] font-semibold tracking-[-0.01em]">Welcome to Builder OS{firstName ? `, ${firstName}` : ""}</Dialog.Title>
           <Dialog.Description className="mt-2 leading-[1.55] text-ink-2">
@@ -157,10 +157,10 @@ function SampleDataQuestion({ firstName, onDone }: { firstName: string; onDone: 
           </ul>
           {error && <p className="mt-3 text-danger">{error}</p>}
           <div className="mt-5 flex flex-wrap gap-2">
-            <button type="button" disabled={pending} onClick={() => answer("add")} className="h-10 rounded-[10px] bg-ink px-4 font-medium text-white hover:bg-ink/90 disabled:opacity-60">
+            <button type="button" disabled={pending} onClick={() => answer("add")} className="h-10 rounded-[10px] bg-ink px-4 font-medium text-on-ink hover:bg-ink/90 disabled:opacity-60">
               {pending && choice === "add" ? "Adding examples…" : "Yes, add example data"}
             </button>
-            <button type="button" disabled={pending} onClick={() => answer("decline")} className="h-10 rounded-[10px] px-4 font-medium text-ink shadow-ring-input hover:bg-surface disabled:opacity-60">
+            <button type="button" disabled={pending} onClick={() => answer("decline")} className="h-10 rounded-[10px] px-4 font-medium text-ink shadow-ring-input hover:bg-hover disabled:opacity-60">
               No thanks, start empty
             </button>
           </div>
@@ -179,12 +179,12 @@ function GuideSheet({ guide, open, onOpenChange, onTour }: { guide: GuideProps; 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/20 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-night/20 dark:bg-black/50 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <Dialog.Content
           aria-describedby={undefined}
           className="fixed top-0 right-0 z-50 flex h-full w-[min(440px,100vw)] flex-col bg-surface-2 text-[13px] text-ink shadow-pop outline-none data-[state=open]:animate-in data-[state=open]:slide-in-from-right"
         >
-          <div className="border-b border-hairline bg-white px-5 pt-4 pb-4">
+          <div className="border-b border-hairline bg-card px-5 pt-4 pb-4">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <Dialog.Title className="text-[17px] font-semibold tracking-[-0.01em]">Getting started</Dialog.Title>
@@ -213,7 +213,7 @@ function GuideSheet({ guide, open, onOpenChange, onTour }: { guide: GuideProps; 
               <Link
                 href={guide.next.href}
                 onClick={() => onOpenChange(false)}
-                className="mt-3.5 flex items-center gap-3 rounded-[10px] bg-ink px-3.5 py-2.5 text-white hover:bg-ink/90"
+                className="mt-3.5 flex items-center gap-3 rounded-[10px] bg-slab px-3.5 py-2.5 text-white hover:bg-slab/90"
               >
                 <Sparkles className="size-4 flex-none text-brand" />
                 <span className="min-w-0 flex-1">
@@ -227,7 +227,7 @@ function GuideSheet({ guide, open, onOpenChange, onTour }: { guide: GuideProps; 
           <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
             <GuideChapters chapters={guide.chapters} onNavigate={() => onOpenChange(false)} />
           </div>
-          <div className="flex items-center justify-between border-t border-hairline bg-white px-4 py-2.5">
+          <div className="flex items-center justify-between border-t border-hairline bg-card px-4 py-2.5">
             <button type="button" onClick={onTour} className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[12.5px] text-ink-2 hover:bg-accent hover:text-ink">
               <PlayCircle className="size-3.5" />
               Replay the tour
@@ -348,10 +348,10 @@ function Tour({ firstName, next, onEnd }: { firstName: string; next: StepState |
         <div
           aria-hidden
           className="pointer-events-none absolute rounded-[10px] transition-all duration-300 ease-out"
-          style={{ left: rect.left - pad, top: rect.top - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 9999px rgb(16 16 15 / 0.55), 0 0 0 2px var(--color-brand)" }}
+          style={{ left: rect.left - pad, top: rect.top - pad, width: rect.width + pad * 2, height: rect.height + pad * 2, boxShadow: "0 0 0 9999px rgb(16 16 15 / 0.55), 0 0 0 2px var(--brand)" }}
         />
       ) : (
-        <div aria-hidden className="absolute inset-0 bg-ink/55 transition-opacity duration-300" />
+        <div aria-hidden className="absolute inset-0 bg-night/55 dark:bg-black/70 transition-opacity duration-300" />
       )}
       <div
         ref={cardRef}
@@ -359,7 +359,7 @@ function Tour({ firstName, next, onEnd }: { firstName: string; next: StepState |
         role="dialog"
         aria-modal="true"
         aria-labelledby="tour-title"
-        className="absolute rounded-[14px] bg-white p-4 text-[13px] text-ink shadow-pop outline-none transition-[left,top] duration-300 ease-out"
+        className="absolute rounded-[14px] bg-card p-4 text-[13px] text-ink shadow-pop outline-none transition-[left,top] duration-300 ease-out"
         style={{ width: `min(${CARD_W}px, calc(100vw - 24px))`, ...pos }}
       >
         <div className="flex items-center justify-between">
@@ -369,7 +369,7 @@ function Tour({ firstName, next, onEnd }: { firstName: string; next: StepState |
           </button>
         </div>
         {last && (
-          <div className="mt-2 flex size-9 items-center justify-center rounded-full bg-success text-white animate-in zoom-in-50 duration-300">
+          <div className="mt-2 flex size-9 items-center justify-center rounded-full bg-success text-on-ink animate-in zoom-in-50 duration-300">
             <Check className="size-5" strokeWidth={2.5} />
           </div>
         )}
@@ -388,7 +388,7 @@ function Tour({ firstName, next, onEnd }: { firstName: string; next: StepState |
               <button type="button" onClick={onEnd} className="h-8 rounded-md px-2.5 text-ink-2 hover:bg-accent hover:text-ink">
                 Not now
               </button>
-              <button type="button" onClick={() => setI(1)} className="h-8 rounded-md bg-ink px-3 font-medium text-white hover:bg-ink/90">
+              <button type="button" onClick={() => setI(1)} className="h-8 rounded-md bg-ink px-3 font-medium text-on-ink hover:bg-ink/90">
                 Show me round
               </button>
             </>
@@ -404,7 +404,7 @@ function Tour({ firstName, next, onEnd }: { firstName: string; next: StepState |
                     onEnd();
                     router.push(next.href);
                   }}
-                  className="flex h-8 items-center gap-1.5 rounded-md bg-ink px-3 font-medium text-white hover:bg-ink/90"
+                  className="flex h-8 items-center gap-1.5 rounded-md bg-ink px-3 font-medium text-on-ink hover:bg-ink/90"
                 >
                   {next.cta}
                   <ArrowRight className="size-3.5" />
@@ -416,7 +416,7 @@ function Tour({ firstName, next, onEnd }: { firstName: string; next: StepState |
               <button type="button" onClick={() => setI(i - 1)} className="h-8 rounded-md px-2.5 text-ink-2 hover:bg-accent hover:text-ink">
                 Back
               </button>
-              <button type="button" onClick={() => setI(i + 1)} className="h-8 rounded-md bg-ink px-3 font-medium text-white hover:bg-ink/90">
+              <button type="button" onClick={() => setI(i + 1)} className="h-8 rounded-md bg-ink px-3 font-medium text-on-ink hover:bg-ink/90">
                 Next
               </button>
             </>
@@ -466,7 +466,7 @@ function ChapterToast({ chapters, level, levels }: { chapters: ChapterState[]; l
   if (!shown) return null;
   const allDone = level >= levels && chapters.every((c) => c.locked || c.complete);
   return (
-    <div role="status" className="fixed right-5 bottom-5 z-50 flex w-[320px] items-start gap-3 rounded-[12px] bg-ink p-3.5 text-white shadow-pop animate-in slide-in-from-bottom-4 fade-in-0 duration-300">
+    <div role="status" className="fixed right-5 bottom-5 z-50 flex w-[320px] items-start gap-3 rounded-[12px] bg-slab p-3.5 text-white shadow-pop animate-in slide-in-from-bottom-4 fade-in-0 duration-300">
       <span className="flex size-8 flex-none items-center justify-center rounded-full bg-success animate-in zoom-in-50 duration-500">
         <Check className="size-4" strokeWidth={2.5} />
       </span>

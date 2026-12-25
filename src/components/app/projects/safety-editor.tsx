@@ -65,7 +65,7 @@ export function SafetyEditor({ projectId, documentId, kind, issued, canEdit, ...
 
   return (
     <div className="min-h-0 flex-1 overflow-auto bg-surface-2">
-      <div className="sticky top-0 z-10 flex flex-wrap items-center gap-2 border-b border-hairline bg-white px-4 py-3 lg:px-6">
+      <div className="sticky top-0 z-10 flex flex-wrap items-center gap-2 border-b border-hairline bg-card px-4 py-3 lg:px-6">
         <span className="min-w-[180px] flex-1">
           <span className="block font-semibold">{SAFETY_LABEL[kind]}</span>
           <span className="block text-[12px] text-subtle">{dirty ? "Not saved yet" : issued ? `Version ${issued.version} is with the team` : "Draft. Nobody on site can see it until you issue it."}</span>
@@ -182,7 +182,7 @@ export function SafetyEditor({ projectId, documentId, kind, issued, canEdit, ...
           ))}
         </ul>
         {canEdit && (
-          <section className="rounded-[12px] bg-white px-5 py-4 shadow-ring">
+          <section className="rounded-[12px] bg-card px-5 py-4 shadow-ring">
             {problems.length > 0 && (
               <div className="mb-3">
                 <div className="font-medium">Before you can issue it</div>
@@ -206,7 +206,7 @@ export function SafetyEditor({ projectId, documentId, kind, issued, canEdit, ...
 
 function Card({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-2 rounded-[12px] bg-white px-5 py-4 shadow-ring">
+    <section className="flex flex-col gap-2 rounded-[12px] bg-card px-5 py-4 shadow-ring">
       <div>
         <h2 className="font-semibold">{title}</h2>
         {hint && <p className="text-[12.5px] text-subtle">{hint}</p>}
@@ -234,7 +234,7 @@ function HazardRow({ hazard: h, startOpen, canEdit, onChange, onRemove }: { haza
     </label>
   );
   return (
-    <li className="rounded-[12px] bg-white shadow-ring">
+    <li className="rounded-[12px] bg-card shadow-ring">
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex w-full items-center gap-3 px-4 py-3 text-left">
         <span className="min-w-0 flex-1 font-medium">{h.title || "New risk"}</span>
         <RiskPill likelihood={h.likelihood} severity={h.severity} />

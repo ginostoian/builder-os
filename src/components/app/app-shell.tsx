@@ -26,6 +26,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { LogoMark, Avatar } from "@/components/brand";
+import { ThemeRow } from "@/components/theme";
 import { Button } from "@/components/ui/button";
 import { company, currentUser } from "@/lib/demo-data";
 import { cn } from "@/lib/utils";
@@ -125,7 +126,7 @@ export function AppShell({
       {account ? (
         <div data-tour="search">{account.search}</div>
       ) : (
-        <button type="button" className="flex h-8 items-center gap-2 rounded-md bg-white px-2.5 text-subtle shadow-ring">
+        <button type="button" className="flex h-8 items-center gap-2 rounded-md bg-card px-2.5 text-subtle shadow-ring">
           <Search className="size-3.5" />
           <span className="flex-1 text-left">Search</span>
           <kbd className="rounded bg-line px-[5px] py-px font-mono text-[10.5px] text-ink-2">⌘K</kbd>
@@ -142,7 +143,7 @@ export function AppShell({
               className={cn(
                 "flex h-8 items-center gap-2.5 rounded-md px-2.5 transition-colors duration-[120ms]",
                 isActive
-                  ? "bg-white font-medium text-ink shadow-[0_0_0_1px_#E8E7E3,0_1px_2px_rgb(16_16_15/0.05)]"
+                  ? "bg-card font-medium text-ink shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(16_16_15/0.05)]"
                   : "text-ink-2 hover:bg-accent hover:text-ink",
               )}
             >
@@ -175,7 +176,7 @@ export function AppShell({
       <div className="mt-auto flex flex-col gap-2.5">
         {/* Marketing screenshots only, until billing exists. */}
         {!account && (
-          <div className="rounded-[10px] bg-white p-3 shadow-ring">
+          <div className="rounded-[10px] bg-card p-3 shadow-ring">
             <div className="text-[12.5px] font-medium">Pro trial · 9 days left</div>
             <div className="my-2 h-1 rounded bg-line">
               <div className="h-1 w-[36%] rounded bg-ink" />
@@ -183,6 +184,7 @@ export function AppShell({
             <div className="text-xs text-ink-2">Upgrade to keep CRM &amp; projects</div>
           </div>
         )}
+        {account && <ThemeRow className="px-2.5 text-[12.5px] text-ink-2" />}
         {account ? (
           <div data-tour="account">{account.user}</div>
         ) : (
@@ -201,13 +203,13 @@ export function AppShell({
   return (
     <div
       className={cn(
-        "flex w-full overflow-hidden bg-white font-sans text-[13px] leading-[1.4] text-ink antialiased",
+        "flex w-full overflow-hidden bg-background font-sans text-[13px] leading-[1.4] text-ink antialiased",
         embedded ? "h-full" : live ? "h-dvh lg:h-[max(100vh,800px)] lg:min-w-[1280px]" : "h-[max(100vh,800px)] min-w-[1280px]",
       )}
     >
       <aside className={cn("w-[228px] flex-none flex-col gap-3.5 border-r border-hairline bg-surface px-2.5 py-3", live ? "hidden lg:flex" : "flex")}>{sidebar}</aside>
 
-      <main className="flex min-w-0 flex-1 flex-col bg-white">
+      <main className="flex min-w-0 flex-1 flex-col bg-background">
         <div className={cn("flex h-[52px] flex-none items-center gap-2 border-b border-hairline", live ? "px-3 lg:px-5" : "px-5")}>
           {live && <MobileNav>{sidebar}</MobileNav>}
           <span className={cn("text-subtle", live && "hidden sm:inline")}>{crumbA}</span>
@@ -255,5 +257,5 @@ export function ScreenTitle({ title, subtitle, children }: { title: React.ReactN
 
 /** White card with the 1px ring, the default container in the app. */
 export function Panel({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("rounded-xl bg-white shadow-ring", className)} {...props} />;
+  return <div className={cn("rounded-xl bg-card shadow-ring", className)} {...props} />;
 }

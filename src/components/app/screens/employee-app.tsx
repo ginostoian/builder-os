@@ -38,7 +38,7 @@ export function EmployeeAppScreen() {
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pb-4">
-        <section className="rounded-[18px] bg-ink px-[18px] py-4 text-white">
+        <section className="rounded-[18px] bg-slab px-[18px] py-4 text-white">
           <div className="flex items-center justify-between text-[12.5px] text-night-text">
             <span>Today&apos;s site</span>
             <span>{checkedIn ? `Checked in ${checkedIn}` : employeeDay.hours}</span>
@@ -51,12 +51,12 @@ export function EmployeeAppScreen() {
               onClick={() =>
                 setCheckedIn((c) => (c ? null : new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })))
               }
-              className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-white font-semibold text-ink"
+              className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-white font-semibold text-night"
             >
               {checkedIn ? <LogOut className="size-4" /> : <LogIn className="size-4" />}
               {checkedIn ? "Check out" : "Check in"}
             </button>
-            <button type="button" aria-label="Directions to site" className="flex size-11 items-center justify-center rounded-xl bg-night-line">
+            <button type="button" aria-label="Directions to site" className="flex size-11 items-center justify-center rounded-xl bg-white/10">
               <Navigation className="size-4" />
             </button>
           </div>
@@ -68,7 +68,7 @@ export function EmployeeAppScreen() {
             {done} of {tasks.length} done
           </span>
         </div>
-        <ul className="overflow-hidden rounded-2xl bg-white shadow-ring">
+        <ul className="overflow-hidden rounded-2xl bg-card shadow-ring">
           {tasks.map((t) => (
             <li key={t.id} className="border-b border-line last:border-0">
               <button
@@ -80,8 +80,8 @@ export function EmployeeAppScreen() {
               >
                 <span
                   className={cn(
-                    "flex size-[22px] flex-none items-center justify-center rounded-[7px] text-white",
-                    t.done ? "bg-ink" : "bg-white shadow-[inset_0_0_0_1.5px_#D6D5CF]",
+                    "flex size-[22px] flex-none items-center justify-center rounded-[7px]",
+                    t.done ? "bg-ink text-on-ink" : "bg-card text-transparent shadow-[inset_0_0_0_1.5px_var(--grip)]",
                   )}
                 >
                   <Check className="size-[13px]" />
@@ -94,7 +94,7 @@ export function EmployeeAppScreen() {
             </li>
           ))}
         </ul>
-        <label className="flex h-[52px] flex-none cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-white font-semibold shadow-ring">
+        <label className="flex h-[52px] flex-none cursor-pointer items-center justify-center gap-2 rounded-[14px] bg-card font-semibold shadow-ring">
           <Camera className="size-[17px]" />
           Add progress photos
           <input type="file" accept="image/*" capture="environment" multiple className="sr-only" />
@@ -107,7 +107,7 @@ export function EmployeeAppScreen() {
         </div>
       </div>
 
-      <nav className="flex h-[78px] flex-none border-t border-hairline bg-white px-2 pt-2 pb-[22px]" aria-label="Employee app">
+      <nav className="flex h-[78px] flex-none border-t border-hairline bg-card px-2 pt-2 pb-[22px]" aria-label="Employee app">
         {tabs.map((t) => (
           <button
             key={t.label}

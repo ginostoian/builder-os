@@ -139,12 +139,12 @@ export default async function PipelinePage({ searchParams }: { searchParams: Pro
           <div className="flex flex-wrap items-center gap-2">
             <nav className="chip-row" aria-label="Pipeline views">
               {VIEWS.map((v) => (
-                <Link key={v.key} href={href({ view: v.key === "board" ? undefined : v.key })} aria-current={v.key === view ? "page" : undefined} className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", v.key === view ? "bg-ink text-white" : "bg-white text-ink-2 shadow-ring hover:text-ink")}>
+                <Link key={v.key} href={href({ view: v.key === "board" ? undefined : v.key })} aria-current={v.key === view ? "page" : undefined} className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", v.key === view ? "bg-ink text-on-ink" : "bg-card text-ink-2 shadow-ring hover:text-ink")}>
                   {v.label}
                 </Link>
               ))}
             </nav>
-            <Link href={href({ mine: mine ? undefined : "1" })} className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", mine ? "bg-ink text-white" : "bg-white text-ink-2 shadow-ring hover:text-ink")}>
+            <Link href={href({ mine: mine ? undefined : "1" })} className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", mine ? "bg-ink text-on-ink" : "bg-card text-ink-2 shadow-ring hover:text-ink")}>
               Mine
             </Link>
             {view !== "insights" && (
@@ -152,7 +152,7 @@ export default async function PipelinePage({ searchParams }: { searchParams: Pro
                 {view !== "board" && <input type="hidden" name="view" value={view} />}
                 {mine && <input type="hidden" name="mine" value="1" />}
                 <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-subtle" />
-                <input name="q" defaultValue={q} placeholder="Name, email, phone or postcode" className="h-8 w-[260px] rounded-md bg-white pr-2.5 pl-8 text-[13px] shadow-ring-input outline-none" />
+                <input name="q" defaultValue={q} placeholder="Name, email, phone or postcode" className="h-8 w-[260px] rounded-md bg-card pr-2.5 pl-8 text-[13px] shadow-ring-input outline-none" />
               </form>
             )}
           </div>
@@ -170,11 +170,11 @@ function LeadList({ leads, today, stage, href }: { leads: LeadRow[]; today: stri
   return (
     <div className="min-h-0 flex-1 overflow-auto px-6 pb-6">
       <nav className="mb-3 flex flex-wrap gap-1.5" aria-label="Filter by stage">
-        <Link href={href({ stage: undefined })} className={cn("rounded-full px-2.5 py-0.5 text-[12px]", !stage ? "bg-ink-2 text-white" : "bg-white text-ink-2 shadow-ring")}>
+        <Link href={href({ stage: undefined })} className={cn("rounded-full px-2.5 py-0.5 text-[12px]", !stage ? "bg-ink-2 text-on-ink" : "bg-card text-ink-2 shadow-ring")}>
           All
         </Link>
         {LEAD_STAGES.map((s) => (
-          <Link key={s} href={href({ stage: s })} className={cn("rounded-full px-2.5 py-0.5 text-[12px]", stage === s ? "bg-ink-2 text-white" : "bg-white text-ink-2 shadow-ring")}>
+          <Link key={s} href={href({ stage: s })} className={cn("rounded-full px-2.5 py-0.5 text-[12px]", stage === s ? "bg-ink-2 text-on-ink" : "bg-card text-ink-2 shadow-ring")}>
             {LEAD_STAGE_LABEL[s]}
           </Link>
         ))}
@@ -199,7 +199,7 @@ function LeadList({ leads, today, stage, href }: { leads: LeadRow[]; today: stri
               {leads.map((l) => {
                 const due = followUpState(l.nextActionOn, today);
                 return (
-                  <tr key={l.id} className="border-b border-muted last:border-0 hover:bg-surface-2">
+                  <tr key={l.id} className="border-b border-muted last:border-0 hover:bg-hover-2">
                     <td className="max-w-[280px] px-4 py-2">
                       <Link href={`/app/pipeline/${l.id}`} className="block truncate font-medium hover:underline">
                         {l.name}
@@ -334,7 +334,7 @@ function Insights({ i }: { i: Awaited<ReturnType<typeof pipelineInsights>> }) {
 
 function Kpi({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
-    <div className="rounded-xl bg-white px-4 py-3.5 shadow-ring">
+    <div className="rounded-xl bg-card px-4 py-3.5 shadow-ring">
       <div className="text-[12.5px] text-ink-2">{label}</div>
       <div className="mt-1.5 mb-1 text-2xl font-semibold tracking-[-0.02em] tabular">{value}</div>
       {sub && <div className="text-xs text-subtle">{sub}</div>}

@@ -52,7 +52,7 @@ export function Screenshot({
     <div
       role="img"
       aria-label={`Screenshot of ${screenNames[screen]} in Builder OS`}
-      className={cn("w-full overflow-hidden bg-white", chrome && "rounded-[14px] shadow-shot", className)}
+      className={cn("w-full overflow-hidden bg-card", chrome && "rounded-[14px] shadow-shot", className)}
     >
       {chrome && (
         <div className="flex h-9 items-center gap-3 border-b border-border bg-muted px-3.5" aria-hidden>
@@ -62,7 +62,7 @@ export function Screenshot({
             <span className="size-2.5 rounded-full bg-pebble" />
           </div>
           <div className="flex flex-1 justify-center">
-            <div className="flex h-[22px] max-w-[60%] items-center overflow-hidden rounded-md bg-white px-3.5 font-mono text-[11px] font-medium whitespace-nowrap text-subtle shadow-ring">
+            <div className="flex h-[22px] max-w-[60%] items-center overflow-hidden rounded-md bg-card px-3.5 font-mono text-[11px] font-medium whitespace-nowrap text-subtle shadow-ring">
               {url}
             </div>
           </div>

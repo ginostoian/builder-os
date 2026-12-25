@@ -88,13 +88,13 @@ export function ToolPage({
 
       <section className="px-6 pt-12 print:hidden">
         <Container className="max-w-[1120px]">
-          <div className="grid gap-6 rounded-[24px] bg-ink p-7 text-white sm:p-9 md:grid-cols-[1.2fr_1fr] md:items-center">
+          <div className="grid gap-6 rounded-[24px] bg-slab p-7 text-white sm:p-9 md:grid-cols-[1.2fr_1fr] md:items-center">
             <div>
               <div className="font-mono text-[12.5px] text-night-text">Builder OS</div>
               <h2 className="mt-2 text-[clamp(22px,2.6vw,30px)] leading-[1.15] font-semibold tracking-[-0.03em]">{cta.title}</h2>
               <p className="mt-2.5 text-[15.5px] leading-[1.55] text-night-text">{cta.body}</p>
               <div className="mt-5 flex flex-wrap gap-2.5">
-                <Button asChild variant="inverse" size="lg" className="hover:text-ink">
+                <Button asChild variant="inverse" size="lg" className="hover:text-night">
                   <Link href={siteLinks.startFree}>
                     Start free
                     <ArrowRight />
@@ -146,7 +146,7 @@ export function ToolPage({
           </article>
 
           <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-[20px] bg-white p-5 shadow-ring">
+            <div className="rounded-[20px] bg-card p-5 shadow-ring">
               <div className="text-[13px] font-medium text-subtle">More free tools</div>
               <ul className="mt-3 flex flex-col gap-3">
                 {related.map((t) => (
@@ -162,7 +162,7 @@ export function ToolPage({
                 ))}
               </ul>
             </div>
-            <div className="rounded-[20px] bg-white p-5 shadow-ring">
+            <div className="rounded-[20px] bg-card p-5 shadow-ring">
               <div className="text-[15px] font-semibold text-ink">New tools and guides, once a month</div>
               <p className="mt-1 mb-3 text-[13.5px] leading-[1.5] text-ink-2">Practical help for running a building firm. No spam, unsubscribe any time.</p>
               <NewsletterSignup />

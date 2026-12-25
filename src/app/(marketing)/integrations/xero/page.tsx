@@ -106,7 +106,7 @@ export default function XeroIntegrationPage() {
               <SecondaryCta href={siteLinks.demo}>Book a demo</SecondaryCta>
             </div>
           </div>
-          <div className="rounded-[22px] bg-line p-[clamp(16px,3vw,28px)] shadow-[inset_0_0_0_1px_#E8E7E3]">
+          <div className="rounded-[22px] bg-line p-[clamp(16px,3vw,28px)] shadow-[inset_0_0_0_1px_var(--border)]">
             <XeroFlow />
           </div>
         </Container>
@@ -117,7 +117,7 @@ export default function XeroIntegrationPage() {
           <H2 className="mb-10 max-w-[640px] text-[clamp(28px,3.4vw,40px)] leading-[1.1]">Every invoice you retype is another chance to get it wrong.</H2>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
             {outcomes.map((o) => (
-              <div key={o.title} className="flex flex-col gap-2 rounded-[18px] bg-white p-6 shadow-ring">
+              <div key={o.title} className="flex flex-col gap-2 rounded-[18px] bg-card p-6 shadow-ring">
                 <o.icon className="size-[19px]" strokeWidth={1.5} />
                 <h3 className="mt-1.5 text-[16.5px] font-semibold tracking-[-0.01em]">{o.title}</h3>
                 <p className="text-[14.5px] leading-[1.55] text-ink-2">{o.body}</p>
@@ -146,7 +146,7 @@ export default function XeroIntegrationPage() {
           <H2 className="mb-8 text-[clamp(28px,3.4vw,40px)] leading-[1.1]">Set up in about a minute.</H2>
           <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4">
             {steps.map(([title, body], i) => (
-              <li key={title} className="flex flex-col gap-2 rounded-[18px] bg-white p-6 shadow-ring">
+              <li key={title} className="flex flex-col gap-2 rounded-[18px] bg-card p-6 shadow-ring">
                 <span className="flex size-7 items-center justify-center rounded-lg bg-muted font-mono text-xs text-ink-2">{i + 1}</span>
                 <h3 className="mt-1 text-[16.5px] font-semibold">{title}</h3>
                 <p className="text-[14.5px] leading-[1.55] text-ink-2">{body}</p>
@@ -159,7 +159,7 @@ export default function XeroIntegrationPage() {
       <section className="px-6 pt-24">
         <Container className="max-w-[820px]">
           <H2 className="mb-6 text-[clamp(28px,3.4vw,40px)] leading-[1.1]">Questions builders ask</H2>
-          <div className="flex flex-col divide-y divide-hairline rounded-[18px] bg-white shadow-ring">
+          <div className="flex flex-col divide-y divide-hairline rounded-[18px] bg-card shadow-ring">
             {faqs.map((f) => (
               <details key={f.q} className="group px-6 py-4">
                 <summary className="cursor-pointer list-none text-[16px] font-semibold">{f.q}</summary>

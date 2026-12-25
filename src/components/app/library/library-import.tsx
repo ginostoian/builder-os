@@ -97,7 +97,7 @@ export function LibraryImport() {
         <SectionHeading title="2. Choose the file" />
         <label
           className={cn(
-            "flex cursor-pointer flex-col items-center gap-2 rounded-lg border border-dashed border-line px-6 py-8 text-center hover:bg-surface",
+            "flex cursor-pointer flex-col items-center gap-2 rounded-lg border border-dashed border-line px-6 py-8 text-center hover:bg-hover",
             pending && "pointer-events-none opacity-60",
           )}
           onDragOver={(e) => e.preventDefault()}

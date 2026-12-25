@@ -51,7 +51,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
               key={f.key}
               href={f.key === "active" ? "/app/projects" : `/app/projects?filter=${f.key}`}
               aria-current={f.key === filter ? "page" : undefined}
-              className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", f.key === filter ? "bg-ink text-white" : "bg-white text-ink-2 shadow-ring hover:text-ink")}
+              className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", f.key === filter ? "bg-ink text-on-ink" : "bg-card text-ink-2 shadow-ring hover:text-ink")}
             >
               {f.label}
             </Link>
@@ -69,7 +69,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
             {rows.map((r) => {
               const percent = r.total === 0 ? 0 : Math.round((r.done / r.total) * 100);
               return (
-                <Link key={r.id} href={`/app/projects/${r.id}`} className="flex flex-col gap-2.5 rounded-[12px] bg-white p-4 shadow-ring transition-shadow hover:shadow-[0_0_0_1px_var(--color-faint),0_4px_12px_rgb(16_16_15/0.06)]">
+                <Link key={r.id} href={`/app/projects/${r.id}`} className="flex flex-col gap-2.5 rounded-[12px] bg-card p-4 shadow-ring transition-shadow hover:shadow-[0_0_0_1px_var(--faint),0_4px_12px_rgb(16_16_15/0.06)]">
                   <div className="flex items-start gap-2">
                     <div className="min-w-0 flex-1">
                       <div className="truncate font-semibold">{r.name}</div>

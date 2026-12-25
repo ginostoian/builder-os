@@ -38,7 +38,7 @@ export default async function HandoverPage({ params }: { params: Promise<{ token
 
   return (
     <div className="min-h-screen bg-muted font-sans text-[13.5px] text-ink antialiased print:bg-white">
-      <header className="flex h-[60px] items-center gap-3 border-b border-hairline bg-white px-4 sm:px-10">
+      <header className="flex h-[60px] items-center gap-3 border-b border-hairline bg-card px-4 sm:px-10">
         <Link href={`/portal/${token}`} aria-label="Back to your quotes and projects" className="flex size-8 items-center justify-center rounded-md text-subtle hover:bg-accent print:hidden">
           <ChevronLeft className="size-4" />
         </Link>
@@ -47,7 +47,7 @@ export default async function HandoverPage({ params }: { params: Promise<{ token
         {h.signedAt && <PrintButton />}
       </header>
       <main className="mx-auto flex max-w-[680px] flex-col gap-4 px-4 py-6 sm:py-8">
-        <section className="rounded-[14px] bg-white px-6 py-5 shadow-ring">
+        <section className="rounded-[14px] bg-card px-6 py-5 shadow-ring">
           <h1 className="text-2xl font-semibold tracking-[-0.025em]">{h.signedAt ? "Signed off" : "Is everything right?"}</h1>
           <p className="mt-1 text-ink-2">
             {s.project.name}
@@ -58,7 +58,7 @@ export default async function HandoverPage({ params }: { params: Promise<{ token
         </section>
 
         {h.signedAt ? (
-          <section className="rounded-[14px] bg-white px-6 py-5 shadow-ring">
+          <section className="rounded-[14px] bg-card px-6 py-5 shadow-ring">
             <div className="flex items-center gap-2 font-semibold text-success">
               <Check className="size-4" />
               Signed on {longDate(h.signedAt)}
@@ -90,10 +90,10 @@ export default async function HandoverPage({ params }: { params: Promise<{ token
                 g.title && (
                   <section key={g.title} className="flex flex-col gap-2">
                     <h2 className="px-1 font-semibold">{g.title}</h2>
-                    <ul className="overflow-hidden rounded-[14px] bg-white shadow-ring">
+                    <ul className="overflow-hidden rounded-[14px] bg-card shadow-ring">
                       {g.list.map((x) => (
                         <li key={x.id} className="flex items-start gap-3 border-b border-muted px-5 py-3 last:border-0">
-                          <span className={`mt-0.5 grid size-5 flex-none place-items-center rounded-full ${x.status === "fixed" ? "bg-success text-white" : "bg-warning-soft"}`}>{x.status === "fixed" && <Check className="size-3" strokeWidth={3} />}</span>
+                          <span className={`mt-0.5 grid size-5 flex-none place-items-center rounded-full ${x.status === "fixed" ? "bg-success text-on-ink" : "bg-warning-soft"}`}>{x.status === "fixed" && <Check className="size-3" strokeWidth={3} />}</span>
                           <div className="min-w-0 flex-1">
                             <div className="font-medium">{x.title}</div>
                             {x.location && <div className="text-[12.5px] text-subtle">{x.location}</div>}

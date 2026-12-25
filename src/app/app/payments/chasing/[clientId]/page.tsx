@@ -85,7 +85,7 @@ export default async function ChaseClientPage({ params }: { params: Promise<{ cl
                     {a.open.map((i) => {
                       const d = daysLate(i.dueDate, today);
                       return (
-                        <tr key={i.id} className="relative border-b border-hairline last:border-0 hover:bg-surface">
+                        <tr key={i.id} className="relative border-b border-hairline last:border-0 hover:bg-hover">
                           <td className="px-4 py-2.5 font-mono text-[12px] text-ink-2">
                             <Link href={`/app/invoices/${i.id}`} className="after:absolute after:inset-0">
                               {invoiceRef(i.number)}

@@ -37,7 +37,7 @@ export function PaymentSettingsForm({ initial, canEdit, emailEnabled }: { initia
       }}
     >
       {!canEdit && (
-        <div className="flex items-center gap-2 rounded-lg bg-white px-3 py-2.5 text-ink-2 shadow-ring">
+        <div className="flex items-center gap-2 rounded-lg bg-card px-3 py-2.5 text-ink-2 shadow-ring">
           <Lock className="size-3.5" />
           Only an Admin can change payment details.
         </div>

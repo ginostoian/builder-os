@@ -82,10 +82,10 @@ export function ArticleLayout({ article, children }: { article: BlogArticle; chi
           <div className="mx-auto flex max-w-[1200px] items-start justify-center gap-16">
             <aside className="sticky top-24 hidden w-[220px] flex-none flex-col gap-1 min-[1000px]:flex">
               <ArticleToc items={article.toc} />
-              <div className="mt-6 flex flex-col gap-2.5 rounded-[14px] bg-white p-[18px] shadow-ring">
+              <div className="mt-6 flex flex-col gap-2.5 rounded-[14px] bg-card p-[18px] shadow-ring">
                 <div className="text-[14.5px] font-semibold">Quote your next job free</div>
                 <div className="text-[13.5px] leading-normal text-ink-2">Import your rates from Excel and send a signable quote today.</div>
-                <Button asChild className="h-9 rounded-[10px] text-[13.5px] hover:text-white">
+                <Button asChild className="h-9 rounded-[10px] text-[13.5px] hover:text-on-ink">
                   <Link href={siteLinks.startFree}>Start free</Link>
                 </Button>
               </div>
@@ -104,7 +104,7 @@ export function ArticleLayout({ article, children }: { article: BlogArticle; chi
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-5">
             {related.map((a) => (
               <Link key={a.slug} href={blogArticlePath(a.slug)} className="flex flex-col gap-3 text-ink hover:text-ink-2">
-                <Image src={a.hero.src} alt={a.hero.alt} width={a.hero.width} height={a.hero.height} sizes="(min-width: 1100px) 380px, 100vw" className="aspect-[16/10] rounded-2xl bg-white object-cover object-top shadow-ring" />
+                <Image src={a.hero.src} alt={a.hero.alt} width={a.hero.width} height={a.hero.height} sizes="(min-width: 1100px) 380px, 100vw" className="aspect-[16/10] rounded-2xl bg-card object-cover object-top shadow-ring" />
                 <div className="text-[13px] text-subtle">
                   <span className="font-medium text-ink-3">{a.category}</span> · {a.readMins} min read
                 </div>

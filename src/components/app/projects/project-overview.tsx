@@ -51,7 +51,7 @@ export function ProjectOverview({
     <div className="min-h-0 flex-1 overflow-auto bg-surface-2 px-4 py-5 lg:px-6">
       <div className="mx-auto grid max-w-[1160px] grid-cols-1 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] items-start gap-4">
         <div className="flex flex-col gap-4">
-          <section className="rounded-[12px] bg-white p-5 shadow-ring">
+          <section className="rounded-[12px] bg-card p-5 shadow-ring">
             <div className="flex items-baseline justify-between">
               <h2 className="font-semibold">Progress</h2>
               <span className="text-subtle tabular">
@@ -91,7 +91,7 @@ export function ProjectOverview({
           </section>
 
           {(late.length > 0 || waiting.length > 0) && (
-            <section className="rounded-[12px] bg-white p-5 shadow-ring">
+            <section className="rounded-[12px] bg-card p-5 shadow-ring">
               <h2 className="mb-2 flex items-center gap-2 font-semibold">
                 <AlertTriangle className="size-4 text-warning" />
                 Needs attention
@@ -104,7 +104,7 @@ export function ProjectOverview({
             </section>
           )}
 
-          <section className="rounded-[12px] bg-white p-5 shadow-ring">
+          <section className="rounded-[12px] bg-card p-5 shadow-ring">
             <h2 className="mb-2 flex items-center gap-2 font-semibold">
               <CalendarClock className="size-4 text-ink-2" />
               Coming up this week
@@ -129,7 +129,7 @@ export function ProjectOverview({
 
         <div className="flex flex-col gap-4">
           {money && quoteId && (
-            <section className="rounded-[12px] bg-white p-5 shadow-ring">
+            <section className="rounded-[12px] bg-card p-5 shadow-ring">
               <h2 className="mb-3 font-semibold">Money</h2>
               <dl className="flex flex-col gap-1.5 tabular">
                 <Row label="Quote accepted" value={formatGBP(money.agreed)} />
@@ -152,7 +152,7 @@ export function ProjectOverview({
             </section>
           )}
 
-          <section className="rounded-[12px] bg-white p-5 shadow-ring">
+          <section className="rounded-[12px] bg-card p-5 shadow-ring">
             <div className="mb-2 flex items-baseline justify-between">
               <h2 className="font-semibold">Latest from site</h2>
               <Link href={view("diary")} className="text-[12.5px] text-ink-2 hover:text-ink">
@@ -176,7 +176,7 @@ export function ProjectOverview({
             )}
           </section>
 
-          <section className="flex items-start gap-2.5 rounded-[12px] bg-white p-5 text-[12.5px] shadow-ring">
+          <section className="flex items-start gap-2.5 rounded-[12px] bg-card p-5 text-[12.5px] shadow-ring">
             {shareProgress ? <Eye className="mt-0.5 size-4 text-success" /> : <EyeOff className="mt-0.5 size-4 text-subtle" />}
             <p className="text-ink-2">
               {shareProgress
@@ -203,7 +203,7 @@ function TaskLine({ task, today, href }: { task: Task; today: string; href: stri
   const late = isLate(task, today);
   return (
     <li>
-      <Link href={href} className="flex items-center gap-3 border-b border-muted py-2 last:border-0 hover:bg-surface-2">
+      <Link href={href} className="flex items-center gap-3 border-b border-muted py-2 last:border-0 hover:bg-hover-2">
         <span className="min-w-0 flex-1">
           <span className="block truncate">{task.title}</span>
           {(task.workerName || task.trade) && <span className="block truncate text-[11.5px] text-subtle">{[task.workerName, task.trade].filter(Boolean).join(" · ")}</span>}

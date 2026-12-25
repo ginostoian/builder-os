@@ -82,7 +82,7 @@ export function TasksWorkspace({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       {(canEdit || error) && (
-        <div className="flex flex-none items-center gap-3 border-b border-hairline bg-white px-4 py-2 lg:px-6">
+        <div className="flex flex-none items-center gap-3 border-b border-hairline bg-card px-4 py-2 lg:px-6">
           {error ? (
             <p role="alert" className="flex-1 text-[12.5px] text-danger">
               {error}{" "}

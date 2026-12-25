@@ -15,7 +15,7 @@ export function DashboardScreen() {
           <h1 className="text-[22px] font-semibold tracking-[-0.02em]">{dashboard.greeting}</h1>
           <div className="mt-0.5 text-subtle">{dashboard.date}</div>
         </div>
-        <button type="button" className="flex h-8 items-center gap-1.5 rounded-md bg-white px-3 shadow-ring">
+        <button type="button" className="flex h-8 items-center gap-1.5 rounded-md bg-card px-3 shadow-ring">
           <Calendar className="size-3.5 text-subtle" />
           Last 12 months
           <ChevronDown className="size-[13px] text-subtle" />
@@ -24,7 +24,7 @@ export function DashboardScreen() {
 
       <div className="grid grid-cols-4 gap-3">
         {dashboard.kpis.map((k) => (
-          <div key={k.label} className="rounded-xl bg-white px-4 py-3.5 shadow-card">
+          <div key={k.label} className="rounded-xl bg-card px-4 py-3.5 shadow-card">
             <div className="text-[12.5px] text-ink-2">{k.label}</div>
             <div className="mt-1.5 mb-1 text-2xl font-semibold tracking-[-0.02em] tabular">{k.value}</div>
             <div className={cn("text-xs", toneClass[k.tone])}>{k.sub}</div>

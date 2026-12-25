@@ -64,7 +64,7 @@ export default async function PurchasesPage({ searchParams }: { searchParams: Pr
               key={v.key}
               href={v.key === "all" ? "/app/purchases" : `/app/purchases?view=${v.key}`}
               aria-current={v.key === view ? "page" : undefined}
-              className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", v.key === view ? "bg-ink text-white" : "bg-white text-ink-2 shadow-ring hover:text-ink")}
+              className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", v.key === view ? "bg-ink text-on-ink" : "bg-card text-ink-2 shadow-ring hover:text-ink")}
             >
               {v.label}
             </Link>
@@ -90,7 +90,7 @@ export default async function PurchasesPage({ searchParams }: { searchParams: Pr
                 </thead>
                 <tbody>
                   {data.orders.map((o) => (
-                    <tr key={o.id} className="border-b border-muted last:border-0 hover:bg-surface-2">
+                    <tr key={o.id} className="border-b border-muted last:border-0 hover:bg-hover-2">
                       <td className="px-4 py-2 font-mono">
                         <Link href={`/app/purchases/orders/${o.id}`} className="hover:underline">
                           {poRef(o.number)}

@@ -25,7 +25,7 @@ export function readNumber(text: string): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-const fieldShell = "flex h-12 items-center rounded-xl bg-white shadow-ring-input focus-within:shadow-[0_0_0_1.5px_var(--color-ink),0_0_0_4px_rgb(16_16_15/0.08)]";
+const fieldShell = "flex h-12 items-center rounded-xl bg-card shadow-ring-input focus-within:shadow-[0_0_0_1.5px_var(--ink),0_0_0_4px_var(--halo)]";
 
 /** A labelled input. Without `htmlFor` (for a group of buttons, which names itself) the label is plain text. */
 export function Field({ label, hint, htmlFor, children, className }: { label: string; hint?: React.ReactNode; htmlFor?: string; children: React.ReactNode; className?: string }) {
@@ -48,7 +48,7 @@ export function Field({ label, hint, htmlFor, children, className }: { label: st
 
 export function MoneyInput({ id, value, onChange, placeholder = "0", invalid }: { id: string; value: string; onChange: (v: string) => void; placeholder?: string; invalid?: boolean }) {
   return (
-    <div className={cn(fieldShell, invalid && "shadow-[0_0_0_1.5px_var(--color-danger)]")}>
+    <div className={cn(fieldShell, invalid && "shadow-[0_0_0_1.5px_var(--danger)]")}>
       <span className="pl-3.5 text-[16px] text-subtle" aria-hidden>
         £
       </span>
@@ -68,7 +68,7 @@ export function MoneyInput({ id, value, onChange, placeholder = "0", invalid }: 
 
 export function SuffixInput({ id, value, onChange, suffix, placeholder = "0", invalid }: { id: string; value: string; onChange: (v: string) => void; suffix: string; placeholder?: string; invalid?: boolean }) {
   return (
-    <div className={cn(fieldShell, invalid && "shadow-[0_0_0_1.5px_var(--color-danger)]")}>
+    <div className={cn(fieldShell, invalid && "shadow-[0_0_0_1.5px_var(--danger)]")}>
       <input
         id={id}
         inputMode="decimal"
@@ -93,7 +93,7 @@ export function DateInput({ id, value, onChange }: { id: string; value: string; 
       type="date"
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="h-12 w-full min-w-0 rounded-xl bg-white px-3.5 text-[16px] text-ink shadow-ring-input outline-none focus:shadow-[0_0_0_1.5px_var(--color-ink),0_0_0_4px_rgb(16_16_15/0.08)]"
+      className="h-12 w-full min-w-0 rounded-xl bg-card px-3.5 text-[16px] text-ink shadow-ring-input outline-none focus:shadow-[0_0_0_1.5px_var(--ink),0_0_0_4px_var(--halo)]"
     />
   );
 }
@@ -113,7 +113,7 @@ export function Segmented<T extends string>({ label, value, options, onChange, c
             onClick={() => onChange(o.value)}
             className={cn(
               "flex min-h-10 flex-col items-center justify-center rounded-[9px] px-2 py-1.5 text-center text-[13.5px] leading-[1.2] font-medium transition-colors",
-              on ? "bg-white text-ink shadow-ring" : "text-ink-2 hover:text-ink",
+              on ? "bg-card text-ink shadow-ring" : "text-ink-2 hover:text-ink",
             )}
           >
             {o.label}
@@ -128,7 +128,7 @@ export function Segmented<T extends string>({ label, value, options, onChange, c
 /** The panel holding a tool's inputs (left) and results (right). */
 export function CalculatorShell({ inputs, results }: { inputs: React.ReactNode; results: React.ReactNode }) {
   return (
-    <div className="grid overflow-hidden rounded-[24px] bg-white shadow-ring lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+    <div className="grid overflow-hidden rounded-[24px] bg-card shadow-ring lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       <div className="flex flex-col gap-5 p-5 sm:p-7 print:hidden">{inputs}</div>
       <div className="flex flex-col gap-5 border-t border-hairline bg-surface-2 p-5 sm:p-7 lg:border-t-0 lg:border-l">{results}</div>
     </div>
@@ -191,12 +191,12 @@ export function ShareActions() {
             window.prompt("Copy this link", window.location.href);
           }
         }}
-        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-white px-3 text-[13.5px] font-medium text-ink shadow-ring hover:bg-muted"
+        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-card px-3 text-[13.5px] font-medium text-ink shadow-ring hover:bg-muted"
       >
         {copied ? <Check className="size-3.5 text-success" /> : <Link2 className="size-3.5" />}
         {copied ? "Link copied" : "Copy link to these figures"}
       </button>
-      <button type="button" onClick={() => window.print()} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-white px-3 text-[13.5px] font-medium text-ink shadow-ring hover:bg-muted">
+      <button type="button" onClick={() => window.print()} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-card px-3 text-[13.5px] font-medium text-ink shadow-ring hover:bg-muted">
         <Printer className="size-3.5" />
         Print or save as PDF
       </button>

@@ -38,7 +38,7 @@ export default async function VariationsPage({ searchParams }: { searchParams: P
               key={f.key}
               href={f.key === "open" ? "/app/variations" : `/app/variations?filter=${f.key}`}
               aria-current={f.key === filter ? "page" : undefined}
-              className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", f.key === filter ? "bg-ink text-white" : "bg-white text-ink-2 shadow-ring hover:text-ink")}
+              className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", f.key === filter ? "bg-ink text-on-ink" : "bg-card text-ink-2 shadow-ring hover:text-ink")}
             >
               {f.label}
             </Link>
@@ -67,10 +67,10 @@ export default async function VariationsPage({ searchParams }: { searchParams: P
                 {rows.map((v) => {
                   const s = VARIATION_STATUS[v.status] ?? VARIATION_STATUS.draft;
                   return (
-                    <tr key={v.id} className="relative border-b border-hairline last:border-0 hover:bg-surface">
+                    <tr key={v.id} className="relative border-b border-hairline last:border-0 hover:bg-hover">
                       <td className="px-4 py-2.5 font-mono text-[12px] text-ink-2">{variationRef(v.quoteNumber, v.number)}</td>
                       <td className="truncate px-4 py-2.5 font-medium">
-                        <Link href={`/app/variations/${v.id}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
+                        <Link href={`/app/variations/${v.id}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:shadow-[inset_0_0_0_1.5px_var(--ink)]">
                           {v.title}
                         </Link>
                       </td>

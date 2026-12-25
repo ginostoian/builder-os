@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 /** Classes for a 32px text input, select or textarea in the app's forms. */
 export const control =
-  "h-8 w-full min-w-0 rounded-md bg-white px-2.5 text-[13px] text-ink shadow-ring-input outline-none placeholder:text-subtle focus-visible:shadow-[0_0_0_1.5px_var(--color-ink),0_0_0_4px_rgb(16_16_15/0.08)] disabled:bg-surface disabled:text-ink-2";
+  "h-8 w-full min-w-0 rounded-md bg-card px-2.5 text-[13px] text-ink shadow-ring-input outline-none placeholder:text-subtle focus-visible:shadow-[0_0_0_1.5px_var(--ink),0_0_0_4px_var(--halo)] disabled:bg-surface disabled:text-ink-2";
 
 export function SectionHeading({ title, hint }: { title: string; hint?: string }) {
   return (
@@ -36,7 +36,7 @@ export function Field({
           {label}
           {required && <span className="text-subtle"> (required)</span>}
         </span>
-        <span className={cn("contents", error && "[&_input]:shadow-[0_0_0_1.5px_var(--color-danger)] [&_select]:shadow-[0_0_0_1.5px_var(--color-danger)] [&_textarea]:shadow-[0_0_0_1.5px_var(--color-danger)]")}>
+        <span className={cn("contents", error && "[&_input]:shadow-[0_0_0_1.5px_var(--danger)] [&_select]:shadow-[0_0_0_1.5px_var(--danger)] [&_textarea]:shadow-[0_0_0_1.5px_var(--danger)]")}>
           {children}
         </span>
       </label>

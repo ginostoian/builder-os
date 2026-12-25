@@ -109,16 +109,16 @@ export function CommandSearch({ actions }: { actions: QuickAction[] }) {
         }
       }}
     >
-      <Dialog.Trigger className="flex h-8 items-center gap-2 rounded-md bg-white px-2.5 text-subtle shadow-ring hover:text-ink-2">
+      <Dialog.Trigger className="flex h-8 items-center gap-2 rounded-md bg-card px-2.5 text-subtle shadow-ring hover:text-ink-2">
         <Search className="size-3.5" />
         <span className="flex-1 text-left">Search</span>
         <kbd className="rounded bg-line px-[5px] py-px font-mono text-[10.5px] text-ink-2">⌘K</kbd>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/20" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-night/20 dark:bg-black/50" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed top-[12vh] left-1/2 z-50 flex max-h-[70vh] w-[calc(100%-32px)] max-w-[600px] -translate-x-1/2 flex-col overflow-hidden rounded-[14px] bg-white text-[13px] text-ink shadow-pop"
+          className="fixed top-[12vh] left-1/2 z-50 flex max-h-[70vh] w-[calc(100%-32px)] max-w-[600px] -translate-x-1/2 flex-col overflow-hidden rounded-[14px] bg-card text-[13px] text-ink shadow-pop"
           onKeyDown={onKeyDown}
         >
           <Dialog.Title className="sr-only">Search</Dialog.Title>

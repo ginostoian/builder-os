@@ -96,12 +96,12 @@ export function SurveyDialog({ leadId, name, onClose, stageMove = false }: { lea
                       key={`${f.iso}-${f.memberId}`}
                       type="button"
                       onClick={() => pick(f.iso, f.memberId)}
-                      className={cn("rounded-lg px-2.5 py-1.5 text-left text-[12.5px] shadow-ring", chosenIso === f.iso && memberId === f.memberId ? "bg-ink text-white" : "bg-white hover:bg-surface")}
+                      className={cn("rounded-lg px-2.5 py-1.5 text-left text-[12.5px] shadow-ring", chosenIso === f.iso && memberId === f.memberId ? "bg-ink text-on-ink" : "bg-card hover:bg-hover")}
                     >
                       <span className="block font-medium">
                         {f.dayShort}, {f.time}
                       </span>
-                      <span className={cn("block truncate text-[11.5px]", chosenIso === f.iso && memberId === f.memberId ? "text-white/70" : "text-subtle")}>{f.memberName}</span>
+                      <span className={cn("block truncate text-[11.5px]", chosenIso === f.iso && memberId === f.memberId ? "text-on-ink/70" : "text-subtle")}>{f.memberName}</span>
                     </button>
                   ))}
                 </div>
@@ -211,7 +211,7 @@ export function SurveyCard({
   };
 
   return (
-    <section className="rounded-[12px] bg-white p-4 shadow-ring">
+    <section className="rounded-[12px] bg-card p-4 shadow-ring">
       <h2 className="mb-1 flex items-center gap-2 font-semibold">
         <CalendarCheck2 className="size-4 text-ink-2" />
         Survey visit

@@ -166,7 +166,7 @@ function ClaimLetter({ late, asOf, interest, comp, perDay }: { late: { amount: n
     "[your name]",
   ].join("\n");
   return (
-    <details className="group rounded-xl bg-white shadow-ring">
+    <details className="group rounded-xl bg-card shadow-ring">
       <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[14px] font-medium text-ink [&::-webkit-details-marker]:hidden">
         A letter claiming this
         <span className="text-[12.5px] font-normal text-subtle group-open:hidden">Show</span>
@@ -184,7 +184,7 @@ function ClaimLetter({ late, asOf, interest, comp, perDay }: { late: { amount: n
               // Clipboard blocked: the text is on screen to copy by hand.
             }
           }}
-          className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3 text-[13.5px] font-medium text-white print:hidden"
+          className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-lg bg-ink px-3 text-[13.5px] font-medium text-on-ink print:hidden"
         >
           {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
           {copied ? "Copied" : "Copy the letter"}

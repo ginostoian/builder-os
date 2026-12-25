@@ -32,7 +32,7 @@ export function ProductTour() {
             onClick={() => setActive(i)}
             className={cn(
               "flex h-9 items-center gap-[7px] rounded-[10px] px-3.5 text-sm font-medium transition-colors duration-[120ms]",
-              i === active ? "bg-white text-ink shadow-[0_1px_2px_rgb(16_16_15/0.08),0_0_0_1px_rgb(16_16_15/0.04)]" : "text-ink-2 hover:text-ink",
+              i === active ? "bg-card text-ink shadow-[0_1px_2px_rgb(16_16_15/0.08),0_0_0_1px_rgb(16_16_15/0.04)]" : "text-ink-2 hover:text-ink",
             )}
           >
             <t.icon className="size-3.5" />

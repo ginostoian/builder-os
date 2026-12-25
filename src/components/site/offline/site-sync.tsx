@@ -90,7 +90,7 @@ export function SiteSync({ memberId, jobIds, children }: { memberId: string; job
   return (
     <Ctx.Provider value={value}>
       {(!online || waiting.length > 0) && (
-        <div role="status" className="flex items-center gap-2.5 rounded-2xl bg-ink px-3.5 py-3 text-[13px] text-white">
+        <div role="status" className="flex items-center gap-2.5 rounded-2xl bg-slab px-3.5 py-3 text-[13px] text-white">
           <CloudOff className="size-4 flex-none" />
           <span className="min-w-0 flex-1">
             {!online ? "No signal. Keep going: what you do is saved on this phone and sent when you're back online." : `Sending ${waiting.length} change${waiting.length > 1 ? "s" : ""} saved while you had no signal…`}

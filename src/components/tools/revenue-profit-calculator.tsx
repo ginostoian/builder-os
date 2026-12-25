@@ -177,7 +177,7 @@ export function RevenueProfitCalculator() {
       />
 
       {sensitivity.length > 1 && plan && (
-        <div className="overflow-hidden rounded-[24px] bg-white shadow-ring">
+        <div className="overflow-hidden rounded-[24px] bg-card shadow-ring">
           <div className="px-5 pt-5 sm:px-7">
             <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-ink">What a better margin is worth</h2>
             <SensitivityLine rows={sensitivity} />
@@ -302,7 +302,7 @@ function Results({ plan, target }: { plan: ProfitPlan; target: boolean }) {
 
 function Tile({ label, value, note }: { label: string; value: string; note: string }) {
   return (
-    <div className="rounded-xl bg-white p-3.5 shadow-ring">
+    <div className="rounded-xl bg-card p-3.5 shadow-ring">
       <div className="text-[12.5px] font-medium text-ink-2">{label}</div>
       <div className="mt-1 text-[21px] leading-none font-semibold tracking-[-0.02em] text-ink tabular-nums">{value}</div>
       <div className="mt-1.5 text-[12px] leading-[1.35] text-subtle">{note}</div>

@@ -72,7 +72,7 @@ export function CisCalculator() {
               type="date"
               value={paidOn}
               onChange={(e) => set("date", e.target.value)}
-              className="h-12 rounded-xl bg-white px-3.5 text-[16px] text-ink shadow-ring-input outline-none focus:shadow-[0_0_0_1.5px_var(--color-ink),0_0_0_4px_rgb(16_16_15/0.08)]"
+              className="h-12 rounded-xl bg-card px-3.5 text-[16px] text-ink shadow-ring-input outline-none focus:shadow-[0_0_0_1.5px_var(--ink),0_0_0_4px_var(--halo)]"
             />
           </Field>
         </>

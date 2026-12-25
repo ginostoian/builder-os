@@ -42,7 +42,7 @@ export default async function TwoStepPage() {
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-surface-2 p-4 font-sans text-[14px] leading-[1.45] text-ink antialiased">
-      <div className="w-full max-w-[440px] rounded-xl bg-white p-6 shadow-ring">
+      <div className="w-full max-w-[440px] rounded-xl bg-card p-6 shadow-ring">
         <ShieldCheck className="size-6 text-brand" />
         {setup ? (
           <>
@@ -55,7 +55,7 @@ export default async function TwoStepPage() {
               <li>
                 In the app, tap the + button and scan this code.
                 <div
-                  className="mt-2 w-[180px] rounded-lg bg-white p-1 shadow-ring"
+                  className="mt-2 w-[180px] rounded-lg bg-card p-1 shadow-ring"
                   role="img"
                   aria-label="QR code to scan with your authenticator app"
                   dangerouslySetInnerHTML={{ __html: setup.qr }}

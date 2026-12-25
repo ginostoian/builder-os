@@ -93,7 +93,7 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
               key={v.key}
               href={href(v.key, v.key !== "people" && rawWeek ? `week=${weekStart}` : "")}
               aria-current={v.key === view ? "page" : undefined}
-              className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", v.key === view ? "bg-ink text-white" : "bg-white text-ink-2 shadow-ring hover:text-ink")}
+              className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", v.key === view ? "bg-ink text-on-ink" : "bg-card text-ink-2 shadow-ring hover:text-ink")}
             >
               {v.label}
             </Link>
@@ -156,7 +156,7 @@ function People({ rows, archived }: { rows: Awaited<ReturnType<typeof listWorker
             </thead>
             <tbody>
               {rows.map((r) => (
-                <tr key={r.id} className="border-b border-muted last:border-0 hover:bg-surface-2">
+                <tr key={r.id} className="border-b border-muted last:border-0 hover:bg-hover-2">
                   <td className="px-4 py-2">
                     <Link href={`/app/team/${r.id}`} className="flex items-center gap-2.5">
                       <span className="flex size-7 flex-none items-center justify-center rounded-full bg-av-sage text-[11px] font-semibold text-ink-3">{initials(r.name)}</span>

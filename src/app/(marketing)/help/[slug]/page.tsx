@@ -55,7 +55,7 @@ export default async function HelpArticlePage({ params }: { params: Promise<{ sl
                   <Link
                     href={`/help/${s.slug}`}
                     aria-current={s.slug === a.slug ? "page" : undefined}
-                    className={cn("block rounded-lg px-3 py-1.5 text-[14px]", s.slug === a.slug ? "bg-white font-medium text-ink shadow-ring" : "text-ink-2 hover:text-ink")}
+                    className={cn("block rounded-lg px-3 py-1.5 text-[14px]", s.slug === a.slug ? "bg-card font-medium text-ink shadow-ring" : "text-ink-2 hover:text-ink")}
                   >
                     {s.title}
                   </Link>
@@ -78,7 +78,7 @@ export default async function HelpArticlePage({ params }: { params: Promise<{ sl
           <h1 className="mt-3 text-[clamp(30px,4vw,40px)] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">{a.title}</h1>
           <p className="mt-2 text-[18px] leading-[1.5] text-ink-2">{a.summary}</p>
           <div className="mt-4 flex flex-wrap gap-2 text-[13px]">
-            <span className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-ink-2 shadow-ring">
+            <span className="flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-ink-2 shadow-ring">
               <Clock className="size-3.5" />
               {readingMinutes(a)} min read
             </span>
@@ -89,7 +89,7 @@ export default async function HelpArticlePage({ params }: { params: Promise<{ sl
               </Link>
             )}
             {a.who && (
-              <span className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-ink-2 shadow-ring">
+              <span className="flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-ink-2 shadow-ring">
                 <Users className="size-3.5" />
                 {a.who}
               </span>
@@ -100,7 +100,7 @@ export default async function HelpArticlePage({ params }: { params: Promise<{ sl
           </div>
 
           {related.length > 0 && (
-            <div className="mt-12 rounded-[20px] bg-white p-6 shadow-ring">
+            <div className="mt-12 rounded-[20px] bg-card p-6 shadow-ring">
               <h2 className="text-[16px] font-semibold">Related guides</h2>
               <ul className="mt-3 flex flex-col">
                 {related.map((r) => (
@@ -120,7 +120,7 @@ export default async function HelpArticlePage({ params }: { params: Promise<{ sl
 
           <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {prev ? (
-              <Link href={`/help/${prev.slug}`} className="rounded-2xl bg-white p-4 shadow-ring hover:shadow-[0_0_0_1.5px_var(--color-ink)]">
+              <Link href={`/help/${prev.slug}`} className="rounded-2xl bg-card p-4 shadow-ring hover:shadow-[0_0_0_1.5px_var(--ink)]">
                 <span className="text-[12.5px] text-subtle">Previous</span>
                 <span className="block font-medium text-ink">{prev.title}</span>
               </Link>
@@ -128,7 +128,7 @@ export default async function HelpArticlePage({ params }: { params: Promise<{ sl
               <span />
             )}
             {next && (
-              <Link href={`/help/${next.slug}`} className="rounded-2xl bg-white p-4 text-right shadow-ring hover:shadow-[0_0_0_1.5px_var(--color-ink)]">
+              <Link href={`/help/${next.slug}`} className="rounded-2xl bg-card p-4 text-right shadow-ring hover:shadow-[0_0_0_1.5px_var(--ink)]">
                 <span className="text-[12.5px] text-subtle">Next</span>
                 <span className="block font-medium text-ink">{next.title}</span>
               </Link>

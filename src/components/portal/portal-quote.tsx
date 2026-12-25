@@ -20,7 +20,7 @@ export type PortalDecision = { decision: string; fullName: string; signature: st
 export type PortalCancelled = { createdAt: Date; startEarly: boolean | null } | null;
 
 const input =
-  "h-10 w-full rounded-lg bg-white px-3 text-[14px] shadow-ring-input outline-none placeholder:text-subtle focus-visible:shadow-[0_0_0_1.5px_var(--color-ink),0_0_0_4px_rgb(16_16_15/0.08)]";
+  "h-10 w-full rounded-lg bg-card px-3 text-[14px] shadow-ring-input outline-none placeholder:text-subtle focus-visible:shadow-[0_0_0_1.5px_var(--ink),0_0_0_4px_var(--halo)]";
 const NAME_KEY = "builderos.portal.name";
 
 /**
@@ -77,7 +77,7 @@ export function PortalQuote({
 
   return (
     <div className="min-h-screen bg-muted font-sans text-[13.5px] leading-[1.45] text-ink antialiased print:bg-white">
-      <header className="flex h-[60px] items-center gap-3 border-b border-hairline bg-white px-4 sm:px-10 print:border-0">
+      <header className="flex h-[60px] items-center gap-3 border-b border-hairline bg-card px-4 sm:px-10 print:border-0">
         {!preview && (
           <Link href={`/portal/${token}`} aria-label="All your quotes" className="flex size-8 items-center justify-center rounded-md text-subtle hover:bg-accent print:hidden">
             <ArrowLeft className="size-4" />
@@ -97,7 +97,7 @@ export function PortalQuote({
       </header>
 
       {preview && (
-        <div className="bg-ink px-4 py-2 text-center text-[12.5px] text-white print:hidden">
+        <div className="bg-slab px-4 py-2 text-center text-[12.5px] text-white print:hidden">
           Preview: this is what {snapshot.client.name} sees. Nothing you do here is recorded, and opening it doesn&apos;t count as a view.
         </div>
       )}
@@ -121,7 +121,7 @@ export function PortalQuote({
         </div>
 
         <aside className="flex w-full flex-col gap-3.5 lg:sticky lg:top-6 lg:w-[340px] print:hidden">
-          <section className="rounded-[14px] bg-white px-[22px] py-5 shadow-[0_0_0_1px_#E8E7E3,0_12px_32px_-16px_rgb(16_16_15/0.16)]">
+          <section className="rounded-[14px] bg-card px-[22px] py-5 shadow-[0_0_0_1px_var(--border),0_12px_32px_-16px_rgb(16_16_15/0.16)]">
             <div className="text-[12.5px] text-subtle">Total inc. VAT</div>
             <div className="mt-0.5 mb-1 text-[32px] font-semibold tracking-[-0.03em] tabular">{formatGBP(snapshot.totals.total)}</div>
             <div className="text-xs text-subtle tabular">
@@ -168,7 +168,7 @@ export function PortalQuote({
 
       {/* Phones: the decision card is below the whole quote, so keep the total and Accept in reach. */}
       {open && (
-        <div className="sticky bottom-0 z-10 flex items-center gap-3 border-t border-hairline bg-white px-4 py-3 shadow-[0_-8px_24px_-16px_rgb(16_16_15/0.25)] lg:hidden print:hidden">
+        <div className="sticky bottom-0 z-10 flex items-center gap-3 border-t border-hairline bg-card px-4 py-3 shadow-[0_-8px_24px_-16px_rgb(16_16_15/0.25)] lg:hidden print:hidden">
           <div className="min-w-0 flex-1">
             <div className="text-[11.5px] text-subtle">Total inc. VAT</div>
             <div className="text-[17px] font-semibold tabular">{formatGBP(snapshot.totals.total)}</div>
@@ -313,7 +313,7 @@ function Conversation({
   const [pending, startTransition] = React.useTransition();
 
   return (
-    <section className="rounded-[14px] bg-white px-[22px] py-[18px] shadow-ring">
+    <section className="rounded-[14px] bg-card px-[22px] py-[18px] shadow-ring">
       <h2 className="mb-1 flex items-center gap-2 font-semibold">
         <MessageSquare className="size-4 text-subtle" />
         Questions and comments

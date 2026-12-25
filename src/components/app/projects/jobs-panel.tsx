@@ -25,7 +25,7 @@ export function JobsPanel({ jobs }: { jobs: Job[] }) {
             const percent = j.total === 0 ? 0 : Math.round((j.done / j.total) * 100);
             return (
               <li key={j.id} className="border-t border-hairline">
-                <Link href={`/app/projects/${j.id}`} className="flex items-center gap-3 px-[18px] py-2.5 hover:bg-surface">
+                <Link href={`/app/projects/${j.id}`} className="flex items-center gap-3 px-[18px] py-2.5 hover:bg-hover">
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{j.name}</span>
                     <span className="flex items-center gap-2 text-[12px] text-subtle">

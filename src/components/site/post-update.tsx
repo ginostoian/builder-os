@@ -65,7 +65,7 @@ export function PostUpdate({ projectId, projectName, photosEnabled }: { projectI
 
   return (
     <form
-      className="flex flex-col gap-2.5 rounded-2xl bg-white p-3.5 shadow-ring"
+      className="flex flex-col gap-2.5 rounded-2xl bg-card p-3.5 shadow-ring"
       onSubmit={(e) => {
         e.preventDefault();
         submit();
@@ -101,7 +101,7 @@ export function PostUpdate({ projectId, projectName, photosEnabled }: { projectI
             <input type="file" accept="image/*" multiple disabled={pending || photos.length >= MAX_DIARY_PHOTOS} onChange={(e) => (add(e.target.files), (e.target.value = ""))} className="sr-only" />
           </label>
         )}
-        <button type="submit" disabled={pending || (!body.trim() && photos.length === 0)} className="h-12 flex-1 rounded-xl bg-ink font-semibold text-white disabled:opacity-50">
+        <button type="submit" disabled={pending || (!body.trim() && photos.length === 0)} className="h-12 flex-1 rounded-xl bg-ink font-semibold text-on-ink disabled:opacity-50">
           {pending ? "Posting…" : "Post update"}
         </button>
       </div>

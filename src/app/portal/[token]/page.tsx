@@ -65,7 +65,7 @@ export default async function PortalHome({ params }: { params: Promise<{ token: 
 
   return (
     <div className="min-h-screen bg-muted font-sans text-[13.5px] text-ink antialiased">
-      <header className="flex h-[60px] items-center gap-3 border-b border-hairline bg-white px-4 sm:px-10">
+      <header className="flex h-[60px] items-center gap-3 border-b border-hairline bg-card px-4 sm:px-10">
         <CompanyMark company={data.company} />
         <div className="flex-1 font-semibold">{company}</div>
         {gate.signedIn && <PortalSignOut token={token} />}
@@ -79,7 +79,7 @@ export default async function PortalHome({ params }: { params: Promise<{ token: 
           <ul className="flex flex-col gap-2">
             {data.handovers.map((h) => (
               <li key={h.id}>
-                <Link href={`/portal/${token}/handover/${h.id}`} className="flex items-center gap-4 rounded-[14px] bg-white px-5 py-4 shadow-ring hover:bg-surface">
+                <Link href={`/portal/${token}/handover/${h.id}`} className="flex items-center gap-4 rounded-[14px] bg-card px-5 py-4 shadow-ring hover:bg-hover">
                   <div className="min-w-0 flex-1">
                     <div className="truncate font-semibold">{h.signedAt ? h.projectName : `Is everything right at ${h.projectName}?`}</div>
                     <div className="mt-0.5 text-[12.5px] text-subtle">{h.signedAt ? `Signed off on ${longDate(h.signedAt)}` : "Look round, add anything that isn't right, then sign it off."}</div>
@@ -94,12 +94,12 @@ export default async function PortalHome({ params }: { params: Promise<{ token: 
         {data.projects.length > 0 && (
           <section className="flex flex-col gap-2">
             <h2 className="px-1 font-semibold">Your {data.projects.length === 1 ? "project" : "projects"}</h2>
-            <ul className="overflow-hidden rounded-[14px] bg-white shadow-ring">
+            <ul className="overflow-hidden rounded-[14px] bg-card shadow-ring">
               {data.projects.map((p) => {
                 const percent = p.total === 0 ? 0 : Math.round((p.done / p.total) * 100);
                 return (
                   <li key={p.id} className="border-b border-line last:border-0">
-                    <Link href={`/portal/${token}/projects/${p.id}`} className="flex items-center gap-4 px-5 py-4 hover:bg-surface">
+                    <Link href={`/portal/${token}/projects/${p.id}`} className="flex items-center gap-4 px-5 py-4 hover:bg-hover">
                       <div className="min-w-0 flex-1">
                         <div className="truncate font-semibold">{p.name}</div>
                         <div className="mt-1.5 flex items-center gap-2.5">
@@ -125,12 +125,12 @@ export default async function PortalHome({ params }: { params: Promise<{ token: 
               Variations
               {waiting > 0 && <span className="text-[12.5px] font-normal text-warning">{waiting} waiting for your approval</span>}
             </h2>
-            <ul className="overflow-hidden rounded-[14px] bg-white shadow-ring">
+            <ul className="overflow-hidden rounded-[14px] bg-card shadow-ring">
               {data.variations.map((v) => {
                 const badge = VARIATION_BADGE[v.status] ?? VARIATION_BADGE.sent;
                 return (
                   <li key={v.id} className="border-b border-line last:border-0">
-                    <Link href={`/portal/${token}/quotes/${v.quoteNumber}/variations/${v.number}`} className="flex items-center gap-4 px-5 py-4 hover:bg-surface">
+                    <Link href={`/portal/${token}/quotes/${v.quoteNumber}/variations/${v.number}`} className="flex items-center gap-4 px-5 py-4 hover:bg-hover">
                       <div className="min-w-0 flex-1">
                         <div className="truncate font-semibold">{v.title}</div>
                         <div className="mt-0.5 text-[12.5px] text-subtle">
@@ -154,13 +154,13 @@ export default async function PortalHome({ params }: { params: Promise<{ token: 
               Invoices
               {unpaid.length > 0 && <span className="text-[12.5px] font-normal text-ink-2 tabular">{formatGBP(unpaid.reduce((a, i) => a + i.totalPence, 0))} to pay</span>}
             </h2>
-            <ul className="overflow-hidden rounded-[14px] bg-white shadow-ring">
+            <ul className="overflow-hidden rounded-[14px] bg-card shadow-ring">
               {data.invoices.map((inv) => {
                 const state = invoiceState(inv.status, inv.dueDate, today);
                 const badge = INVOICE_BADGE[state];
                 return (
                   <li key={inv.id} className="border-b border-line last:border-0">
-                    <Link href={`/portal/${token}/invoices/${inv.number}`} className="flex items-center gap-4 px-5 py-4 hover:bg-surface">
+                    <Link href={`/portal/${token}/invoices/${inv.number}`} className="flex items-center gap-4 px-5 py-4 hover:bg-hover">
                       <div className="min-w-0 flex-1">
                         <div className="truncate font-semibold">{inv.description}</div>
                         <div className="mt-0.5 text-[12.5px] text-subtle">
@@ -180,14 +180,14 @@ export default async function PortalHome({ params }: { params: Promise<{ token: 
         )}
         {(data.invoices.length > 0 || data.variations.length > 0 || data.projects.length > 0) && <h2 className="mt-3 px-1 font-semibold">Quotes</h2>}
         {data.quotes.length === 0 ? (
-          <div className="rounded-[14px] bg-white px-6 py-10 text-center text-ink-2 shadow-ring">Nothing here yet. Quotes from {company} will appear here as soon as they&apos;re sent.</div>
+          <div className="rounded-[14px] bg-card px-6 py-10 text-center text-ink-2 shadow-ring">Nothing here yet. Quotes from {company} will appear here as soon as they&apos;re sent.</div>
         ) : (
-          <ul className="overflow-hidden rounded-[14px] bg-white shadow-ring">
+          <ul className="overflow-hidden rounded-[14px] bg-card shadow-ring">
             {data.quotes.map((q) => {
               const status = STATUS[q.status] ?? STATUS.sent;
               return (
                 <li key={q.id} className="border-b border-line last:border-0">
-                  <Link href={`/portal/${token}/quotes/${q.number}`} className="flex items-center gap-4 px-5 py-4 hover:bg-surface">
+                  <Link href={`/portal/${token}/quotes/${q.number}`} className="flex items-center gap-4 px-5 py-4 hover:bg-hover">
                     <div className="min-w-0 flex-1">
                       <div className="truncate font-semibold">{q.title}</div>
                       <div className="mt-0.5 text-[12.5px] text-subtle">

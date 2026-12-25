@@ -70,7 +70,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
               key={f.key}
               href={f.key === "current" ? "/app/reports" : `/app/reports?filter=${f.key}`}
               aria-current={f.key === filter ? "page" : undefined}
-              className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", f.key === filter ? "bg-ink text-white" : "bg-white text-ink-2 shadow-ring hover:text-ink")}
+              className={cn("rounded-full px-3 py-1 text-[12.5px] font-medium", f.key === filter ? "bg-ink text-on-ink" : "bg-card text-ink-2 shadow-ring hover:text-ink")}
             >
               {f.label}
             </Link>
@@ -98,7 +98,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
                   const used = r.estimate ? r.costs / r.estimate : null;
                   const m = r.incomeNet !== null ? margin(r.incomeNet, Math.max(r.costs, r.estimate ?? 0)) : null;
                   return (
-                    <tr key={r.id} className="border-b border-muted last:border-0 hover:bg-surface-2">
+                    <tr key={r.id} className="border-b border-muted last:border-0 hover:bg-hover-2">
                       <td className="max-w-[280px] px-4 py-2">
                         <Link href={`/app/projects/${r.id}?view=costs`} className="block truncate font-medium hover:underline">
                           {r.name}
@@ -145,7 +145,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
 
 function Kpi({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: string }) {
   return (
-    <div className="rounded-xl bg-white px-4 py-3.5 shadow-ring">
+    <div className="rounded-xl bg-card px-4 py-3.5 shadow-ring">
       <div className="text-[12.5px] text-ink-2">{label}</div>
       <div className={cn("mt-1.5 mb-1 text-2xl font-semibold tracking-[-0.02em]", tone)}>{value}</div>
       {sub && <div className="text-xs text-subtle">{sub}</div>}

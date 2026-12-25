@@ -8,7 +8,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <AuthProvider>
       <ActivityBeacon />
-      <div className="overflow-x-auto bg-white">{children}</div>
+      <div className="overflow-x-auto bg-background">{children}</div>
     </AuthProvider>
   );
 }

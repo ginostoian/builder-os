@@ -23,7 +23,7 @@ export function HelpSearch({ entries }: { entries: SearchEntry[] }) {
     : [];
   return (
     <div className="relative mx-auto w-full max-w-[600px]">
-      <label className="flex h-14 items-center gap-3 rounded-2xl bg-white px-4 shadow-ring focus-within:shadow-[0_0_0_2px_var(--color-ink)]">
+      <label className="flex h-14 items-center gap-3 rounded-2xl bg-card px-4 shadow-ring focus-within:shadow-[0_0_0_2px_var(--ink)]">
         <Search className="size-5 flex-none text-subtle" />
         <input
           value={q}
@@ -34,14 +34,14 @@ export function HelpSearch({ entries }: { entries: SearchEntry[] }) {
         />
       </label>
       {words.length > 0 && (
-        <div className="absolute inset-x-0 top-[calc(100%+8px)] z-20 overflow-hidden rounded-2xl bg-white text-left shadow-pop">
+        <div className="absolute inset-x-0 top-[calc(100%+8px)] z-20 overflow-hidden rounded-2xl bg-card text-left shadow-pop">
           {results.length === 0 ? (
             <p className="px-5 py-4 text-ink-2">Nothing matches &ldquo;{q}&rdquo;. Try a different word, or browse the topics below.</p>
           ) : (
             <ul className="py-1.5">
               {results.map(({ e }) => (
                 <li key={e.slug}>
-                  <Link href={`/help/${e.slug}`} className="block px-5 py-2.5 hover:bg-surface">
+                  <Link href={`/help/${e.slug}`} className="block px-5 py-2.5 hover:bg-hover">
                     <span className="block font-medium text-ink">{e.title}</span>
                     <span className="block text-[13.5px] text-ink-2">
                       <span className="text-subtle">{e.category} · </span>

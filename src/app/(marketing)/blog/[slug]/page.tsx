@@ -145,10 +145,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <div className="mx-auto flex max-w-[1200px] items-start justify-center gap-16">
             <aside className="sticky top-24 hidden w-[220px] flex-none flex-col gap-1 min-[1000px]:flex">
               <ArticleToc items={toc} />
-              <div className="mt-6 flex flex-col gap-2.5 rounded-[14px] bg-white p-[18px] shadow-ring">
+              <div className="mt-6 flex flex-col gap-2.5 rounded-[14px] bg-card p-[18px] shadow-ring">
                 <div className="text-[14.5px] font-semibold">Got one of these to price?</div>
                 <div className="text-[13.5px] leading-normal text-ink-2">Build it in Builder OS and see your margin before you send it.</div>
-                <Button asChild className="h-9 rounded-[10px] text-[13.5px] hover:text-white">
+                <Button asChild className="h-9 rounded-[10px] text-[13.5px] hover:text-on-ink">
                   <Link href={siteLinks.pricing}>Start free</Link>
                 </Button>
               </div>
@@ -166,7 +166,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <P>
                 Group your quote into the sections you&apos;ll actually work through on site: groundworks, structure and envelope, kitchen fit, electrics and heating. It reads better for the client, and it means each section can become a payment stage later without rework.
               </P>
-              <div className="my-8 overflow-hidden rounded-2xl bg-white text-[14.5px] leading-[1.4] shadow-ring">
+              <div className="my-8 overflow-hidden rounded-2xl bg-card text-[14.5px] leading-[1.4] shadow-ring">
                 <table className="w-full border-collapse tabular">
                   <thead>
                     <tr className="border-b border-hairline bg-surface text-[12.5px] text-subtle">
@@ -209,7 +209,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <P>
                 If the client hasn&apos;t chosen their worktop, don&apos;t guess and absorb the difference. Put in a clearly labelled provisional sum with a note explaining what it covers and when it&apos;ll be confirmed. Clients trust a quote more when it tells them where the uncertainty is.
               </P>
-              <blockquote className="my-9 pl-6 text-2xl leading-[1.4] font-medium tracking-[-0.02em] text-ink shadow-[inset_2px_0_0_var(--color-ink)]">
+              <blockquote className="my-9 pl-6 text-2xl leading-[1.4] font-medium tracking-[-0.02em] text-ink shadow-[inset_2px_0_0_var(--ink)]">
                 A quote that admits what it doesn&apos;t know yet is a quote the client believes about everything else.
               </blockquote>
 
@@ -234,7 +234,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 A clear quote the evening after the site visit can beat a slightly cheaper one a fortnight later. Send it as a link so you can see when it&apos;s been opened, and follow up the day after they&apos;ve read it, not before.
               </P>
 
-              <div className="mt-14 flex flex-wrap items-center justify-between gap-5 rounded-[20px] bg-white p-7 shadow-ring">
+              <div className="mt-14 flex flex-wrap items-center justify-between gap-5 rounded-[20px] bg-card p-7 shadow-ring">
                 <div className="max-w-[380px]">
                   <div className="text-lg font-semibold tracking-[-0.015em]">Build your next extension quote in Builder OS</div>
                   <div className="mt-1.5 text-[15px] leading-normal text-ink-2">Free plan, no card. Forget fewer lines, and see your margin before you send.</div>

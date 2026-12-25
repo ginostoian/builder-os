@@ -42,7 +42,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
   return (
     <LiveAppShell active="pipeline" crumbs={["Pipeline", l.name]}>
       <div className="flex min-h-0 flex-1 flex-col overflow-auto bg-surface-2">
-        <div className="border-b border-hairline bg-white px-4 pt-[18px] pb-4 lg:px-6">
+        <div className="border-b border-hairline bg-card px-4 pt-[18px] pb-4 lg:px-6">
           <Link href="/app/pipeline" className="mb-2 flex items-center gap-1.5 text-[12.5px] text-ink-2 hover:text-ink">
             <ArrowLeft className="size-3.5" />
             Pipeline
@@ -79,7 +79,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
 
         <div className="mx-auto grid w-full max-w-[1160px] grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] items-start gap-4 px-4 py-5 lg:px-6">
           <div className="flex flex-col gap-4">
-            <section className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 rounded-[12px] bg-white p-4 shadow-ring">
+            <section className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 rounded-[12px] bg-card p-4 shadow-ring">
               <div className="flex flex-col gap-1">
                 <Contact icon={Phone} label="Phone" value={l.phone} href={l.phone ? `tel:${l.phone}` : undefined} />
                 {l.phone && <WhatsAppLink phone={l.phone} text={`Hi ${l.name.split(" ")[0]}, `} className="ml-[26px]" />}
@@ -93,7 +93,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
 
             <Composer leadId={l.id} email={l.email} emailEnabled={emailConfigured()} canEdit={canEdit} />
 
-            <section className="rounded-[12px] bg-white p-4 shadow-ring">
+            <section className="rounded-[12px] bg-card p-4 shadow-ring">
               <h2 className="mb-3 font-semibold">History</h2>
               <ol className="relative flex flex-col gap-4 before:absolute before:top-1 before:bottom-1 before:left-[11px] before:w-px before:bg-hairline">
                 {activity.map((a) => {
@@ -101,7 +101,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
                   const [title, ...rest] = a.body.split("\n\n");
                   return (
                     <li key={a.id} className="relative flex gap-3">
-                      <span className={cn("z-10 flex size-6 flex-none items-center justify-center rounded-full bg-white shadow-ring", a.kind === "automation_email" && "text-info", a.kind === "stage" && "text-brand")}>
+                      <span className={cn("z-10 flex size-6 flex-none items-center justify-center rounded-full bg-card shadow-ring", a.kind === "automation_email" && "text-info", a.kind === "stage" && "text-brand")}>
                         <Icon className="size-3" />
                       </span>
                       <div className="min-w-0 flex-1">

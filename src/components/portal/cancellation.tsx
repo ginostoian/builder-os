@@ -13,7 +13,7 @@ export function CancellationNotice({ snapshot }: { snapshot: QuoteSnapshot }) {
   if (!snapshot.cancellation) return null;
   const company = snapshot.company.tradingName ?? snapshot.company.name;
   return (
-    <section className="rounded-[14px] bg-white px-6 py-5 shadow-ring print:shadow-none">
+    <section className="rounded-[14px] bg-card px-6 py-5 shadow-ring print:shadow-none">
       {cancellationNotice(company, snapshot.cancellation).map((n) => (
         <div key={n.heading} className="mb-4">
           <h2 className="mb-1.5 font-semibold">{n.heading}</h2>

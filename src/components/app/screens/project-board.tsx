@@ -41,7 +41,7 @@ export function ProjectBoardScreen() {
         <div className="flex items-center gap-3">
           <div className="flex pl-1.5">
             {project.crew.map((i) => (
-              <Avatar key={i} initials={i} tint={avatarTints[i]} size={28} className="-ml-1.5 text-[10.5px] text-ink-3 shadow-[0_0_0_2px_#fff]" />
+              <Avatar key={i} initials={i} tint={avatarTints[i]} size={28} className="-ml-1.5 text-[10.5px] text-ink-3 shadow-[0_0_0_2px_var(--card)]" />
             ))}
           </div>
           <Button variant="secondary">
@@ -93,8 +93,8 @@ export function ProjectBoardScreen() {
                     setOver(null);
                   }}
                   className={cn(
-                    "flex cursor-grab flex-col gap-[9px] rounded-[10px] bg-white px-3 py-[11px] active:cursor-grabbing",
-                    k.highlight ? "shadow-[0_0_0_1.5px_var(--color-brand)]" : "shadow-card-soft",
+                    "flex cursor-grab flex-col gap-[9px] rounded-[10px] bg-card px-3 py-[11px] active:cursor-grabbing",
+                    k.highlight ? "shadow-[0_0_0_1.5px_var(--brand)]" : "shadow-card-soft",
                     dragging === k.id && "opacity-50",
                   )}
                 >

@@ -9,7 +9,7 @@ export function PayNow({ token, number, amount }: { token: string; number: numbe
   const [error, setError] = React.useState<string>();
   const [pending, startTransition] = React.useTransition();
   return (
-    <section className="flex flex-col gap-2 rounded-[14px] bg-white px-6 py-5 shadow-ring print:hidden">
+    <section className="flex flex-col gap-2 rounded-[14px] bg-card px-6 py-5 shadow-ring print:hidden">
       <button
         type="button"
         disabled={pending}
@@ -21,7 +21,7 @@ export function PayNow({ token, number, amount }: { token: string; number: numbe
             else setError(r.message);
           })
         }
-        className="flex h-12 items-center justify-center gap-2 rounded-xl bg-ink text-[15px] font-semibold text-white disabled:opacity-60"
+        className="flex h-12 items-center justify-center gap-2 rounded-xl bg-ink text-[15px] font-semibold text-on-ink disabled:opacity-60"
       >
         <CreditCard className="size-4" />
         {pending ? "Opening secure payment…" : `Pay ${amount} now`}

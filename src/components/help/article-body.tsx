@@ -35,7 +35,7 @@ export function ArticleBody({ blocks }: { blocks: HelpBlock[] }) {
               <ol key={i} className="flex flex-col gap-2.5">
                 {b.items.map((t, j) => (
                   <li key={j} className="flex gap-3">
-                    <span className="mt-[3px] flex size-6 flex-none items-center justify-center rounded-full bg-ink text-[12px] font-semibold text-white tabular">{j + 1}</span>
+                    <span className="mt-[3px] flex size-6 flex-none items-center justify-center rounded-full bg-ink text-[12px] font-semibold text-on-ink tabular">{j + 1}</span>
                     <span className="min-w-0">
                       <RichText text={t} />
                     </span>

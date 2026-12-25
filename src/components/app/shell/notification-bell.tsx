@@ -117,7 +117,7 @@ export function NotificationBell({ className }: { className?: string }) {
           align="end"
           sideOffset={6}
           collisionPadding={12}
-          className="z-50 flex max-h-[min(520px,calc(100vh-80px))] w-[min(380px,calc(100vw-24px))] flex-col overflow-hidden rounded-[12px] bg-white text-[13px] text-ink shadow-pop"
+          className="z-50 flex max-h-[min(520px,calc(100vh-80px))] w-[min(380px,calc(100vw-24px))] flex-col overflow-hidden rounded-[12px] bg-card text-[13px] text-ink shadow-pop"
         >
           <div className="flex items-center justify-between border-b border-hairline px-3.5 py-2.5">
             <div className="font-semibold">Notifications</div>
@@ -143,7 +143,7 @@ export function NotificationBell({ className }: { className?: string }) {
                   const Icon = ICONS[item.kind] ?? Bell;
                   return (
                     <li key={item.id}>
-                      <button type="button" onClick={() => openItem(item)} className="flex w-full items-start gap-2.5 px-3.5 py-2.5 text-left hover:bg-surface">
+                      <button type="button" onClick={() => openItem(item)} className="flex w-full items-start gap-2.5 px-3.5 py-2.5 text-left hover:bg-hover">
                         <span className={cn("mt-px flex size-7 flex-none items-center justify-center rounded-full", item.read ? "bg-surface text-subtle" : "bg-brand/10 text-brand")}>
                           <Icon className="size-3.5" />
                         </span>

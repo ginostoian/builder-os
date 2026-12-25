@@ -59,12 +59,12 @@ export default function PricingPage() {
                 key={p.id}
                 className={cn(
                   "flex flex-col gap-[22px] rounded-[20px] p-8",
-                  dark ? "bg-ink text-white shadow-[0_24px_48px_-24px_rgb(16_16_15/0.5)]" : "bg-white text-ink shadow-ring",
+                  dark ? "bg-slab text-white shadow-[0_24px_48px_-24px_rgb(16_16_15/0.5)]" : "bg-card text-ink shadow-ring",
                 )}
               >
                 <div className="flex items-center justify-between">
                   <h2 className="text-[17px] font-semibold">{p.name}</h2>
-                  <span className={cn("rounded-full px-[9px] py-[3px] text-xs font-medium", dark ? "bg-night-edge text-night-ink" : "bg-line text-ink-2")}>{p.tag}</span>
+                  <span className={cn("rounded-full px-[9px] py-[3px] text-xs font-medium", dark ? "bg-white/[0.09] text-night-ink" : "bg-line text-ink-2")}>{p.tag}</span>
                 </div>
                 <div>
                   <div className="flex items-baseline gap-1.5">
@@ -79,12 +79,12 @@ export default function PricingPage() {
                   href={siteLinks.startFree}
                   className={cn(
                     "flex h-11 items-center justify-center rounded-xl text-[15px] font-medium",
-                    dark ? "bg-white text-ink hover:text-ink" : "bg-ink text-white hover:text-white",
+                    dark ? "bg-white text-night hover:text-night" : "bg-ink text-on-ink hover:text-on-ink",
                   )}
                 >
                   {p.cta}
                 </Link>
-                <div className={cn("h-px", dark ? "bg-night-edge" : "bg-hairline")} />
+                <div className={cn("h-px", dark ? "bg-white/[0.09]" : "bg-hairline")} />
                 <div className="flex flex-col gap-[11px]">
                   <div className={cn("text-[13px] font-medium", dark ? "text-night-text" : "text-ink-2")}>{p.includesLabel}</div>
                   {p.includes.map((i) => (
@@ -98,14 +98,14 @@ export default function PricingPage() {
             );
           })}
         </Container>
-        <Container className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-white px-8 py-6 shadow-ring">
+        <Container className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-card px-8 py-6 shadow-ring">
           <div>
             <div className="text-base font-semibold">Dreading moving everything across?</div>
             <div className="mt-1 text-[14.5px] text-ink-2">Send us your price list and clients and we&apos;ll put them in for you, free on any paid plan. We&apos;ll set up your first quote with you too.</div>
           </div>
           <Link
             href={siteLinks.demo}
-            className="flex h-10 items-center gap-1.5 rounded-[11px] px-4 text-[14.5px] font-medium text-ink shadow-ring-input hover:bg-surface"
+            className="flex h-10 items-center gap-1.5 rounded-[11px] px-4 text-[14.5px] font-medium text-ink shadow-ring-input hover:bg-hover"
           >
             Talk to us
             <ArrowRight className="size-3.5" />
@@ -116,7 +116,7 @@ export default function PricingPage() {
       <section className="px-6 pt-28">
         <Container>
           <H2 className="mb-8 text-[clamp(28px,3.4vw,40px)] leading-[1.1]">Compare plans</H2>
-          <div className="overflow-x-auto rounded-[18px] bg-white shadow-ring">
+          <div className="overflow-x-auto rounded-[18px] bg-card shadow-ring">
             <table className="w-full min-w-[720px] border-collapse text-[14.5px]">
               <thead>
                 <tr className="border-b border-hairline text-[15px]">

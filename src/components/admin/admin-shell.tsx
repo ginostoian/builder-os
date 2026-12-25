@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, Building2, Gauge, Lock, ShieldCheck } from "lucide-react";
 import { lockAdminAction } from "@/app/admin/two-step/actions";
 import { LogoMark } from "@/components/brand";
+import { ThemeRow, ThemeSwitch } from "@/components/theme";
 import { cn } from "@/lib/utils";
 
 const nav = [
@@ -18,7 +19,7 @@ export type AdminSection = (typeof nav)[number]["id"];
 export function AdminShell({ active, who, children }: { active: AdminSection; who: string; children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-surface-2 font-sans text-[13px] leading-[1.4] text-ink antialiased">
-      <aside className="sticky top-0 flex h-screen w-[220px] flex-none flex-col gap-4 border-r border-night-line bg-ink px-3 py-4 text-white max-md:hidden">
+      <aside className="sticky top-0 flex h-screen w-[220px] flex-none flex-col gap-4 border-r border-night-line bg-slab px-3 py-4 text-white dark:bg-surface max-md:hidden">
         <div className="flex items-center gap-2.5 px-1.5">
           <LogoMark size="md" inverse />
           <span>
@@ -43,6 +44,7 @@ export function AdminShell({ active, who, children }: { active: AdminSection; wh
           ))}
         </nav>
         <div className="mt-auto flex flex-col gap-2 px-1.5 text-[11.5px] text-white/60">
+          <ThemeRow onDark />
           <span className="truncate">{who}</span>
           <Link href="/app" className="flex items-center gap-1.5 text-white/80 hover:text-white">
             <ArrowLeft className="size-3" />
@@ -57,13 +59,14 @@ export function AdminShell({ active, who, children }: { active: AdminSection; wh
         </div>
       </aside>
       <div className="min-w-0 flex-1">
-        <nav aria-label="Admin" className="flex gap-1 border-b border-hairline bg-white px-4 py-2 md:hidden">
+        <nav aria-label="Admin" className="flex gap-1 border-b border-hairline bg-card px-4 py-2 md:hidden">
           {nav.map((n) => (
-            <Link key={n.id} href={n.href} aria-current={n.id === active ? "page" : undefined} className={cn("rounded-md px-2.5 py-1.5", n.id === active ? "bg-ink text-white" : "text-ink-2")}>
+            <Link key={n.id} href={n.href} aria-current={n.id === active ? "page" : undefined} className={cn("rounded-md px-2.5 py-1.5", n.id === active ? "bg-ink text-on-ink" : "text-ink-2")}>
               {n.label}
             </Link>
           ))}
-          <form action={lockAdminAction} className="ml-auto">
+          <ThemeSwitch className="ml-auto self-center" />
+          <form action={lockAdminAction}>
             <button type="submit" className="flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-ink-2">
               <Lock className="size-3.5" />
               Lock

@@ -43,7 +43,7 @@ function LostDialog({ leadId, name, onClose }: { leadId: string; name: string; o
         <div className="mt-4 flex flex-col gap-3">
           <div className="grid grid-cols-2 gap-1.5">
             {LOST_REASONS.filter((r) => r !== "declined_quote").map((r) => (
-              <button key={r} type="button" onClick={() => setReason(r)} className={cn("rounded-lg px-3 py-2 text-left text-[13px] shadow-ring", reason === r ? "bg-ink text-white" : "bg-white hover:bg-surface")}>
+              <button key={r} type="button" onClick={() => setReason(r)} className={cn("rounded-lg px-3 py-2 text-left text-[13px] shadow-ring", reason === r ? "bg-ink text-on-ink" : "bg-card hover:bg-hover")}>
                 {LOST_REASON_LABEL[r]}
               </button>
             ))}

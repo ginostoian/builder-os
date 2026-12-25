@@ -24,7 +24,7 @@ export default async function EstimatePage({ params, searchParams }: { params: P
   const company = org?.tradingName ?? org?.name ?? "";
   return (
     <main className={cn("font-sans text-[15px] text-ink", embed ? "bg-transparent p-1" : "min-h-dvh bg-surface-2 px-4 py-8 sm:py-12")}>
-      <div className={cn("mx-auto w-full max-w-[640px]", !embed && "rounded-2xl bg-white p-5 shadow-ring sm:p-8")}>
+      <div className={cn("mx-auto w-full max-w-[640px]", !embed && "rounded-2xl bg-card p-5 shadow-ring sm:p-8")}>
         {!embed && (
           <header className="mb-5">
             {org?.logoUrl ? (

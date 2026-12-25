@@ -21,7 +21,7 @@ export function MobileNav({ children }: { children: React.ReactNode }) {
         <Menu className="size-5" />
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/30 data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-night/30 dark:bg-black/60 data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden" />
         <Dialog.Content
           aria-describedby={undefined}
           className="fixed inset-y-0 left-0 z-50 flex w-[min(300px,86vw)] flex-col gap-3.5 overflow-y-auto bg-surface px-2.5 py-3 font-sans text-[13px] leading-[1.4] text-ink shadow-pop outline-none data-[state=open]:animate-in data-[state=open]:slide-in-from-left lg:hidden"

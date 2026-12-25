@@ -30,7 +30,7 @@ export function ArticleToc({ items }: { items: { id: string; label: string }[] }
           aria-current={t.id === active ? "location" : undefined}
           className={cn(
             "py-1.5 pl-3 text-sm leading-[1.4] transition-colors duration-[120ms]",
-            t.id === active ? "text-ink shadow-[inset_2px_0_0_var(--color-ink)]" : "text-subtle shadow-[inset_1px_0_0_#E2E1DC] hover:text-ink-2",
+            t.id === active ? "text-ink shadow-[inset_2px_0_0_var(--ink)]" : "text-subtle shadow-[inset_1px_0_0_var(--input)] hover:text-ink-2",
           )}
         >
           {t.label}

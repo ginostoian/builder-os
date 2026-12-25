@@ -37,7 +37,7 @@ export default async function BookingPage({ params }: { params: Promise<{ token:
 
   return (
     <main className="min-h-dvh bg-surface-2 px-4 py-8 font-sans text-[15px] text-ink sm:py-12">
-      <div className="mx-auto w-full max-w-[640px] rounded-2xl bg-white p-6 shadow-ring sm:p-8">
+      <div className="mx-auto w-full max-w-[640px] rounded-2xl bg-card p-6 shadow-ring sm:p-8">
         <header className="mb-5">
           {data.company.logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- company logo

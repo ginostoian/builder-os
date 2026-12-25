@@ -42,7 +42,7 @@ export function PortalVariation({
 
   return (
     <div className="min-h-screen bg-muted font-sans text-[13.5px] leading-[1.45] text-ink antialiased print:bg-white">
-      <header className="flex h-[60px] items-center gap-3 border-b border-hairline bg-white px-4 sm:px-10 print:border-0">
+      <header className="flex h-[60px] items-center gap-3 border-b border-hairline bg-card px-4 sm:px-10 print:border-0">
         <Link href={`/portal/${token}`} aria-label="All your quotes" className="flex size-8 items-center justify-center rounded-md text-subtle hover:bg-accent print:hidden">
           <ArrowLeft className="size-4" />
         </Link>
@@ -64,7 +64,7 @@ export function PortalVariation({
           <VariationDocument snapshot={snapshot} sentAt={sentAt} />
         </div>
         <aside className="flex w-full flex-col gap-3.5 lg:sticky lg:top-6 lg:w-[340px] print:hidden">
-          <section className="rounded-[14px] bg-white px-[22px] py-5 shadow-[0_0_0_1px_#E8E7E3,0_12px_32px_-16px_rgb(16_16_15/0.16)]">
+          <section className="rounded-[14px] bg-card px-[22px] py-5 shadow-[0_0_0_1px_var(--border),0_12px_32px_-16px_rgb(16_16_15/0.16)]">
             <div className="text-[12.5px] text-subtle">{total < 0 ? "Credit" : "Extra cost"} {vatLabel(snapshot.vatTreatment)}</div>
             <div className="mt-0.5 mb-1 text-[32px] font-semibold tracking-[-0.03em] tabular">{formatGBP(Math.abs(total))}</div>
             <div className="text-xs text-subtle">
@@ -104,7 +104,7 @@ export function PortalVariation({
 
       {status === "sent" && (
         <>
-          <div className="sticky bottom-0 z-10 flex items-center gap-3 border-t border-hairline bg-white px-4 py-3 shadow-[0_-8px_24px_-16px_rgb(16_16_15/0.25)] lg:hidden print:hidden">
+          <div className="sticky bottom-0 z-10 flex items-center gap-3 border-t border-hairline bg-card px-4 py-3 shadow-[0_-8px_24px_-16px_rgb(16_16_15/0.25)] lg:hidden print:hidden">
             <div className="min-w-0 flex-1">
               <div className="text-[11.5px] text-subtle">{total < 0 ? "Credit" : "Extra cost"} {vatLabel(snapshot.vatTreatment)}</div>
               <div className="text-[17px] font-semibold tabular">{formatGBP(Math.abs(total))}</div>

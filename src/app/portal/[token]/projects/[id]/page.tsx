@@ -53,7 +53,7 @@ export default async function PortalProjectPage({ params }: { params: Params }) 
 
   return (
     <div className="min-h-screen bg-muted font-sans text-[13.5px] text-ink antialiased">
-      <header className="flex h-[60px] items-center gap-3 border-b border-hairline bg-white px-4 sm:px-10">
+      <header className="flex h-[60px] items-center gap-3 border-b border-hairline bg-card px-4 sm:px-10">
         <Link href={`/portal/${data.token}`} aria-label="Back to your quotes and projects" className="flex size-8 items-center justify-center rounded-md text-subtle hover:bg-accent">
           <ChevronLeft className="size-4" />
         </Link>
@@ -61,7 +61,7 @@ export default async function PortalProjectPage({ params }: { params: Params }) 
         <div className="font-semibold">{company}</div>
       </header>
       <main className="mx-auto flex max-w-[760px] flex-col gap-4 px-4 py-6 sm:py-8">
-        <section className="rounded-[14px] bg-white px-6 py-5 shadow-ring">
+        <section className="rounded-[14px] bg-card px-6 py-5 shadow-ring">
           <div className="text-[12.5px] text-subtle">Your project</div>
           <h1 className="mt-0.5 text-2xl font-semibold tracking-[-0.025em]">{p.name}</h1>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-ink-2">
@@ -93,7 +93,7 @@ export default async function PortalProjectPage({ params }: { params: Params }) 
                   const started = s.started > 0;
                   return (
                     <li key={s.id} className="flex items-center gap-3 border-t border-muted py-2.5 first:border-0">
-                      <span className={`grid size-5 flex-none place-items-center rounded-full ${finished ? "bg-success text-white" : started ? "bg-info-soft text-info" : "bg-muted text-subtle"}`}>
+                      <span className={`grid size-5 flex-none place-items-center rounded-full ${finished ? "bg-success text-on-ink" : started ? "bg-info-soft text-info" : "bg-muted text-subtle"}`}>
                         {finished ? <Check className="size-3" strokeWidth={3} /> : <span className="size-1.5 rounded-full bg-current" />}
                       </span>
                       <span className="flex-1">{s.name}</span>
@@ -110,7 +110,7 @@ export default async function PortalProjectPage({ params }: { params: Params }) 
           <section className="flex flex-col gap-2">
             <h2 className="px-1 font-semibold">Updates from site</h2>
             {p.diary.map((d) => (
-              <article key={d.id} className="rounded-[14px] bg-white px-5 py-4 shadow-ring">
+              <article key={d.id} className="rounded-[14px] bg-card px-5 py-4 shadow-ring">
                 <div className="text-[12px] text-subtle">{longDate(d.entryDate)}</div>
                 <p className="mt-1 leading-[1.55] whitespace-pre-line">{d.body}</p>
                 {d.photos.length > 0 && (
@@ -130,12 +130,12 @@ export default async function PortalProjectPage({ params }: { params: Params }) 
         {p.files.length > 0 && (
           <section className="flex flex-col gap-2">
             <h2 className="px-1 font-semibold">Documents</h2>
-            <ul className="overflow-hidden rounded-[14px] bg-white shadow-ring">
+            <ul className="overflow-hidden rounded-[14px] bg-card shadow-ring">
               {p.files.map((f) => {
                 const Icon = f.contentType.startsWith("image/") ? FileImage : FileText;
                 return (
                   <li key={f.id} className="border-b border-muted last:border-0">
-                    <a href={privateUrl(f.storageKey)} target="_blank" rel="noreferrer noopener" className="flex items-center gap-3 px-5 py-3 hover:bg-surface">
+                    <a href={privateUrl(f.storageKey)} target="_blank" rel="noreferrer noopener" className="flex items-center gap-3 px-5 py-3 hover:bg-hover">
                       <Icon className="size-4 text-subtle" />
                       <span className="flex-1 truncate">{f.name}</span>
                     </a>

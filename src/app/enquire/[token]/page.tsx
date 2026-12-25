@@ -22,7 +22,7 @@ export default async function EnquiryPage({ params, searchParams }: { params: Pr
   const company = org?.tradingName ?? org?.name ?? "";
   return (
     <main className={cn("min-h-dvh font-sans text-[15px] text-ink", embed ? "bg-transparent p-1" : "bg-surface-2 px-4 py-8 sm:py-12")}>
-      <div className={cn("mx-auto w-full max-w-[560px]", !embed && "rounded-2xl bg-white p-6 shadow-ring sm:p-8")}>
+      <div className={cn("mx-auto w-full max-w-[560px]", !embed && "rounded-2xl bg-card p-6 shadow-ring sm:p-8")}>
         {!embed && (
           <header className="mb-5">
             {org?.logoUrl ? (

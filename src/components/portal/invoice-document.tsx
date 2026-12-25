@@ -28,7 +28,7 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceView }) {
   const state = invoiceState(invoice.status, invoice.dueDate, ukToday());
   const company = s.company.tradingName ?? s.company.name;
   return (
-    <article className="flex flex-col gap-3.5">
+    <article className="light flex flex-col gap-3.5">
       {state === "paid" && (
         <div className="flex items-center gap-2 rounded-[10px] bg-success-soft px-4 py-3 font-medium text-success">
           <Check className="size-4" />
@@ -38,7 +38,7 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceView }) {
       {state === "void" && <div className="rounded-[10px] bg-muted px-4 py-3 font-medium text-ink-2">This invoice was cancelled. Nothing is owed on it.</div>}
       {state === "overdue" && <div className="rounded-[10px] bg-danger-soft px-4 py-3 font-medium text-danger">This invoice was due on {longDate(invoice.dueDate)}.</div>}
 
-      <section className="rounded-[14px] bg-white px-6 py-6 shadow-ring print:shadow-none">
+      <section className="rounded-[14px] bg-card px-6 py-6 shadow-ring print:shadow-none">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             <CompanyMark company={s.company} />
@@ -101,7 +101,7 @@ export function InvoiceDocument({ invoice }: { invoice: InvoiceView }) {
       </section>
 
       {state !== "void" && (
-        <section className="rounded-[14px] bg-white px-6 py-5 shadow-ring print:shadow-none print:break-inside-avoid">
+        <section className="rounded-[14px] bg-card px-6 py-5 shadow-ring print:shadow-none print:break-inside-avoid">
           <h2 className="font-semibold">Pay by bank transfer</h2>
           <p className="mt-0.5 text-[12.5px] text-subtle">Please use the reference so we can match your payment.</p>
           <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">
