@@ -125,7 +125,7 @@ export default function StagePaymentsForBuildingWork() {
         keeping terms to seven or 14 days for the same reason.
       </p>
       <p className={styles.p}>
-        Late payment makes the hole deeper. In a recent State of Trade Survey from the FMB and the Chartered Institute of Building,{" "}
+        Late payment makes the hole deeper. In the State of Trade Survey for the second half of 2025, from the FMB and the Chartered Institute of Building,{" "}
         <Cite href="https://newsblogs.ihbc.org.uk/?p=46254">57% of firms said invoices were paid within agreed terms</Cite>. Another 29% said it varied and 13% reported
         frequent late payment. If your plan only works when everyone pays on the day, it doesn’t work.
       </p>
@@ -138,7 +138,7 @@ export default function StagePaymentsForBuildingWork() {
         How much deposit should a builder ask for?
       </h2>
       <p className={styles.lead}>
-        Around 10% is a common guide for larger jobs, and the Federation of Master Builders (FMB) tells homeowners the same. Ask for more when you have to buy made-to-order items early, and
+        Around 10% is a common guide for larger jobs, and the Federation of Master Builders (FMB) tells homeowners that a small deposit is common. Ask for more when you have to buy made-to-order items early, and
         show what it’s for. A big deposit with no reason is one of the first warning signs clients are told to look for.
       </p>
       <p className={styles.p}>
@@ -193,7 +193,7 @@ export default function StagePaymentsForBuildingWork() {
         in stages, or to stop work if you aren’t, comes only from what your contract says.
       </p>
       <p className={styles.p}>
-        This catches people out, because plenty of articles quote the Act as if it covers every job.{" "}
+        This catches people out, because the Act sounds as if it covers every job.{" "}
         <Cite href="https://www.legislation.gov.uk/ukpga/1996/53/section/109">Section 109</Cite> of the Housing Grants, Construction and Regeneration Act 1996 gives a right to
         payment by instalments. But <Cite href="https://www.legislation.gov.uk/ukpga/1996/53/section/106">section 106</Cite> takes out contracts with a “residential occupier”,
         meaning work mainly on a home that the client lives in or plans to live in.

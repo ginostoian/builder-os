@@ -201,14 +201,12 @@ export default function HowToPriceBuildingWork() {
         How much profit should a builder make?
       </h3>
       <p className={styles.p}>
-        Advice varies because people measure different things. Gross margin is what’s left after the direct job costs. Net margin is what’s left after overheads too. The FMB has{" "}
-        <Cite href="https://www.fmb.org.uk/resource/advice-for-pricing-jobs-and-providing-estimates-in-2024.html">suggested allowing at least 20%, and ideally 30%</Cite>, on
-        top of overheads. Big contractors get by on far less: one review put the UK’s top 100 at{" "}
-        <Cite href="https://www.theaccessgroup.com/en-gb/construction/resources/construction-profit-margins-uk/">1.7% in 2024</Cite>. You aren’t one of them, and you don’t have
-        their volume.
+        Advice varies because people measure different things. Gross margin is what’s left after the direct job costs. Net margin is what’s left after overheads too. On the{" "}
+        <Cite href="https://www.fmb.org.uk/resource/building-business-profitability-how-to-protect-your-profits-and-improve-financial-resilience.html">FMB’s Build Up podcast</Cite>, a
+        builder said a firm making 10% net is doing really well. The business coach on the same episode called 10% to 15% okay and anything over 15% really good.
       </p>
       <p className={styles.p}>
-        Our example uses a modest 10% net profit so the sums are easy to follow. Treat that as a floor. Profit is what pays for the month with no work, the client who
+        Our example uses 10% net profit, the bottom of that range, so treat it as a floor. Profit is what pays for the month with no work, the client who
         doesn’t settle and the next van. If you want to start from the income you need, use the{" "}
         <In href="/tools/revenue-profit-calculator">turnover and profit calculator</In>.
       </p>

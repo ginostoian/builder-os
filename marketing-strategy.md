@@ -6,10 +6,10 @@ Researched 26 December 2026. This updates `marketing.md` (October 2026), which s
 
 | Area | What I could check | What I couldn't |
 |---|---|---|
-| Search results | A web search tool, for 20+ keywords | Google UK itself was blocked. The tool shows which sites come up, **not exact Google UK positions**, AI Overviews or "People also ask" |
-| Competitor pages | Extracts shown in search results | Opening the pages. Word counts and full heading lists are unknown |
-| Companies House | Register details and accounts, as shown in search results and on sites that republish them (Endole, CompanyCheck) | Opening the filed PDFs |
-| Search volumes | Nothing measured | No keyword tool or Google Ads access. **Every volume below is an estimate** |
+| Search results | A web search tool for 20+ keywords, and Google UK's own search suggestions | Google's results page asks for a robot check, so **no exact Google UK positions**, AI Overviews or "People also ask" |
+| Competitor pages | Read in full: Unibuild, BuildWiz, RenoPay, BuildScope | Tradehand blocks automated visits. The rest were seen as search extracts |
+| Companies House | **The filed accounts themselves**, for nine UK companies | YourTradebase: no company found under that name |
+| Search volumes | Google suggestions show whether people type a phrase | How many do. No keyword tool or Google Ads access. **Every volume below is an estimate** |
 | Our own traffic | Nothing | Search Console for Builder OS isn't connected here |
 
 **First job:** set up Search Console for `builder-os.co.uk`, and run the keyword list through Google Keyword Planner (free with a Google Ads account). Replace the estimates with real numbers before spending money on any of them.
@@ -42,29 +42,32 @@ All prices before VAT. Tradify, Fergus and Buildxact come from comparison sites 
 
 ### Revenue
 
-**Actual** = from filed accounts, read second-hand. **Estimate** = third party's guess. **My estimate** = worked out here. **None of these were read in the original filing.**
+**Actual** = read in the accounts filed at Companies House. **Estimate** = a third party's guess. **My estimate** = worked out here.
 
 | Company | UK company no. | Revenue | Type | What the accounts show |
 |---|---|---|---|---|
-| BigChange Limited | 08189817 | **£30.9m** (year to Dec 2024) | Actual, via Endole | Net liabilities of about £30.1m in 2024 |
-| | | £40.5m (year to Dec 2025) | Reported by Latka as from the accounts. **Not confirmed** | Accounts to Dec 2025 have been filed |
-| Joblogic Limited | 08455181 | Not disclosed | n/a | Small company accounts to Dec 2024 |
-| Joblogic brand | n/a | £14.2m, 216 staff | Endole lists this under **Tracer Management Systems Limited**. Check the link between them | |
-| Joblogic brand | n/a | $6.8m (2024) | Estimate, Latka | |
+| BigChange Limited | 08189817 | **£40.5m** (year to Dec 2025), up 31% from £30.9m | **Actual** | £17.1m profit after tax, including a £4.3m tax credit. Over 2,000 clients. Owned by Simpro since October 2024 |
+| Joblogic group (Shelby Topco Limited) | 14672687 | **£28.3m** (year to Dec 2025), up 41% from £20.1m | **Actual** | £17.3m loss before tax, mostly from amortisation and interest. Joblogic Limited (08455181) is a holding company that doesn't trade |
+| Tradify (UK) Ltd | 11523487 | **£3.6m** (15 months to June 2025); £2.7m the year before, restated | **Actual, but not customer sales** | All of it is costs recharged to the New Zealand parent. 33 staff |
+| Tradify worldwide | n/a | About $17m (2024) | Estimate, Latka, from `marketing.md`. **Not found again this time** | |
 | Commusoft Limited | 11611736 | Not disclosed | n/a | To Dec 2024: net assets £1.44m, cash £1.41m, 79 staff |
 | | | **£8m–£10m** | My estimate: 79 staff × £100k–£130k each | |
-| Powered Now Ltd | 07647786 | Under £1m | Estimate, Endole band | To June 2025. Sources disagree on net assets and staff (15 to 39) |
-| | | £1m–£3m | My estimate: 4,000 customers paying £250–£750 a year | |
-| Tradify (UK) Ltd | 11523487 | Not found for the UK company | n/a | Controlled by Access UK Ltd. Files as an audit-exempt subsidiary |
-| | | About $17m worldwide (2024) | Estimate, Latka, from `marketing.md`. **Not found again this time** | |
-| Fergus | 11540688 and 13288088 have matching names. **Ownership not confirmed** | $9.8m worldwide (2025) | Estimate, Latka | Both file small-company style accounts with no revenue |
-| Buildxact Ltd | 12658969 | Not disclosed | n/a | Unaudited abridged accounts to June 2025 |
-| | | $10m–$50m worldwide | Estimates; sources range from under $5m to $100m | About 100 staff |
-| Houzz UK Ltd. | 08814778 | £215k (2024) shown by Endole, **looks unreliable** | Unclear | About £3.6m net assets, small company accounts |
-| Buildertrend | US company | About $172m | Estimate, ZoomInfo. Others say $5m to $1bn | About 640–820 staff |
+| Powered Now Ltd | 07647786 | Not disclosed | n/a | To June 2025: 15 staff. Built-up losses grew by about £1.1m in the year, and net assets fell from £1.17m to £28k |
+| | | £1m–£2m | My estimate: 15 staff × £70k–£130k each | |
+| Fergus Software Systems (UK) Limited | 13288088 | Not disclosed | n/a | To March 2026: 4 staff, down from 7. Owes its group £3.6m. Owned by Fergus Software Limited in New Zealand |
+| Fergus worldwide | n/a | $9.8m (2025) | Estimate, Latka | |
+| Buildxact Ltd | 12658969 | Not disclosed | n/a | To June 2025: £7k cash, £674k net liabilities. Owned by Buildxact Software Ltd in Australia |
+| Buildxact worldwide | n/a | $10m–$50m | Estimates; sources range from under $5m to $100m | |
+| Houzz UK Ltd. | 08814778 | Not disclosed | n/a | To Dec 2024: £215k **profit**, which one data site shows as revenue. It charges its costs to its US parent, so it wouldn't show UK sales anyway |
+| Buildertrend | US company | About $172m | Estimate, ZoomInfo. Others say $5m to $1bn | |
 | YourTradebase | Not found | £0.5m–£1.5m | Estimate, from `marketing.md` | |
 
-**What it tells us:** most small UK rivals don't publish revenue, because small companies don't have to. The ones that do are far bigger and chase larger field teams. Powered Now and YourTradebase look small enough to compete with on content.
+Company 11540688, "Fergus Software Ltd", looks **unrelated**: a tiny firm in Oxfordshire run by someone with the surname Fergus.
+
+**What it tells us:**
+- The two that publish real sales, BigChange and Joblogic, are growing quickly but chase larger field teams.
+- **Powered Now, the closest UK rival, is small and spending its reserves.** That makes a "Powered Now alternative" page more worthwhile.
+- **Fergus and Buildxact have a very light UK presence**, judging by their UK companies. UK tax, payment terms and support are fair points to compete on.
 
 ### New rivals for search traffic
 
@@ -86,7 +89,7 @@ Sites are listed as the search tool returned them. That is **not** a Google rank
 | **how to price a building job** | Simply Business, Houzz Pro, DIY Doctor, Rated People, Trade2Base, BuildScope | **Yes, with work.** Busy, but labour cost is usually thin |
 | how much deposit should a builder ask for | MyBuilder, Checkatrade, Mumsnet, MyJobQuote | Yes, as a section of the stage payments guide |
 | how much profit should a builder make | Travis Perkins, Designing Buildings, FMB, Access Group | Yes, as a section of the pricing guide |
-| client won't pay final bill builder | Which?, Checkatrade, Small Business Commissioner, Houzz | Yes, next batch |
+| client won't pay final bill builder | Which?, Checkatrade, Small Business Commissioner, Houzz | Yes, later. Google suggests nothing for this wording |
 | provisional sum vs prime cost sum | Designing Buildings takes most of it, self-build.co.uk | Yes, with a clear example |
 | builder day rate | Checkatrade, MyBuilder, Trade2Base | Hard, and many searchers are homeowners |
 | CIS calculator | Contractor UK, FreshBooks, GOV.UK, many calculators | Hard |
@@ -109,12 +112,12 @@ Sites are listed as the search tool returned them. That is **not** a Google rank
 | estimating software for builders UK | 200–500 | Ready to buy | High | **8** | Partly, in the quoting guide |
 | job management software for builders | 150–400 | Ready to buy | High | **8** | To write |
 | builders invoice template | 400–1,000 | Has the problem now | High | **8** | Free tool |
-| client won't pay builder / customer refusing to pay | 200–500 | Has the problem now | Medium | **8** | **Next** |
+| client won't pay builder / customer refusing to pay | 50–200 | Has the problem now | Medium | **6** | Later, once the wording is tested |
 | powered now alternative / pricing | 50–150 | Ready to buy | Low | **8** | **Next** |
 | builder payment schedule template | 100–300 | Has the problem now | Low | **8** | In stage payments guide |
 | construction management software small business | 200–500 | Ready to buy | Very high | **7** | Later |
 | variation order (construction, meaning) | 500–1,200 | Learning | Medium | **7** | In variation guide |
-| provisional sum / provisional sum meaning | 500–1,500 | Learning | Medium | **7** | **Next** |
+| provisional sum / provisional sum meaning | 500–1,500 | Learning | Medium | **8** | **Next** |
 | CIS deduction calculator | 2,000–6,000 | Mostly subcontractors | High | **7** | Free tool |
 | markup vs margin calculator | 1,000–3,000 | All kinds of business | High | **6** | Free tool |
 | buildertrend uk | 50–150 | Ready to buy | Low | **7** | Live |
@@ -133,9 +136,38 @@ Sites are listed as the search tool returned them. That is **not** a Google rank
 | building contract template (homeowner) | 500–1,500 | Mixed | High | **5** | Needs a solicitor |
 | extension cost per m² | 5,000–15,000 | Homeowners | Very high | **3** | Skip. Wrong audience |
 
+### What Google suggests as people type
+
+Checked on Google UK on 26 December 2026. A suggestion means people search for it. It doesn't say how many.
+
+| Phrase | What Google suggests | What to do |
+|---|---|---|
+| variation order template | word, excel, pdf, free download, construction | The guide covers Word and PDF. **Add an Excel version** |
+| stage payments for building work | Suggested as typed, plus "stage payment schedule" | Matches the new guide |
+| builder payment schedule | "builder payment schedule template" | Add a download to the stage payments guide |
+| how to price building work | "how to price building work uk", "how to price up building work" | Matches the new guide |
+| how much deposit should a builder ask for | Suggested as typed | Already a section |
+| how much profit does a builder make | "on an extension", "per house" | Add an extension example |
+| builders quote template | uk, word, free | The free tool fits. Offer a Word file |
+| quoting software for builders | "best quoting software for builders", "estimating software for small builders uk" | Matches the live guide |
+| tradify alternatives | "tradify alternatives uk" | Matches the live guide. "Tradify" alone is now mostly a trading firm |
+| powered now | cost, reviews, "powered now vs tradify" | Write a comparison page |
+| buildxact | pricing, reviews, uk | Write a comparison page |
+| provisional sum | meaning, "vs prime cost", in construction | Strong. **Write this one next** |
+| client won't pay builder | **Nothing suggested** | Real problem, but test other wording first |
+
 ## 4. What the top articles do, and how to beat them
 
-Seen in search extracts for the three topics, plus Google's published advice.
+From four pages read in full, search extracts for the rest, and Google's published advice.
+
+| Page | Words, roughly | Tables | Notes |
+|---|---|---|---|
+| Unibuild, variation order template | 2,100 | 0 | Word and PDF with no form, plus a filled-in example. **The one to beat.** Aimed at commercial contracts; never mentions homeowners |
+| BuildWiz, deposits and stage payments | 4,900 | 3 | Written for homeowners |
+| RenoPay, stage payments | 2,400 | 0 | Has a section for each side and three FAQs. Sells escrow |
+| BuildScope, pricing an extension | 1,100 | 3 | Six short steps, no images |
+
+Word counts include menus and footers. These four came up in the searches; their exact Google positions are unknown.
 
 **What they share**
 - An answer in the first few lines.
@@ -149,9 +181,9 @@ Seen in search extracts for the three topics, plus Google's published advice.
 | Gap | Where we filled it |
 |---|---|
 | Stage payment guides mostly speak to the homeowner | Ours speaks to the builder and models what each plan does to the bank balance: £14,000, £23,000 or £32,000 tied up |
-| Articles mention the Construction Act without saying it excludes people working on their own home | A table of rights by type of client |
+| Neither stage payment page read in full names the Construction Act or says it leaves out homeowners | A table of rights by type of client |
 | Pricing guides use the wage as the labour cost | A full sum: £200 a day becomes £274 |
-| Templates are gated, or built for JCT and NEC contracts | A one-page Word and PDF file, with no email form |
+| Unibuild's free template is good, but two pages and aimed at commercial jobs | One page, written for a builder and a homeowner |
 | "Always get it in writing", with no reason given | The Supreme Court case, and how a builder's own clause can catch them out |
 
 ### The pattern for every article
@@ -169,8 +201,9 @@ Seen in search extracts for the three topics, plus Google's published advice.
 
 ### AI Overviews and AI search
 
-**What Google says** ([guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), read through search extracts)
-- There are no extra technical requirements. A page has to be indexed and allowed to show a snippet.
+**What Google says** ([guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), read in full)
+- A page has to be indexed and allowed to show a snippet.
+- **The site must also be included in the generative AI features setting in Search Console.** Check this first; without it, we can't appear.
 - It ignores `llms.txt`, and there's no special markup for AI.
 - You don't need to chop content into chunks or rewrite it for AI.
 - It wants original, useful content from people with first-hand experience.
@@ -208,11 +241,12 @@ They link to each other, to the free tools and to the kitchen extension guide, s
 | When | What |
 |---|---|
 | This week | Connect Search Console and submit `https://www.builder-os.co.uk/sitemap.xml`. Check volumes in Keyword Planner |
+| This week | In Search Console, check the site is included in Search generative AI features |
 | This week | Read the three articles. They carry your name, so change anything you'd say differently |
 | January | Claim profiles on Capterra UK, GetApp and Software Advice, and ask early customers for honest reviews |
 | January | Recheck prices in the comparison articles. **Fergus and Buildxact may be out of date** |
 | January | Expand the kitchen extension guide and give it real photos. It's the featured post and the thinnest |
-| January–February | Next articles: client won't pay, provisional sum vs PC sum, Powered Now alternatives |
+| January–February | Next articles: provisional sum vs PC sum, Powered Now alternatives, Buildxact pricing and alternatives |
 | Monthly | Share one infographic a week on LinkedIn and in builders' groups, where the rules allow |
 | Quarterly | Look for pages in positions 5–20 in Search Console and improve those first |
 
@@ -220,7 +254,7 @@ They link to each other, to the free tools and to the kitchen extension guide, s
 
 ## Sources
 
-**Company data:** [BigChange](https://open.endole.co.uk/insight/company/08189817-bigchange-limited), [BigChange, Latka](https://getlatka.com/companies/bigchange.com), [Commusoft](https://open.endole.co.uk/insight/company/11611736-commusoft-limited), [Powered Now](https://open.endole.co.uk/insight/company/07647786-powered-now-ltd), [Joblogic](https://open.endole.co.uk/insight/company/08455181-joblogic-limited), [Joblogic brand](https://open.endole.co.uk/insight/brand/104198-joblogic), [Tradify (UK)](https://find-and-update.company-information.service.gov.uk/company/11523487), [Fergus Software](https://find-and-update.company-information.service.gov.uk/company/11540688), [Fergus Software Systems (UK)](https://find-and-update.company-information.service.gov.uk/company/13288088), [Fergus, Latka](https://getlatka.com/companies/fergus.com), [Buildxact](https://find-and-update.company-information.service.gov.uk/company/12658969), [Houzz UK](https://find-and-update.company-information.service.gov.uk/company/08814778), [Buildertrend](https://www.zoominfo.com/c/buildertrend/346966160)
+**Company data:** filed accounts at Companies House for [BigChange](https://find-and-update.company-information.service.gov.uk/company/08189817/filing-history), [Joblogic](https://find-and-update.company-information.service.gov.uk/company/08455181/filing-history), [Commusoft](https://find-and-update.company-information.service.gov.uk/company/11611736/filing-history), [Powered Now](https://find-and-update.company-information.service.gov.uk/company/07647786/filing-history), and the register pages below. Also [BigChange, Latka](https://getlatka.com/companies/bigchange.com), [Tradify (UK)](https://find-and-update.company-information.service.gov.uk/company/11523487), [Fergus Software](https://find-and-update.company-information.service.gov.uk/company/11540688), [Fergus Software Systems (UK)](https://find-and-update.company-information.service.gov.uk/company/13288088), [Fergus, Latka](https://getlatka.com/companies/fergus.com), [Buildxact](https://find-and-update.company-information.service.gov.uk/company/12658969), [Houzz UK](https://find-and-update.company-information.service.gov.uk/company/08814778), [Buildertrend](https://www.zoominfo.com/c/buildertrend/346966160)
 
 **Prices:** [BuildersAI price comparison](https://buildersai.co.uk/blog/construction-software-pricing-uk), [Tradify vs Fergus](https://chippieapp.com/blog/tradify-vs-fergus), [Streamlined Analytics](https://streamlinedanalytics.co.uk/articles/construction-estimating-software/)
 

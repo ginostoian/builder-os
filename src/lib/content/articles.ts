@@ -79,7 +79,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     faqs: [
       { q: "How do you price a building job in the UK?", a: "Add labour at its true daily cost, materials with waste, subcontractor quotes and site running costs. Add contingency and a share of your yearly overheads, then divide by one minus your profit margin. Add VAT at the end if you’re registered." },
-      { q: "What percentage should a builder add for overheads and profit?", a: "Work out your own overhead figure: yearly overheads divided by yearly direct job costs. £60,000 of overheads on £300,000 of job costs is 20%. Profit goes on after that. The Federation of Master Builders has suggested at least 20% on top of overheads." },
+      { q: "What percentage should a builder add for overheads and profit?", a: "Work out your own overhead figure: yearly overheads divided by yearly direct job costs. £60,000 of overheads on £300,000 of job costs is 20%. Profit goes on after that. On the Federation of Master Builders’ podcast, a business coach called 10% to 15% net profit okay and over 15% really good." },
       { q: "What is the difference between markup and margin?", a: "Markup is a percentage of cost and margin is a percentage of price. A 25% markup gives a 20% margin. To hit a margin, divide your cost by one minus the margin, so £10,000 ÷ 0.8 = £12,500." },
       { q: "How much does an employee on £200 a day really cost a builder?", a: "About £274 for each day on site in 2026/27, assuming 260 paid days, 28 days of holiday and 12 days of sickness, training and gaps. That includes employer National Insurance and a 3% pension contribution, before any Employment Allowance, van or tools." },
       { q: "How much contingency should I add to a building quote?", a: "Published guides range from 5% to 20%. Use the low end for simple work you can fully see, and more for older houses or uncertain ground. List your assumptions too, so anything outside them can be priced as a variation." },
@@ -88,9 +88,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     references: [
       { title: "Rates and thresholds for employers 2026 to 2027", url: "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027", publisher: "GOV.UK" },
       { title: "Holiday entitlement", url: "https://www.gov.uk/holiday-entitlement-rights", publisher: "GOV.UK" },
-      { title: "Advice for pricing jobs and providing estimates", url: "https://www.fmb.org.uk/resource/advice-for-pricing-jobs-and-providing-estimates-in-2024.html", publisher: "Federation of Master Builders" },
+      { title: "Building business profitability (Build Up podcast)", url: "https://www.fmb.org.uk/resource/building-business-profitability-how-to-protect-your-profits-and-improve-financial-resilience.html", publisher: "Federation of Master Builders" },
       { title: "How builders can raise prices without losing work", url: "https://www.fmb.org.uk/resource/how-builders-can-raise-prices-without-losing-work.html", publisher: "Federation of Master Builders" },
-      { title: "Average profit margins in UK construction", url: "https://www.theaccessgroup.com/en-gb/construction/resources/construction-profit-margins-uk/", publisher: "The Access Group" },
     ],
   },
   {
