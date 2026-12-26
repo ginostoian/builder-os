@@ -2,10 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { companyProfile } from "@/core/company-profile";
 import { STEP_IDS } from "@/core/onboarding";
 import { ukToday } from "@/core/payment-plan";
 import { can } from "@/core/roles";
 import { changeOnboarding } from "@/db/onboarding";
+import { saveProfile } from "@/db/platform";
 import { addSampleData, declineSampleData, removeSampleData, SampleDataInUse } from "@/db/sample-data";
 import { getSession, withSession } from "@/auth/session";
 
@@ -38,6 +40,16 @@ export async function sampleDataAction(choice: "add" | "decline"): Promise<{ ok:
   }
   else if (choice === "decline") await withSession(s, (tx) => declineSampleData(tx, s.orgId));
   else return { ok: false };
+  revalidatePath("/app", "layout");
+  return { ok: true };
+}
+
+/** What a company tells us about itself. No answers means they'd rather not say; we don't ask again. */
+export async function companyProfileAction(input: unknown): Promise<{ ok: boolean }> {
+  const parsed = companyProfile.safeParse(input);
+  const s = await getSession();
+  if (!parsed.success || !can(s.role, "settings.manage")) return { ok: false };
+  await withSession(s, (tx) => saveProfile(tx, s.orgId, parsed.data));
   revalidatePath("/app", "layout");
   return { ok: true };
 }

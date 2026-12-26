@@ -232,6 +232,13 @@
       "when": 1798316341122,
       "tag": "0032_quote_floor_plans",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1798319779914,
+      "tag": "0033_platform_usage",
+      "breakpoints": true
     }
   ]
 }

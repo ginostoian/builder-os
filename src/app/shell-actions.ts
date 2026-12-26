@@ -4,8 +4,11 @@ import { getSession, withSession } from "@/auth/session";
 import { id } from "@/core/schemas";
 import { listNotifications, markRead } from "@/db/notifications";
 import { search, type SearchHit } from "@/db/search";
-import { recordActivity } from "@/db/platform";
+import { recordActivity, recordArea } from "@/db/platform";
 import { ukToday } from "@/core/payment-plan";
+import { areaFeature, isArea } from "@/core/usage";
+import { hasFeature } from "@/server/plan";
+import { usageDetailOn } from "@/server/usage-detail";
 
 /** What the bell and the ⌘K search ask for. Used in the office app and the site app alike. */
 
@@ -33,11 +36,23 @@ export async function searchAction(q: string): Promise<SearchHit[]> {
   return withSession(s, (tx) => search(tx, s.orgId, s.role, q));
 }
 
-/** A page view, for the platform team's usage numbers (daily and monthly actives). Never fails the page. */
-export async function activityAction(site: boolean): Promise<void> {
+const ukHour = (d: Date) => Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", hourCycle: "h23" }).format(d));
+
+/**
+ * A page view, for the platform team's usage numbers. Never fails the page. The area of the app is kept only
+ * once detailed usage is on.
+ */
+export async function activityAction(site: boolean, area?: string | null, phone?: boolean): Promise<void> {
   try {
     const s = await getSession();
-    await withSession(s, (tx) => recordActivity(tx, s.orgId, s.memberId, ukToday(), site === true));
+    const detail = usageDetailOn() && isArea(area) ? area : null;
+    const feature = detail && areaFeature(detail);
+    const locked = Boolean(feature) && !(await hasFeature(feature!));
+    await withSession(s, async (tx) => {
+      const now = new Date();
+      await recordActivity(tx, s.orgId, s.memberId, ukToday(now), site === true, now);
+      if (detail) await recordArea(tx, s.orgId, s.memberId, ukToday(now), { area: detail, phone: phone === true, locked, hour: ukHour(now) });
+    });
   } catch {
     // Signed out, or the database is busy: usage numbers can miss a view.
   }

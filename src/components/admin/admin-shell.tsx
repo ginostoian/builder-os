@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Building2, Gauge, Lock, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Building2, ChartNoAxesColumn, Gauge, Lock, Route, ShieldCheck, Users } from "lucide-react";
 import { lockAdminAction } from "@/app/admin/two-step/actions";
 import { LogoMark } from "@/components/brand";
 import { ThemeRow, ThemeSwitch } from "@/components/theme";
@@ -8,6 +8,9 @@ import { cn } from "@/lib/utils";
 const nav = [
   { id: "overview", label: "Overview", href: "/admin", icon: Gauge },
   { id: "companies", label: "Companies", href: "/admin/companies", icon: Building2 },
+  { id: "people", label: "People", href: "/admin/people", icon: Users },
+  { id: "journey", label: "Journey", href: "/admin/journey", icon: Route },
+  { id: "usage", label: "Usage", href: "/admin/usage", icon: ChartNoAxesColumn },
 ] as const;
 
 export type AdminSection = (typeof nav)[number]["id"];
@@ -59,7 +62,7 @@ export function AdminShell({ active, who, children }: { active: AdminSection; wh
         </div>
       </aside>
       <div className="min-w-0 flex-1">
-        <nav aria-label="Admin" className="flex gap-1 border-b border-hairline bg-card px-4 py-2 md:hidden">
+        <nav aria-label="Admin" className="flex gap-1 overflow-x-auto border-b border-hairline bg-card px-4 py-2 md:hidden">
           {nav.map((n) => (
             <Link key={n.id} href={n.href} aria-current={n.id === active ? "page" : undefined} className={cn("rounded-md px-2.5 py-1.5", n.id === active ? "bg-ink text-on-ink" : "text-ink-2")}>
               {n.label}

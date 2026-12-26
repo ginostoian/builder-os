@@ -7,15 +7,16 @@ import { Panel, ScreenTitle } from "@/components/app/app-shell";
 import { BUCKET_LABEL, type CompanyBucket } from "@/core/metrics";
 import { cn } from "@/lib/utils";
 import { requirePlatformAdmin } from "@/auth/platform-admin";
-import { loadPlatformDashboard } from "@/server/platform-dashboard";
+import { AttentionList, Card, StagesBar } from "@/components/admin/usage-parts";
+import { loadPlatformUsage } from "@/server/platform-usage";
 
 export const metadata: Metadata = { title: "Overview" };
 
 /** The website owner's view of Builder OS as a business: customers, revenue, churn and usage. */
 export default async function AdminOverviewPage() {
   const me = await requirePlatformAdmin();
-  const now = new Date();
-  const d = await loadPlatformDashboard(now);
+  const u = await loadPlatformUsage();
+  const { now, dashboard: d } = u;
   const mrrChange = d.mrr.now - d.mrr.lastMonthEnd;
   const days30 = d.activity.days.slice(-30);
 
@@ -36,6 +37,15 @@ export default async function AdminOverviewPage() {
           <Kpi label="Daily active users" value={num(d.activity.dau)} note={`${num(d.activity.dau7, 1)} a day, last 7 days`} />
           <Kpi label="Monthly active users" value={num(d.activity.mau)} note={`DAU/MAU ${pct(d.activity.stickiness, 0)} · WAU ${num(d.activity.wau)}`} />
         </section>
+
+        <div className="grid gap-4 xl:grid-cols-[3fr_2fr]">
+          <Card title="Needs your attention" note="Who to get in touch with, most urgent first.">
+            <AttentionList items={u.attention} limit={6} />
+          </Card>
+          <Card title="Where companies are" note="By whether they've sent a quote, and when they last used it.">
+            <StagesBar stages={u.stages} />
+          </Card>
+        </div>
 
         <div className="grid gap-4 xl:grid-cols-[1fr_1fr]">
           <Panel className="p-4">

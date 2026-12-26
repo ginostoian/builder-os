@@ -5,10 +5,12 @@ import { ROLE_LABELS, can } from "@/core/roles";
 import { getEntitlement } from "@/server/plan";
 import { showsAdminLink } from "@/auth/platform-admin";
 import { getGuide } from "@/server/onboarding";
+import { CompanyQuestions } from "./onboarding/company-questions";
 import { Onboarding } from "./onboarding/onboarding";
 import { SCREEN_FEATURE } from "./shell/screen-features";
 import { UpgradePanel } from "./shell/upgrade";
 import { requirePermission, withSession } from "@/auth/session";
+import { hasProfile } from "@/db/platform";
 import { shouldOfferSampleData } from "@/db/sample-data";
 import { CompanySwitcher, UserMenu } from "./account";
 import { AppShell } from "./app-shell";
@@ -50,6 +52,10 @@ export async function LiveAppShell({
         {PLAN_LABEL[ent.plan]} plan · Upgrade
       </Link>
     ) : null;
+  const [offerSample, askCompany] =
+    active === "dashboard" && can(session.role, "settings.manage")
+      ? await withSession(session, async (tx) => [await shouldOfferSampleData(tx, session.orgId), !(await hasProfile(tx, session.orgId))] as const)
+      : [false, false];
   return (
     <AppShell
       active={active}
@@ -74,12 +80,21 @@ export async function LiveAppShell({
             <Onboarding
               guide={await getGuide()}
               autoTour={active === "dashboard"}
-              offerSample={active === "dashboard" && can(session.role, "settings.manage") && (await withSession(session, (tx) => shouldOfferSampleData(tx, session.orgId)))}
+              offerSample={offerSample}
+              askCompany={askCompany}
             />
           </Suspense>
         ),
       }}
     >
+      {/* Companies that joined before we asked: a card they can answer or skip. */}
+      {askCompany && !offerSample && (
+        <section aria-label="About your company" className="border-b border-hairline bg-card px-4 py-4 lg:px-7">
+          <h2 className="text-[14px] font-semibold">Tell us about your company</h2>
+          <p className="mt-0.5 mb-3 text-ink-2">Four quick questions, so we can make Builder OS better for companies like yours.</p>
+          <CompanyQuestions />
+        </section>
+      )}
       {lockedHere ? <UpgradePanel feature={lockedHere} /> : children}
     </AppShell>
   );

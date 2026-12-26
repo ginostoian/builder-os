@@ -8,6 +8,7 @@ import { ArrowRight, Check, EyeOff, PlayCircle, Sparkles, X } from "lucide-react
 import type { ChapterState, StepState } from "@/core/onboarding";
 import { onboardingAction, sampleDataAction } from "@/app/onboarding-actions";
 import { cn } from "@/lib/utils";
+import { CompanyQuestions } from "./company-questions";
 import { GuideChapters } from "./guide-chapters";
 import { OPEN_GUIDE, START_TOUR } from "./events";
 import { ProgressRing } from "./progress-ring";
@@ -30,7 +31,7 @@ export type GuideProps = {
  * Getting started, in the office app's top bar: a progress pill that opens the guide, the guided tour
  * (first visit to the dashboard, or on request), and a short note when a chapter is finished.
  */
-export function Onboarding({ guide, autoTour, offerSample = false }: { guide: GuideProps; autoTour: boolean; offerSample?: boolean }) {
+export function Onboarding({ guide, autoTour, offerSample = false, askCompany = false }: { guide: GuideProps; autoTour: boolean; offerSample?: boolean; askCompany?: boolean }) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -108,6 +109,7 @@ export function Onboarding({ guide, autoTour, offerSample = false }: { guide: Gu
       {asking && (
         <SampleDataQuestion
           firstName={guide.firstName}
+          askCompany={askCompany}
           onDone={() => {
             setAsking(false);
             router.refresh();
@@ -121,7 +123,9 @@ export function Onboarding({ guide, autoTour, offerSample = false }: { guide: Gu
 
 // ── Example data ─────────────────────────────────────────────────────────────
 
-function SampleDataQuestion({ firstName, onDone }: { firstName: string; onDone: () => void }) {
+function SampleDataQuestion({ firstName, askCompany, onDone }: { firstName: string; askCompany: boolean; onDone: () => void }) {
+  // Who they are first, then the example data.
+  const [aboutThem, setAboutThem] = React.useState(askCompany);
   const [pending, startTransition] = React.useTransition();
   const [choice, setChoice] = React.useState<"add" | "decline" | null>(null);
   const [error, setError] = React.useState<string>();
@@ -135,12 +139,19 @@ function SampleDataQuestion({ firstName, onDone }: { firstName: string; onDone: 
     });
   };
   return (
-    <Dialog.Root open onOpenChange={(o) => !o && !pending && answer("decline")}>
+    <Dialog.Root open onOpenChange={(o) => !o && !pending && (aboutThem ? setAboutThem(false) : answer("decline"))}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-night/30 dark:bg-black/60 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <Dialog.Content className="fixed top-1/2 left-1/2 z-50 w-[min(480px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-card p-6 text-[13.5px] text-ink shadow-pop outline-none">
           <Sparkles className="size-5 text-brand" />
           <Dialog.Title className="mt-3 text-[19px] font-semibold tracking-[-0.01em]">Welcome to Builder OS{firstName ? `, ${firstName}` : ""}</Dialog.Title>
+          {aboutThem ? (
+            <>
+              <Dialog.Description className="mt-2 mb-4 leading-[1.55] text-ink-2">Four quick questions, so we can make this better for companies like yours. Answer as many as you like.</Dialog.Description>
+              <CompanyQuestions onDone={() => setAboutThem(false)} />
+            </>
+          ) : (
+          <>
           <Dialog.Description className="mt-2 leading-[1.55] text-ink-2">
             Would you like to look around with some example work first? We&apos;ll add three clients, a few services, a quote waiting on a client, and a kitchen extension that&apos;s been accepted, part paid
             and is under way with its tasks. Every screen then has something in it to try.
@@ -164,6 +175,8 @@ function SampleDataQuestion({ firstName, onDone }: { firstName: string; onDone: 
               No thanks, start empty
             </button>
           </div>
+          </>
+          )}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

@@ -14,7 +14,7 @@ export const LEGAL = {
   privacyEmail: "privacy@builder-os.co.uk",
   supportEmail: "hello@builder-os.co.uk",
   /** Shown as "last updated" on the policies. Change it whenever they change. */
-  updated: "23 December 2026",
+  updated: "26 December 2026",
 } as const;
 
 /**

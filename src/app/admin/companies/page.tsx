@@ -8,7 +8,9 @@ import { BUCKET_LABEL, type CompanyBucket } from "@/core/metrics";
 import { PLAN_LABEL } from "@/core/plans";
 import { cn } from "@/lib/utils";
 import { requirePlatformAdmin } from "@/auth/platform-admin";
-import { loadPlatformDashboard, type CompanyRow } from "@/server/platform-dashboard";
+import type { CompanyRow } from "@/server/platform-dashboard";
+import { loadPlatformUsage } from "@/server/platform-usage";
+import { StageBadge } from "@/components/admin/usage-parts";
 
 export const metadata: Metadata = { title: "Companies" };
 
@@ -27,8 +29,9 @@ export default async function AdminCompaniesPage({ searchParams }: { searchParam
   const sort: Sort = params.sort && params.sort in SORTS ? (params.sort as Sort) : "mrr";
   const show = params.show && params.show in BUCKET_LABEL ? (params.show as CompanyBucket) : params.show === "deleted" ? "deleted" : null;
   const q = (params.q ?? "").trim().toLowerCase().slice(0, 100);
-  const now = new Date();
-  const d = await loadPlatformDashboard(now);
+  const u = await loadPlatformUsage();
+  const { now, dashboard: d } = u;
+  const stageOf = new Map(u.companies.map((c) => [c.id, c.stage]));
   const rows = d.companies
     .filter((c) => (show === "deleted" ? c.deletedAt : !c.deletedAt && (!show || c.bucket === show)))
     .filter((c) => !q || c.name.toLowerCase().includes(q))
@@ -83,6 +86,7 @@ export default async function AdminCompaniesPage({ searchParams }: { searchParam
               <thead className="bg-surface text-left text-[11.5px] text-subtle">
                 <tr>
                   <th className="px-4 py-2 font-medium">Company</th>
+                  <th className="px-3 py-2 font-medium">Stage</th>
                   <th className="px-3 py-2 font-medium">Plan</th>
                   <th className="px-3 py-2 text-right font-medium">MRR</th>
                   <th className="px-3 py-2 text-right font-medium" title="Active logins">Users</th>
@@ -99,9 +103,16 @@ export default async function AdminCompaniesPage({ searchParams }: { searchParam
                 {rows.map((c) => (
                   <tr key={c.id} className="border-t border-line">
                     <td className="px-4 py-2.5">
-                      <div className="font-medium">{c.name}</div>
+                      {c.deletedAt ? (
+                        <div className="font-medium">{c.name}</div>
+                      ) : (
+                        <Link href={`/admin/companies/${c.id}`} className="font-medium hover:underline">
+                          {c.name}
+                        </Link>
+                      )}
                       <div className="text-[11.5px] text-subtle">Joined {date(c.createdAt)}{c.deletedAt ? ` · deleted ${date(c.deletedAt)}` : ""}</div>
                     </td>
+                    <td className="px-3 py-2.5">{stageOf.has(c.id) && <StageBadge stage={stageOf.get(c.id)!} />}</td>
                     <td className="px-3 py-2.5">
                       <span className="flex items-center gap-1.5">
                         <span className={cn("size-2 rounded-full", BUCKET_STYLE[c.bucket])} />
@@ -131,7 +142,7 @@ export default async function AdminCompaniesPage({ searchParams }: { searchParam
                 ))}
                 {rows.length === 0 && (
                   <tr>
-                    <td colSpan={11} className="px-4 py-8 text-center text-subtle">
+                    <td colSpan={12} className="px-4 py-8 text-center text-subtle">
                       No companies here.
                     </td>
                   </tr>

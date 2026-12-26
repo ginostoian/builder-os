@@ -289,7 +289,7 @@ export const clients = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     sampleCleanup(t.orgId),
     /** "Find my portal" by email (migration 0017); column grants limit it to id, org_id, email, archived_at. */
     pgPolicy("portal_email_lookup", { as: "permissive", for: "select", to: lookupRole, using: sql`true` }),
@@ -326,7 +326,7 @@ export const services = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     sampleCleanup(t.orgId),
     unique("services_org_id_id_key").on(t.orgId, t.id),
     index("services_org_category_idx").on(t.orgId, t.category),
@@ -383,7 +383,7 @@ export const quotes = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     sampleCleanup(t.orgId),
     unique("quotes_org_id_id_key").on(t.orgId, t.id),
     unique("quotes_org_number_key").on(t.orgId, t.number),
@@ -531,7 +531,7 @@ export const quoteEvents = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     sampleCleanup(t.orgId),
     foreignKey({ name: "quote_events_quote_fk", columns: [t.orgId, t.quoteId], foreignColumns: [quotes.orgId, quotes.id] }),
     foreignKey({ name: "quote_events_version_fk", columns: [t.orgId, t.versionId], foreignColumns: [quoteVersions.orgId, quoteVersions.id] }),
@@ -593,7 +593,7 @@ export const quoteDecisions = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     sampleCleanup(t.orgId),
     unique("quote_decisions_version_key").on(t.orgId, t.versionId),
     foreignKey({ name: "quote_decisions_quote_fk", columns: [t.orgId, t.quoteId], foreignColumns: [quotes.orgId, quotes.id] }),
@@ -766,7 +766,7 @@ export const variations = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     unique("variations_org_id_id_key").on(t.orgId, t.id),
     unique("variations_quote_number_key").on(t.orgId, t.quoteId, t.number),
     foreignKey({ name: "variations_quote_fk", columns: [t.orgId, t.quoteId], foreignColumns: [quotes.orgId, quotes.id] }),
@@ -831,7 +831,7 @@ export const workers = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     pgPolicy("cert_lookup", { as: "permissive", for: "select", to: lookupRole, using: sql`true` }),
     unique("workers_org_id_id_key").on(t.orgId, t.id),
     uniqueIndex("workers_one_per_member").on(t.orgId, t.memberId).where(sql`${t.memberId} is not null`),
@@ -992,7 +992,7 @@ export const projectDiary = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     foreignKey({ name: "project_diary_project_fk", columns: [t.orgId, t.projectId], foreignColumns: [projects.orgId, projects.id] }).onDelete("cascade"),
     foreignKey({ name: "project_diary_author_fk", columns: [t.orgId, t.authorMemberId], foreignColumns: [members.orgId, members.id] }),
     index("project_diary_project_idx").on(t.orgId, t.projectId, t.entryDate),
@@ -1018,7 +1018,7 @@ export const projectFiles = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     unique("project_files_key").on(t.orgId, t.storageKey),
     foreignKey({ name: "project_files_project_fk", columns: [t.orgId, t.projectId], foreignColumns: [projects.orgId, projects.id] }).onDelete("cascade"),
     foreignKey({ name: "project_files_uploaded_by_fk", columns: [t.orgId, t.uploadedByMemberId], foreignColumns: [members.orgId, members.id] }),
@@ -1052,7 +1052,7 @@ export const projectSnags = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     unique("project_snags_org_id_id_key").on(t.orgId, t.id),
     foreignKey({ name: "project_snags_project_fk", columns: [t.orgId, t.projectId], foreignColumns: [projects.orgId, projects.id] }).onDelete("cascade"),
     foreignKey({ name: "project_snags_worker_fk", columns: [t.orgId, t.workerId], foreignColumns: [workers.orgId, workers.id] }),
@@ -1093,7 +1093,7 @@ export const projectHandovers = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     uniqueIndex("project_handovers_one_live").on(t.orgId, t.projectId).where(sql`${t.withdrawnAt} is null`),
     foreignKey({ name: "project_handovers_project_fk", columns: [t.orgId, t.projectId], foreignColumns: [projects.orgId, projects.id] }).onDelete("cascade"),
     foreignKey({ name: "project_handovers_client_fk", columns: [t.orgId, t.clientId], foreignColumns: [clients.orgId, clients.id] }),
@@ -1128,7 +1128,7 @@ export const safetyDocuments = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     unique("safety_documents_org_id_id_key").on(t.orgId, t.id),
     foreignKey({ name: "safety_documents_project_fk", columns: [t.orgId, t.projectId], foreignColumns: [projects.orgId, projects.id] }).onDelete("cascade"),
     foreignKey({ name: "safety_documents_member_fk", columns: [t.orgId, t.createdByMemberId], foreignColumns: [members.orgId, members.id] }),
@@ -1279,7 +1279,7 @@ export const siteVisits = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     foreignKey({ name: "site_visits_editor_fk", columns: [t.orgId, t.editedByMemberId], foreignColumns: [members.orgId, members.id] }),
     uniqueIndex("site_visits_one_open").on(t.orgId, t.workerId).where(sql`${t.checkedOutAt} is null`),
     foreignKey({ name: "site_visits_worker_fk", columns: [t.orgId, t.workerId], foreignColumns: [workers.orgId, workers.id] }).onDelete("cascade"),
@@ -1324,7 +1324,7 @@ export const purchaseOrders = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     unique("purchase_orders_org_id_id_key").on(t.orgId, t.id),
     unique("purchase_orders_org_number_key").on(t.orgId, t.number),
     foreignKey({ name: "purchase_orders_project_fk", columns: [t.orgId, t.projectId], foreignColumns: [projects.orgId, projects.id] }).onDelete("cascade"),
@@ -1374,7 +1374,7 @@ export const expenses = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     unique("expenses_org_id_id_key").on(t.orgId, t.id),
     foreignKey({ name: "expenses_worker_fk", columns: [t.orgId, t.workerId], foreignColumns: [workers.orgId, workers.id] }),
     index("expenses_worker_idx").on(t.orgId, t.workerId, t.spentOn),
@@ -1514,7 +1514,7 @@ export const automations = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     unique("automations_org_id_id_key").on(t.orgId, t.id),
     len("automations_name_len", t.name, TEXT.name),
     check("automations_stage_for_trigger", sql`(${t.trigger} = 'stage_entered') = (${t.stage} is not null)`),
@@ -1655,7 +1655,7 @@ export const surveyBookings = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     pgPolicy("survey_lookup", { as: "permissive", for: "select", to: lookupRole, using: sql`true` }),
     foreignKey({ name: "survey_bookings_lead_fk", columns: [t.orgId, t.leadId], foreignColumns: [leads.orgId, leads.id] }).onDelete("cascade"),
     foreignKey({ name: "survey_bookings_member_fk", columns: [t.orgId, t.memberId], foreignColumns: [members.orgId, members.id] }),
@@ -1751,6 +1751,59 @@ export const memberActivity = pgTable(
     between("member_activity_views_range", t.views, 0, 1000000),
     between("member_activity_sessions_range", t.sessions, 0, 100000),
     check("member_activity_site_views_range", sql`${t.siteViews} between 0 and ${t.views}`),
+  ],
+).enableRLS();
+
+/**
+ * Which areas of the app each person used each day (`AREAS` in core/usage.ts): never which quote, client or
+ * job. `phoneViews` were on a small screen, `lockedViews` met an upgrade screen, and `hours` has a bit set
+ * for each UK hour they were active. Recorded only from USAGE_DETAIL_FROM (migration 0033).
+ */
+export const memberAreaActivity = pgTable(
+  "member_area_activity",
+  {
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    memberId: uuid("member_id").notNull(),
+    day: date("day").notNull(),
+    area: text("area").notNull(),
+    views: integer("views").notNull().default(1),
+    phoneViews: integer("phone_views").notNull().default(0),
+    lockedViews: integer("locked_views").notNull().default(0),
+    hours: integer("hours").notNull().default(0),
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    metricsPolicy(),
+    primaryKey({ name: "member_area_activity_pkey", columns: [t.orgId, t.memberId, t.day, t.area] }),
+    foreignKey({ name: "member_area_activity_member_fk", columns: [t.orgId, t.memberId], foreignColumns: [members.orgId, members.id] }).onDelete("cascade"),
+    index("member_area_activity_day_idx").on(t.day),
+    check("member_area_activity_area_format", sql`${t.area} ~ '^[a-z_]{1,30}$'`),
+    between("member_area_activity_views_range", t.views, 0, 1000000),
+    check("member_area_activity_parts_range", sql`${t.phoneViews} between 0 and ${t.views} and ${t.lockedViews} between 0 and ${t.views}`),
+    between("member_area_activity_hours_range", t.hours, 0, 16777215),
+  ],
+).enableRLS();
+
+/** What a company told us about itself (core/company-profile.ts). A row with no answers means "skipped". */
+export const companyProfiles = pgTable(
+  "company_profiles",
+  {
+    orgId: tenantId()
+      .primaryKey()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    trade: text("trade"),
+    size: text("size"),
+    before: text("before"),
+    heard: text("heard"),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    metricsPolicy(),
+    check(
+      "company_profiles_format",
+      sql`coalesce(${t.trade}, 'x') ~ '^[a-z0-9_]{1,30}$' and coalesce(${t.size}, 'x') ~ '^[a-z0-9_]{1,30}$' and coalesce(${t.before}, 'x') ~ '^[a-z0-9_]{1,30}$' and coalesce(${t.heard}, 'x') ~ '^[a-z0-9_]{1,30}$'`,
+    ),
   ],
 ).enableRLS();
 
@@ -1867,7 +1920,7 @@ export const xeroConnections = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     /** Webhooks name the Xero organisation; column grants limit the lookup to org_id and tenant_id. */
     pgPolicy("xero_lookup", { as: "permissive", for: "select", to: lookupRole, using: sql`true` }),
     unique("xero_connections_tenant_key").on(t.tenantId),
@@ -1939,7 +1992,7 @@ export const sampleRecords = pgTable(
     recordId: uuid("record_id").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [tenantPolicy(t.orgId), sampleCleanup(t.orgId), primaryKey({ name: "sample_records_pkey", columns: [t.orgId, t.kind, t.recordId] })],
+  (t) => [tenantPolicy(t.orgId), metricsPolicy(), sampleCleanup(t.orgId), primaryKey({ name: "sample_records_pkey", columns: [t.orgId, t.kind, t.recordId] })],
 ).enableRLS();
 
 /**
@@ -1962,7 +2015,7 @@ export const floorPlans = pgTable(
     ...timestamps,
   },
   (t) => [
-    tenantPolicy(t.orgId),
+    tenantPolicy(t.orgId), metricsPolicy(),
     unique("floor_plans_org_id_id_key").on(t.orgId, t.id),
     foreignKey({ name: "floor_plans_project_fk", columns: [t.orgId, t.projectId], foreignColumns: [projects.orgId, projects.id] }).onDelete("set null"),
     foreignKey({ name: "floor_plans_client_fk", columns: [t.orgId, t.clientId], foreignColumns: [clients.orgId, clients.id] }).onDelete("set null"),

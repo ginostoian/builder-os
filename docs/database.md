@@ -213,6 +213,14 @@ The test roles (`builderos_owner_test`, `builderos_app_test`) get fresh random p
 - `builderos_metrics`: a NOLOGIN, read-only role with no BYPASSRLS. It can read a handful of columns (plans, MRR, member and activity counts, quote send dates, project and lead dates, invoice paid totals) through `platform_metrics` policies and column grants. It owns four `SECURITY DEFINER` functions that return totals and per-company counts for the website owner's admin area (`/admin`): `app_platform_company_stats`, `app_platform_daily_activity`, `app_platform_subscription_events`, `app_platform_user_signups`. Pages check the signed-in Clerk user's verified email against `PLATFORM_ADMIN_EMAILS` (and two-step verification) before calling them, through `withPlatform`, a transaction with no tenant.
 - `members.onboarding_tour_at`, `onboarding_hidden` and `onboarding_seen` hold each person's tour and checklist choices. Checklist progress itself is read from the company's own data, so it can't drift.
 
+## Usage in the owner admin (migration 0033)
+
+- `builderos_metrics` can also read dates and kinds (never names, amounts or text) from customers' records, the example-data list, whether set-up fields are filled in, and members' names, roles and Admins' emails. Eight more functions return them: `app_platform_feature_use`, `_setup`, `_company_weeks`, `_company_days`, `_area_use`, `_hours`, `_people` and `_shared_people`. They return nothing while `app.org_id` is set, so a request inside a company gets no rows.
+- `member_area_activity`: views per person, day and area of the app (`AREAS` in `src/core/usage.ts`), with phone-sized views, upgrade screens met, and a bit per UK hour. Never which record.
+- **Off until `USAGE_DETAIL_FROM`** (`src/server/usage-detail.ts`). The privacy policy promises Admins an email before such a change, so area recording and usage by named person start on that date, and the policy's wording follows the same setting. Before then, `app_platform_people` returns Admins as contacts only.
+- `company_profiles`: a new company's optional answers (`src/core/company-profile.ts`). An empty row means they skipped.
+- To count a new feature: add it to `USES`, and to `app_platform_feature_use` in a new migration, with a column grant and `metricsPolicy()` on its table.
+
 ## Rate limits (migration 0020)
 
 `rate_limits` holds counters for public forms and actions: one row per key (`bucket:hmac`) and fixed window. Keys are HMACs, so no IP address or email is stored. It's visible to the app role only outside a tenant (`app.org_id` unset), through `hitRateLimit`, which runs on its own connection without `withTenant`. The daily job deletes windows that ended over a day ago.

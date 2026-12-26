@@ -1,12 +1,17 @@
 /**
  * Platform metrics: recording how much people use the app (in their own tenant), and reading the totals
  * across every company for the platform team's dashboard. The reads go through SECURITY DEFINER functions
- * owned by the read-only `builderos_metrics` role (migration 0019), which return counts, never content.
+ * owned by the read-only `builderos_metrics` role (migrations 0019 and 0033), which return counts, never
+ * content. The 0033 ones return nothing inside a tenant, so only `withPlatform` can use them.
  */
 import "server-only";
 import { sql } from "drizzle-orm";
+import type { CompanyProfile } from "@/core/company-profile";
 import type { Plan } from "@/core/plans";
+import type { Role } from "@/core/roles";
+import type { Area, CompanyWeek, Use, UseRow } from "@/core/usage";
 import type { Tx } from "./index";
+import { companyProfiles } from "./schema";
 
 /**
  * One page view by a member, today (UK date). A view after 30 minutes away starts a new session.
@@ -105,4 +110,77 @@ export async function subscriptionEventsSince(tx: Tx, since: Date): Promise<Subs
 export async function userSignups(tx: Tx, from: string): Promise<{ day: string; users: number }[]> {
   const rows = await tx.execute<{ day: string; users: number }>(sql`select day::text as day, users from app_platform_user_signups(${from}::date)`);
   return rows.map((r) => ({ day: r.day, users: r.users }));
+}
+
+/** A page view in one area of the app (see `memberAreaActivity`). `hour` is the UK hour, 0 to 23. */
+export async function recordArea(tx: Tx, orgId: string, memberId: string, day: string, v: { area: Area; phone: boolean; locked: boolean; hour: number }): Promise<void> {
+  await tx.execute(sql`
+    insert into member_area_activity (org_id, member_id, day, area, views, phone_views, locked_views, hours)
+    values (${orgId}::uuid, ${memberId}::uuid, ${day}::date, ${v.area}, 1, ${v.phone ? 1 : 0}, ${v.locked ? 1 : 0}, ${1 << v.hour})
+    on conflict (org_id, member_id, day, area) do update set
+      views = least(member_area_activity.views + 1, 1000000),
+      phone_views = least(member_area_activity.phone_views + excluded.phone_views, least(member_area_activity.views + 1, 1000000)),
+      locked_views = least(member_area_activity.locked_views + excluded.locked_views, least(member_area_activity.views + 1, 1000000)),
+      hours = member_area_activity.hours | excluded.hours`);
+}
+
+export async function hasProfile(tx: Tx, orgId: string): Promise<boolean> {
+  return (await tx.execute(sql`select 1 from company_profiles where org_id = ${orgId}::uuid`)).length > 0;
+}
+
+/** The company's answers (none at all: they skipped it). */
+export async function saveProfile(tx: Tx, orgId: string, p: CompanyProfile): Promise<void> {
+  const v = { trade: p.trade ?? null, size: p.size ?? null, before: p.before ?? null, heard: p.heard ?? null };
+  await tx.insert(companyProfiles).values({ orgId, ...v }).onConflictDoUpdate({ target: companyProfiles.orgId, set: v });
+}
+
+// ── Reads for the owner admin (migration 0033) ───────────────────────────────
+
+export async function featureUse(tx: Tx, today: string): Promise<UseRow[]> {
+  const rows = await tx.execute<{ org_id: string; use: Use; total: number; last_30: number; first_at: string; last_at: string }>(sql`select * from app_platform_feature_use(${today}::date)`);
+  return rows.map((r) => ({ orgId: r.org_id, use: r.use, total: r.total, last30: r.last_30, firstAt: new Date(r.first_at), lastAt: new Date(r.last_at) }));
+}
+
+export type CompanySetup = { orgId: string; details: boolean; logo: boolean; bank: boolean; sampleData: string | null; toured: number; profile: CompanyProfile };
+export async function companySetup(tx: Tx): Promise<CompanySetup[]> {
+  const rows = await tx.execute<{ org_id: string; details: boolean; logo: boolean; bank: boolean; sample_data: string | null; toured: number } & Record<"trade" | "size" | "before" | "heard", string | null>>(sql`select * from app_platform_setup()`);
+  return rows.map((r) => ({
+    orgId: r.org_id, details: r.details, logo: r.logo, bank: r.bank, sampleData: r.sample_data, toured: r.toured,
+    profile: { trade: r.trade ?? undefined, size: r.size ?? undefined, before: r.before ?? undefined, heard: r.heard ?? undefined },
+  }));
+}
+
+export async function companyWeeks(tx: Tx): Promise<CompanyWeek[]> {
+  const rows = await tx.execute<{ org_id: string; week: number; people: number }>(sql`select * from app_platform_company_weeks()`);
+  return rows.map((r) => ({ orgId: r.org_id, week: r.week, people: r.people }));
+}
+
+export async function companyDays(tx: Tx, orgId: string, from: string): Promise<{ day: string; people: number; views: number; sessions: number }[]> {
+  return [...(await tx.execute<{ day: string; people: number; views: number; sessions: number }>(sql`select day::text as day, people, views, sessions from app_platform_company_days(${orgId}::uuid, ${from}::date)`))];
+}
+
+export type AreaUse = { orgId: string; area: Area; people: number; views: number; phoneViews: number; lockedViews: number };
+export async function areaUse(tx: Tx, from: string): Promise<AreaUse[]> {
+  const rows = await tx.execute<{ org_id: string; area: Area; people: number; views: string; phone_views: string; locked_views: string }>(sql`select * from app_platform_area_use(${from}::date)`);
+  return rows.map((r) => ({ orgId: r.org_id, area: r.area, people: r.people, views: Number(r.views), phoneViews: Number(r.phone_views), lockedViews: Number(r.locked_views) }));
+}
+
+export async function activeHours(tx: Tx, from: string): Promise<{ weekday: number; hour: number; people: number }[]> {
+  return [...(await tx.execute<{ weekday: number; hour: number; people: number }>(sql`select * from app_platform_hours(${from}::date)`))];
+}
+
+export type Person = { orgId: string; id: string; name: string; email: string | null; role: Role; active: boolean; joinedAt: Date; lastAt: Date | null; days30: number | null; views30: number | null; sessions30: number | null; topArea: Area | null };
+/** Without `detail`: Admins only, as contacts, with no usage (see server/usage-detail.ts). */
+export async function people(tx: Tx, today: string, detail: boolean, orgId: string | null = null): Promise<Person[]> {
+  const rows = await tx.execute<{ org_id: string; member_id: string; name: string; email: string | null; role: Role; active: boolean; joined_at: string; last_at: string | null; days_30: number | null; views_30: number | null; sessions_30: number | null; top_area: Area | null }>(
+    sql`select * from app_platform_people(${today}::date, ${orgId}::uuid, ${detail}::boolean)`,
+  );
+  return rows.map((r) => ({ orgId: r.org_id, id: r.member_id, name: r.name, email: r.email, role: r.role, active: r.active, joinedAt: new Date(r.joined_at), lastAt: date(r.last_at), days30: r.days_30, views30: r.views_30, sessions30: r.sessions_30, topArea: r.top_area }));
+}
+
+/** Each company's others that have one of the same people in them. */
+export async function sharedPeople(tx: Tx): Promise<Map<string, string[]>> {
+  const out = new Map<string, string[]>();
+  for (const r of await tx.execute<{ org_id: string; other_org_id: string }>(sql`select * from app_platform_shared_people()`)) out.set(r.org_id, [...(out.get(r.org_id) ?? []), r.other_org_id]);
+  return out;
 }
