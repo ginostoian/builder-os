@@ -41,6 +41,7 @@ Clerk's free plan has no custom roles in production, so Clerk only says who is a
 2. `getSession()` reads the active Clerk organization and looks up our `organizations.id` with `app_org_for_clerk()`. That is a narrow database function: RLS hides every company until one is selected, so this is the one thing that has to look across companies. It returns only the id and a deleted flag.
 3. Everything after that runs in `withSession(session, tx => …)`, which is `withTenant` pinned to that company. **The company never comes from request input.**
 4. If the user has no active company, or their company or membership was removed, they go to `/select-company`.
+5. `/select-company` sends anyone whose company opens straight to `/app`. Clerk refreshes that page as soon as a company is created, so without this the user would see a second, blank "create" form and make a duplicate company.
 
 ## Keeping our tables in step with Clerk
 

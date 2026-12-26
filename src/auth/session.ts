@@ -35,12 +35,23 @@ export { SELECT_COMPANY_PATH };
  * company (or if the company or membership was removed). Cached per request.
  */
 export const getSession = cache(async (): Promise<Session> => {
-  const { userId, orgId: clerkOrgId, orgRole, redirectToSignIn } = await auth();
+  const { userId, redirectToSignIn } = await auth();
   if (!userId) return redirectToSignIn();
-  if (!clerkOrgId) redirect(SELECT_COMPANY_PATH);
+  const session = await loadSession();
+  return typeof session === "string" ? redirect(session) : session;
+});
+
+/** Whether the active company opens for this person. If so, they have nothing to choose on /select-company. */
+export const hasOpenCompany = async () => typeof (await loadSession()) !== "string";
+
+/** The current session, or where to send someone who can't have one. Never redirects itself. */
+const loadSession = cache(async (): Promise<Session | typeof SELECT_COMPANY_PATH | typeof PLAN_LIMIT_PATH> => {
+  const { userId, orgId: clerkOrgId, orgRole } = await auth();
+  if (!userId || !clerkOrgId) return SELECT_COMPANY_PATH;
   const clerkRole = roleFromClerk(orgRole);
 
-  const orgId = (await resolveOrg(clerkOrgId)) ?? redirect(SELECT_COMPANY_PATH);
+  const orgId = await resolveOrg(clerkOrgId);
+  if (!orgId) return SELECT_COMPANY_PATH;
   const member = await withTenant(orgId, async (tx) => {
     const [org] = await tx.select({ name: organizations.name }).from(organizations).where(eq(organizations.id, orgId));
     const found = await findMember(tx, orgId, userId);
@@ -65,9 +76,9 @@ export const getSession = cache(async (): Promise<Session> => {
   }
   // Clerk session tokens live up to 60 s, so a just-removed member can still present one. The database
   // (updated by the membership.deleted webhook) has the final word.
-  if (!found?.active) redirect(SELECT_COMPANY_PATH);
+  if (!found?.active) return SELECT_COMPANY_PATH;
   // Free includes one login (src/core/plans.ts): everyone else is asked to have the company upgrade.
-  if (!(await withTenant(orgId, (tx) => hasSeat(tx, orgId, found.id)))) redirect(PLAN_LIMIT_PATH);
+  if (!(await withTenant(orgId, (tx) => hasSeat(tx, orgId, found.id)))) return PLAN_LIMIT_PATH;
 
   const role = effectiveRole(orgRole, found.role);
   return { orgId, orgName: member.orgName, clerkOrgId, clerkUserId: userId, memberId: found.id, memberName: found.name, role };
