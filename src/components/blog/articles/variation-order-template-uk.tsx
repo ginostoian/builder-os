@@ -270,7 +270,7 @@ export default function VariationOrderTemplateUk() {
         How to cut down on variations before you start
       </h2>
       <p className={styles.lead}>
-        You can’t stop clients changing their minds, but you can stop the arguments. State your assumptions, use provisional sums for what isn’t decided, and explain on day one
+        You can’t stop clients changing their minds, but you can stop the arguments. State your assumptions, put allowances in for what isn’t decided, and explain on day one
         how changes will work. Then the first variation isn’t a surprise.
       </p>
       <p className={styles.p}>
@@ -278,7 +278,7 @@ export default function VariationOrderTemplateUk() {
         “Existing joists assumed sound.” If you can’t see it, say so.
       </p>
       <p className={styles.p}>
-        Use a provisional sum when the client hasn’t chosen yet. If the quote allows £1,500 for tiles and they pick £2,100, the £600 is a simple adjustment rather than a dispute.
+        Use a <In href="/blog/provisional-sum-vs-pc-sum">PC sum</In> when the client hasn’t chosen an item yet. If the quote allows £1,500 for tiles and they pick £2,100, the £600 is a simple adjustment rather than a dispute.
         We cover how to lay these out in <In href="/blog/how-to-quote-a-kitchen-extension">how to quote a kitchen extension</In>.
       </p>
       <p className={styles.p}>

@@ -110,7 +110,8 @@ export default function HowToPriceBuildingWork() {
       </p>
       <p className={styles.p}>
         Prices move as well, so put an expiry date on your quote. Thirty days is common. If a client comes back in month four, you can check your prices again rather than
-        honour one you worked out before the last increase. For anything the client hasn’t chosen yet, use a provisional sum and say what it covers.
+        honour one you worked out before the last increase. For anything the client hasn’t chosen yet, use a{" "}
+        <In href="/blog/provisional-sum-vs-pc-sum">PC sum or provisional sum</In> and say what it covers.
       </p>
       <p className={styles.p}>
         Don’t forget the fixings: adhesive, screws, sealant, blades, dust sheets. Each one is too small to list and together they can cost hundreds. Give them a line of their own.

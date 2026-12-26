@@ -24,7 +24,7 @@ export default function TradifyAlternativesForBuilders() {
     <>
       <AnswerCapsule>
         The best Tradify alternative depends on why you’re leaving. Renovation firms that need stage payments, client-signed variations and one price for the whole team should
-        look at Builder OS, at £49 or £119 per company (£89 for the first 100). Powered Now, at £28 to £40 per user, is the cheapest UK swap. Fergus is strongest on job costing and Buildxact on
+        look at Builder OS, at £49 or £119 per company (£89 for the first 100). Powered Now, at £32 to £40 per user for a team, is the closest UK swap, and YourTradebase is the cheapest. Fergus is strongest on job costing and Buildxact on
         estimating from drawings.
       </AnswerCapsule>
 
@@ -60,7 +60,7 @@ export default function TradifyAlternativesForBuilders() {
         The bill grows every time you hire
       </h3>
       <p className={styles.p}>
-        UK listings put Tradify at £34 to £37 per user a month. That’s fair for two people. At eight, with an office manager and site leads who only need to upload photos and
+        Tradify costs £34, £37 or £44 per user a month. That’s fair for two people. At eight, with an office manager and site leads who only need to upload photos and
         clock in, you’re paying close to £300 a month. Some of those logins get used a few minutes a day.
       </p>
       <h3 id="reason-quoting" className={styles.h3}>
@@ -88,8 +88,8 @@ export default function TradifyAlternativesForBuilders() {
       </p>
       <Figure
         src={img("tradify-strengths-vs-gaps-for-builders.png")}
-        height={760}
-        alt="Scorecard of Tradify for building firms. Where it shines: quick to learn with free onboarding, a clean quote to job to invoice flow, mature Xero and QuickBooks integrations, invoicing a percentage of a quote, and 4.7 out of 5 from 152 Capterra UK reviews. Where renovation firms feel the pinch: £34 to £37 per user, slower line-by-line quoting, limited reporting and customisation, built around short jobs, and a new owner since 2024."
+        height={696}
+        alt="Scorecard of Tradify for building firms. Where it shines: quick to learn with free onboarding, a clean quote to job to invoice flow, mature Xero and QuickBooks integrations, invoicing a percentage of a quote, and 4.7 out of 5 from 152 Capterra UK reviews. Where renovation firms feel the pinch: £34 to £44 per user, slower line-by-line quoting, limited reporting and customisation, built around short jobs, and a new owner since 2024."
       />
       <p className={styles.p}>
         Tradify holds 4.7 out of 5 from 152 reviews on Capterra UK. Reviewers keep praising the same things: the quote-to-invoice flow, the mobile app, free onboarding training
@@ -116,17 +116,17 @@ export default function TradifyAlternativesForBuilders() {
       </p>
       <Figure
         src={img("tradify-vs-alternatives-cost-by-team-size.png")}
-        height={860}
-        alt="Grouped bar chart of monthly software cost before VAT by team size. Two users: Tradify Pro £74, Powered Now £64, Builder OS Pro £119. Six users: Tradify Pro £222, Powered Now £192, Builder OS Pro £119. Twelve users: Tradify Pro £444, Powered Now £384, Builder OS Pro £119."
+        height={910}
+        alt="Bar chart of monthly software cost before VAT by team size. Two users: Tradify Pro £74, Powered Now £64, Builder OS Pro £119. Six users: Tradify Pro £222, Powered Now £192, Builder OS Pro £119. Twelve users: Tradify Pro £444, Powered Now £384, Builder OS Pro £119."
         caption="Tradify Pro at £37 per user and Powered Now’s middle plan at £32 per user, against Builder OS Pro at £119 per company. Monthly, before VAT."
       />
       <DataTable
-        caption="Monthly cost before VAT. Per-user prices from UK listings, October 2026."
-        head={["Team size", "Tradify (£34–£37/user)", "Powered Now (£28–£40/user)", "Fergus (~£27–£38/user, est.)", "Builder OS Essentials", "Builder OS Pro"]}
+        caption="Monthly cost before VAT. Per-user prices from each vendor’s UK pricing page, 26 December 2026."
+        head={["Team size", "Tradify (£34–£44/user)", "Powered Now (£32–£40/user)", "Fergus (£39–£45/user)", "Builder OS Essentials", "Builder OS Pro"]}
         rows={[
-          ["2 users", "£68–£74", "£56–£80", "£54–£76", "£49", "£119"],
-          ["6 users", "£204–£222", "£168–£240", "£162–£228", "£49", "£119"],
-          ["12 users", "£408–£444", "£336–£480", "£324–£456", "£49", "£119"],
+          ["2 users", "£68–£88", "£64–£80", "£78–£90", "£49", "£119"],
+          ["6 users", "£204–£264", "£192–£240", "£234–£270", "£49", "£119"],
+          ["12 users", "£408–£528", "£384–£480", "£468–£540", "£49", "£119"],
         ]}
       />
       <p className={styles.p}>
@@ -155,12 +155,12 @@ export default function TradifyAlternativesForBuilders() {
       </p>
 
       <h3 id="powered-now" className={styles.h3}>
-        2. Powered Now: best like-for-like UK swap on price
+        2. Powered Now: closest like-for-like UK swap
       </h3>
       <p className={styles.p}>
         As a Tradify alternative, Powered Now covers the same ground: quotes, invoices, scheduling, team chat and accounting integrations. It adds digital forms and certificates that heating
-        and electrical teams value. It’s UK-built, quotes can be accepted online, and it holds 4.7 out of 5 from 137 Capterra UK reviews. <strong>Price:</strong> £28, £32 or
-        £40 per user a month. <strong>You give up:</strong> some polish, and you keep per-user pricing.
+        and electrical teams value. It’s UK-built, quotes can be accepted online, and it holds 4.7 out of 5 from 137 Capterra UK reviews. <strong>Price:</strong> £28 for one user, then £32 or
+        £40 per user a month for teams. We cover it in <In href="/blog/powered-now-alternatives">Powered Now alternatives</In>. <strong>You give up:</strong> some polish, and you keep per-user pricing.
       </p>
 
       <h3 id="fergus" className={styles.h3}>
@@ -168,7 +168,7 @@ export default function TradifyAlternativesForBuilders() {
       </h3>
       <p className={styles.p}>
         Fergus’s strength is the numbers after the quote: live job costing, work in progress and profitability by job, with a Xero link reviewers rate highly (4.6 out of 5 from
-        155 reviews). If your problem is “we’re busy but where’s the money?”, Fergus answers it. <strong>Price:</strong> per user; ask for UK pricing.{" "}
+        155 reviews). If your problem is “we’re busy but where’s the money?”, Fergus answers it. <strong>Price:</strong> from £39 or £45 per user a month, with timesheet-only logins from £12.{" "}
         <strong>You give up:</strong> reviewers mention a clunky calendar and limited customisation.
       </p>
 
@@ -177,7 +177,7 @@ export default function TradifyAlternativesForBuilders() {
       </h3>
       <p className={styles.p}>
         Built in 2010 by a builder and his cousin, YourTradebase does quotes, jobs, invoices and certificates without clutter. Clients can accept quotes online, with a
-        signature if you require one. It’s rated 4.9 out of 5, though from only 59 reviews. <strong>Price:</strong> listed from about £31 a month.{" "}
+        signature if you require one. It’s rated 4.9 out of 5, though from only 59 reviews. <strong>Price:</strong> £29 a month, plus £15 for each extra user.{" "}
         <strong>You give up:</strong> depth for growing teams and multi-stage projects.
       </p>
 
@@ -186,7 +186,7 @@ export default function TradifyAlternativesForBuilders() {
       </h3>
       <p className={styles.p}>
         If you’re leaving Tradify because estimating eats your evenings, Buildxact attacks that directly. Its digital takeoff measures from plans and feeds a costed estimate,
-        then carries on into scheduling and job costing. <strong>Price:</strong> £99 a month for estimating, £179 for Pro, on UK listings. <strong>You give up:</strong>{" "}
+        then carries on into scheduling and job costing. <strong>Price:</strong> £119, £209 or £349 a month per company. See <In href="/blog/buildxact-uk">Buildxact UK pricing</In>. <strong>You give up:</strong>{" "}
         simplicity, because there’s a learning curve.
       </p>
 
@@ -207,16 +207,16 @@ export default function TradifyAlternativesForBuilders() {
       </p>
       <Figure
         src={img("tradify-alternatives-at-a-glance.png")}
-        height={900}
-        alt="Summary grid of six Tradify alternatives for UK builders: Builder OS for renovation firms paid in stages at £49 or £119 per company; Powered Now as the cheapest UK swap at £28 to £40 per user; Fergus for job costing; YourTradebase for simplicity from about £31 a month; Buildxact for estimating from drawings at £99 to £179; Jobber for a large polished platform, priced in US dollars."
+        height={696}
+        alt="Summary grid of six Tradify alternatives for UK builders: Builder OS for renovation firms paid in stages at £49 or £119 per company; Powered Now as the closest UK swap at £32 to £40 per user for teams; Fergus for job costing at £39 to £45 per user; YourTradebase for simplicity at £29 a month plus £15 per extra user; Buildxact for estimating from drawings at £119 to £349; Jobber for a large polished platform, priced in US dollars."
       />
       <DataTable
         head={["If you’re leaving because…", "Look at", "Why"]}
         rows={[
           ["The per-user bill keeps climbing", "Builder OS", "One price per company, any team size"],
-          ["You want the same thing, cheaper", "Powered Now", "From £28 per user, UK-built"],
+          ["You want something similar, built in the UK", "Powered Now", "£32 to £40 per user for teams"],
           ["You can’t see which jobs make money", "Fergus", "Live job costing and WIP"],
-          ["It feels like too much software", "YourTradebase", "Fewer features, faster to learn"],
+          ["It feels like too much, or costs too much", "YourTradebase", "Fewer features, £15 per extra user"],
           ["Estimating takes your evenings", "Buildxact", "Takeoffs from drawings"],
           ["You want a big, well-funded platform", "Jobber", "Polished app, large ecosystem"],
         ]}

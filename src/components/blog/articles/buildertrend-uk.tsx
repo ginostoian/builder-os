@@ -224,13 +224,13 @@ export default function BuildertrendUk() {
         is strongest at estimating from drawings. JobTread is the closest US equivalent at a lower price, and Archdesk suits larger main contractors.
       </p>
       <DataTable
-        caption="Prices before VAT, October 2026. Check current pricing with each vendor."
+        caption="Prices before VAT. Buildxact and Houzz Pro rechecked 26 December 2026. Check current pricing with each vendor."
         head={["Tool", "Built in", "Price", "Best for", "Watch out for"]}
         rows={[
           ["Builder OS", "UK", "£49 or £119 a month per company (£89 for the first 100)", "Renovation firms, 3–15 people: quotes, variations, stage payments, CIS", "No takeoffs from drawings; no QuickBooks sync"],
-          ["Buildxact", "Australia (UK since 2022)", "£99–£179 a month", "Estimating and takeoffs from drawings", "Learning curve"],
+          ["Buildxact", "Australia (UK since 2022)", "£119–£349 a month", "Estimating and takeoffs from drawings", "Learning curve"],
           ["JobTread", "US", "From about $199 a month plus users (third-party estimate)", "US-style remodeler workflow at lower cost", "USD pricing, US terms"],
-          ["Houzz Pro", "US", "From about £54 a month plus users", "Design-led kitchen and bath firms who want Houzz leads", "Billing and contract complaints"],
+          ["Houzz Pro", "US", "£89 or £139 a month, plus £47 per extra user", "Design-led kitchen and bath firms who want Houzz leads", "Billing and contract complaints"],
           ["Archdesk", "UK / Poland", "On request", "Main contractors from about £5m turnover", "Built for commercial contracting"],
         ]}
       />

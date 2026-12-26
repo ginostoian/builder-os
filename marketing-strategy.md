@@ -28,15 +28,15 @@ Researched 26 December 2026. This updates `marketing.md` (October 2026), which s
 | Competitor | Based | Price found | Strong at | Where Builder OS can win |
 |---|---|---|---|---|
 | **Tradify** | New Zealand, owned by The Access Group | £34 / £37 / £44 per user | Quote to invoice for trades, reviews, brand searches | Price per company, stage payments, long renovation jobs |
-| **Powered Now** | UK | £28 / £32 / £40 per user | Low price, certificates, 4,000+ UK customers (their claim) | Variations, client portal, whole-team pricing |
+| **Powered Now** | UK | £28 for one user, then £32 / £40 per user | Low price, certificates, 4,000+ UK customers (their claim) | Variations, client portal, whole-team pricing |
 | **Fergus** | New Zealand | From £39 and £45 per user | Job costing, UK landing pages | Homeowner-facing quotes and sign-off |
-| **Buildxact** | Australia | Sources disagree: £99–£179 or £119–£349 a month | Measuring from drawings, estimating | Price, UK tax and payment rules |
-| **YourTradebase** | UK | About £31 a month | Simplicity | Growing teams, multi-stage jobs |
+| **Buildxact** | Australia | £119 / £209 / £349 a month, unlimited users (its UK page, 26 Dec 2026) | Measuring from drawings, estimating | Price, UK tax and payment rules |
+| **YourTradebase** | UK | £29 a month + £15 per extra user | Simplicity | Growing teams, multi-stage jobs |
 | **Commusoft** | UK | On request | Heating, plumbing and service firms | Renovation isn't their focus |
 | **Joblogic** | UK | On request | Field service and maintenance | Same |
 | **BigChange** | UK | On request | Larger fleets and field teams | Too big for a 3–15 person firm |
 | **Buildertrend** | US | About $299–$1,099 a month (third party) | Full residential build platform | UK terms, CIS, VAT, pounds |
-| **Houzz Pro** | US | Not checked this time | Leads and design tools | Running the job and getting paid |
+| **Houzz Pro** | US | £89 / £139 a month, plus £47 per extra user | Leads and design tools | Running the job and getting paid |
 
 All prices before VAT. Tradify, Fergus and Buildxact come from comparison sites checked October to December 2026, not from the vendors' own pages.
 
@@ -113,15 +113,15 @@ Sites are listed as the search tool returned them. That is **not** a Google rank
 | job management software for builders | 150–400 | Ready to buy | High | **8** | To write |
 | builders invoice template | 400–1,000 | Has the problem now | High | **8** | Free tool |
 | client won't pay builder / customer refusing to pay | 50–200 | Has the problem now | Medium | **6** | Later, once the wording is tested |
-| powered now alternative / pricing | 50–150 | Ready to buy | Low | **8** | **Next** |
+| powered now alternative / pricing | 50–150 | Ready to buy | Low | **8** | **Written** |
 | builder payment schedule template | 100–300 | Has the problem now | Low | **8** | In stage payments guide |
 | construction management software small business | 200–500 | Ready to buy | Very high | **7** | Later |
 | variation order (construction, meaning) | 500–1,200 | Learning | Medium | **7** | In variation guide |
-| provisional sum / provisional sum meaning | 500–1,500 | Learning | Medium | **8** | **Next** |
+| provisional sum / provisional sum meaning | 500–1,500 | Learning | Medium | **8** | **Written** |
 | CIS deduction calculator | 2,000–6,000 | Mostly subcontractors | High | **7** | Free tool |
 | markup vs margin calculator | 1,000–3,000 | All kinds of business | High | **6** | Free tool |
 | buildertrend uk | 50–150 | Ready to buy | Low | **7** | Live |
-| buildxact pricing / alternative | 50–200 | Ready to buy | Low | **7** | To write |
+| buildxact pricing / alternative | 50–200 | Ready to buy | Low | **7** | **Written** |
 | fergus alternative | 30–100 | Ready to buy | Low | **6** | To write |
 | how much deposit should a builder ask for | 300–900 | Mostly homeowners | Medium | **6** | In stage payments guide |
 | how much profit should a builder make | 100–300 | Learning | Medium | **7** | In pricing guide |
@@ -151,9 +151,9 @@ Checked on Google UK on 26 December 2026. A suggestion means people search for i
 | builders quote template | uk, word, free | The free tool fits. Offer a Word file |
 | quoting software for builders | "best quoting software for builders", "estimating software for small builders uk" | Matches the live guide |
 | tradify alternatives | "tradify alternatives uk" | Matches the live guide. "Tradify" alone is now mostly a trading firm |
-| powered now | cost, reviews, "powered now vs tradify" | Write a comparison page |
-| buildxact | pricing, reviews, uk | Write a comparison page |
-| provisional sum | meaning, "vs prime cost", in construction | Strong. **Write this one next** |
+| powered now | cost, reviews, "powered now vs tradify" | **Written** |
+| buildxact | pricing, reviews, uk | **Written** |
+| provisional sum | meaning, "vs prime cost", in construction | Strong. **Written** |
 | client won't pay builder | **Nothing suggested** | Real problem, but test other wording first |
 
 ## 4. What the top articles do, and how to beat them
@@ -242,11 +242,12 @@ They link to each other, to the free tools and to the kitchen extension guide, s
 |---|---|
 | This week | Connect Search Console and submit `https://www.builder-os.co.uk/sitemap.xml`. Check volumes in Keyword Planner |
 | This week | In Search Console, check the site is included in Search generative AI features |
-| This week | Read the three articles. They carry your name, so change anything you'd say differently |
+| This week | Read the six new articles. They carry your name, so change anything you'd say differently |
 | January | Claim profiles on Capterra UK, GetApp and Software Advice, and ask early customers for honest reviews |
-| January | Recheck prices in the comparison articles. **Fergus and Buildxact may be out of date** |
+| Done 26 Dec | Rechecked prices in the comparison articles on vendor pages. Next recheck: March 2027 |
 | January | Expand the kitchen extension guide and give it real photos. It's the featured post and the thinnest |
-| January–February | Next articles: provisional sum vs PC sum, Powered Now alternatives, Buildxact pricing and alternatives |
+| Done 26 Dec | Written: provisional sum vs PC sum, Powered Now alternatives, Buildxact UK pricing and alternatives |
+| February | Next articles: Fergus alternatives, job management software for builders, and an Excel version of the variation template |
 | Monthly | Share one infographic a week on LinkedIn and in builders' groups, where the rules allow |
 | Quarterly | Look for pages in positions 5–20 in Search Console and improve those first |
 
@@ -256,7 +257,7 @@ They link to each other, to the free tools and to the kitchen extension guide, s
 
 **Company data:** filed accounts at Companies House for [BigChange](https://find-and-update.company-information.service.gov.uk/company/08189817/filing-history), [Joblogic](https://find-and-update.company-information.service.gov.uk/company/08455181/filing-history), [Commusoft](https://find-and-update.company-information.service.gov.uk/company/11611736/filing-history), [Powered Now](https://find-and-update.company-information.service.gov.uk/company/07647786/filing-history), and the register pages below. Also [BigChange, Latka](https://getlatka.com/companies/bigchange.com), [Tradify (UK)](https://find-and-update.company-information.service.gov.uk/company/11523487), [Fergus Software](https://find-and-update.company-information.service.gov.uk/company/11540688), [Fergus Software Systems (UK)](https://find-and-update.company-information.service.gov.uk/company/13288088), [Fergus, Latka](https://getlatka.com/companies/fergus.com), [Buildxact](https://find-and-update.company-information.service.gov.uk/company/12658969), [Houzz UK](https://find-and-update.company-information.service.gov.uk/company/08814778), [Buildertrend](https://www.zoominfo.com/c/buildertrend/346966160)
 
-**Prices:** [BuildersAI price comparison](https://buildersai.co.uk/blog/construction-software-pricing-uk), [Tradify vs Fergus](https://chippieapp.com/blog/tradify-vs-fergus), [Streamlined Analytics](https://streamlinedanalytics.co.uk/articles/construction-estimating-software/)
+**Prices, vendor pages (26 Dec 2026):** [Tradify](https://www.tradifyhq.com/uk/pricing), [Powered Now](https://powerednow.com/pricing/), [Fergus](https://fergus.com/uk/pricing/), [Buildxact](https://www.buildxact.com/uk/pricing/), [YourTradebase](https://www.yourtradebase.com/pricing), [Houzz Pro](https://www.houzz.co.uk/houzz-pro/pricing), [HBXL](https://hbxl.co.uk/pricing/). Third-party: [BuildersAI price comparison](https://buildersai.co.uk/blog/construction-software-pricing-uk), [Tradify vs Fergus](https://chippieapp.com/blog/tradify-vs-fergus), [Streamlined Analytics](https://streamlinedanalytics.co.uk/articles/construction-estimating-software/)
 
 **AI search:** [Google's guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), [Google on AI search](https://developers.google.com/search/blog/2025/05/succeeding-in-ai-search), [citation index](https://everything-pr.com/google-ai-overviews-citation-source-index-2026), [what gets cited](https://derivatex.agency/blog/what-content-gets-cited-google-ai-overviews/), [370,000 citations study](https://paradigmmedianetworks.com/ai-search-citation-study-2026/), [Princeton GEO study review](https://blckalpaca.at/en/knowledge-base/seo-geo/geo-generative-engine-optimization/the-princeton-geo-study-methodology-results-and-critique)
 

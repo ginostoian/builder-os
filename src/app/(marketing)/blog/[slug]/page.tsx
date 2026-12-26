@@ -207,7 +207,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
               <H2 id="pc">3. Be honest about provisional sums</H2>
               <P>
-                If the client hasn&apos;t chosen their worktop, don&apos;t guess and absorb the difference. Put in a clearly labelled provisional sum with a note explaining what it covers and when it&apos;ll be confirmed. Clients trust a quote more when it tells them where the uncertainty is.
+                If the client hasn&apos;t chosen their worktop, don&apos;t guess and absorb the difference. Put in a clearly labelled{" "}
+                <Link href="/blog/provisional-sum-vs-pc-sum" className="text-ink underline decoration-ink/30 underline-offset-[3px] hover:decoration-ink">
+                  PC sum or provisional sum
+                </Link>{" "}
+                with a note explaining what it covers and when it&apos;ll be confirmed. Clients trust a quote more when it tells them where the uncertainty is.
               </P>
               <blockquote className="my-9 pl-6 text-2xl leading-[1.4] font-medium tracking-[-0.02em] text-ink shadow-[inset_2px_0_0_var(--ink)]">
                 A quote that admits what it doesn&apos;t know yet is a quote the client believes about everything else.

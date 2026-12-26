@@ -24,7 +24,7 @@ export default function BestQuotingSoftwareForBuildersUk() {
     <>
       <AnswerCapsule>
         For a UK renovation firm with 3 to 15 people, the best quoting software turns your price list into a signed quote, stage payments and invoices without retyping
-        anything. Tradify and Powered Now suit reactive trade work at £28 to £40 per user a month. Buildxact and EstimatorXpress suit takeoff-heavy estimating. Builder OS
+        anything. Tradify and Powered Now suit reactive trade work at £32 to £44 per user a month for a team. Buildxact and EstimatorXpress suit takeoff-heavy estimating. Builder OS
         charges £49 or £119 per company (£89 for the first 100).
       </AnswerCapsule>
 
@@ -51,8 +51,8 @@ export default function BestQuotingSoftwareForBuildersUk() {
       </p>
       <p className={styles.p}>
         Most “best quoting software” lists ranking on Google are written by a vendor that puts itself first and buries the price comparison. We make Builder OS, so treat our
-        enthusiasm for it with the same suspicion. I co-own a UK renovation company, so slow quotes, unpriced variations and late stage payments are my problems too. That’s the lens here, and we show our working. Prices below come from each vendor’s published pricing or UK listings on Capterra, GetApp
-        and the Sage marketplace, checked in October 2026, and they’re shown before VAT. Where a vendor doesn’t publish UK prices we say so rather than guess.
+        enthusiasm for it with the same suspicion. I co-own a UK renovation company, so slow quotes, unpriced variations and late stage payments are my problems too. That’s the lens here, and we show our working. Prices below come from each vendor’s own UK pricing page, rechecked on 26 December 2026, and they’re shown before VAT on monthly billing. Buildertrend doesn’t publish prices, so we use third-party estimates and say so. Review
+        scores are from UK listings in October 2026.
       </p>
       <p className={styles.p}>We judged every tool against the same five questions:</p>
       <p className={styles.p}>
@@ -138,20 +138,19 @@ export default function BestQuotingSoftwareForBuildersUk() {
 
       <Figure
         src={img("quoting-software-monthly-cost-6-person-firm.png")}
-        height={880}
-        alt="Bar chart of monthly cost for a six-person UK building firm, excluding VAT: Builder OS Essentials £49, Builder OS Pro £119, Buildxact £99 to £179, Fergus about £160 to £230, Powered Now £168 to £240, Tradify £204 to £222, Buildertrend about £230 to £845."
-        caption="Six logins, monthly, before VAT. Ranges show the vendor’s cheapest and most expensive plans. Buildertrend is converted from US dollars at $1.30 to £1; Fergus is estimated from Australian list prices."
+        height={908}
+        alt="Bar chart of monthly cost for a six-person UK building firm, excluding VAT: Builder OS Essentials £49, Builder OS Pro £119, YourTradebase £104, Buildxact £119 to £349, Powered Now £192 to £240, Tradify £204 to £264, Fergus £234 to £270, Buildertrend about £230 to £845."
+        caption="Six logins, monthly, before VAT. Ranges show the vendor’s cheapest and most expensive plans. Buildertrend is converted from US dollars at $1.30 to £1."
       />
 
       <p className={styles.p}>
-        Two things stand out. First, the per-user tools land within a few pounds of each other, around £200 a month for six people. The bill rises in steps as you grow, so
-        hiring your seventh person costs you another £30 to £40 a month. Second, the platforms that charge per company or per tier (Builder OS, Buildxact) don’t punish you for
+        Two things stand out. First, the bigger per-user tools land close together, at roughly £190 to £270 a month for six people. The bill rises in steps as you grow, so
+        hiring your seventh person costs you another £32 to £45 a month. YourTradebase is the exception: £29 for the first person and £15 for each one after. Second, the platforms that charge per company or per tier (Builder OS, Buildxact) don’t punish you for
         giving site staff a login. That changes behaviour more than you’d think. When logins are free, the site team actually uses the app instead of sending photos on
         WhatsApp for someone in the office to file.
       </p>
       <p className={styles.p}>
-        Then there are the hidden costs. Some platforms charge onboarding fees, and Buildertrend’s are reported at $400 to $1,500. Desktop estimating software like EstimatorXpress
-        sells annual licences of £899 to £1,099 per seat. And every tool costs you the hours it takes to load your rates. Ask each vendor whether they import your price list for
+        Then there are the hidden costs. Some platforms charge onboarding fees, and Buildertrend’s are reported at $400 to $1,500. Add-ons count too: Buildxact’s AI tools cost £99 to £149 a month each unless your plan includes them. And every tool costs you the hours it takes to load your rates. Ask each vendor whether they import your price list for
         you.
       </p>
 
@@ -187,7 +186,7 @@ export default function BestQuotingSoftwareForBuildersUk() {
         152 reviews on <Cite href="https://www.capterra.co.uk/reviews/152413/tradify">Capterra UK</Cite>. The Access Group bought it in 2024.
       </p>
       <p className={styles.p}>
-        <strong>Price:</strong> £34 to £37 per user a month on UK listings. <strong>Where it falls short:</strong> it’s built around high-volume jobs. Renovation builders find
+        <strong>Price:</strong> £34 (Lite), £37 (Pro) or £44 (Plus) per user a month. <strong>Where it falls short:</strong> it’s built around high-volume jobs. Renovation builders find
         line-by-line quoting slower than a spreadsheet, and reviewers mention limited reporting and customisation. We compare it in detail in{" "}
         <In href="/blog/tradify-alternatives-for-builders">Tradify alternatives for builders</In>.
       </p>
@@ -198,10 +197,10 @@ export default function BestQuotingSoftwareForBuildersUk() {
       <p className={styles.p}>
         Powered Now is UK-built and has been around since 2013. It covers quotes, invoices, scheduling, digital forms and certificates, and connects to the main accounting
         packages. It claims more than 4,000 trade businesses and holds 4.7 out of 5 from 137 reviews on Capterra UK. For a small firm that also does compliance work, the forms
-        alone can justify it.
+        alone can justify it. See our guide to <In href="/blog/powered-now-alternatives">Powered Now alternatives</In> for how it compares.
       </p>
       <p className={styles.p}>
-        <strong>Price:</strong> £28, £32 or £40 per user a month plus VAT. <strong>Where it falls short:</strong> the interface feels older than newer tools, and it’s shaped
+        <strong>Price:</strong> £28 a month for a single user. Teams pay £32 or £40 per user, plus VAT, with two months free if you pay yearly. <strong>Where it falls short:</strong> the interface feels older than newer tools, and it’s shaped
         around smaller jobs rather than multi-stage projects.
       </p>
 
@@ -210,8 +209,8 @@ export default function BestQuotingSoftwareForBuildersUk() {
       </h3>
       <p className={styles.p}>
         YourTradebase started in 2010, when a builder and his web-developer cousin got fed up with paperwork. It still feels like it: simple quotes, jobs, invoices and
-        certificates, with no clutter. Its 4.9 out of 5 rating is the highest here, though from a smaller pool of 59 reviews. <strong>Price:</strong> listed from about £31 a
-        month. <strong>Where it falls short:</strong> growing teams outgrow it. There’s less depth on stage payments, variations and team management.
+        certificates, with no clutter. Its 4.9 out of 5 rating is the highest here, though from a smaller pool of 59 reviews. <strong>Price:</strong> £29 a
+        month, plus £15 for each extra user. <strong>Where it falls short:</strong> growing teams outgrow it. There’s less depth on stage payments, variations and team management.
       </p>
 
       <h3 id="fergus" className={styles.h3}>
@@ -219,8 +218,8 @@ export default function BestQuotingSoftwareForBuildersUk() {
       </h3>
       <p className={styles.p}>
         Fergus came out of a New Zealand plumbing firm and is strongest at what happens after the quote. It tracks real-time job costs, work in progress, and what each job is
-        actually making. It’s rated 4.6 out of 5 from 155 reviews, and reviewers praise its Xero link. <strong>Price:</strong> per user; Australian list prices of A$53 to A$75
-        suggest roughly £27 to £38 per user in the UK, so ask for a UK quote. <strong>Where it falls short:</strong> reviewers mention a clumsy calendar and limited
+        actually making. It’s rated 4.6 out of 5 from 155 reviews, and reviewers praise its Xero link. <strong>Price:</strong> from £39 (Essentials) or £45 (Professional) per user a month, with timesheet-only
+        logins from £12. <strong>Where it falls short:</strong> reviewers mention a clumsy calendar and limited
         customisation. Its quoting is solid rather than fast.
       </p>
 
@@ -229,8 +228,8 @@ export default function BestQuotingSoftwareForBuildersUk() {
       </h3>
       <p className={styles.p}>
         If you price new builds or big extensions from architect’s drawings, Buildxact’s digital takeoff saves real time. You measure walls, floors and roofs on screen and they
-        flow into your estimate, backed by a supplier price catalogue. It launched in the UK in 2022. <strong>Price:</strong> £99 a month for estimating, £179 for Pro, on{" "}
-        <Cite href="https://www.capterra.co.uk/software/173135/buildxact">Capterra UK</Cite>. <strong>Where it falls short:</strong> there’s a learning curve, and its UK price
+        flow into your estimate, backed by a supplier price catalogue. It launched in the UK in 2022. <strong>Price:</strong> £119, £209 or £349 a month, or less on a 12-month commitment, on{" "}
+        <Cite href="https://www.buildxact.com/uk/pricing/">its UK pricing page</Cite>. We break the plans down in <In href="/blog/buildxact-uk">Buildxact UK</In>. <strong>Where it falls short:</strong> there’s a learning curve, and its UK price
         data is thinner than in its home market.
       </p>
 
@@ -239,7 +238,7 @@ export default function BestQuotingSoftwareForBuildersUk() {
       </h3>
       <p className={styles.p}>
         EstimatorXpress, from Bristol-based HBXL, is the long-standing UK desktop estimating package. It has deep UK pricing libraries and outputs that quantity surveyors
-        recognise. <strong>Price:</strong> roughly £899 to £1,099 a year per licence, or a one-off perpetual licence from about £1,999. <strong>Where it falls short:</strong>{" "}
+        recognise. <strong>Price:</strong> from £69 a month plus VAT, or from £109 with on-screen takeoff. <strong>Where it falls short:</strong>{" "}
         it estimates and stops there. There’s no client portal, no payment plans and no team app, and it has a real learning curve. Many firms pair it with something else for
         the rest.
       </p>
@@ -249,7 +248,7 @@ export default function BestQuotingSoftwareForBuildersUk() {
       </h3>
       <p className={styles.p}>
         Houzz Pro bundles estimates, proposals, mood boards and a 3D floor planner with a profile on Houzz’s homeowner marketplace. Kitchen, bathroom and interiors firms like the
-        visual side, and it’s rated 4.3 out of 5 from about 1,087 reviews. <strong>Price:</strong> listed from about £54 a month, with add-ons per user. <strong>Where it falls
+        visual side, and it’s rated 4.3 out of 5 from about 1,087 reviews. <strong>Price:</strong> £89 (Essential) or £139 (Pro) a month with one seat, then £47 a month for each extra user. Estimates are only on Pro. <strong>Where it falls
         short:</strong> reviews repeatedly mention billing and contract disputes and patchy support. Read the cancellation terms before you sign an annual deal.
       </p>
 
@@ -271,17 +270,17 @@ export default function BestQuotingSoftwareForBuildersUk() {
         an add-on or a workaround.
       </p>
       <DataTable
-        caption="Checked October 2026 from vendor sites and UK listings. Prices per month, before VAT."
+        caption="Checked 26 December 2026 on vendor pricing pages. Prices per month, before VAT."
         head={["Tool", "Price model", "Online acceptance", "Stage payments", "CIS / reverse charge", "Best for"]}
         rows={[
           ["Builder OS", "£0 / £49 / £119 per company", "✓ typed signature", "✓ payment plans", "CIS ✓", "Renovation firms, 3–15 people"],
-          ["Tradify", "£34–£37 per user", "✓", "✓ % of quote", "Check in trial", "Reactive trade teams"],
-          ["Powered Now", "£28–£40 per user", "✓", "Check in trial", "Check in trial", "Small UK trade firms, certificates"],
-          ["YourTradebase", "From ~£31", "✓ optional signature", "Check in trial", "Check in trial", "Sole-trader builders"],
-          ["Fergus", "Per user (~£27–£38)", "Check in trial", "Check in trial", "Check in trial", "Job costing"],
-          ["Buildxact", "£99–£179", "✓", "Check in trial", "Check in trial", "Takeoffs from drawings"],
-          ["EstimatorXpress", "£899–£1,099 a year per licence", "—", "—", "—", "Detailed UK estimating"],
-          ["Houzz Pro", "From ~£54 + users", "✓", "Check in trial", "Check in trial", "Design-led kitchen and bath firms"],
+          ["Tradify", "£34–£44 per user", "✓ from Pro", "✓ % of quote", "Check in trial", "Reactive trade teams"],
+          ["Powered Now", "£28 for one, £32–£40 per user for teams", "✓", "✓", "CIS ✓", "Small UK trade firms, certificates"],
+          ["YourTradebase", "£29, plus £15 per extra user", "✓ optional signature", "Check in trial", "Check in trial", "Sole-trader builders"],
+          ["Fergus", "£39–£45 per user", "Check in trial", "Check in trial", "Check in trial", "Job costing"],
+          ["Buildxact", "£119–£349 per company", "✓", "Check in trial", "Check in trial", "Takeoffs from drawings"],
+          ["EstimatorXpress", "From £69", "—", "—", "—", "Detailed UK estimating"],
+          ["Houzz Pro", "£89–£139, plus £47 per extra user", "✓", "Check in trial", "Check in trial", "Design-led kitchen and bath firms"],
           ["Buildertrend", "Unpublished, USD", "✓", "✓", "Not in feature list", "Large design-and-build"],
         ]}
       />
