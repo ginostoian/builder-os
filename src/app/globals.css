@@ -63,6 +63,20 @@
   --brand-tint: #fffaf6;
   --brand-deep: #8a3a15;
 
+  /* Floor plans */
+  --plan-paper: #ffffff;
+  --plan-grid: #f1f0ec;
+  --plan-grid-2: #e4e2dc;
+  --plan-room: #faf9f6;
+  --plan-wall: #2b2a27;
+  --plan-new: oklch(0.62 0.17 42);
+  --plan-remove: #a6a49c;
+  --plan-line: #55534d;
+  --plan-soft: #b9b7af;
+  --plan-fill: #ffffff;
+  --plan-text: #111110;
+  --plan-muted: #6b6a64;
+
   --av-sand: #e6e1d8;
   --av-sage: #dce5df;
   --av-lilac: #e3e0ee;
@@ -150,6 +164,19 @@
 
     --brand-tint: #2a1e17;
     --brand-deep: #f7b698;
+
+    --plan-paper: #161615;
+    --plan-grid: #1f1f1d;
+    --plan-grid-2: #2b2b28;
+    --plan-room: #1e1e1c;
+    --plan-wall: #d9d7d0;
+    --plan-new: oklch(0.71 0.165 44);
+    --plan-remove: #75746e;
+    --plan-line: #a9a79f;
+    --plan-soft: #55544f;
+    --plan-fill: #262624;
+    --plan-text: #f0efeb;
+    --plan-muted: #a3a29b;
 
     --av-sand: #3b372f;
     --av-sage: #2c3a32;

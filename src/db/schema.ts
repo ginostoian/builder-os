@@ -40,6 +40,7 @@ import { MAX_SNAG_PHOTOS, SNAG_STATUSES, type HandoverSnapshot, type SnagPhoto }
 import { CHASE_KINDS } from "../core/chase-kinds";
 import type { LetterSnapshot } from "../core/chasing";
 import { CLIENT_KINDS } from "../core/client-kind";
+import type { PlanDoc } from "../core/floorplan/plan";
 import { SAFETY_KINDS, type SafetyContent, type SafetySnapshot } from "../core/safety";
 import { MAX_DIARY_PHOTOS, PROJECT_STATUSES, TASK_STATUSES, WEATHER } from "../core/projects";
 import { WORKER_KINDS } from "../core/team";
@@ -1941,3 +1942,34 @@ export const sampleRecords = pgTable(
   (t) => [tenantPolicy(t.orgId), sampleCleanup(t.orgId), primaryKey({ name: "sample_records_pkey", columns: [t.orgId, t.kind, t.recordId] })],
 ).enableRLS();
 
+/**
+ * Floor plans drawn in the app (src/core/floorplan). `is_template` marks the company's own starting points.
+ * `revision` goes up with every save, so two people editing can't silently overwrite each other.
+ */
+export const floorPlans = pgTable(
+  "floor_plans",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    /** Deleting the job or client keeps the plan: the migration clears only this column, not org_id. */
+    projectId: uuid("project_id"),
+    clientId: uuid("client_id"),
+    isTemplate: boolean("is_template").notNull().default(false),
+    content: jsonb("content").$type<PlanDoc>().notNull(),
+    revision: integer("revision").notNull().default(1),
+    createdByMemberId: uuid("created_by_member_id"),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    unique("floor_plans_org_id_id_key").on(t.orgId, t.id),
+    foreignKey({ name: "floor_plans_project_fk", columns: [t.orgId, t.projectId], foreignColumns: [projects.orgId, projects.id] }).onDelete("set null"),
+    foreignKey({ name: "floor_plans_client_fk", columns: [t.orgId, t.clientId], foreignColumns: [clients.orgId, clients.id] }).onDelete("set null"),
+    foreignKey({ name: "floor_plans_member_fk", columns: [t.orgId, t.createdByMemberId], foreignColumns: [members.orgId, members.id] }),
+    index("floor_plans_updated_idx").on(t.orgId, t.isTemplate, t.updatedAt),
+    index("floor_plans_project_idx").on(t.orgId, t.projectId),
+    len("floor_plans_name_len", t.name, TEXT.name),
+    check("floor_plans_content_size", sql`char_length(${t.content}::text) <= 800000`),
+  ],
+).enableRLS();

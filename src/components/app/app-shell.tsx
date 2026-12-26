@@ -17,6 +17,7 @@ import {
   Lock,
   Plus,
   Receipt,
+  Ruler,
   Search,
   Settings,
   ShoppingCart,
@@ -42,6 +43,7 @@ const nav: NavItem[] = [
   { id: "templates", label: "Service library", icon: Library, href: appRoutes.library, screen: "templates" },
   { id: "variations", label: "Variations", icon: FileDiff, href: appRoutes.variations, badge: "2", screen: "variations" },
   { id: "board", label: "Projects", icon: SquareKanban, href: appRoutes.projects, badge: "7", screen: "board" },
+  { id: "floorplans", label: "Floor plans", icon: Ruler, href: appRoutes.floorPlans, screen: "floorplans" },
   { id: "calendar", label: "Calendar", icon: CalendarDays, href: appRoutes.calendar, screen: "calendar" },
   { id: "invoices", label: "Payments", icon: Receipt, href: appRoutes.payments, screen: "invoices" },
   { id: "purchases", label: "Purchases", icon: ShoppingCart, href: appRoutes.purchases, screen: "purchases" },
@@ -71,6 +73,7 @@ const crumbs: Record<AdminScreen, [string, string]> = {
   reports: ["Reports", "Job costing"],
   pipeline: ["Pipeline", "Board"],
   calendar: ["Calendar", "This month"],
+  floorplans: ["Floor plans", "All plans"],
   settings: ["Settings", "Company"],
 };
 

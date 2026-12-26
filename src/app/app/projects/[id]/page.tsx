@@ -21,6 +21,11 @@ import { quoteRef } from "@/core/quote";
 import { can } from "@/core/roles";
 import { id as uuid } from "@/core/schemas";
 import { clientOptions } from "@/db/clients";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { hasFeature } from "@/server/plan";
+import { PlanCard } from "@/components/floorplan/plan-card";
+import { listFloorPlans } from "@/db/floorplans";
 import { assignableMembers, assignableWorkers, getProject, listDiary, listFiles, projectMoney } from "@/db/projects";
 import { projectSafety, safetyToCopy } from "@/db/safety";
 import { listSnags, projectHandover } from "@/db/handover";
@@ -43,6 +48,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   const canEdit = can(session.role, "projects.edit");
   const seesMoney = can(session.role, "quotes.edit");
   const today = ukToday();
+  const planHasFloorPlans = await hasFeature("floor_plans");
 
   const data = await withSession(session, async (tx) => {
     const found = await getProject(tx, session.orgId, id);
@@ -61,6 +67,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
       handover: view === "snags" ? await projectHandover(tx, session.orgId, id) : null,
       client: view === "snags" ? await clientContact(tx, session.orgId, found.project.clientId) : undefined,
       files: await listFiles(tx, session.orgId, id),
+      floorPlans: view === "files" && planHasFloorPlans ? (await listFloorPlans(tx, session.orgId, { projectId: id })).plans : null,
       money: q && seesMoney ? await projectMoney(tx, session.orgId, q) : null,
       costing: view === "costs" ? await jobCosting(tx, session.orgId, id) : null,
       costProjects: view === "costs" ? await costProjects(tx, session.orgId) : [],
@@ -68,7 +75,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
     };
   });
   if (!data) notFound();
-  const { found } = data;
+  const { found, floorPlans } = data;
   const p = found.project;
   const tasks = found.tasks;
 
@@ -139,6 +146,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
         />
       )}
       {view === "files" && (
+        <>
         <ProjectFiles
           projectId={p.id}
           files={data.files.map((f) => ({ id: f.id, name: f.name, url: privateUrl(f.storageKey), contentType: f.contentType, sizeBytes: f.sizeBytes, shareWithClient: f.shareWithClient, uploadedByName: f.uploadedByName, createdAt: f.createdAt }))}
@@ -146,6 +154,28 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
           storageEnabled={storageConfigured()}
           shareProgress={p.shareProgress}
         />
+          {floorPlans && (
+            <section className="mt-5 flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-[13.5px] font-semibold">Floor plans</h2>
+                {canEdit && (
+                  <Button variant="secondary" asChild>
+                    <Link href={`/app/floor-plans?new=1&project=${p.id}`}>New floor plan</Link>
+                  </Button>
+                )}
+              </div>
+              {floorPlans.length > 0 ? (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  {floorPlans.map((f) => (
+                    <PlanCard key={f.id} plan={f} />
+                  ))}
+                </div>
+              ) : (
+                <p className="text-subtle">None for this project yet.</p>
+              )}
+            </section>
+          )}
+        </>
       )}
       {view === "costs" && data.costing && (
         <CisProvider subcontractors={data.cis}>

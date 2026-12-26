@@ -47,6 +47,7 @@ export const FEATURES = {
   variations: "essentials",
   /** Payment plans, invoices and payment reminders. */
   invoicing: "essentials",
+  floor_plans: "essentials",
   projects: "pro",
   team: "pro",
   site_app: "pro",
@@ -64,6 +65,7 @@ export const FEATURE_LABEL: Record<Feature, string> = {
   branding: "Your branding on quotes and invoices",
   variations: "Variations",
   invoicing: "Payment plans, invoices and reminders",
+  floor_plans: "Floor plans",
   projects: "Projects",
   team: "Team, timesheets and certificates",
   site_app: "The site app",

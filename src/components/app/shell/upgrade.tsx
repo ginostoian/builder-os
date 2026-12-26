@@ -6,6 +6,7 @@ import { FEATURE_LABEL, PLAN_LABEL, planFor, type Feature } from "@/core/plans";
 const PITCH: Partial<Record<Feature, string>> = {
   variations: "Price extra work, get the client's sign-off online, and bill it on the next invoice.",
   invoicing: "Payment plans, an invoice from each stage, and reminders that chase for you.",
+  floor_plans: "Draw rooms to scale, place doors, bathrooms and kitchens, and print the plan for your client.",
   projects: "Boards, timelines, the site diary and files for every job, with progress your client can see.",
   team: "Everyone who works for you, their certificates and day rates, the week's plan and timesheets.",
   costs: "Receipts, purchase orders and job costing: see your real margin on every job.",
@@ -23,7 +24,7 @@ export function UpgradePanel({ feature }: { feature: Feature }) {
         <span className="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-brand/10 text-brand">
           <Lock className="size-4" />
         </span>
-        <h1 className="text-[18px] font-semibold tracking-[-0.02em]">{FEATURE_LABEL[feature]} is on {plan}</h1>
+        <h1 className="text-[18px] font-semibold tracking-[-0.02em]">{FEATURE_LABEL[feature]} {feature === "floor_plans" ? "are" : "is"} on {plan}</h1>
         <p className="mt-1.5 text-ink-2">{PITCH[feature] ?? `Upgrade to ${plan} to use it.`}</p>
         <Button asChild className="mt-5">
           <Link href="/app/settings/billing">

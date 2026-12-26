@@ -11,4 +11,5 @@ export const SCREEN_FEATURE: Partial<Record<AdminScreen, Feature>> = {
   reports: "reports",
   pipeline: "pipeline",
   calendar: "calendar",
+  floorplans: "floor_plans",
 };
