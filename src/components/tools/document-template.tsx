@@ -482,7 +482,7 @@ function Preview({
 
         <footer className="mt-10 flex flex-wrap justify-between gap-2 border-t border-hairline pt-3 text-[10.5px] text-subtle">
           <span>{business.vatNumber ? `VAT number ${business.vatNumber}` : ""}</span>
-          <span>Made with the free {quote ? "quote" : "invoice"} template at builder-os.co.uk</span>
+          <span>Made with the free {quote ? "quote" : "invoice"} template at www.builder-os.co.uk</span>
         </footer>
       </article>
     </div>

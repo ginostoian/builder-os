@@ -104,7 +104,8 @@ export default function BestQuotingSoftwareForBuildersUk() {
         Look for a way to price a change on site, show the client photos and get their signature before the work goes in. Then check the money side: can you attach a payment
         plan to the quote (deposit, groundworks, watertight, completion) and raise each invoice from it in one click? Our{" "}
         <In href="/tools/retention-calculator">retention calculator</In> shows how much a 5% holdback ties up on a typical job. That money is easy to lose track of without a
-        schedule.
+        schedule. For the detail, see our guides to <In href="/blog/stage-payments-for-building-work">stage payments</In> and{" "}
+        <In href="/blog/variation-order-template-uk">variation orders</In>, which comes with a free template.
       </p>
 
       <h3 id="uk-tax" className={styles.h3}>

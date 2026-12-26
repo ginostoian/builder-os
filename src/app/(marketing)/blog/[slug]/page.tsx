@@ -215,7 +215,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
               <H2 id="markup">4. Mark up per line, not per job</H2>
               <P>
-                A flat 15% across everything sounds tidy, but it over-prices client-supplied items and under-prices the risky ones. In this example it&apos;s 0% on fitting client-supplied units, 8% on the roof lantern (a supplied item with little risk), and 15% on groundworks, where surprises live.
+                A flat 15% across everything sounds tidy, but it over-prices client-supplied items and under-prices the risky ones. In this example it&apos;s 0% on fitting client-supplied units, 8% on the roof lantern (a supplied item with little risk), and 15% on groundworks, where surprises live. If you&apos;re not sure what your markup should be, start with{" "}
+                <Link href="/blog/how-to-price-building-work" className="text-ink underline decoration-ink/30 underline-offset-[3px] hover:decoration-ink">
+                  how to price building work
+                </Link>
+                .
               </P>
               <div className="my-8 flex items-start gap-4 rounded-2xl bg-night px-6 py-[22px] text-night-ink">
                 <Lightbulb className="mt-[3px] size-[18px] flex-none" />
@@ -226,7 +230,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
               <H2 id="plan">5. Attach the payment plan to the quote</H2>
               <P>
-                The time to agree how you&apos;ll get paid is before the client signs, not after. This one has four stages tied to things you can point at: deposit on booking, groundworks complete, watertight, practical completion. Nobody can argue about whether a stage has been reached.
+                The time to agree how you&apos;ll get paid is before the client signs, not after. This one has four stages tied to things you can point at: deposit on booking, groundworks complete, watertight, practical completion. Nobody can argue about whether a stage has been reached. There are more example schedules in our{" "}
+                <Link href="/blog/stage-payments-for-building-work" className="text-ink underline decoration-ink/30 underline-offset-[3px] hover:decoration-ink">
+                  guide to stage payments
+                </Link>
+                .
               </P>
 
               <H2 id="send">6. Send it while they&apos;re still excited</H2>

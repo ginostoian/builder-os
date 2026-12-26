@@ -182,7 +182,7 @@ export default function BuildertrendUk() {
         alt="Translation table of US construction software terms to UK equivalents: change order means variation; punch list means snagging list; allowances means PC sums and provisional sums; draws or progress billing means stage payments; 1099 subcontractors means CIS subcontractors; sales tax means VAT; bid means quote or tender; remodel means renovation or refurbishment."
       />
       <p className={styles.p}>
-        Your client will see “change order” where they expect “variation”, and “punch list” instead of “snagging list”. Some terms can be relabelled, and some can’t. Every
+        Your client will see “change order” where they expect “<In href="/blog/variation-order-template-uk">variation</In>”, and “punch list” instead of “snagging list”. Some terms can be relabelled, and some can’t. Every
         mismatch is something you explain on the phone, and it chips away at the professional impression the software is supposed to create.
       </p>
 

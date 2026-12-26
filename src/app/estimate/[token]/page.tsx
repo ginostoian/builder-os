@@ -42,7 +42,7 @@ export default async function EstimatePage({ params, searchParams }: { params: P
       {!embed && (
         <p className="mt-4 text-center text-[12px] text-subtle">
           Cost estimator by{" "}
-          <a href="https://builder-os.co.uk/tools/renovation-cost-calculator" target="_blank" rel="noopener" className="underline underline-offset-2">
+          <a href="https://www.builder-os.co.uk/tools/renovation-cost-calculator" target="_blank" rel="noopener" className="underline underline-offset-2">
             Builder OS
           </a>
         </p>

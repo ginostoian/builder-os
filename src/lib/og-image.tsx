@@ -6,7 +6,7 @@ import { ImageResponse } from "next/og";
  */
 export const OG_SIZE = { width: 1200, height: 630 };
 
-export function ogImage({ label, title, footer = "builder-os.co.uk" }: { label: string; title: string; footer?: string }) {
+export function ogImage({ label, title, footer = "www.builder-os.co.uk" }: { label: string; title: string; footer?: string }) {
   const bar = { height: 13, background: "#FFFFFF", borderRadius: 4 };
   return new ImageResponse(
     (

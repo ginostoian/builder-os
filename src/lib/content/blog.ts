@@ -4,7 +4,7 @@
 import { FOUNDER } from "./founder";
 import { BLOG_ARTICLES, blogArticlePath } from "./articles";
 
-export const blogCategories = ["Quoting", "Choosing software"] as const;
+export const blogCategories = ["Quoting", "Getting paid", "Choosing software"] as const;
 export type BlogCategory = (typeof blogCategories)[number];
 
 export type Post = {
