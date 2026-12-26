@@ -15,6 +15,7 @@ import {
   HardHat,
   Library,
   Receipt,
+  Ruler,
   ShieldCheck,
   SquareKanban,
   Users,
@@ -62,6 +63,16 @@ const before: Module[] = [
     points: ["A standard bathroom added as one bundle", "Upload the price list you already have", "Change a rate for one job without touching the rest", "The small items nobody forgets any more"],
     screen: "templates",
     url: "app.builder-os.co.uk/library",
+  },
+  {
+    id: "floor-plans",
+    icon: Ruler,
+    eyebrow: "Floor plans",
+    title: "Measure up once. Price it from the drawing.",
+    body: "Sizes on the back of a receipt get lost, and a wrong one comes out of your margin. Draw the rooms to scale, drop in the bath, the units and the doors, and the floor, wall and skirting sizes work themselves out. Then put them straight on the quote.",
+    points: ["Draw walls with the mouse or type the exact length", "Start from a ready-made bathroom, kitchen or house", "Each room becomes a section of the quote, already measured", "Your client sees the plan next to the price"],
+    screen: "floorplans",
+    url: "app.builder-os.co.uk/floor-plans",
   },
   {
     id: "portal",
@@ -120,6 +131,7 @@ const after: Module[] = [
 const jump: [string, LucideIcon, string][] = [
   ["Quoting", FileSpreadsheet, "quoting"],
   ["Library", Library, "library"],
+  ["Floor plans", Ruler, "floor-plans"],
   ["Client portal", Globe, "portal"],
   ["Variations", FileDiff, "variations"],
   ["Payments", Receipt, "payments"],

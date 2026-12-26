@@ -5,11 +5,23 @@ import { PlanSvg } from "./plan-svg";
 
 const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 
+/** What the wall colours mean, when there's more than one. */
+export function PlanKey({ doc }: { doc: PlanDoc }) {
+  const kinds = new Set(doc.walls.map((w) => w.kind));
+  if (kinds.size < 2) return null;
+  return (
+    <p className="mb-3 flex flex-wrap gap-4 text-[12px] text-ink-2">
+      <span className="flex items-center gap-1.5"><i className="h-2 w-5 bg-(--plan-wall)" /> Existing wall</span>
+      {kinds.has("new") && <span className="flex items-center gap-1.5"><i className="h-2 w-5 bg-(--plan-new)" /> New wall</span>}
+      {kinds.has("remove") && <span className="flex items-center gap-1.5"><i className="h-2 w-5 border border-dashed border-(--plan-remove)" /> Wall to remove</span>}
+    </p>
+  );
+}
+
 /** The plan on paper: A4 landscape, always light, with the room sizes underneath. */
 export function PlanSheet({ company, name, job, updatedAt, doc }: { company: string; name: string; job: string; updatedAt: Date; doc: PlanDoc }) {
   const rooms = findRooms(doc);
   const totals = planTotals(doc, rooms);
-  const kinds = new Set(doc.walls.map((w) => w.kind));
   return (
     <div className="light rounded-[14px] bg-card p-6 shadow-ring sm:p-9 print:rounded-none print:p-0 print:shadow-none">
       <style>{"@page { size: A4 landscape; margin: 12mm; }"}</style>
@@ -28,13 +40,7 @@ export function PlanSheet({ company, name, job, updatedAt, doc }: { company: str
       ) : (
         <PlanSvg doc={doc} width={1000} height={520} detail title={`Floor plan: ${name}`} className="mx-auto my-5 block h-[620px] max-h-[70vh] w-full print:my-3 print:h-[138mm] print:max-h-none" />
       )}
-      {kinds.size > 1 && (
-        <p className="mb-3 flex flex-wrap gap-4 text-[12px] text-ink-2">
-          <span className="flex items-center gap-1.5"><i className="h-2 w-5 bg-(--plan-wall)" /> Existing wall</span>
-          {kinds.has("new") && <span className="flex items-center gap-1.5"><i className="h-2 w-5 bg-(--plan-new)" /> New wall</span>}
-          {kinds.has("remove") && <span className="flex items-center gap-1.5"><i className="h-2 w-5 border border-dashed border-(--plan-remove)" /> Wall to remove</span>}
-        </p>
-      )}
+      <PlanKey doc={doc} />
       {rooms.length > 0 && (
         <table className="w-full break-inside-avoid border-t border-hairline text-left text-[12.5px]">
           <thead className="text-subtle">

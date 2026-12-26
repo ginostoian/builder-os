@@ -1969,7 +1969,27 @@ export const floorPlans = pgTable(
     foreignKey({ name: "floor_plans_member_fk", columns: [t.orgId, t.createdByMemberId], foreignColumns: [members.orgId, members.id] }),
     index("floor_plans_updated_idx").on(t.orgId, t.isTemplate, t.updatedAt),
     index("floor_plans_project_idx").on(t.orgId, t.projectId),
+    index("floor_plans_client_idx").on(t.orgId, t.clientId),
     len("floor_plans_name_len", t.name, TEXT.name),
     check("floor_plans_content_size", sql`char_length(${t.content}::text) <= 800000`),
+  ],
+).enableRLS();
+
+/** Floor plans attached to a quote. Sending freezes a copy into the version, so this only matters while it's a draft. */
+export const quoteFloorPlans = pgTable(
+  "quote_floor_plans",
+  {
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    quoteId: uuid("quote_id").notNull(),
+    floorPlanId: uuid("floor_plan_id").notNull(),
+    position: integer("position").notNull(),
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    primaryKey({ name: "quote_floor_plans_pkey", columns: [t.orgId, t.quoteId, t.floorPlanId] }),
+    foreignKey({ name: "quote_floor_plans_quote_fk", columns: [t.orgId, t.quoteId], foreignColumns: [quotes.orgId, quotes.id] }).onDelete("cascade"),
+    foreignKey({ name: "quote_floor_plans_plan_fk", columns: [t.orgId, t.floorPlanId], foreignColumns: [floorPlans.orgId, floorPlans.id] }).onDelete("cascade"),
+    index("quote_floor_plans_plan_idx").on(t.orgId, t.floorPlanId),
+    check("quote_floor_plans_position_nonneg", sql`${t.position} >= 0`),
   ],
 ).enableRLS();

@@ -7,7 +7,7 @@ import { quoteRef } from "@/core/quote";
 import { id as uuid } from "@/core/schemas";
 import { clientOptions } from "@/db/clients";
 import { cancelledMoney, contractCancellation, hasContactAddress } from "@/db/cancellations";
-import { getQuote, libraryForQuotes } from "@/db/quotes";
+import { attachedFloorPlans, getQuote, libraryForQuotes } from "@/db/quotes";
 import { currentPortalToken, latestVersion, quoteActivity } from "@/db/sending";
 import { paymentSettings, quoteSchedule } from "@/db/invoices";
 import { heldRetentions } from "@/db/retentions";
@@ -20,6 +20,7 @@ import { can } from "@/core/roles";
 import { requirePermission, withSession } from "@/auth/session";
 import { emailConfigured } from "@/server/email";
 import { appOrigin, portalUrl } from "@/server/origin";
+import { hasFeature } from "@/server/plan";
 
 export const metadata: Metadata = { title: "Quote" };
 
@@ -39,6 +40,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         sentVersions: activity.versions.length,
         clients: await clientOptions(tx, session.orgId, loaded.quote.clientId),
         library: await libraryForQuotes(tx, session.orgId),
+        floorPlans: await attachedFloorPlans(tx, session.orgId, id),
         hasVatNumber: await vatRegistered(tx, session.orgId),
         hasAddress: await hasContactAddress(tx, session.orgId),
       };
@@ -84,6 +86,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
             vatTreatment: q.vatTreatment,
             sections: data.loaded.sections,
             paymentPlan: q.paymentPlan ?? [],
+            floorPlans: data.floorPlans,
           }}
           clients={data.clients}
           library={data.library}
@@ -94,6 +97,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
           sentVersions={data.sentVersions}
           hasVatNumber={data.hasVatNumber}
           hasAddress={data.hasAddress}
+          floorPlansOn={await hasFeature("floor_plans")}
         />
       </LiveAppShell>
     );

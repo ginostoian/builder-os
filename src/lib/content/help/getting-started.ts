@@ -145,7 +145,7 @@ export const GETTING_STARTED_ARTICLES: HelpArticle[] = [
         items: [
           "**Find your way around:** the two-minute tour.",
           "**Set up your company:** your details, logo, bank details and team.",
-          "**Price your work:** your service library and bundles.",
+          "**Price your work:** your service library, bundles and your first floor plan.",
           "**Quote and win:** build, send and get a quote signed.",
           "**Get paid:** payment plans, invoices and reminders.",
           "**Run the job:** projects, the site app, variations and job costs.",

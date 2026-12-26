@@ -4,6 +4,7 @@
  * this, never from the live draft, so what a client signs is exactly what they were sent.
  */
 import type { Contact } from "./cancellation";
+import type { PlanDoc } from "./floorplan/plan";
 import type { Address } from "./schemas";
 import { computePlan, type DueKind, type PlanStage } from "./payment-plan";
 import { lineTotal, quoteRef, quoteTotals, sellRate } from "./quote";
@@ -25,8 +26,11 @@ export type QuoteSnapshot = {
   paymentPlan?: SnapshotStage[];
   /** Set when the quote carries the 14-day right to cancel: who to tell. */
   cancellation?: Contact;
+  /** Floor plans attached to the quote, as they were when it was sent. Left out when there are none. */
+  floorPlans?: SnapshotPlan[];
 };
 
+export type SnapshotPlan = { id: string; name: string; doc: PlanDoc };
 export type SnapshotStage = { id: string; label: string; amount: number; dueKind: DueKind; dueDate: string | null };
 
 export type SnapshotInput = {
@@ -37,6 +41,7 @@ export type SnapshotInput = {
   /** The quote's plan; buildSnapshot throws PlanError if it doesn't add up. Empty means the default. */
   paymentPlan: PlanStage[];
   cancellation?: Contact;
+  floorPlans?: SnapshotPlan[];
   sections: {
     id: string;
     name: string;
@@ -79,6 +84,7 @@ export function buildSnapshot(input: SnapshotInput): QuoteSnapshot {
     totals: { net: totals.net, vat: totals.vat, total: totals.total, ...(totals.reverseChargeVat ? { reverseChargeVat: totals.reverseChargeVat } : {}) },
     paymentPlan: plan.stages.map((st) => ({ id: st.id, label: st.label, amount: st.amount, dueKind: st.dueKind, dueDate: st.dueKind === "date" ? (st.dueDate ?? null) : null })),
     ...(input.cancellation ? { cancellation: input.cancellation } : {}),
+    ...(input.floorPlans?.length ? { floorPlans: input.floorPlans.map(({ id, name, doc }) => ({ id, name, doc })) } : {}),
   };
 }
 

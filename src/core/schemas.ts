@@ -19,7 +19,7 @@ import { WORKER_KINDS } from "./team";
 import { EXPENSE_CATEGORIES, MAX_PO_LINES } from "./costs";
 import { AUTOMATION_TRIGGERS, LEAD_SOURCES, LEAD_STAGES, LOST_REASONS, MAX_AUTOMATION_STEPS, MAX_DELAY_DAYS } from "./pipeline";
 import { MAX_PAYMENT_STAGES, PAYMENT_AMOUNT_KINDS, PAYMENT_DUE_KINDS } from "./payment-plan";
-import { MAX_BUNDLE_ITEMS, MAX_LINES_PER_QUOTE, MAX_MARKUP_BPS, MAX_PATCH_OPS, MAX_QTY, MAX_RATE_PENCE, MAX_VAT_BPS, QTY_DECIMALS, TEXT } from "./limits";
+import { MAX_BUNDLE_ITEMS, MAX_LINES_PER_QUOTE, MAX_MARKUP_BPS, MAX_PATCH_OPS, MAX_PLANS_PER_QUOTE, MAX_QTY, MAX_RATE_PENCE, MAX_VAT_BPS, QTY_DECIMALS, TEXT } from "./limits";
 
 // Control characters other than tab and newline. They break PDFs and CSV exports and hide content.
 const CONTROL_CHARS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
@@ -251,9 +251,27 @@ export const quoteSave = z
     ops: z.array(quoteOp).max(MAX_PATCH_OPS).default([]),
     /** The whole plan (replaces the old one); an empty array clears it. */
     paymentPlan: paymentPlanInput.optional(),
+    /** The attached floor plans, in order (replaces the old list); an empty array detaches them all. */
+    floorPlanIds: z.array(id).max(MAX_PLANS_PER_QUOTE).optional(),
   })
-  .refine((s) => s.header !== undefined || s.ops.length > 0 || s.paymentPlan !== undefined, "Nothing to save");
+  .refine((s) => s.header !== undefined || s.ops.length > 0 || s.paymentPlan !== undefined || s.floorPlanIds !== undefined, "Nothing to save");
 export type QuoteSave = z.infer<typeof quoteSave>;
+
+/** A floor plan's rooms sent into a quote: a new one, or a draft that's already there. Rates come from the library. */
+export const planToQuoteInput = z.strictObject({
+  planId: id,
+  target: z.union([z.strictObject({ quoteId: id }), z.strictObject({ clientId: id, title: singleLine(TEXT.name) })]),
+  sections: z
+    .array(
+      z.strictObject({
+        name: singleLine(TEXT.name),
+        lines: z.array(z.strictObject({ name: singleLine(TEXT.line), qty, unit: singleLine(TEXT.short), serviceId: id.optional() })).min(1).max(100),
+      }),
+    )
+    .max(100),
+  attach: z.boolean(),
+});
+export type PlanToQuoteInput = z.infer<typeof planToQuoteInput>;
 
 /** Starting a quote: who it's for and what it's called. Everything else comes from company defaults. */
 export const newQuoteInput = z.strictObject({ clientId: id, title: singleLine(TEXT.name) });

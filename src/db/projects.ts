@@ -11,7 +11,7 @@ import type { QuoteSnapshot } from "@/core/quote-snapshot";
 import type { DiaryInput, ProjectInput, TaskInput } from "@/core/schemas";
 import type { Tx } from "./index";
 import { notify } from "./notifications";
-import { clients, invoices, members, workers, projectDiary, projectFiles, projectPhases, projectSnags, projectTasks, projects, quoteDecisions, quoteVersions, quotes, variations } from "./schema";
+import { clients, floorPlans, invoices, members, workers, projectDiary, projectFiles, projectPhases, projectSnags, projectTasks, projects, quoteDecisions, quoteFloorPlans, quoteVersions, quotes, variations } from "./schema";
 
 export type ProjectErrorReason = "not_found" | "not_accepted" | "exists" | "unknown_client" | "unknown_member" | "unknown_worker" | "unknown_phase" | "too_many" | "too_many_photos";
 
@@ -122,6 +122,12 @@ export async function createProjectFromQuote(tx: Tx, orgId: string, input: { quo
       if (tasks.length) await tx.insert(projectTasks).values(tasks);
     }
   }
+  // The quote's floor plans come with it, unless they're already on another job.
+  const attached = tx.select({ id: quoteFloorPlans.floorPlanId }).from(quoteFloorPlans).where(and(eq(quoteFloorPlans.orgId, orgId), eq(quoteFloorPlans.quoteId, input.quoteId)));
+  await tx
+    .update(floorPlans)
+    .set({ projectId })
+    .where(and(eq(floorPlans.orgId, orgId), eq(floorPlans.clientId, q.clientId), isNull(floorPlans.projectId), inArray(floorPlans.id, attached)));
   return projectId;
 }
 
@@ -144,6 +150,11 @@ export async function updateProject(tx: Tx, orgId: string, projectId: string, in
     .where(and(eq(projects.orgId, orgId), eq(projects.id, projectId)))
     .returning({ id: projects.id });
   if (rows.length === 0) throw new ProjectError("not_found");
+  // Its floor plans are for whoever the job is for.
+  await tx
+    .update(floorPlans)
+    .set({ clientId: input.clientId })
+    .where(and(eq(floorPlans.orgId, orgId), eq(floorPlans.projectId, projectId), ne(floorPlans.clientId, input.clientId)));
 }
 
 /** Delete a project with its stages, tasks, diary and files. Returns the storage keys to delete. */

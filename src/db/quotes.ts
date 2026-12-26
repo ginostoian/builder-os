@@ -9,12 +9,13 @@
 import "server-only";
 import { and, asc, count, desc, eq, ilike, inArray, isNull, or, sql } from "drizzle-orm";
 import { likePattern } from "@/core/clients";
+import { migratePlan } from "@/core/floorplan/plan";
 import { MAX_LINES_PER_QUOTE } from "@/core/limits";
 import { placeAt, quoteTotals, type QuoteTotals } from "@/core/quote";
 import type { VatTreatment } from "@/core/vat";
 import type { NewQuoteInput, QuoteOp, QuoteSave } from "@/core/schemas";
 import type { Tx } from "./index";
-import { clients, organizations, quoteLines, quoteSections, quoteVersions, quotes, serviceBundleItems, services } from "./schema";
+import { clients, floorPlans, organizations, quoteFloorPlans, quoteLines, quoteSections, quoteVersions, quotes, serviceBundleItems, services } from "./schema";
 
 export const QUOTES_PAGE_SIZE = 50;
 
@@ -30,6 +31,9 @@ export type QuoteErrorReason =
   | "empty"
   | "not_sent"
   | "bad_plan"
+  | "unknown_floor_plan"
+  | "floor_plan_client"
+  | "too_many_floor_plans"
   | "no_vat_number";
 
 /** A save that can't be applied. Nothing from it is written (the transaction rolls back). */
@@ -200,6 +204,40 @@ export async function libraryForQuotes(tx: Tx, orgId: string) {
 
 export type LibraryEntry = Awaited<ReturnType<typeof libraryForQuotes>>[number];
 
+// ── Floor plans ──────────────────────────────────────────────────────────────
+
+/** The floor plans attached to a quote, in order. */
+export async function attachedFloorPlans(tx: Tx, orgId: string, quoteId: string) {
+  const rows = await tx
+    .select({ id: floorPlans.id, name: floorPlans.name, clientId: floorPlans.clientId, content: floorPlans.content })
+    .from(quoteFloorPlans)
+    .innerJoin(floorPlans, and(eq(floorPlans.orgId, quoteFloorPlans.orgId), eq(floorPlans.id, quoteFloorPlans.floorPlanId)))
+    .where(and(eq(quoteFloorPlans.orgId, orgId), eq(quoteFloorPlans.quoteId, quoteId)))
+    .orderBy(asc(quoteFloorPlans.position));
+  return rows.map((r) => ({ ...r, content: migratePlan(r.content) }));
+}
+
+/**
+ * Replace a quote's floor plans. A plan that isn't anyone's yet becomes this client's; another client's plan
+ * is refused, so one client is never sent a drawing of somebody else's home.
+ */
+async function setFloorPlans(tx: Tx, orgId: string, quoteId: string, ids: string[]) {
+  const wanted = [...new Set(ids)];
+  const mine = and(eq(quoteFloorPlans.orgId, orgId), eq(quoteFloorPlans.quoteId, quoteId));
+  const had = new Set((await tx.select({ id: quoteFloorPlans.floorPlanId }).from(quoteFloorPlans).where(mine)).map((r) => r.id));
+  const added = wanted.filter((id) => !had.has(id));
+  if (added.length > 0) {
+    const [q] = await tx.select({ clientId: quotes.clientId }).from(quotes).where(and(eq(quotes.orgId, orgId), eq(quotes.id, quoteId)));
+    const theirs = and(eq(floorPlans.orgId, orgId), inArray(floorPlans.id, added), eq(floorPlans.isTemplate, false));
+    const found = await tx.select({ clientId: floorPlans.clientId }).from(floorPlans).where(theirs);
+    if (found.length !== added.length) throw new QuoteError("unknown_floor_plan");
+    if (found.some((p) => p.clientId && p.clientId !== q.clientId)) throw new QuoteError("floor_plan_client");
+    await tx.update(floorPlans).set({ clientId: q.clientId }).where(and(theirs, isNull(floorPlans.clientId)));
+  }
+  await tx.delete(quoteFloorPlans).where(mine);
+  if (wanted.length > 0) await tx.insert(quoteFloorPlans).values(wanted.map((floorPlanId, position) => ({ orgId, quoteId, floorPlanId, position })));
+}
+
 // ── Creating and deleting ────────────────────────────────────────────────────
 
 /**
@@ -299,6 +337,7 @@ export async function saveQuote(tx: Tx, orgId: string, save: QuoteSave): Promise
         .set({ paymentPlan: save.paymentPlan.length ? save.paymentPlan : null })
         .where(and(eq(quotes.orgId, orgId), eq(quotes.id, save.quoteId)));
     }
+    if (save.floorPlanIds) await setFloorPlans(tx, orgId, save.quoteId, save.floorPlanIds);
   } catch (error) {
     // A service id from another company (or a deleted one) fails the composite foreign key.
     if (pgCode(error) === PG_FOREIGN_KEY) throw new QuoteError("unknown_service");
@@ -512,6 +551,9 @@ export async function duplicateQuote(tx: Tx, orgId: string, quoteId: string): Pr
     );
   }
   if (source.sections.length === 0) await tx.insert(quoteSections).values({ orgId, quoteId: newId, position: 0, name: "Works" });
+  // Same client, so the same plans. One that's since been given to another client stays behind.
+  const plans = (await attachedFloorPlans(tx, orgId, quoteId)).filter((p) => !p.clientId || p.clientId === q.clientId);
+  await setFloorPlans(tx, orgId, newId, plans.map((p) => p.id));
   await refreshUsage(tx, orgId, [...serviceIds]);
   return newId;
 }

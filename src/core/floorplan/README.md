@@ -9,6 +9,7 @@ the thumbnails, the print page and the server all use it.
 | `geometry.ts` | Points, lines, snapping maths, and reading lengths people type |
 | `walls.ts` | Wall joins, inside lengths, moving corners without breaking the plan |
 | `rooms.ts` | Finds enclosed rooms and measures them |
+| `quantities.ts` | Turns rooms into quote lines (add a measurement to `MEASURES`) |
 | `edit.ts` | Every change to a plan, as functions from one document to the next |
 | `catalogue.ts` | Doors, windows and items: sizes and symbols |
 | `shapes.ts` | The small set of shapes everything is drawn with |

@@ -1,10 +1,14 @@
 /** Floor plans: the company's drawings and its own templates. */
 import "server-only";
-import { and, desc, eq, ilike, or, sql } from "drizzle-orm";
+import { randomUUID } from "node:crypto";
+import { and, desc, eq, ilike, inArray, isNull, ne, or, sql } from "drizzle-orm";
 import { emptyPlan, migratePlan, type PlanDetails, type PlanDoc } from "@/core/floorplan/plan";
 import { starter } from "@/core/floorplan/templates";
+import { MAX_PLANS_PER_QUOTE } from "@/core/limits";
+import type { PlanToQuoteInput, QuoteOp } from "@/core/schemas";
 import type { Tx } from "./index";
-import { clients, floorPlans, projects } from "./schema";
+import { QuoteError, attachedFloorPlans, createQuote, getQuote, saveQuote } from "./quotes";
+import { clients, floorPlans, projects, quoteFloorPlans, quotes, services } from "./schema";
 
 export type FloorPlanErrorReason = "not_found" | "conflict" | "too_many" | "bad_link";
 export class FloorPlanError extends Error {
@@ -115,10 +119,10 @@ export async function getFloorPlan(tx: Tx, orgId: string, planId: string) {
 }
 
 /** Newest first. Search looks at the plan, project and client names. */
-export async function listFloorPlans(tx: Tx, orgId: string, o: { search?: string; projectId?: string; page?: number } = {}) {
+export async function listFloorPlans(tx: Tx, orgId: string, o: { search?: string; projectId?: string; clientId?: string; page?: number } = {}) {
   const like = o.search ? `%${o.search.replace(/[\\%_]/g, "\\$&")}%` : null;
   const rows = await withLinks(tx)
-    .where(and(eq(floorPlans.orgId, orgId), eq(floorPlans.isTemplate, false), o.projectId ? eq(floorPlans.projectId, o.projectId) : undefined, like ? or(ilike(floorPlans.name, like), ilike(projects.name, like), ilike(clients.name, like)) : undefined))
+    .where(and(eq(floorPlans.orgId, orgId), eq(floorPlans.isTemplate, false), o.projectId ? eq(floorPlans.projectId, o.projectId) : undefined, o.clientId ? eq(floorPlans.clientId, o.clientId) : undefined, like ? or(ilike(floorPlans.name, like), ilike(projects.name, like), ilike(clients.name, like)) : undefined))
     .orderBy(desc(floorPlans.updatedAt), desc(floorPlans.id))
     .limit(PLANS_PER_PAGE + 1)
     .offset(((o.page ?? 1) - 1) * PLANS_PER_PAGE);
@@ -128,4 +132,85 @@ export async function listFloorPlans(tx: Tx, orgId: string, o: { search?: string
 export async function floorPlanTemplates(tx: Tx, orgId: string) {
   const rows = await withLinks(tx).where(and(eq(floorPlans.orgId, orgId), eq(floorPlans.isTemplate, true))).orderBy(desc(floorPlans.updatedAt)).limit(60);
   return rows.map(open);
+}
+
+// ── Quotes ───────────────────────────────────────────────────────────────────
+
+/** Plans that can go on a quote for this client: theirs first, then ones that aren't anybody's yet. */
+export async function plansForClient(tx: Tx, orgId: string, clientId: string) {
+  const rows = await withLinks(tx)
+    .where(and(eq(floorPlans.orgId, orgId), eq(floorPlans.isTemplate, false), or(eq(floorPlans.clientId, clientId), isNull(floorPlans.clientId))))
+    .orderBy(sql`${floorPlans.clientId} is null`, desc(floorPlans.updatedAt))
+    .limit(60);
+  return rows.map(open);
+}
+
+/** Drafts a plan could be sent into: its client's, or anyone's if it doesn't have a client. */
+export async function draftQuotesFor(tx: Tx, orgId: string, clientId: string | null) {
+  return tx
+    .select({ id: quotes.id, number: quotes.number, title: quotes.title, clientName: clients.name })
+    .from(quotes)
+    .innerJoin(clients, and(eq(clients.orgId, quotes.orgId), eq(clients.id, quotes.clientId)))
+    .where(and(eq(quotes.orgId, orgId), eq(quotes.status, "draft"), clientId ? eq(quotes.clientId, clientId) : undefined))
+    .orderBy(desc(quotes.updatedAt))
+    .limit(100);
+}
+
+/** The quotes a plan is attached to, newest first. */
+export async function quotesWithPlan(tx: Tx, orgId: string, planId: string) {
+  return tx
+    .select({ id: quotes.id, number: quotes.number, title: quotes.title, status: quotes.status })
+    .from(quoteFloorPlans)
+    .innerJoin(quotes, and(eq(quotes.orgId, quoteFloorPlans.orgId), eq(quotes.id, quoteFloorPlans.quoteId)))
+    .where(and(eq(quoteFloorPlans.orgId, orgId), eq(quoteFloorPlans.floorPlanId, planId)))
+    .orderBy(desc(quotes.number))
+    .limit(20);
+}
+
+/**
+ * Put a plan's rooms on a quote as sections and lines, attach the plan, or both. Lines matched to a library
+ * service take its rate, markup and note; the rest go in at £0 for someone to price. Returns the quote's id.
+ */
+export async function sendPlanToQuote(tx: Tx, orgId: string, input: PlanToQuoteInput): Promise<string> {
+  const [plan] = await tx.select({ clientId: floorPlans.clientId }).from(floorPlans).where(and(eq(floorPlans.orgId, orgId), eq(floorPlans.id, input.planId)));
+  if (!plan) throw new FloorPlanError("not_found");
+  const isNew = !("quoteId" in input.target);
+  const quoteId = "quoteId" in input.target ? input.target.quoteId : await createQuote(tx, orgId, input.target);
+  const loaded = await getQuote(tx, orgId, quoteId);
+  if (!loaded) throw new QuoteError("not_found");
+  if (plan.clientId && plan.clientId !== loaded.quote.clientId) throw new QuoteError("floor_plan_client");
+
+  const ids = [...new Set(input.sections.flatMap((s) => s.lines.flatMap((l) => l.serviceId ?? [])))];
+  const library = ids.length
+    ? await tx
+        .select({ id: services.id, description: services.description, ratePence: services.ratePence, markupBps: services.defaultMarkupBps })
+        .from(services)
+        .where(and(eq(services.orgId, orgId), inArray(services.id, ids), ne(services.kind, "bundle"), isNull(services.archivedAt)))
+    : [];
+  if (library.length !== ids.length) throw new QuoteError("unknown_service");
+  const byId = new Map(library.map((s) => [s.id, s]));
+
+  const ops: QuoteOp[] = [];
+  input.sections.forEach((s, i) => {
+    const sectionId = randomUUID();
+    ops.push({ op: "addSection", sectionId, name: s.name, position: loaded.sections.length + i });
+    s.lines.forEach((l, position) => {
+      const service = l.serviceId ? byId.get(l.serviceId) : undefined;
+      ops.push({
+        op: "addLine",
+        sectionId,
+        lineId: randomUUID(),
+        position,
+        line: { ...l, ratePence: service?.ratePence ?? 0, markupBps: service?.markupBps ?? loaded.quote.markupBps, note: service?.description ?? undefined, noteVisible: Boolean(service?.description), kind: "normal" },
+      });
+    });
+  });
+  // A new quote starts with an empty section, which isn't needed once the rooms are in.
+  if (isNew && input.sections.length > 0) ops.push(...loaded.sections.map((s): QuoteOp => ({ op: "removeSection", sectionId: s.id })));
+
+  const attached = (await attachedFloorPlans(tx, orgId, quoteId)).map((p) => p.id);
+  const floorPlanIds = input.attach && !attached.includes(input.planId) ? [...attached, input.planId] : undefined;
+  if (floorPlanIds && floorPlanIds.length > MAX_PLANS_PER_QUOTE) throw new QuoteError("too_many_floor_plans");
+  await saveQuote(tx, orgId, { quoteId, baseVersion: loaded.quote.version, ops, floorPlanIds });
+  return quoteId;
 }

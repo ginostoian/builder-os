@@ -8,6 +8,7 @@ const cols = [
     title: "Product",
     links: [
       ["Quoting", "/features#quoting"],
+      ["Floor plans", "/features#floor-plans"],
       ["Variations", "/features#variations"],
       ["Client portal", "/features#portal"],
       ["Payments & invoicing", "/features#payments"],

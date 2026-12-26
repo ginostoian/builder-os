@@ -27,11 +27,11 @@ function Choice({ name, description, content, active, onClick }: { name: string;
 }
 
 /** Choose what to start from, name it, and open the editor. */
-export function NewPlanButton({ links, templates, startOpen = false, projectId = "" }: { links: PlanLinks; templates: { id: string; name: string; content: PlanDoc }[]; startOpen?: boolean; projectId?: string }) {
+export function NewPlanButton({ links, templates, startOpen = false, projectId = "", clientId = "" }: { links: PlanLinks; templates: { id: string; name: string; content: PlanDoc }[]; startOpen?: boolean; projectId?: string; clientId?: string }) {
   const router = useRouter();
   const [open, setOpen] = useState(startOpen);
   const [from, setFrom] = useState("blank");
-  const [details, setDetails] = useState<Details>({ name: "", projectId, clientId: "" });
+  const [details, setDetails] = useState<Details>({ name: "", projectId, clientId });
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
   const suggested = [...READY, ...templates.map((t) => ({ from: `plan:${t.id}`, name: t.name }))].find((c) => c.from === from)?.name ?? "New floor plan";

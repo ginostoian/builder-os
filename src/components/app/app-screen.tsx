@@ -3,6 +3,7 @@ import type { ScreenId } from "./routes";
 import { ClientQuoteScreen } from "./screens/client-quote";
 import { DashboardScreen } from "./screens/dashboard";
 import { EmployeeAppScreen } from "./screens/employee-app";
+import { FloorPlanScreen } from "./screens/floor-plan";
 import { PaymentsScreen } from "./screens/payments";
 import { PipelineScreen } from "./screens/pipeline";
 import { ProjectBoardScreen } from "./screens/project-board";
@@ -23,6 +24,7 @@ export function EmbeddedScreen({ screen }: { screen: ScreenId }) {
           {screen === "quote" && <QuoteBuilderScreen />}
           {screen === "templates" && <ServiceLibraryScreen />}
           {screen === "board" && <ProjectBoardScreen />}
+          {screen === "floorplans" && <FloorPlanScreen />}
           {screen === "invoices" && <PaymentsScreen />}
           {screen === "crm" && <PipelineScreen />}
         </AppShell>

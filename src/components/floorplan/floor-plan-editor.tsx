@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { DropdownMenu } from "radix-ui";
-import { Check, ChevronLeft, CloudOff, Copy, Ellipsis, ImageDown, LayoutTemplate, Loader2, Magnet, Maximize, Minus, Pencil, Plus, Printer, Redo2, Ruler, Shapes, Trash2, Undo2, X } from "lucide-react";
+import { Check, ChevronLeft, CloudOff, Copy, Ellipsis, FileSpreadsheet, ImageDown, LayoutTemplate, Loader2, Magnet, Maximize, Minus, Pencil, Plus, Printer, Redo2, Ruler, Shapes, Trash2, Undo2, X } from "lucide-react";
 import { copyFloorPlanAction, deleteFloorPlanAction, saveFloorPlanAction, updateFloorPlanAction } from "@/app/app/floor-plans/actions";
 import { catalogueEntry } from "@/core/floorplan/catalogue";
 import { isEmptyPlan, type PlanDoc } from "@/core/floorplan/plan";
@@ -12,6 +12,8 @@ import { Field, control } from "@/components/app/form-fields";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { quoteRef } from "@/core/quote";
+import { AddToQuote } from "./add-to-quote";
 import { PlanEditor, useEditor } from "./editor";
 import { downloadPlanImage } from "./export-image";
 import { Inspector } from "./inspector";
@@ -21,7 +23,7 @@ import { PlanDetailsFields, type Details, type PlanLinks } from "./plan-details"
 import { TOOLBAR, TOOLS } from "./tools";
 import { useAutosave, type SaveState } from "./use-autosave";
 
-type Plan = { id: string; name: string; projectId: string | null; clientId: string | null; isTemplate: boolean; revision: number; content: PlanDoc };
+type Plan = { id: string; name: string; projectId: string | null; projectName: string | null; clientId: string | null; clientName: string | null; isTemplate: boolean; revision: number; content: PlanDoc };
 
 function IconButton({ label, shortcut, active, className, ...props }: { label: string; shortcut?: string; active?: boolean } & React.ComponentProps<"button">) {
   return (
@@ -162,11 +164,13 @@ function PhoneInspector({ ed }: { ed: PlanEditor }) {
   );
 }
 
-export function FloorPlanEditor({ plan, links }: { plan: Plan; links: PlanLinks }) {
+/** `quotes`: the quotes this plan is on, or null if this person doesn't work on quotes. */
+export function FloorPlanEditor({ plan, links, quotes }: { plan: Plan; links: PlanLinks; quotes: { id: string; number: number; title: string }[] | null }) {
   const router = useRouter();
   const [ed] = useState(() => new PlanEditor(plan.content, TOOLS));
   const { state, flush, letGo } = useAutosave(ed, plan.revision, (revision, doc) => saveFloorPlanAction({ planId: plan.id, revision, doc }));
-  const [dialog, setDialog] = useState<"details" | "template" | "delete" | null>(null);
+  const [dialog, setDialog] = useState<"details" | "template" | "delete" | "quote" | null>(null);
+  const canQuote = quotes !== null && !plan.isTemplate;
   const [items, setItems] = useState(false);
   const [details, setDetails] = useState<Details>({ name: plan.name, projectId: plan.projectId ?? "", clientId: plan.clientId ?? "" });
   const [copyName, setCopyName] = useState("");
@@ -211,8 +215,19 @@ export function FloorPlanEditor({ plan, links }: { plan: Plan; links: PlanLinks 
           <Pencil className="size-3 flex-none text-subtle opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100" />
         </button>
         {plan.isTemplate && <span className="flex-none rounded-full bg-muted px-2 py-0.5 text-[11.5px] text-ink-2">Template</span>}
+        {!plan.isTemplate && (
+          <button type="button" onClick={() => setDialog("details")} className="min-w-0 truncate rounded-md px-1.5 py-1 text-[12.5px] text-subtle hover:bg-hover hover:text-ink max-sm:hidden" title="Change who it's for">
+            {[plan.projectName, plan.clientName].filter(Boolean).join(" · ") || "Choose a client or project"}
+          </button>
+        )}
         <SaveStatus state={state} />
         <span className="flex-1" />
+        {canQuote && (
+          <Button onClick={() => setDialog("quote")} className="max-sm:hidden">
+            <FileSpreadsheet />
+            Add to a quote
+          </Button>
+        )}
         <Button variant="secondary" onClick={print} className="max-sm:hidden">
           <Printer />
           Print or PDF
@@ -225,6 +240,12 @@ export function FloorPlanEditor({ plan, links }: { plan: Plan; links: PlanLinks 
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
             <DropdownMenu.Content align="end" sideOffset={6} className="z-50 w-[220px] rounded-xl bg-popover p-1 text-[13px] text-ink shadow-pop">
+              {canQuote && (
+                <DropdownMenu.Item className={cn(menuItem, "sm:hidden")} onSelect={() => setDialog("quote")}>
+                  <FileSpreadsheet />
+                  Add to a quote
+                </DropdownMenu.Item>
+              )}
               <DropdownMenu.Item className={cn(menuItem, "sm:hidden")} onSelect={() => void print()}>
                 <Printer />
                 Print or PDF
@@ -315,7 +336,8 @@ export function FloorPlanEditor({ plan, links }: { plan: Plan; links: PlanLinks 
       </Dialog>
 
       <Dialog open={dialog !== null} onOpenChange={(open) => !open && close()}>
-        <DialogContent>
+        <DialogContent className={cn(dialog === "quote" && "flex max-h-[calc(100dvh-32px)] max-w-[680px] flex-col p-0 text-[13px]")}>
+          {dialog === "quote" && <AddToQuote plan={plan} doc={ed.saved} beforeSend={flush} />}
           {dialog === "details" && (
             <form
               className="flex flex-col gap-4"
@@ -331,6 +353,20 @@ export function FloorPlanEditor({ plan, links }: { plan: Plan; links: PlanLinks 
             >
               <DialogTitle>Plan details</DialogTitle>
               <PlanDetailsFields value={details} onChange={setDetails} links={plan.isTemplate ? { projects: [], clients: [] } : links} error={message?.text} />
+              {quotes && quotes.length > 0 && (
+                <div>
+                  <p className="font-medium">On these quotes</p>
+                  <ul>
+                    {quotes.map((q) => (
+                      <li key={q.id}>
+                        <Link href={`/app/quotes/${q.id}`} className="text-ink-2 underline underline-offset-2 hover:text-ink">
+                          {quoteRef(q.number)} · {q.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <Button type="submit" disabled={pending} className="self-end">
                 Save
               </Button>
@@ -363,7 +399,7 @@ export function FloorPlanEditor({ plan, links }: { plan: Plan; links: PlanLinks 
             <div className="flex flex-col gap-4">
               <div>
                 <DialogTitle>Delete this {plan.isTemplate ? "template" : "plan"}?</DialogTitle>
-                <DialogDescription>{plan.name} will be gone for good. {plan.isTemplate && "Plans started from it aren't affected."}</DialogDescription>
+                <DialogDescription>{plan.name} will be gone for good. {plan.isTemplate ? "Plans started from it aren't affected." : "It comes off any draft quotes. Quotes you've already sent keep their copy."}</DialogDescription>
               </div>
               {message && <p className="text-danger">{message.text}</p>}
               <div className="flex justify-end gap-2">

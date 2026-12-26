@@ -5,9 +5,12 @@ import { z } from "zod";
 import { getSession, withSession, type Session } from "@/auth/session";
 import { planCreateInput, planDetailsInput, planDoc, planSaveInput } from "@/core/floorplan/plan";
 import { can } from "@/core/roles";
-import { id } from "@/core/schemas";
-import { FloorPlanError, copyFloorPlan, createFloorPlan, deleteFloorPlan, saveFloorPlan, updateFloorPlanDetails, type FloorPlanErrorReason } from "@/db/floorplans";
+import { id, planToQuoteInput } from "@/core/schemas";
+import { clientOptions } from "@/db/clients";
+import { FloorPlanError, copyFloorPlan, createFloorPlan, deleteFloorPlan, draftQuotesFor, getFloorPlan, saveFloorPlan, sendPlanToQuote, updateFloorPlanDetails, type FloorPlanErrorReason } from "@/db/floorplans";
+import { QuoteError, libraryForQuotes } from "@/db/quotes";
 import { planBlock } from "@/server/plan";
+import { QUOTE_MESSAGES } from "@/server/quote-messages";
 
 export type FloorPlanResult<T = object> = ({ ok: true } & T) | { ok: false; message: string; conflict?: boolean };
 
@@ -64,4 +67,42 @@ export async function updateFloorPlanAction(planId: string, input: unknown): Pro
 export async function deleteFloorPlanAction(planId: string): Promise<FloorPlanResult> {
   if (!id.safeParse(planId).success) return { ok: false, message: MESSAGES.not_found };
   return change(async (s) => (await withSession(s, (tx) => deleteFloorPlan(tx, s.orgId, planId)), {}));
+}
+
+// ── Quotes ───────────────────────────────────────────────────────────────────
+
+const optionsFor = (s: Session, planId: string) =>
+  withSession(s, async (tx) => {
+    const plan = await getFloorPlan(tx, s.orgId, planId);
+    if (!plan) throw new FloorPlanError("not_found");
+    return {
+      drafts: await draftQuotesFor(tx, s.orgId, plan.clientId),
+      clients: (await clientOptions(tx, s.orgId, plan.clientId ?? undefined)).map(({ id, name }) => ({ id, name })),
+      library: await libraryForQuotes(tx, s.orgId),
+    };
+  });
+export type PlanQuoteOptions = Awaited<ReturnType<typeof optionsFor>>;
+
+const NO_QUOTES = "Your role can't change quotes.";
+
+/** The quotes, clients and library to choose from when adding a plan to a quote. */
+export async function planQuoteOptionsAction(planId: string): Promise<FloorPlanResult<{ options: PlanQuoteOptions }>> {
+  if (!id.safeParse(planId).success) return { ok: false, message: MESSAGES.not_found };
+  if (!can((await getSession()).role, "quotes.edit")) return { ok: false, message: NO_QUOTES };
+  return change(async (s) => ({ options: await optionsFor(s, planId) }), false);
+}
+
+/** Put a plan on a new or draft quote, with its rooms as lines. */
+export async function planToQuoteAction(input: unknown): Promise<FloorPlanResult<{ quoteId: string }>> {
+  if (!can((await getSession()).role, "quotes.edit")) return { ok: false, message: NO_QUOTES };
+  const p = planToQuoteInput.safeParse(input);
+  if (!p.success) return { ok: false, message: "Check the title and the names of the work, then try again." };
+  try {
+    const result = await change(async (s) => ({ quoteId: await withSession(s, (tx) => sendPlanToQuote(tx, s.orgId, p.data)) }));
+    if (result.ok) revalidatePath("/app/quotes", "layout");
+    return result;
+  } catch (error) {
+    if (error instanceof QuoteError) return { ok: false, message: QUOTE_MESSAGES[error.reason] };
+    throw error;
+  }
 }

@@ -16,7 +16,7 @@ export function PlanCard({ plan }: { plan: { id: string; name: string; content: 
       <span className="flex flex-col gap-0.5 px-3.5 py-3">
         <span className="truncate font-semibold tracking-[-0.01em]">{plan.name}</span>
         <span className="truncate text-xs text-subtle">
-          {[plan.projectName ?? plan.clientName, t.rooms > 0 && `${t.rooms} ${t.rooms === 1 ? "room" : "rooms"}, ${formatArea(t.floor)}`, day.format(plan.updatedAt)].filter(Boolean).join(" · ")}
+          {[plan.projectName, plan.clientName, t.rooms > 0 && `${t.rooms} ${t.rooms === 1 ? "room" : "rooms"}, ${formatArea(t.floor)}`, day.format(plan.updatedAt)].filter(Boolean).join(" · ")}
         </span>
       </span>
     </Link>

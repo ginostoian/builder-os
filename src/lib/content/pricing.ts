@@ -51,6 +51,7 @@ export const plans: Plan[] = [
     includesLabel: "Everything in Free, plus",
     includes: [
       "Unlimited quotes",
+      "Floor plans that measure up for your quotes",
       "Variations with client sign-off",
       "Payment plans & stage payments",
       "Invoices with automatic reminders",
@@ -100,6 +101,7 @@ export const comparison: { group: string; rows: [string, Cell, Cell, Cell][] }[]
       ["Spreadsheet quote builder", true, true, true],
       ["Service library", "25 items", "Unlimited", "Unlimited"],
       ["Bundles & templates", false, true, true],
+      ["Floor plans, with sizes sent to the quote", false, true, true],
       ["Client links, comments & e-signature", true, true, true],
       ["14-day right-to-cancel notice for homeowners", true, true, true],
       ["Custom branding", false, true, true],

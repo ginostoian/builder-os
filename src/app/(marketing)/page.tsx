@@ -21,6 +21,7 @@ import { Avatar, Eyebrow } from "@/components/brand";
 import { Screenshot } from "@/components/app/screenshot";
 import { siteLinks } from "@/components/marketing/links";
 import { ArrowLink, Container, DarkCtaBand, H1, H2, PrimaryCta } from "@/components/marketing/pieces";
+import { PlanToQuote } from "@/components/marketing/plan-to-quote";
 import { ProductTour } from "@/components/marketing/product-tour";
 import { ReverseChargeInvoice, XeroFlow } from "@/components/marketing/books";
 import { Button } from "@/components/ui/button";
@@ -267,6 +268,11 @@ export default function HomePage() {
                 </div>
               </div>
             </FeatureCard>
+            <div className="md:col-span-2">
+              <FeatureCard title="Draw the room, and the measuring's done" body="Sketch the layout to scale and the floor, wall and ceiling sizes go straight onto the quote. No second visit because you can't read your own numbers. Attach the plan, and your client can see what they're paying for.">
+                <PlanToQuote />
+              </FeatureCard>
+            </div>
           </div>
         </Container>
       </section>

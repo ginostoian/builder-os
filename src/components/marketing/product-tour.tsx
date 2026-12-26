@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ChartColumn, Contact, FileSpreadsheet, Globe, Library, Receipt, SquareKanban } from "lucide-react";
+import { ChartColumn, Contact, FileSpreadsheet, Globe, Library, Receipt, Ruler, SquareKanban } from "lucide-react";
 import { Screenshot } from "@/components/app/screenshot";
 import type { ScreenId } from "@/components/app/routes";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 const tabs: { label: string; icon: typeof Globe; screen: ScreenId; url: string; caption: string }[] = [
   { label: "Quote builder", icon: FileSpreadsheet, screen: "quote", url: "app.builder-os.co.uk/quotes/Q-1042", caption: "Sections, per-line markup and notes, with your margin always in view." },
   { label: "Service library", icon: Library, screen: "templates", url: "app.builder-os.co.uk/library", caption: "Your rates and bundles, ready to drop into any quote." },
+  { label: "Floor plans", icon: Ruler, screen: "floorplans", url: "app.builder-os.co.uk/floor-plans", caption: "Draw the rooms to scale, then send the sizes and the plan out with your quote." },
   { label: "Client quote", icon: Globe, screen: "client", url: "builderos.app/q/hale-sons/1042", caption: "What your client sees: a clear, branded quote they can sign on their phone." },
   { label: "Projects", icon: SquareKanban, screen: "board", url: "app.builder-os.co.uk/projects/elm-road", caption: "Every job on a board your whole team can see, from site to office." },
   { label: "Payments", icon: Receipt, screen: "invoices", url: "app.builder-os.co.uk/payments", caption: "Stage payments that invoice themselves — variations included." },

@@ -7,14 +7,16 @@ import { FREE_QUOTES_PER_MONTH } from "@/core/plans";
 import { ukToday } from "@/core/payment-plan";
 import { londonToUtc } from "@/core/surveys";
 import { firstSendsSince, isFirstSend } from "@/db/billing";
-import { hasFeature, upgradeMessage } from "@/server/plan";
+import { hasFeature, planBlock, upgradeMessage } from "@/server/plan";
+import { QUOTE_MESSAGES as MESSAGES } from "@/server/quote-messages";
 import { after } from "next/server";
 import { revalidatePath } from "next/cache";
 import { runCompanyAutomations } from "@/server/automations";
 import { redirect } from "next/navigation";
 import { can } from "@/core/roles";
 import { id, newQuoteInput, quoteSave, sendQuoteInput, cancelContractInput, staffReplyInput } from "@/core/schemas";
-import { QuoteError, createQuote, deleteDraft, duplicateQuote, saveQuote, type QuoteErrorReason } from "@/db/quotes";
+import { plansForClient } from "@/db/floorplans";
+import { QuoteError, attachedFloorPlans, createQuote, deleteDraft, duplicateQuote, saveQuote, type QuoteErrorReason } from "@/db/quotes";
 import { addStaffReply, memberEmail, reviseQuote, sendQuote } from "@/db/sending";
 import { emailConfigured, sendEmail } from "@/server/email";
 import { formatGBP } from "@/core/money";
@@ -28,21 +30,6 @@ export type NewQuoteState = { status: "idle" | "error"; errors?: { clientId?: st
 export type SaveQuoteResult = { ok: true; version: number } | { ok: false; reason: QuoteErrorReason | "invalid" | "not_allowed"; message: string };
 
 const NOT_ALLOWED = "Your role can't change quotes.";
-
-const MESSAGES: Record<QuoteErrorReason, string> = {
-  conflict: "This quote was changed somewhere else, maybe in another tab. Reload to see the latest version.",
-  not_editable: "This quote has been sent, so it can't be changed.",
-  not_found: "This quote no longer exists.",
-  unknown_client: "That client no longer exists or has been archived.",
-  unknown_section: "Part of this quote was removed somewhere else. Reload to see the latest version.",
-  unknown_line: "Part of this quote was removed somewhere else. Reload to see the latest version.",
-  unknown_service: "A service you added is no longer in the library.",
-  too_many_lines: "A quote can have up to 2,000 lines.",
-  empty: "Add at least one line before sending.",
-  not_sent: "This quote hasn't been sent yet.",
-  bad_plan: "The payment plan doesn't add up to the quote total. Check the Payment plan tab.",
-  no_vat_number: "A reverse charge quote must show your VAT number. Add it in Settings, then send again.",
-};
 
 async function editor(): Promise<Session | null> {
   const session = await getSession();
@@ -85,6 +72,12 @@ export async function saveQuoteChanges(input: unknown): Promise<SaveQuoteResult>
   const parsed = quoteSave.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "invalid", message: "Some of these changes weren't valid, so they weren't saved. Reload and try again." };
   if (parsed.data.paymentPlan?.length && !(await hasFeature("invoicing"))) return { ok: false, reason: "invalid", message: upgradeMessage("invoicing") };
+  const planIds = parsed.data.floorPlanIds;
+  if (planIds?.length && !(await hasFeature("floor_plans"))) {
+    // Off the plan that includes them: they can still be taken off a quote, just not added.
+    const had = await withSession(session, (tx) => attachedFloorPlans(tx, session.orgId, parsed.data.quoteId));
+    if (planIds.some((p) => !had.some((h) => h.id === p))) return { ok: false, reason: "invalid", message: upgradeMessage("floor_plans") };
+  }
   try {
     const version = await withSession(session, (tx) => saveQuote(tx, session.orgId, parsed.data));
     return { ok: true, version };
@@ -92,6 +85,17 @@ export async function saveQuoteChanges(input: unknown): Promise<SaveQuoteResult>
     if (error instanceof QuoteError) return { ok: false, reason: error.reason, message: MESSAGES[error.reason] };
     throw error;
   }
+}
+
+/** Floor plans that could go on a quote for this client. */
+export async function floorPlansForQuote(clientId: string) {
+  const session = await editor();
+  if (!session) return { ok: false as const, message: NOT_ALLOWED };
+  const blocked = await planBlock("floor_plans");
+  if (blocked) return { ok: false as const, message: blocked };
+  if (!id.safeParse(clientId).success) return { ok: false as const, message: MESSAGES.unknown_client };
+  const plans = await withSession(session, (tx) => plansForClient(tx, session.orgId, clientId));
+  return { ok: true as const, plans: plans.map((p) => ({ id: p.id, name: p.name, clientId: p.clientId, content: p.content })) };
 }
 
 export async function removeDraft(quoteId: string): Promise<RecordActionResult> {

@@ -9,6 +9,7 @@ import { formatGBP } from "@/core/money";
 import { longDate, type QuoteSnapshot } from "@/core/quote-snapshot";
 import { cn } from "@/lib/utils";
 import { logoSrc } from "@/core/files";
+import { QuoteFloorPlan } from "./quote-floor-plan";
 
 const KIND: Record<string, string> = { pc_sum: "PC sum", provisional: "Provisional sum" };
 const qty = (n: number) => String(Number(n.toFixed(3)));
@@ -132,6 +133,8 @@ export function QuoteDocument({
           </div>
         </div>
       </section>
+
+      {snapshot.floorPlans?.map((p) => <QuoteFloorPlan key={p.id} plan={p} />)}
 
       {snapshot.paymentPlan && snapshot.paymentPlan.length > 0 && (
         <section className="rounded-[14px] bg-card px-6 py-5 shadow-ring print:shadow-none print:break-inside-avoid">

@@ -15,7 +15,7 @@ import { hasFeature } from "@/server/plan";
 
 export const metadata: Metadata = { title: "Floor plans" };
 
-type SearchParams = Promise<Record<"q" | "page" | "new" | "project", string | string[] | undefined>>;
+type SearchParams = Promise<Record<"q" | "page" | "new" | "project" | "client", string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
 export default async function FloorPlansPage({ searchParams }: { searchParams: SearchParams }) {
@@ -33,16 +33,17 @@ export default async function FloorPlansPage({ searchParams }: { searchParams: S
   }));
   const links = { projects: data.projects.map(({ id, name }) => ({ id, name })), clients: data.clients.map(({ id, name }) => ({ id, name })) };
   const project = links.projects.find((p) => p.id === one(raw.project))?.id;
+  const client = links.clients.find((c) => c.id === one(raw.client))?.id;
   const canEdit = can(session.role, "projects.edit");
   const href = (p: number) => `/app/floor-plans?${new URLSearchParams({ ...(search && { q: search }), page: String(p) })}`;
   const create = canEdit && (
-    <NewPlanButton key={project ?? ""} links={links} templates={data.templates.map(({ id, name, content }) => ({ id, name, content }))} startOpen={one(raw.new) === "1"} projectId={project} />
+    <NewPlanButton key={project ?? client ?? ""} links={links} templates={data.templates.map(({ id, name, content }) => ({ id, name, content }))} startOpen={one(raw.new) === "1"} projectId={project} clientId={client} />
   );
 
   return (
     <LiveAppShell active="floorplans" crumbs={["Floor plans", "All plans"]}>
       <div className="flex min-w-0 flex-1 flex-col gap-4 overflow-auto bg-surface-2 px-4 py-5 lg:px-6">
-        <ScreenTitle title="Floor plans" subtitle="Draw rooms to scale, try layouts, and print them for clients.">
+        <ScreenTitle title="Floor plans" subtitle="Draw rooms to scale, try layouts, and send them out with your quotes.">
           {create}
         </ScreenTitle>
         {(data.list.plans.length > 0 || search) && (

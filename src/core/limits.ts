@@ -31,6 +31,9 @@ export const TEXT = {
 /** Most services in one bundle. */
 export const MAX_BUNDLE_ITEMS = 50;
 
+/** Most floor plans attached to one quote (each is frozen into what the client is sent). */
+export const MAX_PLANS_PER_QUOTE = 5;
+
 /** Most lines on one quote and most operations in one autosave patch. */
 export const MAX_LINES_PER_QUOTE = 2_000;
 export const MAX_PATCH_OPS = 200;

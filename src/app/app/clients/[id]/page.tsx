@@ -19,6 +19,9 @@ import { can } from "@/core/roles";
 import { id as uuid } from "@/core/schemas";
 import { countClientQuotes, getClient } from "@/db/clients";
 import { listQuotes } from "@/db/quotes";
+import { listFloorPlans } from "@/db/floorplans";
+import { PlanCard } from "@/components/floorplan/plan-card";
+import { hasFeature } from "@/server/plan";
 import { requirePermission, withSession } from "@/auth/session";
 import { archiveClient, removeClient } from "../actions";
 
@@ -31,6 +34,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
   const { id } = await params;
   if (!uuid.safeParse(id).success) notFound();
 
+  const showPlans = can(session.role, "projects.edit") && (await hasFeature("floor_plans"));
   const found = await withSession(session, async (tx) => {
     const client = await getClient(tx, session.orgId, id);
     return (
@@ -39,13 +43,14 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
         quoteCount: await countClientQuotes(tx, session.orgId, id),
         // Quote totals are prices, so only roles that work on quotes see them.
         clientQuotes: can(session.role, "quotes.edit") ? (await listQuotes(tx, session.orgId, { clientId: id })).quotes : [],
+        floorPlans: showPlans ? await listFloorPlans(tx, session.orgId, { clientId: id }) : null,
         portalSignIn: await getPortalSignIn(tx, session.orgId),
         portalDevices: (await portalDevices(tx, session.orgId, id)).length,
       }
     );
   });
   if (!found) notFound();
-  const { client, quoteCount, clientQuotes } = found;
+  const { client, quoteCount, clientQuotes, floorPlans } = found;
   const canQuote = can(session.role, "quotes.edit");
   const canManage = can(session.role, "clients.manage");
 
@@ -79,11 +84,42 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,720px)_300px] items-start gap-4">
+          <div className="flex min-w-0 flex-col gap-6">
           <ClientForm
             clientId={client.id}
             initial={{ name: client.name, email: client.email, phone: client.phone, address: client.address, source: client.source, notes: client.notes, vatTreatment: client.vatTreatment, kind: client.kind }}
             canEdit={canManage}
           />
+          {floorPlans && (
+            <section className="flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-3">
+                <SectionHeading title="Floor plans" />
+                {!client.archivedAt && (
+                  <Button variant="secondary" asChild>
+                    <Link href={`/app/floor-plans?new=1&client=${client.id}`}>
+                      <Plus />
+                      New floor plan
+                    </Link>
+                  </Button>
+                )}
+              </div>
+              {floorPlans.plans.length > 0 ? (
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {floorPlans.plans.map((f) => (
+                    <PlanCard key={f.id} plan={{ ...f, clientName: null }} />
+                  ))}
+                </div>
+              ) : (
+                <p className="text-ink-2">None yet. Plans on their projects show here too.</p>
+              )}
+              {floorPlans.hasMore && (
+                <Link href={`/app/floor-plans?q=${encodeURIComponent(client.name)}`} className="text-ink-2 underline underline-offset-2 hover:text-ink">
+                  See all their plans
+                </Link>
+              )}
+            </section>
+          )}
+          </div>
           <div className="flex flex-col gap-4">
             <Panel className="flex flex-col gap-3 p-5">
               <div className="flex items-center justify-between">

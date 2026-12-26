@@ -11,7 +11,7 @@ import { entitlement, planHas } from "@/core/plans";
 import { billingFacts } from "./billing";
 import type { Tx } from "./index";
 import { leadQuoteSent } from "./pipeline";
-import { QuoteError, getQuote } from "./quotes";
+import { QuoteError, attachedFloorPlans, getQuote } from "./quotes";
 import { clients, members, organizations, portalAccess, quoteComments, quoteDecisions, quoteEvents, quoteVersions, quotes } from "./schema";
 
 export const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
@@ -79,6 +79,9 @@ export async function sendQuote(tx: Tx, orgId: string, input: { quoteId: string;
   const loaded = (await getQuote(tx, orgId, input.quoteId))!;
   if (!loaded.sections.some((s) => s.lines.length > 0)) throw new QuoteError("empty");
 
+  const plans = await attachedFloorPlans(tx, orgId, input.quoteId);
+  if (plans.some((p) => p.clientId && p.clientId !== loaded.quote.clientId)) throw new QuoteError("floor_plan_client");
+
   const [found] = await tx
     .select({ name: organizations.name, tradingName: organizations.tradingName, vatNumber: organizations.vatNumber, logoUrl: organizations.logoUrl, brandColour: organizations.brandColour, terms: organizations.quoteTerms, address: organizations.contactAddress, email: organizations.contactEmail, phone: organizations.contactPhone })
     .from(organizations)
@@ -104,6 +107,7 @@ export async function sendQuote(tx: Tx, orgId: string, input: { quoteId: string;
     versionNo,
     paymentPlan: q.paymentPlan?.length ? q.paymentPlan : DEFAULT_PLAN(randomUUID()),
     sections: loaded.sections,
+    floorPlans: plans.map((p) => ({ id: p.id, name: p.name, doc: p.content })),
     cancellation: cancellable ? { address, email: email ?? (await memberEmail(tx, orgId, input.memberId)), phone } : undefined,
     });
   } catch (error) {

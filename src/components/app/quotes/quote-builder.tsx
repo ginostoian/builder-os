@@ -31,11 +31,13 @@ import { lineTotal, quoteRef, quoteTotals, sectionTotal, type QuoteSection } fro
 import { searchLibrary } from "@/core/library-search";
 import { LINE_KINDS, qty as qtySchema, quoteHeaderInput, singleLine, type Address, type QuoteHeaderInput, type QuoteOp } from "@/core/schemas";
 import { paymentPlanInput } from "@/core/schemas";
+import type { PlanQuoteSection } from "@/core/floorplan/quantities";
 import type { PlanStage } from "@/core/payment-plan";
 import { cn } from "@/lib/utils";
 import { Field, control } from "../form-fields";
 import { PaymentPlanEditor } from "./payment-plan-editor";
 import { DuplicateButton } from "./duplicate-button";
+import { FloorPlansTab, type QuotePlan } from "./floor-plans-tab";
 import { SendDialog } from "./send-dialog";
 import { useQuoteSaver, type SaveStatus } from "./use-quote-saver";
 import type { VatTreatment } from "@/core/vat";
@@ -71,6 +73,7 @@ export type BuilderQuote = {
   vatTreatment: VatTreatment;
   sections: BuilderSection[];
   paymentPlan: PlanStage[];
+  floorPlans: QuotePlan[];
 };
 export type LibraryOption = {
   id: string;
@@ -119,6 +122,7 @@ export function QuoteBuilder({
   sentVersions,
   hasVatNumber = true,
   hasAddress = true,
+  floorPlansOn = false,
 }: {
   initial: BuilderQuote;
   clients: ClientOption[];
@@ -132,6 +136,8 @@ export function QuoteBuilder({
   /** A reverse charge quote can't be sent without the company's VAT number. */
   hasVatNumber?: boolean;
   hasAddress?: boolean;
+  /** Whether the company's plan includes floor plans. */
+  floorPlansOn?: boolean;
 }) {
   const saver = useQuoteSaver(initial.id, initial.version);
   const [sections, setSections] = React.useState<BuilderSection[]>(initial.sections);
@@ -145,7 +151,9 @@ export function QuoteBuilder({
     validUntil: initial.validUntil ?? undefined,
   }));
   const [collapsed, setCollapsed] = React.useState<Set<string>>(() => new Set());
-  const [tab, setTab] = React.useState<"items" | "plan" | "details">("items");
+  const [tab, setTab] = React.useState<"items" | "plan" | "floorplans" | "details">("items");
+  const [floorPlans, setFloorPlans] = React.useState<QuotePlan[]>(initial.floorPlans);
+  const showFloorPlans = floorPlansOn || initial.floorPlans.length > 0;
   const [plan, setPlan] = React.useState<PlanStage[]>(initial.paymentPlan);
   const blocked = saver.status === "blocked";
 
@@ -153,6 +161,7 @@ export function QuoteBuilder({
   const lineNumbers = new Map<string, string>();
   sections.forEach((s, si) => s.lines.forEach((l, li) => lineNumbers.set(l.id, `${si + 1}.${li + 1}`)));
   const client = clients.find((c) => c.id === header.clientId);
+  const unpriced = sections.reduce((n, s) => n + s.lines.filter((l) => l.ratePence === 0).length, 0);
 
   // Every change updates the screen at once and queues the matching op for autosave.
   const change = (fn: (prev: BuilderSection[]) => BuilderSection[], ...ops: QuoteOp[]) => {
@@ -237,6 +246,34 @@ export function QuoteBuilder({
     if (parsed.success) saver.savePlan(parsed.data);
   };
 
+  const commitFloorPlans = (next: QuotePlan[]) => {
+    if (blocked) return;
+    setFloorPlans(next);
+    saver.saveFloorPlans(next.map((p) => p.id));
+  };
+  /** A plan's rooms as new sections at the end. A lone empty section makes way for them. */
+  const addMeasured = (measured: PlanQuoteSection[]) => {
+    const spare = sections.length === 1 && sections[0].lines.length === 0 ? sections[0].id : null;
+    const added = measured.map((s): BuilderSection => ({
+      id: uuid(),
+      name: s.name,
+      lines: s.lines.map((l) => {
+        const service = library.find((o) => o.id === l.serviceId);
+        const base = service && linesFor(service, header.markupBps)[0];
+        return base ? { ...base, name: l.name, qty: l.qty } : { id: uuid(), serviceId: null, name: l.name, qty: l.qty, unit: l.unit, ratePence: 0, markupBps: header.markupBps, note: null, noteVisible: false, kind: "normal" };
+      }),
+    }));
+    change(
+      (prev) => [...prev.filter((s) => s.id !== spare), ...added],
+      ...added.flatMap((s, i): QuoteOp[] => [
+        { op: "addSection", sectionId: s.id, name: s.name, position: sections.length + i },
+        ...s.lines.map((l, position): QuoteOp => ({ op: "addLine", sectionId: s.id, lineId: l.id, position, line: lineInput(l) })),
+      ]),
+      ...(spare ? [{ op: "removeSection", sectionId: spare } satisfies QuoteOp] : []),
+    );
+    setTab("items");
+  };
+
   return (
     <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-visible">
       <div className="flex min-h-[80dvh] min-w-0 flex-1 flex-col lg:min-h-0">
@@ -303,17 +340,17 @@ export function QuoteBuilder({
         )}
 
         <div className="flex items-center border-b border-hairline px-4 lg:px-6">
-          <div className="flex gap-5" role="tablist">
-            {(["items", "plan", "details"] as const).map((t) => (
+          <div className="flex min-w-0 gap-5 overflow-x-auto" role="tablist">
+            {(["items", "plan", "floorplans", "details"] as const).filter((t) => t !== "floorplans" || showFloorPlans).map((t) => (
               <button
                 key={t}
                 type="button"
                 role="tab"
                 aria-selected={tab === t}
                 onClick={() => setTab(t)}
-                className={cn("-mb-px border-b-2 py-2.5 font-medium", tab === t ? "border-ink text-ink" : "border-transparent text-subtle hover:text-ink-2")}
+                className={cn("-mb-px border-b-2 py-2.5 font-medium whitespace-nowrap", tab === t ? "border-ink text-ink" : "border-transparent text-subtle hover:text-ink-2")}
               >
-                {{ items: "Items", plan: "Payment plan", details: "Details" }[t]}
+                {{ items: "Items", plan: "Payment plan", floorplans: floorPlans.length ? `Floor plans (${floorPlans.length})` : "Floor plans", details: "Details" }[t]}
               </button>
             ))}
           </div>
@@ -374,6 +411,8 @@ export function QuoteBuilder({
           </fieldset>
         ) : tab === "plan" ? (
           <PaymentPlanEditor plan={plan} total={totals.total} disabled={blocked} onChange={commitPlan} />
+        ) : tab === "floorplans" ? (
+          <FloorPlansTab attached={floorPlans} clientId={header.clientId} clientName={client?.name ?? clientName} library={library} disabled={blocked} onChange={commitFloorPlans} onAddSections={addMeasured} />
         ) : (
           <DetailsTab header={header} clients={clients} quoteId={initial.id} disabled={blocked} onChange={commitHeader} />
         )}
@@ -397,6 +436,11 @@ export function QuoteBuilder({
               <dd className="text-[22px] font-semibold tracking-[-0.02em]">{formatGBP(totals.total)}</dd>
             </div>
           </dl>
+          {unpriced > 0 && (
+            <p className="mt-2.5 text-[12px] leading-[1.45] text-warning">
+              {unpriced} {unpriced === 1 ? "line has" : "lines have"} a rate of £0. Your client will see {unpriced === 1 ? "it" : "them"} as £0.00.
+            </p>
+          )}
           {header.vatTreatment === "reverse_charge" && (
             <p className={cn("mt-2.5 text-[12px] leading-[1.45]", hasVatNumber ? "text-ink-2" : "text-danger")}>
               {hasVatNumber ? (

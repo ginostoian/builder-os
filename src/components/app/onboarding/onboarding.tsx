@@ -270,7 +270,7 @@ function stops(firstName: string, next: StepState | null): Stop[] {
     {
       target: "nav",
       title: "Everything, in the order work flows",
-      body: "Pipeline holds your enquiries. Quotes turn them into signed jobs. Projects run the work and Payments collects the money. A lock shows what a bigger plan adds.",
+      body: "Pipeline holds your enquiries. Quotes turn them into signed jobs, and Floor plans measures the rooms for you. Projects run the work and Payments collects the money. A lock shows what a bigger plan adds.",
     },
     { target: "search", title: "Find anything with ⌘K", body: "Search clients, quotes, jobs and invoices by name or number, or jump straight to a page. It's Ctrl K on Windows." },
     { target: "new", title: "Start anything from here", body: "New starts a quote, lead, client or job from whichever screen you're on." },
