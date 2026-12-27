@@ -41,6 +41,8 @@ import { CHASE_KINDS } from "../core/chase-kinds";
 import type { LetterSnapshot } from "../core/chasing";
 import { CLIENT_KINDS } from "../core/client-kind";
 import type { PlanDoc } from "../core/floorplan/plan";
+import type { ContractSnapshot } from "../core/contracts/contract";
+import { CONTRACT_KINDS, type ContractDoc } from "../core/contracts/doc";
 import { SAFETY_KINDS, type SafetyContent, type SafetySnapshot } from "../core/safety";
 import { MAX_DIARY_PHOTOS, PROJECT_STATUSES, TASK_STATUSES, WEATHER } from "../core/projects";
 import { WORKER_KINDS } from "../core/team";
@@ -2044,5 +2046,113 @@ export const quoteFloorPlans = pgTable(
     foreignKey({ name: "quote_floor_plans_plan_fk", columns: [t.orgId, t.floorPlanId], foreignColumns: [floorPlans.orgId, floorPlans.id] }).onDelete("cascade"),
     index("quote_floor_plans_plan_idx").on(t.orgId, t.floorPlanId),
     check("quote_floor_plans_position_nonneg", sql`${t.position} >= 0`),
+  ],
+).enableRLS();
+
+// ── Contracts (migration 0034) ────────────────────────────────────────────────
+
+export const contractKind = pgEnum("contract_kind", CONTRACT_KINDS);
+
+/** A contract being written for a project. What the client sees is in `contract_versions`, never this. */
+export const contracts = pgTable(
+  "contracts",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    projectId: uuid("project_id").notNull(),
+    /** The accepted quote its work and prices come from: the project's, or another of the client's. */
+    quoteId: uuid("quote_id"),
+    title: text("title").notNull(),
+    kind: contractKind("kind").notNull(),
+    doc: jsonb("doc").$type<ContractDoc>().notNull(),
+    revision: integer("revision").notNull().default(1),
+    createdByMemberId: uuid("created_by_member_id"),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId), metricsPolicy(),
+    unique("contracts_org_id_id_key").on(t.orgId, t.id),
+    foreignKey({ name: "contracts_project_fk", columns: [t.orgId, t.projectId], foreignColumns: [projects.orgId, projects.id] }).onDelete("cascade"),
+    foreignKey({ name: "contracts_quote_fk", columns: [t.orgId, t.quoteId], foreignColumns: [quotes.orgId, quotes.id] }),
+    foreignKey({ name: "contracts_member_fk", columns: [t.orgId, t.createdByMemberId], foreignColumns: [members.orgId, members.id] }),
+    index("contracts_project_idx").on(t.orgId, t.projectId),
+    index("contracts_updated_idx").on(t.orgId, t.updatedAt),
+    len("contracts_title_len", t.title, TEXT.name),
+    check("contracts_doc_size", sql`char_length(${t.doc}::text) <= 1500000`),
+  ],
+).enableRLS();
+
+/**
+ * A contract as it was sent, and the client's signature on it. The wording, prices and details are frozen in
+ * `snapshot` with their hash. One live version per contract; a trigger stops anything but withdrawing, asking
+ * for a change and signing, and nothing at all once it's signed (migration 0034).
+ */
+export const contractVersions = pgTable(
+  "contract_versions",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    contractId: uuid("contract_id").notNull(),
+    clientId: uuid("client_id").notNull(),
+    /** The accepted quote it was made from, if there was one. */
+    quoteId: uuid("quote_id"),
+    versionNo: integer("version_no").notNull(),
+    snapshot: jsonb("snapshot").$type<ContractSnapshot>().notNull(),
+    contentHash: text("content_hash").notNull(),
+    sentByMemberId: uuid("sent_by_member_id"),
+    sentAt: timestamp("sent_at", { withTimezone: true }).notNull().defaultNow(),
+    withdrawnAt: timestamp("withdrawn_at", { withTimezone: true }),
+    /** What the client asked to change, if they did. */
+    changeNote: text("change_note"),
+    changeNoteAt: timestamp("change_note_at", { withTimezone: true }),
+    fullName: text("full_name"),
+    signature: text("signature"),
+    /** With the right to cancel: whether they asked for work to start inside the 14 days. */
+    startEarly: boolean("start_early"),
+    signedAt: timestamp("signed_at", { withTimezone: true }),
+    ip: text("ip"),
+    userAgent: text("user_agent"),
+  },
+  (t) => [
+    tenantPolicy(t.orgId), metricsPolicy(),
+    unique("contract_versions_org_id_id_key").on(t.orgId, t.id),
+    unique("contract_versions_no_key").on(t.orgId, t.contractId, t.versionNo),
+    uniqueIndex("contract_versions_one_live").on(t.orgId, t.contractId).where(sql`${t.withdrawnAt} is null`),
+    foreignKey({ name: "contract_versions_contract_fk", columns: [t.orgId, t.contractId], foreignColumns: [contracts.orgId, contracts.id] }).onDelete("cascade"),
+    foreignKey({ name: "contract_versions_client_fk", columns: [t.orgId, t.clientId], foreignColumns: [clients.orgId, clients.id] }),
+    foreignKey({ name: "contract_versions_quote_fk", columns: [t.orgId, t.quoteId], foreignColumns: [quotes.orgId, quotes.id] }),
+    foreignKey({ name: "contract_versions_member_fk", columns: [t.orgId, t.sentByMemberId], foreignColumns: [members.orgId, members.id] }),
+    index("contract_versions_client_idx").on(t.orgId, t.clientId),
+    index("contract_versions_quote_idx").on(t.orgId, t.quoteId),
+    check("contract_versions_hash_format", sql`${t.contentHash} ~ '^[0-9a-f]{64}$'`),
+    len("contract_versions_change_note_len", t.changeNote, TEXT.note),
+    len("contract_versions_full_name_len", t.fullName, TEXT.name),
+    len("contract_versions_signature_len", t.signature, TEXT.name),
+    len("contract_versions_ip_len", t.ip, 64, 0),
+    len("contract_versions_user_agent_len", t.userAgent, 500, 0),
+    check("contract_versions_signed_complete", sql`(${t.signedAt} is null and ${t.signature} is null) or (${t.withdrawnAt} is null and ${t.signedAt} is not null and ${t.fullName} is not null and ${t.signature} is not null)`),
+  ],
+).enableRLS();
+
+/** A company's own contracts to start from: saved from one they wrote, or read from a file they uploaded. */
+export const contractTemplates = pgTable(
+  "contract_templates",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    kind: contractKind("kind").notNull(),
+    doc: jsonb("doc").$type<ContractDoc>().notNull(),
+    uploaded: boolean("uploaded").notNull().default(false),
+    revision: integer("revision").notNull().default(1),
+    createdByMemberId: uuid("created_by_member_id"),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    foreignKey({ name: "contract_templates_member_fk", columns: [t.orgId, t.createdByMemberId], foreignColumns: [members.orgId, members.id] }),
+    index("contract_templates_org_idx").on(t.orgId, t.name),
+    len("contract_templates_name_len", t.name, TEXT.name),
+    check("contract_templates_doc_size", sql`char_length(${t.doc}::text) <= 1500000`),
   ],
 ).enableRLS();

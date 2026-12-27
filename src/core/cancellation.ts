@@ -30,11 +30,17 @@ export const contactLine = (company: string, c: Contact): string => [company, c.
 export const START_EARLY = "Please start the work before the 14-day cancellation period ends. I understand that if I cancel, I'll pay for what's been done up to then, and that once all the work is finished I can't cancel.";
 
 /** The notice, following the model wording in Schedule 3 of the Regulations. */
-export function cancellationNotice(company: string, contact: Contact, acceptedAt?: Date): { heading: string; body: string }[] {
+export function cancellationNotice(
+  company: string,
+  contact: Contact,
+  acceptedAt?: Date,
+  /** `signing`: for a separate contract, which they sign rather than accept. `online`: there's a button to cancel. */
+  { signing = false, online = true }: { signing?: boolean; online?: boolean } = {},
+): { heading: string; body: string }[] {
   return [
     {
       heading: "Your right to cancel",
-      body: `You can cancel this contract within 14 days without giving any reason. The cancellation period ends 14 days after the day you accept${acceptedAt ? `, which is the end of ${longDate(cancelBy(acceptedAt))}` : ""}.\nTo cancel, tell us clearly, for example with the button on this page, by email or by letter: ${contactLine(company, contact)}. You can use the form below, but you don't have to. It's enough to send your message before the period ends.`,
+      body: `You can cancel this contract within 14 days without giving any reason. The cancellation period ends 14 days after the day you ${signing ? "sign" : "accept"}${acceptedAt ? `, which is the end of ${longDate(cancelBy(acceptedAt))}` : ""}.\nTo cancel, tell us clearly, for example ${online ? "with the button on this page, " : ""}by email or by letter: ${contactLine(company, contact)}. You can use the form below, but you don't have to. It's enough to send your message before the period ends.`,
     },
     {
       heading: "If you cancel",
