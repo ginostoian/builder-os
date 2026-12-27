@@ -2,7 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { ukToday } from "@/core/payment-plan";
+import { addDays, ukToday } from "@/core/payment-plan";
 import { appUrl } from "@/test/db-urls";
 import { agedDebt, clientAccount, logChase, recordLetter, sentLetter } from "./chasing";
 import { createClient } from "./clients";
@@ -12,7 +12,8 @@ import { decide } from "./portal";
 import { createQuote, getQuote, saveQuote } from "./quotes";
 import { sendQuote } from "./sending";
 
-const iso = (n: number) => ukToday(new Date(Date.now() + n * 86_400_000));
+/** Calendar days, not 24-hour steps: those land a day out near midnight once the clocks have changed. */
+const iso = (n: number) => addDays(ukToday(), n);
 const code = (p: Promise<unknown>) => p.then(() => "ok", (e: unknown) => String((e as { cause?: { code?: string } }).cause?.code ?? e));
 
 async function newOrg() {
