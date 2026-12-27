@@ -70,12 +70,13 @@ describe("lookups", () => {
     const fns = await raw<{ name: string; owner: string; definer: boolean }[]>`
       select p.proname as name, r.rolname as owner, p.prosecdef as definer
       from pg_proc p join pg_roles r on r.oid = p.proowner
-      where p.proname in ('app_billing_apply_subscription', 'app_billing_set_comped', 'app_billing_set_connect', 'app_billing_set_customer', 'app_enquiry_form_lookup', 'app_estimator_lookup', 'app_lead_unsubscribe_lookup', 'app_org_for_clerk', 'app_orgs_for_clerk_user', 'app_orgs_with_due_automations', 'app_orgs_with_due_invoices', 'app_orgs_with_due_survey_reminders', 'app_orgs_with_expiring_certificates', 'app_platform_companies', 'app_platform_company_stats', 'app_platform_daily_activity', 'app_platform_subscription_events', 'app_platform_user_signups', 'app_portal_by_email', 'app_portal_lookup', 'app_remove_sample_data', 'app_orgs_with_due_xero_jobs', 'app_orgs_with_xero', 'app_xero_org_by_tenant') order by 1`;
+      where p.proname in ('app_billing_apply_subscription', 'app_billing_set_comped', 'app_billing_set_connect', 'app_billing_set_customer', 'app_catalogue_lookup', 'app_enquiry_form_lookup', 'app_estimator_lookup', 'app_lead_unsubscribe_lookup', 'app_org_for_clerk', 'app_orgs_for_clerk_user', 'app_orgs_with_due_automations', 'app_orgs_with_due_invoices', 'app_orgs_with_due_survey_reminders', 'app_orgs_with_expiring_certificates', 'app_platform_companies', 'app_platform_company_stats', 'app_platform_daily_activity', 'app_platform_subscription_events', 'app_platform_user_signups', 'app_portal_by_email', 'app_portal_lookup', 'app_remove_sample_data', 'app_orgs_with_due_xero_jobs', 'app_orgs_with_xero', 'app_xero_org_by_tenant') order by 1`;
     expect(fns).toEqual([
       { name: "app_billing_apply_subscription", owner: "builderos_billing", definer: true },
       { name: "app_billing_set_comped", owner: "builderos_billing", definer: true },
       { name: "app_billing_set_connect", owner: "builderos_billing", definer: true },
       { name: "app_billing_set_customer", owner: "builderos_billing", definer: true },
+      { name: "app_catalogue_lookup", owner: "builderos_lookup", definer: true },
       { name: "app_enquiry_form_lookup", owner: "builderos_lookup", definer: true },
       { name: "app_estimator_lookup", owner: "builderos_lookup", definer: true },
       { name: "app_lead_unsubscribe_lookup", owner: "builderos_lookup", definer: true },
@@ -119,6 +120,8 @@ describe("lookups", () => {
       { table: "leads", column: "unsubscribe_token" },
       { table: "members", column: "clerk_user_id" },
       { table: "members", column: "org_id" },
+      { table: "organizations", column: "catalogue_live" },
+      { table: "organizations", column: "catalogue_slug" },
       { table: "organizations", column: "clerk_org_id" },
       { table: "organizations", column: "deleted_at" },
       { table: "organizations", column: "enquiry_token" },

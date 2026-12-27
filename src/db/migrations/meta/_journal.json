@@ -246,6 +246,13 @@
       "when": 1798335822934,
       "tag": "0034_contracts",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1798403017436,
+      "tag": "0035_product_catalogue",
+      "breakpoints": true
     }
   ]
 }
