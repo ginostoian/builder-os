@@ -24,6 +24,7 @@ import {
   ShoppingCart,
   Smartphone,
   SquareKanban,
+  Store,
   Target,
   type LucideIcon,
 } from "lucide-react";
@@ -42,6 +43,7 @@ const nav: NavItem[] = [
   { id: "pipeline", label: "Pipeline", icon: Target, href: appRoutes.pipeline, screen: "pipeline" },
   { id: "quote", label: "Quotes", icon: FileSpreadsheet, href: appRoutes.quote, badge: "4", screen: "quote" },
   { id: "templates", label: "Service library", icon: Library, href: appRoutes.library, screen: "templates" },
+  { id: "products", label: "Product catalogue", icon: Store, href: appRoutes.products, screen: "products" },
   { id: "variations", label: "Variations", icon: FileDiff, href: appRoutes.variations, badge: "2", screen: "variations" },
   { id: "board", label: "Projects", icon: SquareKanban, href: appRoutes.projects, badge: "7", screen: "board" },
   { id: "contracts", label: "Contracts", icon: FilePenLine, href: appRoutes.contracts, screen: "contracts" },
@@ -77,6 +79,7 @@ const crumbs: Record<AdminScreen, [string, string]> = {
   calendar: ["Calendar", "This month"],
   floorplans: ["Floor plans", "All plans"],
   contracts: ["Contracts", "14 Elm Road"],
+  products: ["Product catalogue", "Products"],
   settings: ["Settings", "Company"],
 };
 

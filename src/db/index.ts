@@ -10,6 +10,7 @@ import { z } from "zod";
 import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import { clerkOrgId, clerkUserId } from "@/core/clerk";
+import { catalogueSlug } from "@/core/products";
 import { email, id, isoDate, portalToken } from "@/core/schemas";
 import { databaseUrl } from "./env";
 import * as schema from "./schema";
@@ -223,6 +224,15 @@ export async function findEnquiryForm(token: string): Promise<string | null> {
   if (!parsed.success) return null;
   const database = await checkedDb();
   const rows = await database.execute<{ org_id: string }>(sql`select org_id from app_enquiry_form_lookup(${parsed.data}) as org_id`);
+  return rows[0]?.org_id ?? null;
+}
+
+/** The company whose product catalogue this link opens, or null (unknown, switched off, or deleted). */
+export async function findCatalogue(slug: string): Promise<string | null> {
+  const parsed = catalogueSlug.safeParse(slug);
+  if (!parsed.success) return null;
+  const database = await checkedDb();
+  const rows = await database.execute<{ org_id: string | null }>(sql`select app_catalogue_lookup(${parsed.data}) as org_id`);
   return rows[0]?.org_id ?? null;
 }
 

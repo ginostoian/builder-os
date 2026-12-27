@@ -43,6 +43,7 @@ import { CLIENT_KINDS } from "../core/client-kind";
 import type { PlanDoc } from "../core/floorplan/plan";
 import type { ContractSnapshot } from "../core/contracts/contract";
 import { CONTRACT_KINDS, type ContractDoc } from "../core/contracts/doc";
+import { MAX_PRODUCT_DOCS, MAX_PRODUCT_OPTIONS, MAX_PRODUCT_PHOTOS, MAX_STOCK, type BasketContent, type CatalogueSettings, type ProductDoc, type ProductOption, type ProductPhoto } from "../core/products";
 import { SAFETY_KINDS, type SafetyContent, type SafetySnapshot } from "../core/safety";
 import { MAX_DIARY_PHOTOS, PROJECT_STATUSES, TASK_STATUSES, WEATHER } from "../core/projects";
 import { WORKER_KINDS } from "../core/team";
@@ -172,6 +173,10 @@ export const organizations = pgTable(
     /** The cost estimator for the company's own website (/estimate/{token}); null until it's turned on. Migration 0023. */
     estimatorToken: text("estimator_token").unique("organizations_estimator_token_key"),
     estimator: jsonb("estimator").$type<EstimatorSettings>(),
+    /** The product catalogue people can browse (/catalogue/{slug}). The link is kept while it's switched off. Migration 0035. */
+    catalogueSlug: text("catalogue_slug").unique("organizations_catalogue_slug_key"),
+    catalogueLive: boolean("catalogue_live").notNull().default(false),
+    catalogue: jsonb("catalogue").$type<CatalogueSettings>(),
     // ── Billing (migration 0018). Only the billing functions change these. ──
     /** Pro for free until then. New companies get 14 days; existing ones were made complimentary. */
     trialEndsAt: timestamp("trial_ends_at", { withTimezone: true }).default(sql`now() + interval '14 days'`),
@@ -208,6 +213,8 @@ export const organizations = pgTable(
     check("organizations_subscription_status", sql`${t.subscriptionStatus} is null or ${t.subscriptionStatus} ~ '^[a-z_]{1,30}$'`),
     check("organizations_stripe_ids", sql`(${t.stripeCustomerId} is null or ${t.stripeCustomerId} ~ '^cus_[A-Za-z0-9]+$') and (${t.stripeSubscriptionId} is null or ${t.stripeSubscriptionId} ~ '^sub_[A-Za-z0-9]+$') and (${t.connectAccountId} is null or ${t.connectAccountId} ~ '^acct_[A-Za-z0-9]+$')`),
     len("organizations_name_len", t.name, TEXT.name),
+    check("organizations_catalogue_slug_format", sql`${t.catalogueSlug} is null or ${t.catalogueSlug} ~ '^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$'`),
+    check("organizations_catalogue_live_slug", sql`not ${t.catalogueLive} or ${t.catalogueSlug} is not null`),
     len("organizations_trading_name_len", t.tradingName, TEXT.name),
     check("organizations_logo_https", sql`${t.logoUrl} is null or ${t.logoUrl} like 'https://%'`),
     check("organizations_brand_colour_hex", sql`${t.brandColour} is null or ${t.brandColour} ~ '^#[0-9a-fA-F]{6}$'`),
@@ -2154,5 +2161,88 @@ export const contractTemplates = pgTable(
     index("contract_templates_org_idx").on(t.orgId, t.name),
     len("contract_templates_name_len", t.name, TEXT.name),
     check("contract_templates_doc_size", sql`char_length(${t.doc}::text) <= 1500000`),
+  ],
+).enableRLS();
+
+// ── Product catalogue (migration 0035) ────────────────────────────────────────
+
+/** Something a company supplies, for the catalogue it shares. Prices are before VAT; none means "ask". */
+export const products = pgTable(
+  "products",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    category: text("category"),
+    description: text("description").notNull().default(""),
+    brand: text("brand"),
+    sku: text("sku"),
+    size: text("size"),
+    leadTime: text("lead_time"),
+    unit: text("unit").notNull().default("each"),
+    pricePence: integer("price_pence"),
+    /** Null: not counted. For information only, nothing takes from it. */
+    stock: integer("stock"),
+    optionLabel: text("option_label"),
+    options: jsonb("options").$type<ProductOption[]>().notNull().default([]),
+    photos: jsonb("photos").$type<ProductPhoto[]>().notNull().default([]),
+    docs: jsonb("docs").$type<ProductDoc[]>().notNull().default([]),
+    featured: boolean("featured").notNull().default(false),
+    /** Shown in the catalogue. Off while it's a draft. */
+    live: boolean("live").notNull().default(false),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId), metricsPolicy(),
+    unique("products_org_id_id_key").on(t.orgId, t.id),
+    index("products_list_idx").on(t.orgId, t.live, t.featured, t.createdAt),
+    len("products_name_len", t.name, TEXT.name),
+    len("products_category_len", t.category, TEXT.name),
+    len("products_description_len", t.description, TEXT.description, 0),
+    len("products_brand_len", t.brand, TEXT.name),
+    len("products_sku_len", t.sku, TEXT.short),
+    len("products_size_len", t.size, TEXT.name),
+    len("products_lead_time_len", t.leadTime, TEXT.name),
+    len("products_unit_len", t.unit, TEXT.short),
+    len("products_option_label_len", t.optionLabel, TEXT.short),
+    between("products_price_range", t.pricePence, 0, MAX_RATE_PENCE),
+    between("products_stock_range", t.stock, 0, MAX_STOCK),
+    check("products_json", sql`jsonb_typeof(${t.options}) = 'array' and jsonb_array_length(${t.options}) <= ${n(MAX_PRODUCT_OPTIONS)} and jsonb_typeof(${t.photos}) = 'array' and jsonb_array_length(${t.photos}) <= ${n(MAX_PRODUCT_PHOTOS)} and jsonb_typeof(${t.docs}) = 'array' and jsonb_array_length(${t.docs}) <= ${n(MAX_PRODUCT_DOCS)}`),
+  ],
+).enableRLS();
+
+/**
+ * What somebody picked from a company's catalogue, saved under a code they can pass on. The lines are kept as
+ * they were. Contact details are optional, and only ever shown to the company.
+ */
+export const productBaskets = pgTable(
+  "product_baskets",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    code: text("code").notNull(),
+    content: jsonb("content").$type<BasketContent>().notNull(),
+    name: text("name"),
+    email: text("email"),
+    phone: text("phone"),
+    note: text("note"),
+    /** When someone at the company first opened it. */
+    openedAt: timestamp("opened_at", { withTimezone: true }),
+    /** The quote it was put on, if it was. */
+    quoteId: uuid("quote_id"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    tenantPolicy(t.orgId), metricsPolicy(),
+    unique("product_baskets_code_key").on(t.orgId, t.code),
+    foreignKey({ name: "product_baskets_quote_fk", columns: [t.orgId, t.quoteId], foreignColumns: [quotes.orgId, quotes.id] }).onDelete("set null"),
+    index("product_baskets_created_idx").on(t.orgId, t.createdAt),
+    index("product_baskets_quote_idx").on(t.orgId, t.quoteId),
+    check("product_baskets_code_format", sql`${t.code} ~ '^[A-Z0-9]{7}$'`),
+    check("product_baskets_content_size", sql`char_length(${t.content}::text) <= 200000`),
+    len("product_baskets_name_len", t.name, TEXT.name),
+    len("product_baskets_email_len", t.email, TEXT.email),
+    len("product_baskets_phone_len", t.phone, TEXT.phone),
+    len("product_baskets_note_len", t.note, TEXT.note, 0),
   ],
 ).enableRLS();

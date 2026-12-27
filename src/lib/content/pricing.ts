@@ -34,7 +34,7 @@ export const plans: Plan[] = [
     desc: "Try it on a real quote before you change anything about how you work.",
     cta: "Start free",
     includesLabel: "Includes",
-    includes: ["3 quotes a month", "Spreadsheet quote builder", "Service library (up to 25 items)", "Client quote links & PDF", "1 user"],
+    includes: ["3 quotes a month", "Spreadsheet quote builder", "Service library (up to 25 items)", "Product catalogue (up to 10 products)", "Client quote links & PDF", "1 user"],
   },
   {
     id: "essentials",
@@ -52,6 +52,7 @@ export const plans: Plan[] = [
     includes: [
       "Unlimited quotes",
       "Floor plans that measure up for your quotes",
+      "A full product catalogue to share",
       "Variations with client sign-off",
       "Payment plans & stage payments",
       "Invoices with automatic reminders",
@@ -103,6 +104,7 @@ export const comparison: { group: string; rows: [string, Cell, Cell, Cell][] }[]
       ["Service library", "25 items", "Unlimited", "Unlimited"],
       ["Bundles & templates", false, true, true],
       ["Floor plans, with sizes sent to the quote", false, true, true],
+      ["Product catalogue with saved baskets", "10 products", "Up to 1,000 products", "Up to 1,000 products"],
       ["Client links, comments & e-signature", true, true, true],
       ["14-day right-to-cancel notice for homeowners", true, true, true],
       ["Custom branding", false, true, true],

@@ -8,6 +8,7 @@ export const STEP_GUIDES: Record<string, string> = {
   library: "service-library",
   bundle: "bundles",
   floor_plan: "floor-plans",
+  catalogue: "product-catalogue",
   quote_created: "building-a-quote",
   quote_sent: "sending-a-quote",
   quote_accepted: "accepted-quotes-and-signatures",

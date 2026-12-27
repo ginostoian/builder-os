@@ -68,6 +68,8 @@ const PERMISSIONS = {
   "quotes.edit": ["admin", "office", "estimator"],
   /** Contracts show the price, so they follow quotes. */
   "contracts.edit": ["admin", "office", "estimator"],
+  /** The product catalogue people outside can see, and the baskets they save from it. */
+  "products.edit": ["admin", "office", "estimator"],
   "invoices.manage": ["admin", "office"],
   /** Job costs: expenses and receipts, purchase orders, recharges. Seeing them follows costs.view. */
   "costs.edit": ["admin", "office"],

@@ -31,6 +31,7 @@ export async function onboardingState(tx: Tx, orgId: string, memberId: string): 
       o.connect_charges_enabled as online_payments,
       exists (select 1 from projects p where p.org_id = o.id) as project,
       exists (select 1 from contracts ct where ct.org_id = o.id) as contract,
+      (o.catalogue_live and exists (select 1 from products pr where pr.org_id = o.id and pr.live)) as catalogue,
       exists (select 1 from member_activity a where a.org_id = o.id and a.site_views > 0) as site_app,
       exists (select 1 from variations v where v.org_id = o.id) as variation,
       (exists (select 1 from expenses e where e.org_id = o.id) or exists (select 1 from purchase_orders po where po.org_id = o.id)) as costs,

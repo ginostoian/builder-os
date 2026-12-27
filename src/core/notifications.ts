@@ -25,6 +25,7 @@ export const NOTIFICATION_KINDS = [
   "safety_to_sign",
   "contract_signed",
   "contract_change",
+  "basket_saved",
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 

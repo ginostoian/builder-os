@@ -1,7 +1,7 @@
 /**
  * Plans and what each one unlocks (the Pricing page). Plans are per company, not per seat:
  *
- * - Free: quoting only. 3 sent quotes a month, 25 library items.
+ * - Free: quoting only. 3 sent quotes a month, 25 library items, 10 products in the catalogue.
  * - Essentials (£49 + VAT): getting paid. Unlimited quotes, variations, payment plans, invoicing,
  *   reminders, bundles, your branding.
  * - Pro (£89 + VAT for the first 100 companies, then £119): running the business. Projects, client portal progress, team and site app, job
@@ -35,12 +35,13 @@ export const PLAN_LOOKUP_KEY: Record<Exclude<Plan, "free">, string> = { essentia
 export const TRIAL_DAYS = 14;
 export const FREE_QUOTES_PER_MONTH = 3;
 export const FREE_LIBRARY_ITEMS = 25;
+export const FREE_CATALOGUE_PRODUCTS = 10;
 /** Logins on Free: the company's first Admin (then the earliest member) keeps theirs; others wait for an upgrade. */
 export const FREE_USERS = 1;
 
 /** Feature → the cheapest plan that has it. */
 export const FEATURES = {
-  /** Quotes beyond the Free monthly allowance, and a library beyond 25 items. */
+  /** Quotes beyond the Free monthly allowance, a library beyond 25 items and a catalogue beyond 10 products. */
   unlimited_quotes: "essentials",
   bundles: "essentials",
   branding: "essentials",

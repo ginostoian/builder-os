@@ -55,7 +55,7 @@ export default function PrivacyPage() {
             references (UTR and HMRC verification number).
           </li>
           <li>
-            <strong>Client portal and forms</strong>: what clients enter (comments, e-signatures with the name typed, time, IP address and browser, survey bookings, website enquiries), and
+            <strong>Client portal and forms</strong>: what clients enter (comments, e-signatures with the name typed, time, IP address and browser, survey bookings, website enquiries, and the products saved from a company&apos;s catalogue with any name, email, phone number or note they choose to add), and
             a one-time code or link when they sign in.
           </li>
           <li>

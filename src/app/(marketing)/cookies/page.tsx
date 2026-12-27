@@ -51,8 +51,8 @@ export default function CookiesPage() {
       <div>
         <h2>Other storage on your device</h2>
         <p>
-          The site and app keep a few conveniences in your browser&apos;s local storage: whether you chose light or dark mode, which getting-started chapters you&apos;ve already been congratulated on, and, in the client
-          portal, the name you typed so you don&apos;t have to type it again. They never leave your device.
+          The site and app keep a few conveniences in your browser&apos;s local storage: whether you chose light or dark mode, which getting-started chapters you&apos;ve already been congratulated on, in the client
+          portal, the name you typed so you don&apos;t have to type it again, and in a company&apos;s product catalogue, what&apos;s in your basket. They stay on your device, unless you save the basket to get a code.
         </p>
       </div>
       <div>

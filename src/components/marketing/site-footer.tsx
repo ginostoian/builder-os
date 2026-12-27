@@ -10,6 +10,7 @@ const cols = [
       ["Quoting", "/features#quoting"],
       ["Floor plans", "/features#floor-plans"],
       ["Contracts", "/features#contracts"],
+      ["Product catalogue", "/features#catalogue"],
       ["Variations", "/features#variations"],
       ["Client portal", "/features#portal"],
       ["Payments & invoicing", "/features#payments"],

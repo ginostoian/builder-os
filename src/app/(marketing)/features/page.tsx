@@ -19,6 +19,7 @@ import {
   Ruler,
   ShieldCheck,
   SquareKanban,
+  Store,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -76,6 +77,16 @@ const before: Module[] = [
     points: ["Draw walls with the mouse or type the exact length", "Start from a ready-made bathroom, kitchen or house", "Each room becomes a section of the quote, already measured", "Your client sees the plan next to the price"],
     screen: "floorplans",
     url: "app.builder-os.co.uk/floor-plans",
+  },
+  {
+    id: "catalogue",
+    icon: Store,
+    eyebrow: "Product catalogue",
+    title: "Let them pick before you price.",
+    body: "Choosing taps over a chain of photos and texts takes weeks, and someone always orders the wrong one. Put everything you supply on one page in your own colours and share the link. They browse it on their phone, save a basket and give you the code. Type it in, and what they chose goes straight onto the quote.",
+    points: ["Photos, sizes, colours, data sheets, price and stock", "Prices and stock are optional, so show what suits you", "Import your whole list from a spreadsheet", "Nothing to pay online, and nobody needs an account"],
+    screen: "products",
+    url: "www.builder-os.co.uk/catalogue/hale-and-sons",
   },
   {
     id: "portal",
@@ -146,6 +157,7 @@ const jump: [string, LucideIcon, string][] = [
   ["Quoting", FileSpreadsheet, "quoting"],
   ["Library", Library, "library"],
   ["Floor plans", Ruler, "floor-plans"],
+  ["Catalogue", Store, "catalogue"],
   ["Client portal", Globe, "portal"],
   ["Variations", FileDiff, "variations"],
   ["Payments", Receipt, "payments"],

@@ -4,8 +4,8 @@ import { checkFileLink, getObject } from "@/server/storage";
 export const dynamic = "force-dynamic";
 
 /**
- * Stored files (photos, documents, receipts, logos), read from storage and passed on. Everything but a logo
- * needs a signed link that hasn't expired (`privateUrl`): only pages that already checked who's asking hand
+ * Stored files (photos, documents, receipts, logos), read from storage and passed on. Everything but logos
+ * and product catalogue pictures (both are shown to anyone) needs a signed link that hasn't expired (`privateUrl`): only pages that already checked who's asking hand
  * those out. File names are random and never reused, so browsers may keep their copy.
  */
 export async function GET(request: Request, { params }: { params: Promise<{ key: string[] }> }) {
@@ -13,7 +13,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ key:
   const file = parseFileKey(key);
   if (!file) return refuse(404);
   const query = new URL(request.url).searchParams;
-  const isPublic = file.area === "logo";
+  const isPublic = file.area === "logo" || file.area === "catalogue";
   if (!isPublic && !checkFileLink(key, query.get("e"), query.get("s"))) return refuse(403);
   const stored = await getObject(key);
   if (!stored.body) return refuse(stored.status === 404 ? 404 : 502);

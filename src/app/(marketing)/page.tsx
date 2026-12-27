@@ -274,6 +274,11 @@ export default function HomePage() {
               </FeatureCard>
             </div>
             <div className="md:col-span-2">
+              <FeatureCard title="Everything you supply, on one link" body="Share your floors, taps, doors or whole kitchens on a page in your own colours. People look through it on their phone, save a basket and give you the code. Type it in and what they picked goes onto the quote, so nobody's scrolling back through messages for the right tap.">
+                <Screenshot screen="products" chrome={false} baseHeight={760} className="rounded-xl shadow-ring" />
+              </FeatureCard>
+            </div>
+            <div className="md:col-span-2">
               <FeatureCard title="The contract's written. You just check it" body="The client, the work, the price and the payments come straight from the quote they accepted. Change what you like, sign it, and they sign on their phone. We're not solicitors and it isn't legal advice, so have your version checked once, then use it on every job.">
                 <Screenshot screen="contracts" chrome={false} baseHeight={620} className="rounded-xl shadow-ring" />
               </FeatureCard>

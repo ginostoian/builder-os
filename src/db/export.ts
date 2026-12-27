@@ -64,7 +64,7 @@ export async function exportCompany(tx: Tx, orgId: string): Promise<ExportTable[
 
 /**
  * Everything about one client: their record, quotes (and everything hanging off them), invoices,
- * variations, projects, portal activity, leads with their client link or email address, and survey
+ * variations, projects, portal activity, catalogue baskets saved with their email address, leads with their client link or email address, and survey
  * bookings. Empty tables are left out.
  */
 export async function exportClient(tx: Tx, orgId: string, clientId: string): Promise<ExportTable[] | null> {
@@ -88,6 +88,7 @@ export async function exportClient(tx: Tx, orgId: string, clientId: string): Pro
     if (t.name === "quotes" && quoteIds.length) conditions.push(inArray(t.columns.id, quoteIds));
     if (t.columns.quote_id && quoteIds.length) conditions.push(inArray(t.columns.quote_id, quoteIds));
     if (t.name === "leads" && leadIds.length) conditions.push(inArray(t.columns.id, leadIds));
+    if (t.name === "product_baskets" && client.email) conditions.push(sql`lower(${t.columns.email}) = lower(${client.email})`);
     if (t.columns.lead_id && leadIds.length) conditions.push(inArray(t.columns.lead_id, leadIds));
     if (t.name === "projects" && projectIds.length) conditions.push(inArray(t.columns.id, projectIds));
     if (t.columns.project_id && projectIds.length && /^project_(phases|tasks|diary|files|snags)$/.test(t.name)) conditions.push(inArray(t.columns.project_id, projectIds));

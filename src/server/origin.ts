@@ -36,6 +36,9 @@ export async function isBot(): Promise<boolean> {
   return ua === "" || /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|slack|discord|telegram|skype|linkedin|embedly|headless|python|curl|wget/i.test(ua);
 }
 
+/** A company's product catalogue, or a basket saved from it. */
+export const catalogueUrl = (origin: string, slug: string, code?: string) => `${origin}/catalogue/${slug}${code ? `/b/${code}` : ""}`;
+
 export const portalInvoiceUrl = (origin: string, token: string, number: number) => `${origin}/portal/${token}/invoices/${number}`;
 
 export const portalVariationUrl = (origin: string, token: string, quoteNumber: number, number: number) => `${origin}/portal/${token}/quotes/${quoteNumber}/variations/${number}`;

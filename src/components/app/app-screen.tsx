@@ -1,5 +1,6 @@
 import { AppShell } from "./app-shell";
 import type { ScreenId } from "./routes";
+import { CatalogueScreen } from "./screens/catalogue";
 import { ClientQuoteScreen } from "./screens/client-quote";
 import { ContractScreen } from "./screens/contract";
 import { DashboardScreen } from "./screens/dashboard";
@@ -16,6 +17,8 @@ export function EmbeddedScreen({ screen }: { screen: ScreenId }) {
   switch (screen) {
     case "client":
       return <ClientQuoteScreen embedded />;
+    case "products":
+      return <CatalogueScreen />;
     case "mobile":
       return <EmployeeAppScreen />;
     default:

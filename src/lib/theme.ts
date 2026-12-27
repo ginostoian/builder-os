@@ -12,7 +12,7 @@ export const THEME_BAR: Record<Theme, string> = { light: "#FAFAF9", dark: "#1717
  * Pages that always stay light: what a company's clients see (with the company's own branding), the forms
  * companies embed on their websites, and the brand guidelines. None of them has the switch.
  */
-export const LIGHT_ONLY = /^\/(portal|q|book|enquire|estimate|unsubscribe|design-guidelines)(\/|$)|^\/app\/quotes\/[^/]+\/preview(\/|$)/;
+export const LIGHT_ONLY = /^\/(portal|q|book|enquire|estimate|catalogue|unsubscribe|design-guidelines)(\/|$)|^\/app\/quotes\/[^/]+\/preview(\/|$)/;
 
 /** Whether a page shows dark, given the saved choice (if any) and the device's setting. */
 export function isDark(pathname: string, saved: string | null, deviceDark: boolean): boolean {
