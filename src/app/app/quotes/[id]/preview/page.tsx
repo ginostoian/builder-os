@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { PortalQuote } from "@/components/portal/portal-quote";
 import { isExpired } from "@/core/quote-snapshot";
 import { id as uuid } from "@/core/schemas";
-import { contractCancellation } from "@/db/cancellations";
+import { cancelRights, contractCancellation } from "@/db/cancellations";
 import { getQuote } from "@/db/quotes";
 import { latestVersion, quoteActivity } from "@/db/sending";
 import { requirePermission, withSession } from "@/auth/session";
@@ -19,7 +19,7 @@ export default async function QuotePreviewPage({ params }: { params: Promise<{ i
     const loaded = await getQuote(tx, session.orgId, id);
     const version = loaded && (await latestVersion(tx, session.orgId, id));
     if (!loaded || !version) return undefined;
-    return { loaded, version, activity: await quoteActivity(tx, session.orgId, id), cancelled: (await contractCancellation(tx, session.orgId, id)) ?? null };
+    return { loaded, version, activity: await quoteActivity(tx, session.orgId, id), cancelled: (await contractCancellation(tx, session.orgId, id)) ?? null, cancelRights: await cancelRights(tx, session.orgId, id) };
   });
   if (!data) notFound();
   const { loaded, version, activity } = data;
@@ -31,6 +31,7 @@ export default async function QuotePreviewPage({ params }: { params: Promise<{ i
       version={{ versionNo: version.versionNo, sentAt: version.sentAt, contentHash: version.contentHash }}
       decision={decision}
       cancelled={data.cancelled}
+      cancelRights={decision?.decision === "accepted" ? data.cancelRights : null}
       comments={activity.comments}
       revising={loaded.quote.status === "draft"}
       expired={isExpired(version.snapshot.quote.validUntil)}

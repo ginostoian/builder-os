@@ -9,6 +9,7 @@ const cols = [
     links: [
       ["Quoting", "/features#quoting"],
       ["Floor plans", "/features#floor-plans"],
+      ["Contracts", "/features#contracts"],
       ["Variations", "/features#variations"],
       ["Client portal", "/features#portal"],
       ["Payments & invoicing", "/features#payments"],

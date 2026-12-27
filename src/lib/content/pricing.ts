@@ -76,6 +76,7 @@ export const plans: Plan[] = [
     includesLabel: "Everything in Essentials, plus",
     includes: [
       "Project management boards",
+      "Contracts, already written and signed online",
       "CRM & enquiry pipeline",
       "Client portal with progress photos",
       "Risk assessments & phase plans, signed on site",
@@ -124,6 +125,7 @@ export const comparison: { group: string; rows: [string, Cell, Cell, Cell][] }[]
     group: "Running jobs",
     rows: [
       ["Project boards & timeline", false, false, true],
+      ["Contracts written for you & signed online", false, false, true],
       ["Client portal & progress photos", false, false, true],
       ["RAMS & construction phase plans", false, false, true],
       ["Snag lists & signed handover", false, false, true],

@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { PlanDoc } from "@/core/floorplan/plan";
-import type { PlanEditor } from "./editor";
+
+/** Something being edited: what would be saved now, and a way to hear about each change worth saving. */
+export type Saveable<T> = { readonly saved: T; onCommit: (fn: () => void) => () => void };
 
 export type SaveResult = { ok: true; revision: number } | { ok: false; message: string; conflict?: boolean };
 export type SaveState = { status: "saved" | "waiting" | "saving" } | { status: "failed"; message: string } | { status: "conflict"; message: string };
@@ -12,9 +13,9 @@ const RETRY = 10_000;
 
 /**
  * Saves a moment after each change, one save at a time. If the connection drops it keeps trying; if somebody else
- * saved the same plan first it stops and says so, rather than overwrite their work.
+ * saved the same thing first it stops and says so, rather than overwrite their work.
  */
-export function useAutosave(ed: PlanEditor, startRevision: number, save: (revision: number, doc: PlanDoc) => Promise<SaveResult>) {
+export function useAutosave<T>(ed: Saveable<T>, startRevision: number, save: (revision: number, doc: T) => Promise<SaveResult>) {
   const [state, setState] = useState<SaveState>({ status: "saved" });
   const work = useRef({ revision: startRevision, stored: ed.saved, busy: null as Promise<void> | null, timer: 0, blocked: false });
   const saveRef = useRef(save);
@@ -92,5 +93,7 @@ export function useAutosave(ed: PlanEditor, startRevision: number, save: (revisi
   const letGo = useCallback(() => {
     work.current.stored = ed.saved;
   }, [ed]);
-  return { state, flush, letGo };
+  /** The revision last saved, for actions that must act on exactly that. */
+  const revision = useCallback(() => work.current.revision, []);
+  return { state, flush, letGo, revision };
 }

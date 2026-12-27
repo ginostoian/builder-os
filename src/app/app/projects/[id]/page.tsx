@@ -25,6 +25,9 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { hasFeature } from "@/server/plan";
 import { PlanCard } from "@/components/floorplan/plan-card";
+import { ContractList } from "@/components/contracts/contract-list";
+import { NewContractButton } from "@/components/contracts/new-contract";
+import { contractProject, contractTemplateList, listContracts } from "@/db/contracts";
 import { listFloorPlans } from "@/db/floorplans";
 import { assignableMembers, assignableWorkers, getProject, listDiary, listFiles, projectMoney } from "@/db/projects";
 import { projectSafety, safetyToCopy } from "@/db/safety";
@@ -43,8 +46,9 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   if (!uuid.safeParse(id).success) notFound();
   const raw = (await searchParams).view;
   const seesCosts = can(session.role, "costs.view");
+  const seesContracts = can(session.role, "contracts.edit") && (await hasFeature("contracts"));
   const asked = PROJECT_VIEWS.find((v) => v.key === (Array.isArray(raw) ? raw[0] : raw))?.key ?? "overview";
-  const view: ProjectView = asked === "costs" && !seesCosts ? "overview" : asked;
+  const view: ProjectView = (asked === "costs" && !seesCosts) || (asked === "contracts" && !seesContracts) ? "overview" : asked;
   const canEdit = can(session.role, "projects.edit");
   const seesMoney = can(session.role, "quotes.edit");
   const today = ukToday();
@@ -68,6 +72,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
       client: view === "snags" ? await clientContact(tx, session.orgId, found.project.clientId) : undefined,
       files: await listFiles(tx, session.orgId, id),
       floorPlans: view === "files" && planHasFloorPlans ? (await listFloorPlans(tx, session.orgId, { projectId: id })).plans : null,
+      contracts: view === "contracts" ? { list: await listContracts(tx, session.orgId, { projectId: id }), templates: await contractTemplateList(tx, session.orgId), client: (await contractProject(tx, session.orgId, id))! } : null,
       money: q && seesMoney ? await projectMoney(tx, session.orgId, q) : null,
       costing: view === "costs" ? await jobCosting(tx, session.orgId, id) : null,
       costProjects: view === "costs" ? await costProjects(tx, session.orgId) : [],
@@ -92,6 +97,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
         counts={{ diary: data.diary.length, files: data.files.length, snags: data.snags.filter((x) => x.status === "open").length, late: tasks.filter((t) => isLate(t, today)).length }}
         canEdit={canEdit}
         showCosts={seesCosts}
+        showContracts={seesContracts}
         clients={data.clients}
         members={data.members}
       />
@@ -144,6 +150,15 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
           canEdit={canEdit}
           storageEnabled={storageConfigured()}
         />
+      )}
+      {data.contracts && (
+        <section className="flex flex-1 flex-col gap-4 overflow-auto bg-surface-2 px-4 py-5 lg:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="max-w-[520px] text-ink-2">The contract for this job, filled in from the client, the project and the quote. {found.clientName} reads and signs it online.</p>
+            <NewContractButton projects={[data.contracts.client]} templates={data.contracts.templates} projectId={p.id} />
+          </div>
+          {data.contracts.list.length > 0 ? <ContractList rows={data.contracts.list} inProject /> : <p className="rounded-[14px] bg-card px-6 py-10 text-center text-subtle shadow-ring">No contract for this project yet.</p>}
+        </section>
       )}
       {view === "files" && (
         <>

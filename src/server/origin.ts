@@ -44,3 +44,5 @@ export const portalVariationUrl = (origin: string, token: string, quoteNumber: n
 export const bookingUrl = (origin: string, leadToken: string) => `${origin}/book/${leadToken}`;
 
 export const portalHandoverUrl = (origin: string, token: string, handoverId: string) => `${origin}/portal/${token}/handover/${handoverId}`;
+
+export const portalContractUrl = (origin: string, token: string, contractId: string) => `${origin}/portal/${token}/contracts/${contractId}`;

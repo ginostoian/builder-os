@@ -9,11 +9,12 @@ import { MAX_DIARY_PHOTOS, MAX_PHASES_PER_PROJECT, MAX_TASKS_PER_PROJECT, type T
 import { can } from "@/core/roles";
 import type { QuoteSnapshot } from "@/core/quote-snapshot";
 import type { DiaryInput, ProjectInput, TaskInput } from "@/core/schemas";
+import { hasSignedContract, withdrawForOtherClients } from "./contracts";
 import type { Tx } from "./index";
 import { notify } from "./notifications";
 import { clients, floorPlans, invoices, members, workers, projectDiary, projectFiles, projectPhases, projectSnags, projectTasks, projects, quoteDecisions, quoteFloorPlans, quoteVersions, quotes, variations } from "./schema";
 
-export type ProjectErrorReason = "not_found" | "not_accepted" | "exists" | "unknown_client" | "unknown_member" | "unknown_worker" | "unknown_phase" | "too_many" | "too_many_photos";
+export type ProjectErrorReason = "not_found" | "not_accepted" | "exists" | "unknown_client" | "unknown_member" | "unknown_worker" | "unknown_phase" | "too_many" | "too_many_photos" | "contract_signed";
 
 export class ProjectError extends Error {
   constructor(
@@ -155,10 +156,12 @@ export async function updateProject(tx: Tx, orgId: string, projectId: string, in
     .update(floorPlans)
     .set({ clientId: input.clientId })
     .where(and(eq(floorPlans.orgId, orgId), eq(floorPlans.projectId, projectId), ne(floorPlans.clientId, input.clientId)));
+  await withdrawForOtherClients(tx, orgId, projectId, input.clientId);
 }
 
-/** Delete a project with its stages, tasks, diary and files. Returns the storage keys to delete. */
+/** Delete a project with its stages, tasks, diary and files. Refused if it has a signed contract. Returns the storage keys to delete. */
 export async function deleteProject(tx: Tx, orgId: string, projectId: string): Promise<string[]> {
+  if (await hasSignedContract(tx, orgId, projectId)) throw new ProjectError("contract_signed");
   const keys = await projectStorageKeys(tx, orgId, projectId);
   const rows = await tx.delete(projects).where(and(eq(projects.orgId, orgId), eq(projects.id, projectId))).returning({ id: projects.id });
   if (rows.length === 0) throw new ProjectError("not_found");

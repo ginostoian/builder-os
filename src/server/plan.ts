@@ -25,7 +25,7 @@ export async function entitlementFor(tx: Tx, orgId: string): Promise<Entitlement
   return entitlement(await billingFacts(tx, orgId), new Date());
 }
 
-export const upgradeMessage = (feature: Feature) => `${FEATURE_LABEL[feature]} ${feature === "unlimited_quotes" ? "need" : "needs"} the ${PLAN_LABEL[planFor(feature)]} plan. Upgrade in Settings → Billing.`;
+export const upgradeMessage = (feature: Feature) => `${FEATURE_LABEL[feature]} ${feature === "unlimited_quotes" || feature === "contracts" ? "need" : "needs"} the ${PLAN_LABEL[planFor(feature)]} plan. Upgrade in Settings → Billing.`;
 
 /** For actions: a refusal message if the plan doesn't have the feature, else null. */
 export async function planBlock(feature: Feature): Promise<string | null> {

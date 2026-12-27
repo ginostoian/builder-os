@@ -30,6 +30,8 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   handover_signed: BadgeCheck,
   retention_due: PoundSterling,
   safety_to_sign: ShieldAlert,
+  contract_signed: BadgeCheck,
+  contract_change: ClipboardList,
 };
 
 function ago(iso: string, now: number) {

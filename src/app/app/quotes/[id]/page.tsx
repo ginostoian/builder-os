@@ -6,7 +6,7 @@ import { SentQuote } from "@/components/app/quotes/sent-quote";
 import { quoteRef } from "@/core/quote";
 import { id as uuid } from "@/core/schemas";
 import { clientOptions } from "@/db/clients";
-import { cancelledMoney, contractCancellation, hasContactAddress } from "@/db/cancellations";
+import { cancelRights, cancelledMoney, contractCancellation, hasContactAddress } from "@/db/cancellations";
 import { attachedFloorPlans, getQuote, libraryForQuotes } from "@/db/quotes";
 import { currentPortalToken, latestVersion, quoteActivity } from "@/db/sending";
 import { paymentSettings, quoteSchedule } from "@/db/invoices";
@@ -49,6 +49,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
     const off = loaded.quote.status === "cancelled" ? await contractCancellation(tx, session.orgId, id) : undefined;
     return {
       kind: "sent" as const,
+      cancelRights: await cancelRights(tx, session.orgId, id),
       cancelled: off ? { ...off, ...(await cancelledMoney(tx, session.orgId, id)) } : null,
       loaded,
       activity,
@@ -132,6 +133,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         recharges={data.recharges.map((r) => ({ id: r.id, description: r.description, supplier: r.supplier, totalPence: r.amount + applyBps(r.amount, chargedVatBps(version.snapshot.quote.vatRateBps, version.snapshot.quote.vatTreatment)) }))}
         canEdit
         cancelled={data.cancelled}
+        cancelRights={data.cancelRights}
         project={{ id: data.projectId, canStart: can(session.role, "projects.edit") }}
       />
     </LiveAppShell>

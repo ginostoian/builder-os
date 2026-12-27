@@ -3,7 +3,7 @@
  * `findPortalAccess` resolved from the token, plus that token's client, and only ever touches that client's
  * sent quotes. Clients see snapshots (what they were sent), never live drafts, costs or markups.
  */
-import { contractCancellation } from "./cancellations";
+import { cancelRights, contractCancellation } from "./cancellations";
 import "server-only";
 import { and, count, desc, eq, gt, inArray } from "drizzle-orm";
 import { isExpired, type QuoteSnapshot } from "@/core/quote-snapshot";
@@ -84,6 +84,8 @@ export async function portalQuote(tx: Tx, orgId: string, clientId: string, numbe
     expired: isExpired(snapshot.quote.validUntil),
     version: { ...version, snapshot },
     decision: decision ?? null,
+    /** When their 14 days started, if they have them. */
+    cancelRights: decision?.decision === "accepted" ? await cancelRights(tx, orgId, quote.id) : null,
     cancelled: quote.status === "cancelled" ? ((await contractCancellation(tx, orgId, quote.id)) ?? null) : null,
     comments,
   };

@@ -66,6 +66,8 @@ const PERMISSIONS = {
   /** Margins, markups and cost prices. */
   "costs.view": ["admin", "office", "estimator"],
   "quotes.edit": ["admin", "office", "estimator"],
+  /** Contracts show the price, so they follow quotes. */
+  "contracts.edit": ["admin", "office", "estimator"],
   "invoices.manage": ["admin", "office"],
   /** Job costs: expenses and receipts, purchase orders, recharges. Seeing them follows costs.view. */
   "costs.edit": ["admin", "office"],

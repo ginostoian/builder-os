@@ -273,6 +273,11 @@ export default function HomePage() {
                 <PlanToQuote />
               </FeatureCard>
             </div>
+            <div className="md:col-span-2">
+              <FeatureCard title="The contract's written. You just check it" body="The client, the work, the price and the payments come straight from the quote they accepted. Change what you like, sign it, and they sign on their phone. We're not solicitors and it isn't legal advice, so have your version checked once, then use it on every job.">
+                <Screenshot screen="contracts" chrome={false} baseHeight={620} className="rounded-xl shadow-ring" />
+              </FeatureCard>
+            </div>
           </div>
         </Container>
       </section>

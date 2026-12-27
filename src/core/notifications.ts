@@ -23,6 +23,8 @@ export const NOTIFICATION_KINDS = [
   "handover_signed",
   "retention_due",
   "safety_to_sign",
+  "contract_signed",
+  "contract_change",
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 

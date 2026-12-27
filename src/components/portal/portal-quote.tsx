@@ -17,6 +17,7 @@ import { CompanyMark, QuoteDocument } from "./quote-document";
 
 export type PortalComment = { id: string; lineId: string | null; authorKind: string; authorName: string; body: string; createdAt: Date };
 export type PortalDecision = { decision: string; fullName: string; signature: string | null; reason: string | null; createdAt: Date; contentHash: string; startEarly: boolean | null } | null;
+export type CancelRights = { from: Date; startEarly: boolean } | null;
 export type PortalCancelled = { createdAt: Date; startEarly: boolean | null } | null;
 
 const input =
@@ -33,6 +34,7 @@ export function PortalQuote({
   version,
   decision,
   cancelled,
+  cancelRights,
   comments,
   revising,
   expired,
@@ -42,6 +44,7 @@ export function PortalQuote({
   version: { versionNo: number; sentAt: Date; contentHash: string };
   decision: PortalDecision;
   cancelled: PortalCancelled;
+  cancelRights: CancelRights;
   comments: PortalComment[];
   revising: boolean;
   expired: boolean;
@@ -138,7 +141,7 @@ export function PortalQuote({
               onAccept={() => setDialog("accept")}
               onDecline={() => setDialog("decline")}
             />
-            {decision?.decision === "accepted" && <CancelContract token={token} snapshot={snapshot} decision={decision} cancelled={cancelled} />}
+            {decision?.decision === "accepted" && <CancelContract token={token} company={snapshot.company.tradingName ?? snapshot.company.name} quoteNumber={snapshot.quote.number} rights={cancelRights} cancelled={cancelled} hasNotice={snapshot.cancellation !== undefined} />}
           </section>
 
           <Conversation

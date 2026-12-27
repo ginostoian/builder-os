@@ -1,16 +1,36 @@
 /** Cancelling an accepted quote: the client's 14-day right, or a cancellation the team records. */
 import "server-only";
-import { and, eq, sql } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { canStillCancel } from "@/core/cancellation";
 import type { QuoteSnapshot } from "@/core/quote-snapshot";
 import type { Tx } from ".";
-import { contractCancellations, invoices, leads, organizations, quoteDecisions, quoteEvents, quoteVersions, quotes } from "./schema";
+import { contractCancellations, contractVersions, invoices, leads, organizations, quoteDecisions, quoteEvents, quoteVersions, quotes } from "./schema";
 import { setStage } from "./pipeline";
 
 export class CancelError extends Error {
   constructor(readonly reason: "not_found" | "not_accepted" | "too_late") {
     super(reason);
   }
+}
+
+/**
+ * When the client's 14 days started, and whether they asked for work to start early. If they went on to sign
+ * a contract for this quote that carries the right to cancel, the days run from then. Null: no such right.
+ */
+export async function cancelRights(tx: Tx, orgId: string, quoteId: string): Promise<{ from: Date; startEarly: boolean } | null> {
+  const [signed] = await tx
+    .select({ from: contractVersions.signedAt, startEarly: contractVersions.startEarly })
+    .from(contractVersions)
+    .where(and(eq(contractVersions.orgId, orgId), eq(contractVersions.quoteId, quoteId), sql`${contractVersions.signedAt} is not null and ${contractVersions.startEarly} is not null`))
+    .orderBy(desc(contractVersions.signedAt))
+    .limit(1);
+  if (signed) return { from: signed.from!, startEarly: signed.startEarly! };
+  const [d] = await tx
+    .select({ from: quoteDecisions.createdAt, startEarly: quoteDecisions.startEarly, snapshot: quoteVersions.snapshot })
+    .from(quoteDecisions)
+    .innerJoin(quoteVersions, and(eq(quoteVersions.orgId, quoteDecisions.orgId), eq(quoteVersions.id, quoteDecisions.versionId)))
+    .where(and(eq(quoteDecisions.orgId, orgId), eq(quoteDecisions.quoteId, quoteId), eq(quoteDecisions.decision, "accepted")));
+  return d && (d.snapshot as QuoteSnapshot).cancellation ? { from: d.from, startEarly: d.startEarly ?? false } : null;
 }
 
 /** The cancellation of a quote, if there is one, and whether the client had asked for work to start early. */
@@ -20,7 +40,7 @@ export async function contractCancellation(tx: Tx, orgId: string, quoteId: strin
     .from(contractCancellations)
     .innerJoin(quoteDecisions, and(eq(quoteDecisions.orgId, contractCancellations.orgId), eq(quoteDecisions.versionId, contractCancellations.versionId)))
     .where(and(eq(contractCancellations.orgId, orgId), eq(contractCancellations.quoteId, quoteId)));
-  return row;
+  return row && { ...row, startEarly: (await cancelRights(tx, orgId, quoteId))?.startEarly ?? row.startEarly };
 }
 
 type By = { fullName: string; note?: string } & ({ clientId: string; ip: string | null; userAgent: string | null } | { memberId: string });
@@ -33,14 +53,14 @@ type By = { fullName: string; note?: string } & ({ clientId: string; ip: string 
  */
 export async function cancelContract(tx: Tx, orgId: string, which: { quoteId: string } | { number: number }, by: By, now = new Date()) {
   const [q] = await tx
-    .select({ id: quotes.id, versionId: quoteDecisions.versionId, acceptedAt: quoteDecisions.createdAt, startEarly: quoteDecisions.startEarly, snapshot: quoteVersions.snapshot })
+    .select({ id: quotes.id, versionId: quoteDecisions.versionId, startEarly: quoteDecisions.startEarly })
     .from(quotes)
     .innerJoin(quoteDecisions, and(eq(quoteDecisions.orgId, quotes.orgId), eq(quoteDecisions.quoteId, quotes.id), eq(quoteDecisions.decision, "accepted")))
     .innerJoin(quoteVersions, and(eq(quoteVersions.orgId, quotes.orgId), eq(quoteVersions.id, quoteDecisions.versionId)))
     .where(and(eq(quotes.orgId, orgId), "quoteId" in which ? eq(quotes.id, which.quoteId) : eq(quotes.number, which.number), "clientId" in by ? eq(quotes.clientId, by.clientId) : undefined));
   if (!q) throw new CancelError("not_found");
-  const snapshot = q.snapshot as QuoteSnapshot;
-  if ("clientId" in by && (!snapshot.cancellation || !canStillCancel(q.acceptedAt, now))) throw new CancelError("too_late");
+  const rights = await cancelRights(tx, orgId, q.id);
+  if ("clientId" in by && (!rights || !canStillCancel(rights.from, now))) throw new CancelError("too_late");
   const claimed = await tx
     .update(quotes)
     .set({ status: "cancelled", version: sql`${quotes.version} + 1` })
@@ -60,7 +80,7 @@ export async function cancelContract(tx: Tx, orgId: string, which: { quoteId: st
     createdAt: now,
   });
   await tx.insert(quoteEvents).values({ orgId, quoteId: q.id, versionId: q.versionId, kind: "cancelled", actor: client ? "client" : "staff", memberId: client ? null : by.memberId });
-  const voided = q.startEarly
+  const voided = (rights?.startEarly ?? q.startEarly)
     ? []
     : await tx
         .update(invoices)
@@ -91,7 +111,9 @@ export async function contractStanding(tx: Tx, orgId: string, quoteId: string) {
     .from(quotes)
     .innerJoin(quoteDecisions, and(eq(quoteDecisions.orgId, quotes.orgId), eq(quoteDecisions.quoteId, quotes.id), eq(quoteDecisions.decision, "accepted")))
     .where(and(eq(quotes.orgId, orgId), eq(quotes.id, quoteId)));
-  return q;
+  if (!q) return undefined;
+  const rights = await cancelRights(tx, orgId, quoteId);
+  return rights ? { ...q, acceptedAt: rights.from, startEarly: rights.startEarly } : { ...q, startEarly: null };
 }
 
 /** Whether the company has the address a right-to-cancel notice needs. */

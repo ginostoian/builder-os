@@ -69,6 +69,7 @@ export function SentQuote({
   canEdit,
   project,
   cancelled = null,
+  cancelRights = null,
 }: {
   quoteId: string;
   status: string;
@@ -97,6 +98,8 @@ export function SentQuote({
   /** For accepted quotes: the project, if started, and whether this person can start one. */
   project?: { id: string | null; canStart: boolean };
   cancelled?: Cancelled | null;
+  /** When the client's 14 days started, and whether they asked for an early start. */
+  cancelRights?: { from: Date; startEarly: boolean } | null;
 }) {
   const router = useRouter();
   const [revising, startRevise] = React.useTransition();
@@ -192,8 +195,8 @@ export function SentQuote({
         </div>
         {cancelled && <CancelledPanel cancelled={cancelled} clientName={clientName} hasNotice={snapshot.cancellation !== undefined} />}
         {decision && <DecisionCard decision={decision} />}
-        {status === "accepted" && decision && snapshot.cancellation && <CoolingOff acceptedAt={decision.createdAt} startEarly={decision.startEarly ?? false} />}
-        {status === "accepted" && canEdit && <RecordCancellation quoteId={quoteId} clientName={clientName} startEarly={decision?.startEarly ?? false} />}
+        {status === "accepted" && cancelRights && <CoolingOff acceptedAt={cancelRights.from} startEarly={cancelRights.startEarly} />}
+        {status === "accepted" && canEdit && <RecordCancellation quoteId={quoteId} clientName={clientName} startEarly={cancelRights?.startEarly ?? decision?.startEarly ?? false} />}
         {schedule && schedule.length > 0 && (
           <PaymentSchedule quoteId={quoteId} rows={schedule} billable={billable} recharges={recharges} held={held} canInvoice={canInvoice} bankReady={bankReady} emailEnabled={emailEnabled} clientName={clientName} clientEmail={clientEmail} vatTreatment={snapshot.quote.vatTreatment} />
         )}

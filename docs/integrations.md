@@ -100,6 +100,33 @@ Each receipt is one request to Claude (`claude-opus-5-5`, low effort); the photo
 
 Code: `src/server/receipt-reader.ts`, `src/app/receipt-actions.ts`, `src/components/receipt-reader.ts`.
 
+## Reading uploaded contracts: any AI service (optional)
+
+Uploading a contract (Contracts → Upload yours) turns a Word file or PDF into a template. Our own code reads the wording. An AI model then only says which lines are headings and which exact words are the client's name, the price and so on; it never writes any contract text. Without a key, or when the service is busy, people still get their wording and add those details themselves.
+
+The defaults use Groq, which has a free plan and hosts open models:
+
+1. Create an account at console.groq.com and make an API key.
+2. In its data controls, turn on Zero Data Retention, because contracts hold people's names and addresses. Read Groq's terms and its data processing agreement first.
+3. In Vercel, set `AI_API_KEY` (Production and Preview), then redeploy.
+
+Free plans limit requests per minute and per day. When one model is over its limit, the next in `AI_MODEL` is tried.
+
+**Changing model or service** needs no code. Any service with an OpenAI-compatible `/chat/completions` works:
+
+| Setting | Default | What it is |
+| --- | --- | --- |
+| `AI_API_KEY` | none | The service's key |
+| `AI_BASE_URL` | `https://api.groq.com/openai/v1` | The service's address |
+| `AI_MODEL` | `openai/gpt-oss-120b,openai/gpt-oss-20b` | Models, first choice first |
+| `AI_VISION_MODEL` | none | A model that sees pictures, for scans and photos |
+
+If you change service, update `SUBPROCESSORS` and the date in `src/lib/content/legal.ts`, and tell customers first.
+
+Emails, phone numbers, sort codes and account numbers are removed before anything is sent, except from pictures. The uploaded file isn't stored.
+
+Code: `src/server/ai.ts` (the service), `src/server/contract-reader.ts` (Word and PDF), `src/core/contracts/import.ts` (the prompt, and applying the answer).
+
 ## Client portal sign-in
 
 With email set up, the client portal asks clients to confirm their email the first time they open it on a new phone or computer (a 6-digit code, emailed). The device is then remembered for 90 days. Buttons in quote, variation and invoice emails sign them in with one tap: each link works once, within a week. Clients can always find their portal at `/portal` by entering their email address; put it on the company website as "Client login".

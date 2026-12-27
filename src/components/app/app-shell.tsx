@@ -9,6 +9,7 @@ import {
   CircleHelp,
   Contact,
   FileDiff,
+  FilePenLine,
   FileSpreadsheet,
   Globe,
   HardHat,
@@ -43,6 +44,7 @@ const nav: NavItem[] = [
   { id: "templates", label: "Service library", icon: Library, href: appRoutes.library, screen: "templates" },
   { id: "variations", label: "Variations", icon: FileDiff, href: appRoutes.variations, badge: "2", screen: "variations" },
   { id: "board", label: "Projects", icon: SquareKanban, href: appRoutes.projects, badge: "7", screen: "board" },
+  { id: "contracts", label: "Contracts", icon: FilePenLine, href: appRoutes.contracts, screen: "contracts" },
   { id: "floorplans", label: "Floor plans", icon: Ruler, href: appRoutes.floorPlans, screen: "floorplans" },
   { id: "calendar", label: "Calendar", icon: CalendarDays, href: appRoutes.calendar, screen: "calendar" },
   { id: "invoices", label: "Payments", icon: Receipt, href: appRoutes.payments, screen: "invoices" },
@@ -74,6 +76,7 @@ const crumbs: Record<AdminScreen, [string, string]> = {
   pipeline: ["Pipeline", "Board"],
   calendar: ["Calendar", "This month"],
   floorplans: ["Floor plans", "All plans"],
+  contracts: ["Contracts", "14 Elm Road"],
   settings: ["Settings", "Company"],
 };
 

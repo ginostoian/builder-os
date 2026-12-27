@@ -14,6 +14,7 @@ export const STEP_GUIDES: Record<string, string> = {
   payment_plan: "payment-plans",
   invoice: "raising-invoices",
   project: "projects",
+  contract: "contracts",
   site_app: "site-app",
   variation: "variations",
   costs: "expenses-and-receipts",

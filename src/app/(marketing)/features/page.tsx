@@ -10,6 +10,7 @@ import {
   Check,
   Clock,
   FileDiff,
+  FilePenLine,
   FileSpreadsheet,
   Globe,
   HardHat,
@@ -41,6 +42,8 @@ type Module = {
   points: string[];
   screen: ScreenId | "phone";
   url?: string;
+  /** Small print under the points. */
+  note?: string;
 };
 
 const before: Module[] = [
@@ -98,6 +101,17 @@ const after: Module[] = [
     url: "app.builder-os.co.uk/payments",
   },
   {
+    id: "contracts",
+    icon: FilePenLine,
+    eyebrow: "Contracts",
+    title: "Get it in writing before you pick up a tool.",
+    body: "Most rows about money start with “I thought that was included”. Start from a contract that's already written, for a homeowner or a business. The client, the work, the price and the payments come from the job. Change any word you like, sign it, and your client signs on their phone.",
+    points: ["Your quote goes in as the list of work", "Changes, delays, defects and cancelling all covered", "Upload the contract you use now and make it a template", "Signed copies locked and kept for both of you"],
+    screen: "contracts",
+    url: "app.builder-os.co.uk/contracts",
+    note: "We're not solicitors, and our contracts aren't legal advice. Have one checked before you rely on it.",
+  },
+  {
     id: "projects",
     icon: SquareKanban,
     eyebrow: "Project management",
@@ -136,6 +150,7 @@ const jump: [string, LucideIcon, string][] = [
   ["Variations", FileDiff, "variations"],
   ["Payments", Receipt, "payments"],
   ["Xero & VAT", BookCheck, "accounts"],
+  ["Contracts", FilePenLine, "contracts"],
   ["Projects", SquareKanban, "projects"],
   ["Safety", ShieldCheck, "safety"],
   ["Finishing", ClipboardCheck, "finishing"],
@@ -182,6 +197,7 @@ function ModuleSection({ m }: { m: Module }) {
                 </CheckItem>
               ))}
             </div>
+            {m.note && <p className="text-[13px] leading-normal text-subtle">{m.note}</p>}
           </div>
         </div>
         {m.screen === "phone" ? (

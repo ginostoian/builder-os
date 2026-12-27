@@ -12,6 +12,7 @@ import { portalGate } from "@/server/portal-auth";
 import { PortalSignOut } from "@/components/portal/sign-out-button";
 import { portalHeader, portalQuotes } from "@/db/portal";
 import { portalHandovers } from "@/db/handover";
+import { portalContracts } from "@/db/contracts";
 import { portalInvoices } from "@/db/invoices";
 import { portalVariations } from "@/db/variations";
 import { portalProjects } from "@/db/projects";
@@ -55,7 +56,7 @@ export default async function PortalHome({ params }: { params: Promise<{ token: 
   const access = gate.access;
   const data = await withTenant(access.orgId, async (tx) => {
     const header = await portalHeader(tx, access.orgId, access.clientId);
-    return header && { ...header, quotes: await portalQuotes(tx, access.orgId, access.clientId), invoices: await portalInvoices(tx, access.orgId, access.clientId), variations: await portalVariations(tx, access.orgId, access.clientId), handovers: (await planAllows(tx, access.orgId, "projects")) ? await portalHandovers(tx, access.orgId, access.clientId) : [], projects: (await planAllows(tx, access.orgId, "projects")) ? await portalProjects(tx, access.orgId, access.clientId) : [] };
+    return header && { ...header, quotes: await portalQuotes(tx, access.orgId, access.clientId), invoices: await portalInvoices(tx, access.orgId, access.clientId), contracts: await portalContracts(tx, access.orgId, access.clientId), variations: await portalVariations(tx, access.orgId, access.clientId), handovers: (await planAllows(tx, access.orgId, "projects")) ? await portalHandovers(tx, access.orgId, access.clientId) : [], projects: (await planAllows(tx, access.orgId, "projects")) ? await portalProjects(tx, access.orgId, access.clientId) : [] };
   });
   if (!data) notFound();
   const company = data.company.tradingName ?? data.company.name;
@@ -86,6 +87,22 @@ export default async function PortalHome({ params }: { params: Promise<{ token: 
                   </div>
                   <span className={`rounded-full px-2 py-0.5 text-[11.5px] font-medium ${h.signedAt ? "bg-success-soft text-success" : "bg-warning-soft text-warning"}`}>{h.signedAt ? "Signed off" : "Needs you"}</span>
                   <ChevronRight className="size-4 text-subtle" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+        {data.contracts.length > 0 && (
+          <ul className="flex flex-col gap-2">
+            {data.contracts.map((c) => (
+              <li key={c.id}>
+                <Link href={`/portal/${token}/contracts/${c.id}`} className="flex items-center gap-4 rounded-[14px] bg-card px-5 py-4 shadow-ring hover:bg-hover">
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate font-semibold">{c.title}</div>
+                    <div className="mt-0.5 truncate text-[12.5px] text-subtle">{c.signedAt ? `${c.projectName} · signed on ${longDate(c.signedAt)}` : `For ${c.projectName}. Read it, then sign it or ask for a change.`}</div>
+                  </div>
+                  <span className={`flex-none rounded-full px-2 py-0.5 text-[11.5px] font-medium ${c.signedAt ? "bg-success-soft text-success" : "bg-warning-soft text-warning"}`}>{c.signedAt ? "Signed" : "Needs you"}</span>
+                  <ChevronRight className="size-4 flex-none text-subtle" />
                 </Link>
               </li>
             ))}

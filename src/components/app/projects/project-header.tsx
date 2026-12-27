@@ -35,6 +35,7 @@ export function ProjectHeader({
   counts,
   canEdit,
   showCosts,
+  showContracts,
   clients,
   members,
 }: {
@@ -49,6 +50,7 @@ export function ProjectHeader({
   canEdit: boolean;
   /** Costs are for people who see prices. */
   showCosts: boolean;
+  showContracts: boolean;
   clients: { id: string; name: string; address: Address | null }[];
   members: Member[];
 }) {
@@ -56,6 +58,7 @@ export function ProjectHeader({
   const [pending, startTransition] = React.useTransition();
   const [open, setOpen] = React.useState(false);
   const [confirmDelete, setConfirmDelete] = React.useState(false);
+  const [deleteError, setDeleteError] = React.useState("");
   const tone = STATUS_STYLE[PROJECT_TONE[values.status]] ?? STATUS_STYLE.grey;
 
   return (
@@ -162,19 +165,23 @@ export function ProjectHeader({
                   disabled={pending}
                   onClick={() => {
                     if (!confirmDelete) return setConfirmDelete(true);
-                    startTransition(async () => void (await deleteProjectAction(projectId)));
+                    startTransition(async () => {
+                      const r = await deleteProjectAction(projectId);
+                      if (r && !r.ok) setDeleteError(r.message);
+                    });
                   }}
                 >
                   <Trash2 />
                   {confirmDelete ? "Delete project for good" : "Delete project"}
                 </Button>
               </div>
+              {deleteError && <p role="alert" className="mt-2 text-danger">{deleteError}</p>}
             </DialogContent>
           </Dialog>
         )}
       </div>
       <nav className="flex gap-5 overflow-x-auto px-4 pt-3 lg:px-6" aria-label="Project views">
-        {PROJECT_VIEWS.filter((v) => v.key !== "costs" || showCosts).map((v) => (
+        {PROJECT_VIEWS.filter((v) => (v.key !== "costs" || showCosts) && (v.key !== "contracts" || showContracts)).map((v) => (
           <Link
             key={v.key}
             href={v.key === "overview" ? `/app/projects/${projectId}` : `/app/projects/${projectId}?view=${v.key}`}

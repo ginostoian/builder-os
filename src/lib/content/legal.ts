@@ -29,5 +29,6 @@ export const SUBPROCESSORS: { name: string; purpose: string; location: string }[
   { name: "Bunny.net", purpose: "Storing and serving files (logos, photos, documents, receipts)", location: "United Kingdom (London storage), global CDN" },
   { name: "Stripe", purpose: "Subscription billing", location: "United States and EU" },
   { name: "Anthropic", purpose: "Reading receipt photos into expense details, when a company uses it", location: "United States" },
+  { name: "Groq", purpose: "Finding the headings, names, dates and prices in a contract, when a company uploads one", location: "United States" },
   { name: "Sentry", purpose: "Error monitoring (no names, emails or cookies are sent)", location: "United States or EU, as configured" },
 ];

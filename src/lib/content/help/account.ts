@@ -28,6 +28,7 @@ export const ACCOUNT_ARTICLES: HelpArticle[] = [
         items: [
           "Unlimited quotes and an unlimited service library.",
           "[Bundles](/help/bundles).",
+          "[Contracts](/help/contracts) your clients sign online are on Pro.",
           "[Floor plans](/help/floor-plans), with room sizes you can send into a quote.",
           "Your logo and brand colour on quotes and invoices.",
           "[Variations](/help/variations) with client sign-off.",
