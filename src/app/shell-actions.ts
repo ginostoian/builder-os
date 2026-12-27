@@ -8,7 +8,6 @@ import { recordActivity, recordArea } from "@/db/platform";
 import { ukToday } from "@/core/payment-plan";
 import { areaFeature, isArea } from "@/core/usage";
 import { hasFeature } from "@/server/plan";
-import { usageDetailOn } from "@/server/usage-detail";
 
 /** What the bell and the ⌘K search ask for. Used in the office app and the site app alike. */
 
@@ -39,13 +38,12 @@ export async function searchAction(q: string): Promise<SearchHit[]> {
 const ukHour = (d: Date) => Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", hour: "2-digit", hourCycle: "h23" }).format(d));
 
 /**
- * A page view, for the platform team's usage numbers. Never fails the page. The area of the app is kept only
- * once detailed usage is on.
+ * A page view, for the platform team's usage numbers. Never fails the page.
  */
 export async function activityAction(site: boolean, area?: string | null, phone?: boolean): Promise<void> {
   try {
     const s = await getSession();
-    const detail = usageDetailOn() && isArea(area) ? area : null;
+    const detail = isArea(area) ? area : null;
     const feature = detail && areaFeature(detail);
     const locked = Boolean(feature) && !(await hasFeature(feature!));
     await withSession(s, async (tx) => {

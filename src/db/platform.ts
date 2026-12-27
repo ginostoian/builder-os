@@ -169,11 +169,11 @@ export async function activeHours(tx: Tx, from: string): Promise<{ weekday: numb
   return [...(await tx.execute<{ weekday: number; hour: number; people: number }>(sql`select * from app_platform_hours(${from}::date)`))];
 }
 
-export type Person = { orgId: string; id: string; name: string; email: string | null; role: Role; active: boolean; joinedAt: Date; lastAt: Date | null; days30: number | null; views30: number | null; sessions30: number | null; topArea: Area | null };
-/** Without `detail`: Admins only, as contacts, with no usage (see server/usage-detail.ts). */
-export async function people(tx: Tx, today: string, detail: boolean, orgId: string | null = null): Promise<Person[]> {
-  const rows = await tx.execute<{ org_id: string; member_id: string; name: string; email: string | null; role: Role; active: boolean; joined_at: string; last_at: string | null; days_30: number | null; views_30: number | null; sessions_30: number | null; top_area: Area | null }>(
-    sql`select * from app_platform_people(${today}::date, ${orgId}::uuid, ${detail}::boolean)`,
+export type Person = { orgId: string; id: string; name: string; email: string | null; role: Role; active: boolean; joinedAt: Date; lastAt: Date | null; days30: number; views30: number; sessions30: number; topArea: Area | null };
+/** Everyone with a login. Emails are company Admins' only, as contacts. */
+export async function people(tx: Tx, today: string, orgId: string | null = null): Promise<Person[]> {
+  const rows = await tx.execute<{ org_id: string; member_id: string; name: string; email: string | null; role: Role; active: boolean; joined_at: string; last_at: string | null; days_30: number; views_30: number; sessions_30: number; top_area: Area | null }>(
+    sql`select * from app_platform_people(${today}::date, ${orgId}::uuid, true)`,
   );
   return rows.map((r) => ({ orgId: r.org_id, id: r.member_id, name: r.name, email: r.email, role: r.role, active: r.active, joinedAt: new Date(r.joined_at), lastAt: date(r.last_at), days30: r.days_30, views30: r.views_30, sessions30: r.sessions_30, topArea: r.top_area }));
 }

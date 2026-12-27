@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { ago, date, num } from "./format";
 
 /** People with a login. Pass `nameOf` to show their companies. */
-export function PeopleTable({ rows, nameOf, detail, now }: { rows: Person[]; nameOf?: Map<string, string>; detail: boolean; now: Date }) {
+export function PeopleTable({ rows, nameOf, now }: { rows: Person[]; nameOf?: Map<string, string>; now: Date }) {
   const th = "px-3 py-2 font-medium first:pl-4 last:pr-4";
   const td = "px-3 py-2.5 first:pl-4 last:pr-4";
   if (!rows.length) return <p className="px-4 py-8 text-center text-subtle">Nobody here.</p>;
@@ -19,15 +19,13 @@ export function PeopleTable({ rows, nameOf, detail, now }: { rows: Person[]; nam
             {nameOf && <th className={th}>Company</th>}
             <th className={th}>Role</th>
             <th className={th}>Joined</th>
-            {detail && (
-              <>
+            
                 <th className={th}>Last seen</th>
                 <th className={cn(th, "text-right")}>Days used, of 30</th>
                 <th className={cn(th, "text-right")}>Visits, 30 days</th>
                 <th className={cn(th, "text-right")}>Pages, 30 days</th>
                 <th className={th}>Uses most</th>
-              </>
-            )}
+              
           </tr>
         </thead>
         <tbody className="tabular">
@@ -53,15 +51,13 @@ export function PeopleTable({ rows, nameOf, detail, now }: { rows: Person[]; nam
                 {!p.active && " (left)"}
               </td>
               <td className={cn(td, "whitespace-nowrap text-ink-2")}>{date(p.joinedAt)}</td>
-              {detail && (
-                <>
+              
                   <td className={cn(td, "whitespace-nowrap text-ink-2")}>{ago(p.lastAt, now)}</td>
                   <td className={cn(td, "text-right")}>{p.days30}</td>
-                  <td className={cn(td, "text-right")}>{num(p.sessions30 ?? 0)}</td>
-                  <td className={cn(td, "text-right")}>{num(p.views30 ?? 0)}</td>
+                  <td className={cn(td, "text-right")}>{num(p.sessions30)}</td>
+                  <td className={cn(td, "text-right")}>{num(p.views30)}</td>
                   <td className={cn(td, "text-ink-2")}>{p.topArea ? AREAS[p.topArea]?.label : "–"}</td>
-                </>
-              )}
+                
             </tr>
           ))}
         </tbody>

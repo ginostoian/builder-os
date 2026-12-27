@@ -63,12 +63,11 @@ it("records areas, screens, locked features and hours", async () => {
   expect(await code(withTenant(o.orgId, (tx) => tx.execute(sql`delete from member_area_activity`)))).toBe("42501");
 });
 
-it("shows only Admin contacts until detailed usage is on, and only ever Admins' emails", async () => {
+it("shows how each person uses it, with only Admins' emails", async () => {
   const o = await newOrg("Usage people");
   await withTenant(o.orgId, (tx) => recordActivity(tx, o.orgId, o.sam, TODAY, true));
-  const contacts = await withPlatform((tx) => people(tx, TODAY, false, o.orgId));
-  expect(contacts).toMatchObject([{ name: "Jo", email: "jo@example.com", role: "admin", lastAt: null, days30: null, views30: null, topArea: null }]);
-  const all = await withPlatform((tx) => people(tx, TODAY, true, o.orgId));
+  const all = await withPlatform((tx) => people(tx, TODAY, o.orgId));
+  expect(all.find((p) => p.name === "Jo")).toMatchObject({ email: "jo@example.com", role: "admin", lastAt: null, days30: 0 });
   expect(all.find((p) => p.name === "Sam")).toMatchObject({ email: null, days30: 1, views30: 1 });
 });
 
@@ -92,7 +91,7 @@ it("gives nothing to a request inside a company", async () => {
     await createClient(tx, o.orgId, { name: "C" });
     await recordActivity(tx, o.orgId, o.jo, "2031-02-01", false);
     await recordArea(tx, o.orgId, o.jo, "2031-02-01", { area: "quotes", hour: 1, phone: false, locked: false });
-    expect(await people(tx, TODAY, true)).toEqual([]);
+    expect(await people(tx, TODAY)).toEqual([]);
     expect(await featureUse(tx, TODAY)).toEqual([]);
     expect(await companySetup(tx)).toEqual([]);
     expect(await companyWeeks(tx)).toEqual([]);

@@ -217,7 +217,7 @@ The test roles (`builderos_owner_test`, `builderos_app_test`) get fresh random p
 
 - `builderos_metrics` can also read dates and kinds (never names, amounts or text) from customers' records, the example-data list, whether set-up fields are filled in, and members' names, roles and Admins' emails. Eight more functions return them: `app_platform_feature_use`, `_setup`, `_company_weeks`, `_company_days`, `_area_use`, `_hours`, `_people` and `_shared_people`. They return nothing while `app.org_id` is set, so a request inside a company gets no rows.
 - `member_area_activity`: views per person, day and area of the app (`AREAS` in `src/core/usage.ts`), with phone-sized views, upgrade screens met, and a bit per UK hour. Never which record.
-- **Off until `USAGE_DETAIL_FROM`** (`src/server/usage-detail.ts`). The privacy policy promises Admins an email before such a change, so area recording and usage by named person start on that date, and the policy's wording follows the same setting. Before then, `app_platform_people` returns Admins as contacts only.
+- `app_platform_people` lists everyone with a login and their use, with Admins' emails only. The privacy policy (`/privacy`) says what's recorded: change it with anything recorded here, and email company Admins first.
 - `company_profiles`: a new company's optional answers (`src/core/company-profile.ts`). An empty row means they skipped.
 - To count a new feature: add it to `USES`, and to `app_platform_feature_use` in a new migration, with a column grant and `metricsPolicy()` on its table.
 

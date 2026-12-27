@@ -7,7 +7,7 @@ import { BarChart, Kpi } from "@/components/admin/charts";
 import { CompToggle } from "@/components/admin/comp-toggle";
 import { ago, date, dayMonth, gbp, num, pct } from "@/components/admin/format";
 import { PeopleTable } from "@/components/admin/people-table";
-import { BarRows, Card, DetailOff, StageBadge } from "@/components/admin/usage-parts";
+import { BarRows, Card, StageBadge } from "@/components/admin/usage-parts";
 import { Panel, ScreenTitle } from "@/components/app/app-shell";
 import { PROFILE_KEYS, PROFILE_QUESTIONS, profileLabel } from "@/core/company-profile";
 import { BUCKET_LABEL } from "@/core/metrics";
@@ -19,7 +19,6 @@ import { requirePlatformAdmin } from "@/auth/platform-admin";
 import { withPlatform } from "@/db";
 import { areaUse, companyDays, people, subscriptionEventsSince } from "@/db/platform";
 import { loadPlatformUsage } from "@/server/platform-usage";
-import { usageDetailFrom, usageDetailOn } from "@/server/usage-detail";
 
 export const metadata: Metadata = { title: "Company" };
 
@@ -32,13 +31,12 @@ export default async function AdminCompanyPage({ params }: { params: Promise<{ i
   const c = u.companies.find((x) => x.id === id);
   if (!c) notFound();
   const today = u.dashboard.today;
-  const on = usageDetailOn(today);
   const [days, team, areas, billing] = await withPlatform(
     async (tx) =>
       [
         await companyDays(tx, id, addDays(today, -89)),
-        await people(tx, today, on, id),
-        on ? (await areaUse(tx, addDays(today, -29))).filter((a) => a.orgId === id).sort((a, b) => b.views - a.views) : [],
+        await people(tx, today, id),
+        (await areaUse(tx, addDays(today, -29))).filter((a) => a.orgId === id).sort((a, b) => b.views - a.views),
         (await subscriptionEventsSince(tx, c.createdAt)).filter((e) => e.orgId === id).reverse(),
       ] as const,
   );
@@ -149,12 +147,12 @@ export default async function AdminCompanyPage({ params }: { params: Promise<{ i
         </div>
       </div>
       <Panel className="overflow-hidden">
-        <h2 className="px-4 pt-4 pb-3 font-semibold">{on ? "People" : "Admins"}</h2>
-        <PeopleTable rows={team} detail={on} now={u.now} />
+        <h2 className="px-4 pt-4 pb-3 font-semibold">People</h2>
+        <PeopleTable rows={team} now={u.now} />
       </Panel>
       <div className="grid gap-4 xl:grid-cols-2">
         <Card title="What they use most" note="Page views by area, last 30 days.">
-          {on ? <BarRows rows={areas.map((a) => ({ key: a.area, label: AREAS[a.area]?.label ?? a.area, value: a.views, share: views ? a.views / views : null, note: a.lockedViews ? "locked on their plan" : undefined }))} /> : <DetailOff from={usageDetailFrom()} what="Recording which areas people use" />}
+          <BarRows rows={areas.map((a) => ({ key: a.area, label: AREAS[a.area]?.label ?? a.area, value: a.views, share: views ? a.views / views : null, note: a.lockedViews ? "locked on their plan" : undefined }))} />
         </Card>
         <Card title="What they've paid" note="Every change to their subscription.">
           {billing.length ? (

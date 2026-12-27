@@ -1757,7 +1757,7 @@ export const memberActivity = pgTable(
 /**
  * Which areas of the app each person used each day (`AREAS` in core/usage.ts): never which quote, client or
  * job. `phoneViews` were on a small screen, `lockedViews` met an upgrade screen, and `hours` has a bit set
- * for each UK hour they were active. Recorded only from USAGE_DETAIL_FROM (migration 0033).
+ * for each UK hour they were active. Migration 0033.
  */
 export const memberAreaActivity = pgTable(
   "member_area_activity",

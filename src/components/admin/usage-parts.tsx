@@ -4,7 +4,7 @@ import { Panel } from "@/components/app/app-shell";
 import { STAGES, STAGE_IDS, type Attention, type Stage } from "@/core/usage";
 import { cn } from "@/lib/utils";
 import { ShareBar } from "./charts";
-import { dayMonth, num, pct } from "./format";
+import { num, pct } from "./format";
 
 export const STAGE_STYLE: Record<Stage, string> = { new: "bg-info", stuck: "bg-faint", active: "bg-success", slipping: "bg-warning", quiet: "bg-danger" };
 
@@ -76,29 +76,6 @@ export function Card({ title, note, children, className }: { title: string; note
       {note && <p className="mt-0.5 text-[12.5px] text-subtle">{note}</p>}
       <div className="mt-3.5">{children}</div>
     </Panel>
-  );
-}
-
-/** Shown where detailed usage would be, until it's switched on. */
-export function DetailOff({ from, what }: { from: string | null; what: string }) {
-  return (
-    <div className="rounded-lg bg-surface-2 px-3.5 py-3 text-[12.5px] leading-[1.5] text-ink-2">
-      {from ? (
-        <p>
-          {what} starts on {dayMonth(from)}.
-        </p>
-      ) : (
-        <>
-          <p className="font-medium text-ink">{what} is off</p>
-          <p className="mt-0.5">
-            Your privacy policy promises company Admins an email before a change like this.{" "}
-            <Link href="/admin/people#turn-on" className="underline underline-offset-2 hover:text-ink">
-              How to turn it on
-            </Link>
-          </p>
-        </>
-      )}
-    </div>
   );
 }
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { num, pct } from "@/components/admin/format";
-import { BarRows, Card, DetailOff, HourMap } from "@/components/admin/usage-parts";
+import { BarRows, Card, HourMap } from "@/components/admin/usage-parts";
 import { Panel, ScreenTitle } from "@/components/app/app-shell";
 import { addDays } from "@/core/payment-plan";
 import { AREAS, AREA_IDS, USES, USE_IDS } from "@/core/usage";
@@ -11,20 +11,18 @@ import { requirePlatformAdmin } from "@/auth/platform-admin";
 import { withPlatform } from "@/db";
 import { activeHours, areaUse } from "@/db/platform";
 import { loadPlatformUsage } from "@/server/platform-usage";
-import { usageDetailFrom, usageDetailOn } from "@/server/usage-detail";
 
 export const metadata: Metadata = { title: "Usage" };
 
-/** What people use: features by the records they make, and (once it's on) areas, screens and times. */
+/** What people use: features by the records they make, and by areas, screens and times. */
 export default async function AdminUsagePage({ searchParams }: { searchParams: Promise<{ days?: string }> }) {
   const me = await requirePlatformAdmin();
   const asked = (await searchParams).days;
   const days = asked === "7" || asked === "90" ? Number(asked) : 30;
   const u = await loadPlatformUsage();
-  const on = usageDetailOn(u.dashboard.today);
   const from = addDays(u.dashboard.today, 1 - days);
   const live = new Set(u.companies.map((c) => c.id));
-  const [allAreas, hours] = on ? await withPlatform(async (tx) => [await areaUse(tx, from), await activeHours(tx, from)] as const) : [[], []];
+  const [allAreas, hours] = await withPlatform(async (tx) => [await areaUse(tx, from), await activeHours(tx, from)] as const);
   const areas = allAreas.filter((a) => live.has(a.orgId));
   const total = u.companies.length;
   const features = USE_IDS.map((id) => {
@@ -86,7 +84,6 @@ export default async function AdminUsagePage({ searchParams }: { searchParams: P
 
       <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-[15px] font-semibold">Where they spend their time</h2>
-        {on && (
           <nav aria-label="Period" className="flex gap-1 text-[12px]">
             {[7, 30, 90].map((d) => (
               <Link key={d} href={`/admin/usage?days=${d}`} aria-current={d === days ? "true" : undefined} className={cn("rounded-full px-2.5 py-1", d === days ? "bg-ink text-on-ink" : "bg-card text-ink-2 shadow-ring hover:text-ink")}>
@@ -94,12 +91,7 @@ export default async function AdminUsagePage({ searchParams }: { searchParams: P
               </Link>
             ))}
           </nav>
-        )}
       </div>
-      {!on ? (
-        <DetailOff from={usageDetailFrom()} what="Recording which areas people use, on what screen and when" />
-      ) : (
-        <>
           <div className="grid gap-4 xl:grid-cols-2">
             <Card title="Areas of the app" note="Share of all page views.">
               <BarRows rows={usedAreas.map((a) => ({ key: a.id, label: a.label, value: a.views, share: views ? a.views / views : null, note: `${num(a.people)} ${a.people === 1 ? "person" : "people"}, ${num(a.companies)} ${a.companies === 1 ? "company" : "companies"}` }))} />
@@ -121,8 +113,6 @@ export default async function AdminUsagePage({ searchParams }: { searchParams: P
           <Card title="When they use it" note="UK time. A stronger colour means more people.">
             <HourMap hours={hours} />
           </Card>
-        </>
-      )}
     </AdminShell>
   );
 }

@@ -3,14 +3,10 @@ import Link from "next/link";
 import { LegalPage } from "@/components/marketing/legal-page";
 import { LEGAL, SUBPROCESSORS } from "@/lib/content/legal";
 import { pageMetadata } from "@/lib/seo";
-import { usageDetailFrom } from "@/server/usage-detail";
 
 export const metadata: Metadata = pageMetadata({ title: "Privacy policy", description: "How Builder OS collects, uses and protects personal data, and your rights under UK GDPR.", path: "/privacy" });
 
 export default function PrivacyPage() {
-  // The wording for detailed usage appears as soon as its start date is set (USAGE_DETAIL_FROM).
-  const detailFrom = usageDetailFrom();
-  const from = detailFrom && new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${detailFrom}T00:00:00Z`));
   return (
     <LegalPage
       eyebrow="Legal"
@@ -66,15 +62,8 @@ export default function PrivacyPage() {
             <strong>Messages to us</strong>: what you send through our support page or other forms (name, email, company and your message), to reply to you.
           </li>
           <li>
-            <strong>Usage and technical data</strong>: {from ? (
-              <>
-                how many pages each signed-in person views each day and, from {from}, which areas of the app they use (such as quotes or projects, never which quote, client or job), whether
-                on a phone-sized screen, and in which hours of the day
-              </>
-            ) : (
-              <>how many pages each signed-in person views each day (counts only, not which pages)</>
-            )}
-            ; how many of each kind of record a company makes, and when; server logs; and error reports with personal details removed.
+            <strong>Usage and technical data</strong>: how many pages each signed-in person views each day, which areas of the app
+            they use (such as quotes or projects, never which quote, client or job), whether on a phone-sized screen, and in which hours of the day; how many of each kind of record a company makes, and when; server logs; and error reports with personal details removed.
           </li>
         </ul>
       </div>
@@ -86,10 +75,7 @@ export default function PrivacyPage() {
           <li>To bill subscriptions and keep accounting records: <em>contract</em> and <em>legal obligation</em>.</li>
           <li>To keep the service secure (rate limits, fraud and abuse prevention, error monitoring): <em>legitimate interests</em>.</li>
           <li>
-            {from
-              ? "To understand how companies and the people in them use the product, so we can support them and improve it"
-              : "To understand how the product is used, in aggregate and by each company, so we can support them and improve it"}
-            : <em>legitimate interests</em>.
+            To understand how companies and the people in them use the product, so we can support them and improve it: <em>legitimate interests</em>.
           </li>
           <li>To send service emails, such as sign-in codes, receipts and changes to these terms: <em>contract</em>. We don&apos;t sell data or use it for advertising.</li>
         </ul>
