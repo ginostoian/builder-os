@@ -4,7 +4,7 @@
  * the address is theirs), get the follow-up emails.
  */
 import { z } from "zod";
-import { TEXT } from "../limits";
+import { TEXT } from "@/core/limits";
 import { profitCheckInput } from "./profit-check";
 
 export const MAGNETS = ["profit-leak-check", "get-paid-pack", "pricing-guide", "first-call-guide", "newsletter"] as const;
