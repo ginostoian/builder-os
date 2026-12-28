@@ -51,6 +51,7 @@ type QCustomer = {
   Active?: boolean;
   Job?: boolean;
   ParentRef?: { value: string };
+  CurrencyRef?: { value?: string };
 };
 type QPayment = { Id: string; SyncToken: string; TxnDate?: string };
 /** What one run looks up once and reuses for every invoice in it. */
@@ -82,8 +83,9 @@ async function ready(orgId: string): Promise<{ settings: QuickBooksSettings } | 
 async function ensureCustomer(q: QboClient, orgId: string, client: QboCustomerSource & { id: string }): Promise<string> {
   const linked = await withTenant(orgId, (tx) => qboLink(tx, orgId, "customer", client.id));
   if (linked) return linked;
-  // A sub-customer is somebody's job, never the client themselves.
-  const find = async (where: string) => (await q.query<QCustomer>("Customer", `where ${where} and Active = true maxresults 50`)).find((c) => !c.Job && !c.ParentRef)?.Id;
+  // A sub-customer is somebody's job, never the client themselves. One set up in another currency can't take a bill in pounds.
+  const usable = (c: QCustomer) => !c.Job && !c.ParentRef && (c.CurrencyRef?.value ?? "GBP") === "GBP";
+  const find = async (where: string) => (await q.query<QCustomer>("Customer", `where ${where} and Active = true maxresults 50`)).find(usable)?.Id;
   const name = qboName(client.name);
   let id = (client.email ? await find(`PrimaryEmailAddr = ${queryString(client.email)}`) : undefined) ?? (await find(`DisplayName = ${queryString(name)}`));
   if (!id) {
@@ -283,7 +285,7 @@ export async function pushInvoice(orgId: string, invoiceId: string, run: Run = {
         created = true;
       } catch (error) {
         // The customer or job we knew has gone (merged or made inactive): look for them afresh next time.
-        if (hasFault(error, "2500", "610"))
+        if (hasFault(error, "2500", "610", "6250"))
           await withTenant(orgId, async (tx) => {
             await removeQboLink(tx, orgId, "customer", client.id);
             if (quote) await removeQboLink(tx, orgId, "job", quote.id);

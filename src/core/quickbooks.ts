@@ -307,7 +307,8 @@ export type QboProblem = {
 /** QuickBooks' own error codes and messages, wherever they are in the reply. */
 export function qboFaults(body: unknown): { code: string; text: string }[] {
   const b = (body ?? {}) as Record<string, unknown>;
-  const fault = (b.Fault ?? b.fault) as { Error?: unknown; error?: unknown } | undefined;
+  // A query can hide its fault inside the results.
+  const fault = (b.Fault ?? b.fault ?? (b.QueryResponse as Record<string, unknown> | undefined)?.Fault) as { Error?: unknown; error?: unknown } | undefined;
   const list = fault?.Error ?? fault?.error;
   if (Array.isArray(list))
     return list.map((e: Record<string, unknown>) => ({
@@ -365,6 +366,11 @@ export function explainQboError(status: number, body: unknown): QboProblem {
       message: "QuickBooks already has an invoice with that number. In Settings, QuickBooks, set a number prefix (like BOS-) so ours don't clash, then press Retry.",
       needsAction: true,
     };
+  if (code("6540", "6480", "6450"))
+    return {
+      message: "That payment is already matched to your bank or part of a deposit in QuickBooks, so we can't change it. Undo the match there first, then press Retry.",
+      needsAction: true,
+    };
   if (code("6240"))
     return {
       message: "QuickBooks already has someone with that name. Rename them in QuickBooks, or the client here, then press Retry.",
@@ -375,7 +381,7 @@ export function explainQboError(status: number, body: unknown): QboProblem {
       message: `QuickBooks didn't accept the VAT. Check your VAT settings in QuickBooks, then press Retry. (QuickBooks said: ${short(text)})`,
       needsAction: true,
     };
-  if (code("2500", "610"))
+  if (code("2500", "610", "6250"))
     return {
       message: "Something we use has been removed or made inactive in QuickBooks. Check the choices in Settings, QuickBooks, save them, then press Retry.",
       needsAction: true,

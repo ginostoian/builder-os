@@ -4,7 +4,7 @@
  * 100 days without use, so tokens are refreshed under a row lock and the newest is always kept.
  */
 import "server-only";
-import { explainQboError, QBO_API, QBO_AUTHORIZE_URL, QBO_MINOR_VERSION, QBO_REVOKE_URL, QBO_SANDBOX_API, QBO_SCOPE, QBO_TOKEN_URL } from "@/core/quickbooks";
+import { explainQboError, qboFaults, QBO_API, QBO_AUTHORIZE_URL, QBO_MINOR_VERSION, QBO_REVOKE_URL, QBO_SANDBOX_API, QBO_SCOPE, QBO_TOKEN_URL } from "@/core/quickbooks";
 import { TOKEN_REFRESH_MARGIN_MS } from "@/core/xero";
 import { withTenant } from "@/db";
 import { lockQboConnection, markQboReconnect, saveQboTokens } from "@/db/quickbooks";
@@ -152,9 +152,12 @@ export async function callQuickBooks<T>(token: string, realmId: string, method: 
   } catch {
     // Not JSON (an error page); keep the text.
   }
-  // A fault can come back with a 200.
-  const fault = Boolean((body as { Fault?: unknown } | null)?.Fault);
+  // A fault can come back with a 200, even inside query results. Read as "nothing found", it could make a duplicate.
+  const b = body as { Fault?: unknown; QueryResponse?: { Fault?: unknown } } | null;
+  const fault = Boolean(b?.Fault ?? b?.QueryResponse?.Fault);
   if (!res.ok || fault) {
+    // Intuit's support asks for this reference. Error codes only: no names or amounts.
+    console.warn("QuickBooks refused a call", { intuit_tid: res.headers.get("intuit_tid"), status: res.status, codes: qboFaults(body).map((f) => f.code) });
     const retryAfter = Number(res.headers.get("retry-after"));
     throw new QboApiError(res.ok ? 400 : res.status, body, Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : undefined);
   }

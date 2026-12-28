@@ -241,6 +241,9 @@ describe("QuickBooks errors", () => {
       reconnect: true,
     });
     expect(explainQboError(401, null)).toMatchObject({ reconnect: true });
+    const said = (code: string) => ({ Fault: { Error: [{ Message: "Bad", code }] } });
+    expect(explainQboError(400, { QueryResponse: said("100") }).message).toMatch(/Bad/);
+    expect(explainQboError(400, said("6540")).message).toMatch(/deposit/);
     expect(explainQboError(429, {})).toMatchObject({ needsAction: false });
     expect(explainQboError(503, "<html>")).toMatchObject({
       needsAction: false,

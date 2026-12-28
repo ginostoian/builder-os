@@ -210,15 +210,17 @@ How it differs from Xero:
 - Links remember which QuickBooks company (`realm_id`) they belong to: its ids are small numbers that repeat between companies.
 
 Setup:
-1. At developer.intuit.com, create an app with the **Accounting** scope. It comes with development (sandbox) keys and production keys.
-2. Redirect URI, on both sets of keys: `https://<your-domain>/api/quickbooks/callback` (add `http://localhost:3000/api/quickbooks/callback` to the development keys).
-3. **Test first.** Make a **UK** sandbox company. On a preview deployment or locally, set the development keys as `QUICKBOOKS_CLIENT_ID` and `QUICKBOOKS_CLIENT_SECRET`, plus `QUICKBOOKS_ENVIRONMENT=sandbox`. Check: a 20% invoice, a 5% one, a reverse charge one, a payment each way, a void, and a client who already exists.
-4. Production keys need Intuit's app questionnaire. It asks for an end-user licence agreement (`/terms`), a privacy policy (`/privacy`), a launch URL (`/app/settings/quickbooks`) and a disconnect URL (`/integrations/quickbooks`). Listing in the QuickBooks App Store isn't needed.
-5. Webhooks: endpoint `https://<your-domain>/api/webhooks/quickbooks`, for **Invoice** and **Payment**, in the CloudEvents format (the older one works too). Set `QUICKBOOKS_WEBHOOK_TOKEN` to its verifier token. Without it, payments still arrive with the daily check.
+1. At developer.intuit.com, create an app with the **QuickBooks Online Accounting** scope (My Hub, App dashboard). It has **Development** (sandbox) and **Production** settings, each with its own keys, redirect URIs and webhooks.
+2. Settings, Redirect URIs, on both: `https://<your-domain>/api/quickbooks/callback` (add `http://localhost:3000/api/quickbooks/callback` to Development).
+3. **Test first.** The sandbox company you're given is American. Under My Hub, Sandboxes, add a **QuickBooks Online Plus** one for the **United Kingdom**. On a preview deployment or locally, set the Development keys as `QUICKBOOKS_CLIENT_ID` and `QUICKBOOKS_CLIENT_SECRET`, plus `QUICKBOOKS_ENVIRONMENT=sandbox`. Check: a 20% invoice, a 5% one, a reverse charge one, a payment each way, a void, a client who already exists, and connecting, disconnecting and connecting again.
+4. For production keys, fill in App Details and the App Assessment Questionnaire (Keys and credentials, Production, Compliance); the keys appear once it's approved. It asks for: licence agreement `/terms`, privacy policy `/privacy`, host domain, launch and connect/reconnect URL `/app/settings/quickbooks`, and disconnect URL `/integrations/quickbooks/disconnected`. Listing in the QuickBooks App Store isn't needed. Intuit reviews every app's security once a year.
+5. Webhooks, Production: endpoint `https://<your-domain>/api/webhooks/quickbooks`, for **Invoice** and **Payment**. Set `QUICKBOOKS_WEBHOOK_TOKEN` to its verifier token. Without it, payments still arrive with the daily check.
 6. Set the production keys in Vercel, without `QUICKBOOKS_ENVIRONMENT`, and redeploy.
 7. Optional: `QUICKBOOKS_TOKEN_KEY` (64 hex characters) to encrypt stored tokens; otherwise a key derived from `APP_SECRET` is used. Changing either means companies connect again.
 
 Tokens: access tokens last an hour. Refresh tokens change about daily and stop after about 100 days without use, so the daily job refreshes any connection that has been quiet for a week. Companies have to connect again at least every five years.
+
+Checked against Intuit's developer guides on 28 December 2026 (developer.intuit.com/llms-full.txt has them all as text). They don't cover two things, so watch them in the sandbox: the RC CIS code names, and whether QuickBooks lets the odd penny of VAT be corrected (it refuses for read-only rates; we then leave its figure and note it). When asking Intuit for help, give the `intuit_tid` from our logs.
 
 Not yet run against a real QuickBooks company: the tests use a stand-in (`src/server/quickbooks/sync.db.test.ts`), so do step 3 before going live.
 

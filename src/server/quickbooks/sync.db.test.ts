@@ -67,6 +67,7 @@ function fakeQuickBooks() {
       Job?: boolean;
       ParentRef?: { value: string };
       PrimaryEmailAddr?: { Address: string };
+      CurrencyRef?: { value: string };
       Active: boolean;
     })[],
     invoices: [] as FakeInv[],
@@ -130,7 +131,8 @@ function fakeQuickBooks() {
     const call = `${method} ${path}${op ? `?${op}` : ""}`;
     const body = init?.body ? JSON.parse(String(init.body)) : undefined;
     x.calls.push(call);
-    if (x.failWith?.on === call) {
+    const asked = /from (\w+)/.exec(url.searchParams.get("query") ?? "")?.[1];
+    if (x.failWith && [call, `query ${asked}`].includes(x.failWith.on)) {
       const f = x.failWith;
       x.failWith = null;
       return json(f.status, f.body);
@@ -152,6 +154,8 @@ function fakeQuickBooks() {
       });
     if (path.startsWith("/companyinfo/")) return reply({ CompanyInfo: { CompanyName: "Sparks Electrical Ltd" } });
     if (path === "/reports/ProfitAndLoss") {
+      const days = (Date.parse(url.searchParams.get("end_date")!) - Date.parse(url.searchParams.get("start_date")!)) / 86_400_000;
+      expect(days).toBeLessThan(184);
       const byJob = url.searchParams.get("summarize_column_by") === "Customers";
       return reply({
         Columns: {
@@ -643,6 +647,23 @@ describe("QuickBooks sync", () => {
     expect(fake.x.customers.some((c) => c.DisplayName === `${name} (client)`)).toBe(true);
   });
 
+  it("never takes a failed search for an empty one, or bills a customer set up in euros", async () => {
+    const { orgId, memberId } = await connectedOrg();
+    const { invoiceId } = await invoiced(orgId, memberId);
+    const name = (
+      await withTenant(orgId, (tx) => tx.execute<{ name: string }>(sql`select c.name from clients c join invoices i on i.client_id = c.id where i.id = ${invoiceId}`))
+    )[0].name;
+    fake.x.customers.push({ Id: "12", SyncToken: "0", DisplayName: name, Active: true, CurrencyRef: { value: "EUR" } });
+    fake.x.failWith = { on: "query Customer", status: 200, body: { QueryResponse: { Fault: { Error: [{ code: "100", Message: "Query failed" }] } } } };
+    expect(await runQuickBooksSync(orgId)).toEqual({ done: 0, failed: 1 });
+    expect(fake.x.calls).not.toContain("POST /customer");
+    await withTenant(orgId, (tx) => retryFailedQboJobs(tx, orgId));
+    expect(await runQuickBooksSync(orgId)).toEqual({ done: 1, failed: 0 });
+    const ours = fake.x.customers.find((c) => c.DisplayName === `${name} (client)`)!;
+    const billed = fake.x.customers.find((c) => c.Id === fake.x.invoices[0].CustomerRef.value)!;
+    expect([billed.Id, billed.ParentRef?.value]).toContain(ours.Id);
+  });
+
   it("looks for the customer afresh when the one it knew has gone", async () => {
     const { orgId, memberId } = await connectedOrg();
     const { invoiceId } = await invoiced(orgId, memberId);
@@ -689,7 +710,7 @@ describe("QuickBooks sync", () => {
     });
   });
 
-  it("reads the business's figures and profit per job", async () => {
+  it("reads the business's figures and profit per job, adding up two half years", async () => {
     const { orgId, memberId } = await connectedOrg();
     await invoiced(orgId, memberId);
     await runQuickBooksSync(orgId);
@@ -699,9 +720,9 @@ describe("QuickBooks sync", () => {
         { account: "Current account", balance: 520_050 },
         { account: "Stripe", balance: 1_000 },
       ],
-      pnl: { income: 100_000, netProfit: 40_000 },
+      pnl: { income: 200_000, netProfit: 80_000 },
       owed: { total: 120_000, overdue: 0, count: 1 },
-      jobs: [{ option: "Q-0001 Rewire", income: 100_000, profit: 40_000 }],
+      jobs: [{ option: "Q-0001 Rewire", income: 200_000, profit: 80_000 }],
     });
   });
 });
