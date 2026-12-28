@@ -10,7 +10,9 @@ import { formatAddress } from "@/core/clients";
 import { ukToday } from "@/core/payment-plan";
 import { PROJECT_STATUS_LABEL } from "@/core/projects";
 import { can } from "@/core/roles";
-import { listProjects, type ProjectFilter } from "@/db/projects";
+import { listProjects, ongoingProjectCount, type ProjectFilter } from "@/db/projects";
+import { projectLimit } from "@/server/plan";
+import { ProjectAllowance } from "@/components/app/projects/project-allowance";
 import { requirePermission, withSession } from "@/auth/session";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +30,11 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   const raw = (await searchParams).filter;
   const filter = FILTERS.find((f) => f.key === (Array.isArray(raw) ? raw[0] : raw))?.key ?? "active";
   const today = ukToday();
-  const rows = await withSession(session, (tx) => listProjects(tx, session.orgId, filter, today));
+  const limit = await projectLimit();
+  const { rows, ongoing } = await withSession(session, async (tx) => ({
+    rows: await listProjects(tx, session.orgId, filter, today),
+    ongoing: limit ? await ongoingProjectCount(tx, session.orgId) : 0,
+  }));
   const canEdit = can(session.role, "projects.edit");
 
   return (
@@ -44,6 +50,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
             </Button>
           )}
         </ScreenTitle>
+        {canEdit && limit !== null && <ProjectAllowance used={ongoing} limit={limit} />}
 
         <nav className="chip-row" aria-label="Filter projects">
           {FILTERS.map((f) => (

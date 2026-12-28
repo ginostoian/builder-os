@@ -49,6 +49,11 @@ export default async function PurchasesPage({ searchParams }: { searchParams: Pr
     <LiveAppShell active="purchases" crumbs={["Purchases", label]}>
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto bg-surface-2 px-4 py-[18px] lg:px-6">
         <ScreenTitle title="Purchases" subtitle="Receipts, supplier bills and orders for every job. Each one goes into its job's costs.">
+          {data.cis && can(session.role, "costs.view") && (
+            <Button asChild variant="secondary">
+              <Link href="/app/reports/cis">CIS monthly figures</Link>
+            </Button>
+          )}
           {canEdit && projects.length > 0 && (
             <Button asChild variant="secondary">
               <Link href="/app/purchases/orders/new">

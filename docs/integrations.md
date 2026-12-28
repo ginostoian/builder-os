@@ -149,15 +149,15 @@ Turn it on under Pipeline → Online booking. Set how long a visit takes, the tr
 
 **Online payment of clients' invoices is switched off** (`CLIENT_ONLINE_PAYMENTS` in `src/core/plans.ts`): clients pay by bank transfer. Everything below about connected accounts applies only if it's switched on again.
 
-**Changing the Pro price after the launch offer:** set `PLAN_PRICE_PENCE.pro` in `src/core/plans.ts` and run `pnpm stripe:setup`. It makes a new price for new subscribers; existing ones keep the price they signed up at.
+**Changing the Pro price after the launch offer:** set `PLAN_PRICE_PENCE.pro` in `src/core/plans.ts` (the yearly price follows: 10 months), then press the button under "Plans in Stripe" in the owner admin, or run `pnpm stripe:setup`. It makes a new price for new subscribers; existing ones keep the price they signed up at.
 
 Two separate things, both through Stripe:
-- **Plans.** Companies subscribe to Essentials (£49 a month) or Pro (£89 a month for the first 100 companies, then £119), plus VAT, by Stripe Checkout, and manage cards, invoices and cancelling in Stripe's billing portal (Settings → Plan & billing). New companies get 14 days of Pro with no card; after that, without a subscription, they're on Free: 3 sent quotes a month, 25 library items, 1 user, quote links and e-signature. Screens their plan doesn't include show what it would unlock instead.
+- **Plans.** Companies subscribe to Essentials (£49 a month) or Pro (£89 a month for the first 100 companies, then £119), plus VAT, or yearly for the price of 10 months, by Stripe Checkout, and manage cards, invoices and cancelling in Stripe's billing portal (Settings → Plan & billing). New companies get 14 days of Pro with no card; after that, without a subscription, they're on Free: 3 sent quotes a month, 25 library items, 1 user, quote links and e-signature. Screens their plan doesn't include show what it would unlock instead.
 - **Clients paying invoices online.** Each company connects its own Stripe account (Settings → Payments → Take payments online, Stripe Express). Invoice emails and the portal then get a "Pay now" button. The money goes straight to the company's account (a direct charge); Builder OS takes no fee. The invoice is marked paid automatically and admins and office are notified. Bank transfer still works as before.
 
 Setup:
 1. In Stripe, set up Connect (Platform, Express accounts, UK).
-2. With `STRIPE_SECRET_KEY` in `.env.local`, run `pnpm stripe:setup`. It creates the two products and their monthly GBP prices (found by lookup keys `builderos_essentials_monthly` and `builderos_pro_monthly`, so no price ids to copy) and a billing portal configuration. Run it once in test mode and once with the live key.
+2. With `STRIPE_SECRET_KEY` in `.env.local`, run `pnpm stripe:setup`. It creates the two products and their monthly and yearly GBP prices (found by lookup keys such as `builderos_essentials_monthly` and `builderos_pro_yearly`, so no price ids to copy) and a billing portal configuration. Run it once in test mode and once with the live key.
 3. Add two webhook endpoints, both to `https://<your-domain>/api/webhooks/stripe`:
    - **Your account:** `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `customer.subscription.paused`, `customer.subscription.resumed`, `checkout.session.completed`.
    - **Connected accounts:** `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `account.updated`, `charge.refunded` (a full refund marks the invoice unpaid again; a part refund just tells the office).

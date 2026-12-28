@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { MAX_FILE_BYTES, MAX_PHOTO_BYTES, orgFileKey, sniffDocument, sniffImage } from "@/core/files";
-import { MAX_DIARY_PHOTOS, TASK_STATUSES, type TaskStatus } from "@/core/projects";
+import { MAX_DIARY_PHOTOS, PROJECT_LIMIT_MESSAGE, TASK_STATUSES, type TaskStatus } from "@/core/projects";
 import { can } from "@/core/roles";
 import { diaryInput, id, moveTaskInput, phaseInput, projectFromQuoteInput, projectInput, singleLine, taskInput } from "@/core/schemas";
 import { TEXT } from "@/core/limits";
@@ -32,7 +32,7 @@ import {
   updateTask,
   type ProjectErrorReason,
 } from "@/db/projects";
-import { hasFeature, planBlock } from "@/server/plan";
+import { hasFeature, planBlock, projectLimit } from "@/server/plan";
 import { getSession, withSession, type Session } from "@/auth/session";
 import { deleteObject, privateUrl, putObject, randomName, storageConfigured } from "@/server/storage";
 
@@ -48,6 +48,7 @@ const MESSAGES: Record<ProjectErrorReason, string> = {
   unknown_worker: "Choose someone on your team (archived people can't be given tasks).",
   unknown_phase: "That stage isn't on this project any more. Reload to see the latest.",
   contract_signed: "This project has a signed contract, which you should keep. Mark the project complete instead.",
+  plan_limit: PROJECT_LIMIT_MESSAGE,
   too_many: "This project has reached its limit.",
   too_many_photos: `A diary entry can have up to ${MAX_DIARY_PHOTOS} photos.`,
 };
@@ -86,9 +87,10 @@ export async function startProjectFromQuote(input: unknown): Promise<ProjectActi
   if (!session) return { ok: false, message: await refused() };
   const parsed = projectFromQuoteInput.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
+  const limit = await projectLimit();
   let projectId: string;
   try {
-    projectId = await withSession(session, (tx) => createProjectFromQuote(tx, session.orgId, parsed.data, session.memberId));
+    projectId = await withSession(session, (tx) => createProjectFromQuote(tx, session.orgId, parsed.data, session.memberId, limit));
   } catch (error) {
     if (error instanceof ProjectError && error.reason === "exists" && error.projectId) redirect(`/app/projects/${error.projectId}`);
     if (error instanceof ProjectError) return { ok: false, message: MESSAGES[error.reason] };
@@ -104,9 +106,10 @@ export async function createProjectAction(input: unknown): Promise<ProjectAction
   if (!session) return { ok: false, message: await refused() };
   const parsed = projectInput.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
+  const limit = await projectLimit();
   let projectId: string;
   try {
-    projectId = await withSession(session, (tx) => createProject(tx, session.orgId, parsed.data, session.memberId));
+    projectId = await withSession(session, (tx) => createProject(tx, session.orgId, parsed.data, session.memberId, limit));
   } catch (error) {
     if (error instanceof ProjectError) return { ok: false, message: MESSAGES[error.reason] };
     throw error;
@@ -118,7 +121,8 @@ export async function createProjectAction(input: unknown): Promise<ProjectAction
 export async function updateProjectAction(projectId: string, input: unknown): Promise<ProjectActionResult> {
   const parsed = projectInput.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
-  const r = await change(projectId, (s, pid) => withSession(s, (tx) => updateProject(tx, s.orgId, pid, parsed.data)));
+  const limit = await projectLimit();
+  const r = await change(projectId, (s, pid) => withSession(s, (tx) => updateProject(tx, s.orgId, pid, parsed.data, limit)));
   revalidatePath("/app/projects");
   return r;
 }

@@ -4,9 +4,12 @@
  * client portal: statuses and their wording, progress, and the dates a timeline needs.
  */
 import { addDays } from "./payment-plan";
+import { ESSENTIALS_ONGOING_PROJECTS } from "./plans";
 
 /** Where the job is. "Booked" is won and scheduled; "Snagging" is the finishing list before handover. */
 export const PROJECT_STATUSES = ["booked", "on_site", "snagging", "complete", "on_hold"] as const;
+/** Said when Essentials is at its limit of ongoing projects. */
+export const PROJECT_LIMIT_MESSAGE = `You have ${ESSENTIALS_ONGOING_PROJECTS} projects on the go, which is as many as Essentials runs at once. Mark one as complete to make room, or move to Pro for as many as you like.`;
 export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
 
 export const PROJECT_STATUS_LABEL: Record<ProjectStatus, string> = {

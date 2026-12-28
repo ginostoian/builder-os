@@ -11,7 +11,7 @@
  */
 import "server-only";
 import Stripe from "stripe";
-import { PLAN_LOOKUP_KEY, planForLookupKey, type Plan } from "@/core/plans";
+import { BILLING_INTERVALS, PAID_PLANS, PLAN_LOOKUP_KEY, planForLookupKey, type BillingInterval, type PaidPlan } from "@/core/plans";
 import { withTenant } from "@/db";
 import { applySubscription, setConnectAccount } from "@/db/billing";
 
@@ -32,19 +32,42 @@ export const orgIdFrom = (metadata: Stripe.Metadata | null | undefined) => {
 
 // ── Plans ────────────────────────────────────────────────────────────────────
 
-let priceCache: { at: number; prices: Partial<Record<Exclude<Plan, "free">, string>> } | null = null;
+type PlanPrices = Record<PaidPlan, Partial<Record<BillingInterval, string>>>;
+let priceCache: { until: number; prices: PlanPrices } | null = null;
 
-/** Our monthly prices, by plan. Cached for ten minutes. */
-export async function planPrices(): Promise<Partial<Record<Exclude<Plan, "free">, string>>> {
-  if (priceCache && Date.now() - priceCache.at < 600_000) return priceCache.prices;
-  const list = await stripe().prices.list({ lookup_keys: Object.values(PLAN_LOOKUP_KEY), active: true, limit: 10 });
-  const prices: Partial<Record<Exclude<Plan, "free">, string>> = {};
+/** Our Stripe price ids, by plan and billing period. Cached for ten minutes, or one while any are missing. */
+export async function planPrices(): Promise<PlanPrices> {
+  if (priceCache && Date.now() < priceCache.until) return priceCache.prices;
+  const list = await stripe().prices.list({ lookup_keys: PAID_PLANS.flatMap((p) => Object.values(PLAN_LOOKUP_KEY[p])), active: true, limit: 10 });
+  const prices: PlanPrices = { essentials: {}, pro: {} };
   for (const p of list.data) {
-    const plan = planForLookupKey(p.lookup_key);
-    if (plan && plan !== "free") prices[plan] = p.id;
+    const hit = planForLookupKey(p.lookup_key);
+    if (hit) prices[hit.plan][hit.interval] = p.id;
   }
-  priceCache = { at: Date.now(), prices };
+  const complete = PAID_PLANS.every((p) => BILLING_INTERVALS.every((i) => prices[p][i]));
+  priceCache = { until: Date.now() + (complete ? 600_000 : 60_000), prices };
   return prices;
+}
+
+/** Whether every plan can be paid yearly (the prices exist in Stripe). False if Stripe doesn't answer. */
+export async function yearlyReady(): Promise<boolean> {
+  if (!stripeConfigured()) return false;
+  try {
+    const prices = await planPrices();
+    return PAID_PLANS.every((p) => prices[p].year);
+  } catch (error) {
+    console.error("Couldn't read the plan prices", error instanceof Error ? error.message : error);
+    return false;
+  }
+}
+
+/** The plan a subscription's price is for. A price that's been replaced loses its lookup key, so its product says too. */
+function planOf(price: Stripe.Price | undefined): PaidPlan | null {
+  const hit = planForLookupKey(price?.lookup_key);
+  if (hit) return hit.plan;
+  const product = price?.product;
+  const named = product && typeof product === "object" && !product.deleted ? product.metadata.plan : null;
+  return PAID_PLANS.find((p) => p === named) ?? null;
 }
 
 /**
@@ -53,12 +76,12 @@ export async function planPrices(): Promise<Partial<Record<Exclude<Plan, "free">
  * the database refuses it if the customer isn't that company's.
  */
 export async function syncSubscription(subscriptionId: string): Promise<boolean> {
-  const sub = await stripe().subscriptions.retrieve(subscriptionId);
+  const sub = await stripe().subscriptions.retrieve(subscriptionId, { expand: ["items.data.price.product"] });
   const orgId = orgIdFrom(sub.metadata);
   if (!orgId) return false;
   const item = sub.items.data[0];
-  const plan = planForLookupKey(item?.price.lookup_key);
-  if (!plan || plan === "free") return false;
+  const plan = planOf(item?.price);
+  if (!plan) return false;
   const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
   return withTenant(orgId, (tx) =>
     applySubscription(tx, orgId, {

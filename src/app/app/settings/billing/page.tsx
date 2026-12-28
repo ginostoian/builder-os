@@ -6,7 +6,7 @@ import { entitlement } from "@/core/plans";
 import { can } from "@/core/roles";
 import { billingFacts } from "@/db/billing";
 import { requirePermission, withSession } from "@/auth/session";
-import { stripe, stripeConfigured, syncSubscription } from "@/server/stripe";
+import { stripe, stripeConfigured, syncSubscription, yearlyReady } from "@/server/stripe";
 
 export const metadata: Metadata = { title: "Plan & billing" };
 
@@ -52,6 +52,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
           paying={ent.why === "subscription"}
           canManage={can(session.role, "settings.manage")}
           stripeReady={stripeConfigured()}
+          yearly={await yearlyReady()}
         />
       </SettingsFrame>
     </LiveAppShell>

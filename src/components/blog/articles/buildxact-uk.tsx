@@ -224,8 +224,8 @@ export default function BuildxactUk() {
       </h3>
       <p className={styles.p}>
         Ours, and not a replacement for takeoffs, because we don’t do them. You price from your own rates, then the client signs on their phone and the job runs from there:{" "}
-        <In href="/features#payments">stage payments</In>, <In href="/features#variations">signed variations</In>, reminders and retention on Essentials at £49, with projects, job
-        costing and CIS on Pro at £119 (£89 for our first 100 companies). It syncs with Xero but not QuickBooks. If you measure by hand or pay an estimator per job, this costs less.
+        <In href="/features#payments">stage payments</In>, <In href="/features#variations">signed variations</In>, reminders, retention, job costing and CIS on Essentials at £49, for up to
+        two ongoing projects. Pro has no project limit, at £119 (£89 for our first 100 companies). It syncs with Xero but not QuickBooks. If you measure by hand or pay an estimator per job, this costs less.
       </p>
       <h3 id="vs-houzz-pro" className={styles.h3}>
         Buildxact vs Houzz Pro

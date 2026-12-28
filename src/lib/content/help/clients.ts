@@ -64,7 +64,7 @@ export const CLIENT_ARTICLES: HelpArticle[] = [
           "Accept and sign, or decline. See [Accepted quotes and signatures](/help/accepted-quotes-and-signatures).",
           "Approve or reject [variations](/help/variations).",
           "See their invoices and what's left to pay, with your bank details.",
-          "Follow job progress, if you're on Pro and share it. See [Sharing progress with clients](/help/sharing-progress-with-clients).",
+          "Follow job progress, if you're on Essentials or Pro and share it. See [Sharing progress with clients](/help/sharing-progress-with-clients).",
           "Print or save any quote as a PDF.",
         ],
       },

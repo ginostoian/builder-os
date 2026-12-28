@@ -237,7 +237,7 @@ export default function BuildertrendUk() {
       <p className={styles.p}>
         <strong>Builder OS</strong> (ours) covers the parts of Buildertrend a UK renovation firm uses daily: a spreadsheet-fast{" "}
         <In href="/features#quoting">quote builder</In>, client e-signatures, variations signed in the client portal,{" "}
-        <In href="/features#payments">one-click stage invoices</In>, CIS for subcontractors, a project board and a site app. It costs one price per company: £119 a month on Pro, or £1,428 a year, about the same as six months of Buildertrend’s entry plan. The first 100 companies pay £89. It doesn’t do Gantt dependencies or selections management at
+        <In href="/features#payments">one-click stage invoices</In>, CIS for subcontractors, a project board and a site app. It costs one price per company: £119 a month on Pro, or £1,428 a year, about the same as six months of Buildertrend’s entry plan. The first 100 companies pay £89. If you run one or two jobs at a time, Essentials does it for £49. It doesn’t do Gantt dependencies or selections management at
         Buildertrend’s depth.
       </p>
       <p className={styles.p}>

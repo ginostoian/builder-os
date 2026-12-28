@@ -6,11 +6,12 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
     title: "Projects: running the job once it's won",
     summary: "Turn an accepted quote into a project with stages, tasks, a site diary and files, all in one place.",
     category: "projects",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins, the office, estimators and site leads",
     keywords: ["job", "start project", "new project", "booked in", "on site", "snagging", "handover", "status"],
     body: [
       { type: "p", text: "A project is where you run a job day to day, from booked in to handover. It keeps the stages, tasks, site diary and files for one job together, so everyone knows where things stand." },
+      { type: "note", text: "Essentials runs 2 ongoing projects at a time. Mark one as **Complete** to start the next, or move to Pro for as many as you like. See [Plans and pricing](/help/plans-and-pricing)." },
       { type: "h", text: "Start a project from an accepted quote" },
       { type: "p", text: "This is the quickest way, because the work you priced becomes the plan." },
       {
@@ -58,7 +59,7 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
     title: "Stages and tasks",
     summary: "Break a job into stages and tasks, give each task a person and dates, and tick them off as you go.",
     category: "projects",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins, the office, estimators and site leads",
     keywords: ["task", "stage", "phase", "checklist", "assign", "waiting", "late", "list view", "trade"],
     body: [
@@ -117,7 +118,7 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
     title: "The board, timeline and overview",
     summary: "See a job's tasks as columns, as a week-by-week timeline, or at a glance on the overview.",
     category: "projects",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins, the office, estimators and site leads",
     keywords: ["board", "kanban", "timeline", "gantt", "schedule", "overview", "drag", "coming up", "needs attention"],
     body: [
@@ -165,7 +166,7 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
     title: "The site diary",
     summary: "Keep a dated record of each day on site, with weather and photos, and choose which updates the client sees.",
     category: "projects",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins, the office, estimators and site leads (anyone on the job can post from the site app)",
     keywords: ["diary", "log", "daily report", "photos", "weather", "site update", "progress photos"],
     body: [
@@ -206,7 +207,7 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
     title: "Project files",
     summary: "Keep drawings, specs and certificates with the job, and share the ones your client needs.",
     category: "projects",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins, the office, estimators and site leads",
     keywords: ["files", "documents", "drawings", "plans", "specs", "upload", "pdf", "certificates", "warranty"],
     body: [
@@ -243,7 +244,7 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
     title: "Sharing progress with clients",
     summary: "Let your client follow the job in their portal: stage progress, key dates, and the updates and files you share.",
     category: "projects",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins, the office, estimators and site leads",
     keywords: ["portal", "client updates", "progress", "share", "visibility", "what the client sees"],
     body: [
@@ -288,7 +289,7 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
     title: "Snags, handover and client sign-off",
     summary: "Keep one snag list for the job, then have the client sign to say it's finished.",
     category: "projects",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins, the office, estimators and site leads. Everyone on site can add and fix snags",
     keywords: ["snag", "snagging", "defect", "handover", "sign off", "completion", "final payment", "finished"],
     body: [
@@ -332,7 +333,7 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
     title: "Risk assessments, method statements and phase plans",
     summary: "Write the job's safety paperwork from a template, issue it to the team, and see who's signed.",
     category: "projects",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins, the office, estimators and site leads write them. Everyone on site signs them",
     keywords: ["RAMS", "risk assessment", "method statement", "CDM", "construction phase plan", "CPP", "health and safety", "HSE", "F10", "toolbox talk", "sign"],
     body: [
@@ -372,7 +373,7 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
     title: "Write a contract and get it signed",
     summary: "Start from a contract that's already written, or your own. It fills in from the job, and your client signs it online.",
     category: "projects",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins, the office and estimators",
     keywords: ["contract", "agreement", "terms", "terms and conditions", "sign", "signature", "e-signature", "template", "upload", "Word", "PDF", "homeowner", "business", "JCT", "legal", "cancel", "14 days", "solicitor"],
     body: [

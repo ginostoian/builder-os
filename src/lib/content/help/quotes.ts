@@ -232,7 +232,7 @@ export const QUOTE_ARTICLES: HelpArticle[] = [
       { type: "p", text: "Here you can change the title and client, set a **Valid until** date (leave it blank for no expiry), change the **Default markup** and **VAT rate**, and add a **Site address** if the work isn't at the client's own address. You can also delete a draft that has never been sent." },
       { type: "h", text: "Keeping an eye on the numbers" },
       { type: "p", text: "The panel on the right shows cost, markup, subtotal, VAT, the total and your gross margin, plus a total for each section. Only your team sees costs and margins. See [Markups, margins and VAT](/help/markups-margins-and-vat)." },
-      { type: "tip", text: "On Pro, an accepted quote can fill in a full [contract](/help/contracts), with its work, prices and payment stages." },
+      { type: "tip", text: "On Essentials and Pro, an accepted quote can fill in a full [contract](/help/contracts), with its work, prices and payment stages." },
       { type: "tip", text: "On Essentials and Pro, the **Floor plans** tab attaches [floor plans](/help/floor-plans) for the client to see, and turns their room sizes into lines." },
       { type: "tip", text: "On Essentials and Pro, set out how the client will pay in the **Payment plan** tab, for example a deposit and stage payments. See [Payment plans](/help/payment-plans)." },
     ],
@@ -402,7 +402,7 @@ export const QUOTE_ARTICLES: HelpArticle[] = [
         items: [
           "Accepted quotes are final. Changes from here on are [variations](/help/variations).",
           "Raise invoices from the payment schedule on the quote. See [Raising invoices](/help/raising-invoices).",
-          "On Pro, click **Start project** to turn the quote into a project.",
+          "On Essentials and Pro, click **Start project** to turn the quote into a project.",
         ],
       },
     ],

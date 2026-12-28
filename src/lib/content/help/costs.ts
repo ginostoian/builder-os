@@ -6,7 +6,7 @@ export const COST_ARTICLES: HelpArticle[] = [
     title: "Expenses and receipts",
     summary: "Log receipts, supplier bills and subcontractor invoices against a job, with a photo of each.",
     category: "costs",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins and the office add and change expenses. Estimators can see them.",
     keywords: ["expense", "receipt", "bill", "costs", "materials", "skip", "plant hire", "subcontractor", "purchases"],
     body: [
@@ -66,7 +66,7 @@ export const COST_ARTICLES: HelpArticle[] = [
     title: "Reading receipts automatically",
     summary: "Snap a receipt and Builder OS fills in the shop, what was bought, the date, the total and the VAT.",
     category: "costs",
-    plan: "pro",
+    plan: "essentials",
     who: "Anyone who logs receipts, in the office or on site",
     keywords: ["scan receipt", "photo", "auto fill", "read receipt", "OCR"],
     body: [
@@ -119,7 +119,7 @@ export const COST_ARTICLES: HelpArticle[] = [
     title: "Purchase orders",
     summary: "Order materials from suppliers, email or print the order, then record their bill against it.",
     category: "costs",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins and the office",
     keywords: ["PO", "order materials", "supplier", "builders merchant", "delivery"],
     body: [
@@ -173,7 +173,7 @@ export const COST_ARTICLES: HelpArticle[] = [
     title: "Billing purchases back to the client",
     summary: "Mark things you bought on the client's behalf, then add them to an invoice so you're paid back.",
     category: "costs",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins and the office",
     keywords: ["recharge", "bill back", "on behalf", "client supplied", "handling charge", "pass through"],
     body: [
@@ -284,7 +284,7 @@ export const COST_ARTICLES: HelpArticle[] = [
     title: "CIS for subcontractors",
     summary: "Work out CIS deductions when you pay subcontractors, and get the monthly figures and statements.",
     category: "costs",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins turn it on. Admins and the office record payments and see the figures.",
     keywords: ["cis", "construction industry scheme", "hmrc", "deduction", "utr", "cis300", "monthly return", "subcontractor tax", "verification", "gross payment"],
     body: [
@@ -324,7 +324,7 @@ export const COST_ARTICLES: HelpArticle[] = [
       {
         type: "list",
         items: [
-          "Go to [Reports](/app/reports) and click **CIS monthly figures**. Tax months run from the 6th to the 5th of the next month.",
+          "Go to [Purchases](/app/purchases) and click **CIS monthly figures**. Tax months run from the 6th to the 5th of the next month.",
           "You'll see each subcontractor you paid, with the gross amount, materials and deduction, and the total to pay HMRC.",
           "Enter the figures in HMRC's CIS online service (or your payroll software) by the 19th. **Download CSV** gives you a spreadsheet of them.",
           "Click **Open** next to each subcontractor for their payment and deduction statement. Print it or save it as a PDF, and send it to them within 14 days of the month ending.",

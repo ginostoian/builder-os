@@ -26,6 +26,7 @@ import {
   listProjects,
   movePhase,
   moveTask,
+  ongoingProjectCount,
   portalProject,
   portalProjects,
   projectMoney,
@@ -250,5 +251,34 @@ describe("diary, files and the client portal", () => {
       expect(await reason(createProjectFromQuote(tx, b.orgId, { quoteId, tasksFromLines: false }, b.memberId))).toBe("not_accepted");
       expect(await listProjects(tx, b.orgId, "all", TODAY)).toEqual([]);
     });
+  });
+});
+
+describe("the ongoing project limit", () => {
+  const input = (clientId: string, name: string, status: "booked" | "on_hold" | "complete" = "booked") => ({ name, clientId, status, shareProgress: true });
+
+  it("holds new, reopened and quote projects to the plan's limit", async () => {
+    const { orgId, memberId } = await newOrg("Two at a time");
+    const run = <T>(fn: Parameters<typeof withTenant<T>>[1]) => withTenant(orgId, fn);
+    const quoteId = await quote(orgId, memberId).then((q) => (typeof q === "string" ? q : q.quoteId));
+    const clientId = await run((tx) => createClient(tx, orgId, { name: "Amir" }));
+    const first = await run((tx) => createProject(tx, orgId, input(clientId, "One"), memberId, 2));
+    // The last place, asked for twice at once: one gets it.
+    const race = await Promise.all(["Two", "Three"].map((n) => reason(run((tx) => createProject(tx, orgId, input(clientId, n), memberId, 2)))));
+    expect(race.sort()).toEqual(["ok", "plan_limit"]);
+    expect(await reason(run((tx) => createProjectFromQuote(tx, orgId, { quoteId, tasksFromLines: false }, memberId, 2)))).toBe("plan_limit");
+    // On hold still counts; changing an ongoing one is always fine.
+    expect(await reason(run((tx) => updateProject(tx, orgId, first, input(clientId, "One", "on_hold"), 2)))).toBe("ok");
+    expect(await run((tx) => ongoingProjectCount(tx, orgId))).toBe(2);
+    // Finishing one makes room, which the quote's project takes. Then the finished one can't reopen.
+    await run((tx) => updateProject(tx, orgId, first, input(clientId, "One", "complete"), 2));
+    expect(await reason(run((tx) => createProjectFromQuote(tx, orgId, { quoteId, tasksFromLines: false }, memberId, 2)))).toBe("ok");
+    expect(await reason(run((tx) => updateProject(tx, orgId, first, input(clientId, "One"), 2)))).toBe("plan_limit");
+    expect(await reason(run((tx) => updateProject(tx, orgId, first, input(clientId, "One"), null)))).toBe("ok");
+    // Over the limit after moving down from Pro: what's going carries on.
+    expect(await reason(run((tx) => updateProject(tx, orgId, first, input(clientId, "Renamed"), 2)))).toBe("ok");
+    // The example project isn't counted.
+    await run((tx) => tx.execute(sql`insert into sample_records (org_id, kind, record_id) values (${orgId}, 'project', ${first})`));
+    expect(await run((tx) => ongoingProjectCount(tx, orgId))).toBe(2);
   });
 });

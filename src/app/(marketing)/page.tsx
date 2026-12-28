@@ -27,6 +27,7 @@ import { ReverseChargeInvoice, XeroFlow } from "@/components/marketing/books";
 import { Button } from "@/components/ui/button";
 import { FOUNDER } from "@/lib/content/founder";
 import { plans } from "@/lib/content/pricing";
+import { priceFor } from "@/lib/plan-price";
 import { cn } from "@/lib/utils";
 import { JsonLd } from "@/components/seo/json-ld";
 import { graph, organizationSchema, pageMetadata, softwareSchema, webPageSchema, websiteSchema } from "@/lib/seo";
@@ -433,6 +434,7 @@ export default function HomePage() {
                   <span className="text-[44px] font-semibold tracking-[-0.04em]">{p.price}</span>
                   <span className={cn("text-sm", p.featured ? "text-night-text" : "text-ink-2")}>{p.id === "free" ? "forever" : "/ month"}</span>
                 </div>
+                {p.id !== "free" && <div className={cn("-mt-3 text-[13px]", p.featured ? "text-night-text" : "text-ink-2")}>Or {priceFor(p.id, "year").price} a year, with 2 months free</div>}
                 {p.launch && <div className={cn("-mt-3 text-[13px]", p.featured ? "text-night-text" : "text-ink-2")}>{p.launch}</div>}
                 <div className={cn("min-h-11 text-[14.5px] leading-[1.55]", p.featured ? "text-night-text" : "text-ink-2")}>{p.homeDesc}</div>
                 <Link

@@ -59,6 +59,7 @@ export function ProjectHeader({
   const [open, setOpen] = React.useState(false);
   const [confirmDelete, setConfirmDelete] = React.useState(false);
   const [deleteError, setDeleteError] = React.useState("");
+  const [statusError, setStatusError] = React.useState("");
   const tone = STATUS_STYLE[PROJECT_TONE[values.status]] ?? STATUS_STYLE.grey;
 
   return (
@@ -74,7 +75,8 @@ export function ProjectHeader({
                 disabled={pending}
                 onChange={(e) =>
                   startTransition(async () => {
-                    await updateProjectAction(projectId, {
+                    setStatusError("");
+                    const r = await updateProjectAction(projectId, {
                       ...values,
                       status: e.target.value as ProjectStatus,
                       startDate: values.startDate ?? undefined,
@@ -82,6 +84,7 @@ export function ProjectHeader({
                       managerMemberId: values.managerMemberId ?? undefined,
                       siteAddress: values.siteAddress ?? undefined,
                     });
+                    if (!r.ok) setStatusError(r.message);
                     router.refresh();
                   })
                 }
@@ -97,6 +100,7 @@ export function ProjectHeader({
               <span className={cn("rounded-full px-2.5 py-0.5 text-[11.5px] font-medium", tone)}>{PROJECT_STATUS_LABEL[values.status]}</span>
             )}
           </div>
+          {statusError && <p role="alert" className="mt-1.5 max-w-[70ch] text-danger">{statusError}</p>}
           <div className="mt-1 flex flex-wrap gap-x-3.5 gap-y-1 text-subtle">
             <Link href={`/app/clients/${clientId}`} className="flex items-center gap-[5px] hover:text-ink">
               <User className="size-[13px]" />

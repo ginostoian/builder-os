@@ -2,7 +2,7 @@
 
 import { and, eq } from "drizzle-orm";
 import { can } from "@/core/roles";
-import { CLIENT_ONLINE_PAYMENTS, PLAN_LABEL, type Plan } from "@/core/plans";
+import { CLIENT_ONLINE_PAYMENTS, PLAN_LABEL, type BillingInterval, type Plan } from "@/core/plans";
 import { getSession, withSession } from "@/auth/session";
 import { billingFacts, setConnectAccount, setStripeCustomer } from "@/db/billing";
 import { members, organizations } from "@/db/schema";
@@ -34,22 +34,23 @@ async function customerFor(orgId: string, memberId: string): Promise<string> {
 }
 
 /** Start paying for a plan: Stripe Checkout, then back to Settings → Billing. Changing plan goes through the portal. */
-export async function startCheckoutAction(plan: Plan): Promise<BillingRedirect> {
+export async function startCheckoutAction(plan: Plan, interval: BillingInterval = "month"): Promise<BillingRedirect> {
   const s = await getSession();
   if (!can(s.role, "settings.manage")) return { ok: false, message: NOT_ADMIN };
   if (!stripeConfigured()) return { ok: false, message: NOT_SET_UP };
   if (plan !== "essentials" && plan !== "pro") return { ok: false, message: "Choose Essentials or Pro." };
+  if (interval !== "month" && interval !== "year") return { ok: false, message: "Choose monthly or yearly." };
   const facts = await withSession(s, (tx) => billingFacts(tx, s.orgId));
   if (facts.subscriptionStatus && ["active", "trialing", "past_due"].includes(facts.subscriptionStatus)) return openBillingPortalAction();
-  const price = (await planPrices())[plan];
-  if (!price) return { ok: false, message: NOT_SET_UP };
+  const price = (await planPrices())[plan][interval];
+  if (!price) return { ok: false, message: interval === "year" ? "Yearly billing isn't ready yet. Choose monthly for now, and switch in Manage billing later." : NOT_SET_UP };
   const origin = await appOrigin();
   const customer = await customerFor(s.orgId, s.memberId);
   const session = await stripe().checkout.sessions.create({
     mode: "subscription",
     customer,
     line_items: [{ price, quantity: 1 }],
-    subscription_data: { metadata: { orgId: s.orgId }, description: `Builder OS ${PLAN_LABEL[plan]}` },
+    subscription_data: { metadata: { orgId: s.orgId }, description: `Builder OS ${PLAN_LABEL[plan]}, paid ${interval === "year" ? "yearly" : "monthly"}` },
     metadata: { orgId: s.orgId },
     client_reference_id: s.orgId,
     allow_promotion_codes: true,

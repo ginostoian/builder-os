@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 import { requirePlatformAdmin } from "@/auth/platform-admin";
 import { AttentionList, Card, StagesBar } from "@/components/admin/usage-parts";
 import { loadPlatformUsage } from "@/server/platform-usage";
+import { StripePlans } from "@/components/admin/stripe-plans";
+import { stripeConfigured, yearlyReady } from "@/server/stripe";
 
 export const metadata: Metadata = { title: "Overview" };
 
@@ -160,6 +162,13 @@ export default async function AdminOverviewPage() {
             />
           </div>
         </Panel>
+
+        {stripeConfigured() && (
+          <Panel className="flex flex-col gap-2 p-5">
+            <h2 className="font-semibold">Plans in Stripe</h2>
+            <StripePlans ready={await yearlyReady()} />
+          </Panel>
+        )}
 
         <p className="pb-2 text-[11.5px] text-subtle">
           Usage counts page views from the office app and the site app (in brackets), per person per UK day; usage before this page existed isn&apos;t known. MRR is what live subscriptions pay a

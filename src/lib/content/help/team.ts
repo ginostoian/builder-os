@@ -6,7 +6,7 @@ export const TEAM_ARTICLES: HelpArticle[] = [
     title: "Your team: employees and subcontractors",
     summary: "Keep everyone who works for you in one list, with or without a login, and give them tasks on jobs.",
     category: "team",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins and the office can add and change people. Estimators and site leads can view.",
     keywords: ["team", "workers", "staff", "subcontractor", "labourer", "add person", "day rate", "emergency contact", "left"],
     body: [
@@ -53,7 +53,7 @@ export const TEAM_ARTICLES: HelpArticle[] = [
     title: "Certificates and cards",
     summary: "Record CSCS cards, Gas Safe, insurance and the like, and get a reminder before any of them run out.",
     category: "team",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins and the office can add and change certificates",
     keywords: ["certificate", "CSCS", "Gas Safe", "NICEIC", "first aid", "insurance", "expiry", "renewal", "tickets", "cards", "IPAF", "PASMA"],
     body: [
@@ -93,7 +93,7 @@ export const TEAM_ARTICLES: HelpArticle[] = [
     title: "The week's plan: who's where",
     summary: "See every person's jobs for the week, built from the dates on their project tasks.",
     category: "team",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins, the office, estimators and site leads",
     keywords: ["schedule", "rota", "planner", "this week", "who's where", "allocation", "diary"],
     body: [
@@ -138,7 +138,7 @@ export const TEAM_ARTICLES: HelpArticle[] = [
     title: "Timesheets and check-ins",
     summary: "Your team checks in and out of site on their phone, and their hours build up into weekly timesheets.",
     category: "team",
-    plan: "pro",
+    plan: "essentials",
     who: "Admins, the office, estimators and site leads can see timesheets",
     keywords: ["timesheet", "hours", "check in", "check out", "clock in", "attendance", "labour", "time on site"],
     body: [
@@ -197,7 +197,7 @@ export const TEAM_ARTICLES: HelpArticle[] = [
     title: "The site app",
     summary: "A simple phone app for your team: today's tasks, their jobs, check in and out, site updates and receipts.",
     category: "team",
-    plan: "pro",
+    plan: "essentials",
     who: "Everyone with a login. Employees use only the site app.",
     keywords: ["mobile", "phone", "site app", "employee app", "today", "tasks", "photos", "receipts", "surveys", "directions"],
     body: [
@@ -231,7 +231,7 @@ export const TEAM_ARTICLES: HelpArticle[] = [
           "**Latest from site**: recent diary entries for the job.",
         ],
       },
-      { type: "note", text: "The site app is part of the Pro plan. On other plans, the team sees a message asking the office to upgrade." },
+      { type: "note", text: "The site app is on the Essentials and Pro plans. On Free, the team sees a message asking the office to upgrade." },
     ],
     related: ["timesheets-and-check-ins", "logins-and-roles", "site-diary", "expenses-and-receipts", "reading-receipts"],
   },
@@ -287,7 +287,7 @@ export const TEAM_ARTICLES: HelpArticle[] = [
     title: "Using the site app with no signal",
     summary: "The site app keeps working in basements and new builds. What you do is saved on the phone and sent later.",
     category: "team",
-    plan: "pro",
+    plan: "essentials",
     who: "Everyone who uses the site app",
     keywords: ["offline", "no signal", "no internet", "no reception", "basement", "sync", "waiting to send", "data"],
     body: [

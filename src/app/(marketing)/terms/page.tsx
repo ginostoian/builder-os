@@ -47,11 +47,11 @@ export default function TermsPage() {
         <h2>3. Plans, trials and paying</h2>
         <ul>
           <li>
-            Prices and what each plan includes are on our <Link href="/pricing">pricing page</Link>. Prices are per company per month, plus VAT.
+            Prices and what each plan includes are on our <Link href="/pricing">pricing page</Link>. Prices are per company, per month or per year, plus VAT.
           </li>
           <li>New companies get a free trial. When it ends you move to the Free plan unless you choose a paid plan. The Free plan has limits, including one login.</li>
-          <li>Paid plans are billed monthly in advance by card through Stripe and renew each month until you cancel.</li>
-          <li>You can cancel at any time in Settings. You keep your plan until the end of the month you&apos;ve paid for, then move to the Free plan. We don&apos;t refund part months.</li>
+          <li>Paid plans are billed monthly or yearly in advance, whichever you choose, by card through Stripe. They renew each month or year until you cancel.</li>
+          <li>You can cancel at any time in Settings. You keep your plan until the end of the month or year you&apos;ve paid for, then move to the Free plan. We don&apos;t refund part months or part years.</li>
           <li>If a payment fails and isn&apos;t fixed within 14 days of us telling you, we may move you to the Free plan. Your data stays put.</li>
           <li>We may change prices with at least 30 days&apos; notice by email. The new price applies from your next renewal after that.</li>
         </ul>

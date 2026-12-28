@@ -31,7 +31,7 @@ export default async function CisReportPage({ searchParams }: { searchParams: Pr
   const current = taxMonth(ukToday()).start;
 
   return (
-    <LiveAppShell active="reports" crumbs={["Reports", "CIS"]}>
+    <LiveAppShell active="purchases" crumbs={["Purchases", "CIS"]}>
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-auto bg-surface-2 px-4 py-[18px] lg:px-6">
         <ScreenTitle title="CIS" subtitle="Payments to subcontractors under the Construction Industry Scheme, by tax month (the 6th to the 5th).">
           {data.lines.length > 0 && (

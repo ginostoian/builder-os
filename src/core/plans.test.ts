@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { entitlement, planFor, planForLookupKey, planHas, type BillingFacts } from "./plans";
+import { entitlement, ongoingProjectLimit, planFor, planForLookupKey, planHas, planPricePence, type BillingFacts } from "./plans";
 
 const base: BillingFacts = { plan: "free", comped: false, trialEndsAt: null, subscriptionStatus: null, currentPeriodEnd: null, cancelAtPeriodEnd: false };
 const NOW = new Date("2026-10-05T12:00:00Z");
@@ -8,8 +8,10 @@ describe("plans", () => {
   it("unlocks features by plan", () => {
     expect(planHas("free", "invoicing")).toBe(false);
     expect(planHas("essentials", "invoicing")).toBe(true);
-    expect(planHas("essentials", "projects")).toBe(false);
-    expect(planHas("pro", "projects")).toBe(true);
+    expect(planHas("free", "projects")).toBe(false);
+    expect(planHas("essentials", "projects")).toBe(true);
+    expect(planHas("essentials", "reports")).toBe(false);
+    expect([ongoingProjectLimit("free"), ongoingProjectLimit("essentials"), ongoingProjectLimit("pro")]).toEqual([0, 2, null]);
     expect(planFor("pipeline")).toBe("pro");
   });
 
@@ -27,9 +29,13 @@ describe("plans", () => {
     expect(entitlement({ ...base, plan: "pro", subscriptionStatus: "unpaid" }, NOW).plan).toBe("free");
   });
 
+  it("charges 10 months for a year", () => {
+    expect([planPricePence("essentials", "month"), planPricePence("essentials", "year"), planPricePence("pro", "year")]).toEqual([4_900, 49_000, 89_000]);
+  });
+
   it("maps Stripe prices to plans", () => {
-    expect(planForLookupKey("builderos_pro_monthly")).toBe("pro");
-    expect(planForLookupKey("builderos_essentials_monthly")).toBe("essentials");
+    expect(planForLookupKey("builderos_pro_monthly")).toEqual({ plan: "pro", interval: "month" });
+    expect(planForLookupKey("builderos_essentials_yearly")).toEqual({ plan: "essentials", interval: "year" });
     expect(planForLookupKey("something_else")).toBeNull();
   });
 });

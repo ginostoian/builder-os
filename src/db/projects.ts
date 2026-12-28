@@ -12,9 +12,9 @@ import type { DiaryInput, ProjectInput, TaskInput } from "@/core/schemas";
 import { hasSignedContract, withdrawForOtherClients } from "./contracts";
 import type { Tx } from "./index";
 import { notify } from "./notifications";
-import { clients, floorPlans, invoices, members, workers, projectDiary, projectFiles, projectPhases, projectSnags, projectTasks, projects, quoteDecisions, quoteFloorPlans, quoteVersions, quotes, variations } from "./schema";
+import { clients, floorPlans, invoices, members, workers, projectDiary, projectFiles, projectPhases, projectSnags, projectTasks, projects, quoteDecisions, quoteFloorPlans, quoteVersions, quotes, sampleRecords, variations } from "./schema";
 
-export type ProjectErrorReason = "not_found" | "not_accepted" | "exists" | "unknown_client" | "unknown_member" | "unknown_worker" | "unknown_phase" | "too_many" | "too_many_photos" | "contract_signed";
+export type ProjectErrorReason = "not_found" | "not_accepted" | "exists" | "unknown_client" | "unknown_member" | "unknown_worker" | "unknown_phase" | "too_many" | "too_many_photos" | "contract_signed" | "plan_limit";
 
 export class ProjectError extends Error {
   constructor(
@@ -60,7 +60,32 @@ async function assertWorker(tx: Tx, orgId: string, workerId: string | undefined)
   if (!w) throw new ProjectError("unknown_worker");
 }
 
-export async function createProject(tx: Tx, orgId: string, input: ProjectInput, memberId: string): Promise<string> {
+/** Projects on the go: anything not complete. The example project doesn't use up the plan's allowance. */
+export async function ongoingProjectCount(tx: Tx, orgId: string): Promise<number> {
+  const [{ n }] = await tx
+    .select({ n: count() })
+    .from(projects)
+    .where(
+      and(
+        eq(projects.orgId, orgId),
+        ne(projects.status, "complete"),
+        sql`not exists (select 1 from ${sampleRecords} s where s.org_id = ${projects.orgId} and s.kind = 'project' and s.record_id = ${projects.id})`,
+      ),
+    );
+  return n;
+}
+
+/** Refuse one more ongoing project than the plan allows (null: no limit). Projects already going are never stopped. */
+async function assertRoom(tx: Tx, orgId: string, limit: number | null) {
+  if (limit === null) return;
+  // One at a time, so two people starting jobs at once can't both take the last place.
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtext('ongoing_projects'), hashtext(${orgId}))`);
+  if ((await ongoingProjectCount(tx, orgId)) >= limit) throw new ProjectError("plan_limit");
+}
+
+/** `limit` is how many ongoing projects the plan allows (null: any number). */
+export async function createProject(tx: Tx, orgId: string, input: ProjectInput, memberId: string, limit: number | null = null): Promise<string> {
+  if (input.status !== "complete") await assertRoom(tx, orgId, limit);
   await assertClient(tx, orgId, input.clientId);
   await assertMember(tx, orgId, input.managerMemberId);
   const [row] = await tx
@@ -91,9 +116,10 @@ export async function projectForQuote(tx: Tx, orgId: string, quoteId: string): P
  * Start a project from an accepted quote: its stages are the sections the client accepted, and optionally
  * each line becomes a task. One project per quote.
  */
-export async function createProjectFromQuote(tx: Tx, orgId: string, input: { quoteId: string; tasksFromLines: boolean; startDate?: string }, memberId: string): Promise<string> {
+export async function createProjectFromQuote(tx: Tx, orgId: string, input: { quoteId: string; tasksFromLines: boolean; startDate?: string }, memberId: string, limit: number | null = null): Promise<string> {
   const existing = await projectForQuote(tx, orgId, input.quoteId);
   if (existing) throw new ProjectError("exists", existing);
+  await assertRoom(tx, orgId, limit);
   const [q] = await tx
     .select({ clientId: quotes.clientId, title: quotes.title, siteAddress: quotes.siteAddress, snapshot: quoteVersions.snapshot, clientAddress: clients.address })
     .from(quotes)
@@ -132,7 +158,12 @@ export async function createProjectFromQuote(tx: Tx, orgId: string, input: { quo
   return projectId;
 }
 
-export async function updateProject(tx: Tx, orgId: string, projectId: string, input: ProjectInput) {
+export async function updateProject(tx: Tx, orgId: string, projectId: string, input: ProjectInput, limit: number | null = null) {
+  // Opening a finished project again takes a place, like starting one.
+  if (limit !== null && input.status !== "complete") {
+    const [now] = await tx.select({ status: projects.status }).from(projects).where(and(eq(projects.orgId, orgId), eq(projects.id, projectId)));
+    if (now?.status === "complete") await assertRoom(tx, orgId, limit);
+  }
   await assertClient(tx, orgId, input.clientId);
   await assertMember(tx, orgId, input.managerMemberId);
   const rows = await tx

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Lock, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FEATURE_LABEL, PLAN_LABEL, planFor, type Feature } from "@/core/plans";
+import { FEATURE_LABEL, featureIsPlural, PLAN_LABEL, planFor, type Feature } from "@/core/plans";
 
 const PITCH: Partial<Record<Feature, string>> = {
   variations: "Price extra work, get the client's sign-off online, and bill it on the next invoice.",
@@ -25,7 +25,7 @@ export function UpgradePanel({ feature }: { feature: Feature }) {
         <span className="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-brand/10 text-brand">
           <Lock className="size-4" />
         </span>
-        <h1 className="text-[18px] font-semibold tracking-[-0.02em]">{FEATURE_LABEL[feature]} {feature === "floor_plans" || feature === "contracts" ? "are" : "is"} on {plan}</h1>
+        <h1 className="text-[18px] font-semibold tracking-[-0.02em]">{FEATURE_LABEL[feature]} {featureIsPlural(feature) ? "are" : "is"} on {plan}</h1>
         <p className="mt-1.5 text-ink-2">{PITCH[feature] ?? `Upgrade to ${plan} to use it.`}</p>
         <Button asChild className="mt-5">
           <Link href="/app/settings/billing">
