@@ -38,7 +38,7 @@ jobs:
       group: migrate-${{ github.event_name == 'workflow_dispatch' && inputs.environment || (github.event.workflow_run.event == 'push' && 'production' || 'preview') }}
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Migrate exactly the commit CI passed on, not whatever the branch points at now.
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
