@@ -54,6 +54,7 @@ import type { EstimatorSettings } from "../core/estimator";
 import { MAX_VARIATION_PHOTOS, VARIATION_STATUSES, type VariationLine, type VariationPhoto } from "../core/variation";
 import { LINE_KINDS, QUOTE_STATUSES, ROLES, SERVICE_KINDS, type Address, type PaymentPlanInput } from "../core/schemas";
 import { VAT_TREATMENTS } from "../core/vat";
+import type { QuickBooksSettings } from "../core/quickbooks";
 import type { XeroSettings } from "../core/xero";
 
 /** Runtime role. Created (NOLOGIN) in migration 0000; login roles per environment are granted membership. */
@@ -1989,6 +1990,96 @@ export const xeroJobs = pgTable(
     index("xero_jobs_org_idx").on(t.orgId, t.createdAt),
     between("xero_jobs_attempts_range", t.attempts, 0, 1000),
     len("xero_jobs_last_error_len", t.lastError, 1000, 0),
+  ],
+).enableRLS();
+
+// ── QuickBooks (migration 0037) ────────────────────────────────────────────────────
+
+export const qboStatus = pgEnum("qbo_status", ["active", "reconnect"]);
+
+/**
+ * A company's connection to its QuickBooks company. Tokens are encrypted by the app (AES-256-GCM) before
+ * they're stored; the database never sees them in the clear. `settings` is null until it's set up.
+ */
+export const qboConnections = pgTable(
+  "qbo_connections",
+  {
+    orgId: tenantId()
+      .primaryKey()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    realmId: text("realm_id").notNull(),
+    companyName: text("company_name").notNull(),
+    accessToken: text("access_token").notNull(),
+    refreshToken: text("refresh_token").notNull(),
+    accessExpiresAt: timestamp("access_expires_at", { withTimezone: true }).notNull(),
+    status: qboStatus("status").notNull().default("active"),
+    settings: jsonb("settings").$type<QuickBooksSettings>(),
+    /** Whether the QuickBooks company is VAT registered (from its preferences when connected). */
+    vatRegistered: boolean("vat_registered").notNull().default(true),
+    lastError: text("last_error"),
+    lastSyncedAt: timestamp("last_synced_at", { withTimezone: true }),
+    connectedByMemberId: uuid("connected_by_member_id"),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId), metricsPolicy(),
+    /** Webhooks name the QuickBooks company; column grants limit the lookup to org_id and realm_id. */
+    pgPolicy("qbo_lookup", { as: "permissive", for: "select", to: lookupRole, using: sql`true` }),
+    unique("qbo_connections_realm_key").on(t.realmId),
+    foreignKey({ name: "qbo_connections_member_fk", columns: [t.orgId, t.connectedByMemberId], foreignColumns: [members.orgId, members.id] }),
+    len("qbo_connections_company_name_len", t.companyName, TEXT.name),
+    len("qbo_connections_last_error_len", t.lastError, 1000, 0),
+    check("qbo_connections_settings_object", sql`${t.settings} is null or jsonb_typeof(${t.settings}) = 'object'`),
+  ],
+).enableRLS();
+
+export const qboLinkKind = pgEnum("qbo_link_kind", ["customer", "invoice", "payment", "job"]);
+
+/** Which QuickBooks record each of ours became (a client's customer, an invoice, its payment, a job's sub-customer). */
+export const qboLinks = pgTable(
+  "qbo_links",
+  {
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    kind: qboLinkKind("kind").notNull(),
+    localId: uuid("local_id").notNull(),
+    qboId: text("qbo_id").notNull(),
+    /** The QuickBooks company it's in. Its ids are small numbers, so one from another company could be someone else's record. */
+    realmId: text("realm_id").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [tenantPolicy(t.orgId), primaryKey({ name: "qbo_links_pkey", columns: [t.orgId, t.kind, t.localId] }), index("qbo_links_qbo_idx").on(t.orgId, t.kind, t.qboId)],
+).enableRLS();
+
+export const qboJobStatus = pgEnum("qbo_job_status", ["pending", "done", "failed"]);
+
+/**
+ * Work to send to QuickBooks, so nothing is lost when QuickBooks is slow or down. A job means "make QuickBooks match this
+ * invoice as it is now" (raised, paid, unpaid or void): it reads QuickBooks's copy first, so running it twice
+ * changes nothing. It runs straight away and is retried with backoff until it works or needs someone to act.
+ */
+export const qboJobs = pgTable(
+  "qbo_jobs",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    invoiceId: uuid("invoice_id").notNull(),
+    status: qboJobStatus("status").notNull().default("pending"),
+    attempts: integer("attempts").notNull().default(0),
+    runAfter: timestamp("run_after", { withTimezone: true }).notNull().defaultNow(),
+    lastError: text("last_error"),
+    doneAt: timestamp("done_at", { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    /** The scheduled run finds companies with work due; column grants limit it to org_id, status, run_after. */
+    pgPolicy("qbo_jobs_lookup", { as: "permissive", for: "select", to: lookupRole, using: sql`true` }),
+    foreignKey({ name: "qbo_jobs_invoice_fk", columns: [t.orgId, t.invoiceId], foreignColumns: [invoices.orgId, invoices.id] }).onDelete("cascade"),
+    uniqueIndex("qbo_jobs_one_open").on(t.orgId, t.invoiceId).where(sql`${t.status} <> 'done'`),
+    index("qbo_jobs_due_idx").on(t.status, t.runAfter),
+    index("qbo_jobs_org_idx").on(t.orgId, t.createdAt),
+    between("qbo_jobs_attempts_range", t.attempts, 0, 1000),
+    len("qbo_jobs_last_error_len", t.lastError, 1000, 0),
   ],
 ).enableRLS();
 

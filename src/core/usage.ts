@@ -81,6 +81,7 @@ export const USES = {
   automation: "Email automations",
   survey: "Survey bookings",
   xero: "Xero connected",
+  quickbooks: "QuickBooks connected",
 } as const;
 export type Use = keyof typeof USES;
 export const USE_IDS = Object.keys(USES) as Use[];
