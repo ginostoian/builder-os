@@ -1,3 +1,4 @@
+import { MagnetCard } from "@/components/magnets/magnet-card";
 import { blogArticle } from "@/lib/content/articles";
 import {
   AnswerCapsule,
@@ -243,6 +244,8 @@ export default function BuildxactUk() {
         Buildertrend does more once the job’s running, and you can’t see a price without asking for one. Third-party estimates put it well above Buildxact. If your firm is under about ten people,
         Buildxact is the gentler start. We’ve gone through the detail in <In href="/blog/buildertrend-uk">Buildertrend UK</In>.
       </p>
+
+      <MagnetCard guide="pricing-guide" from={`blog/${article.slug}`} />
 
       <h2 id="trial" className={styles.h2}>
         How to get a real answer from the 14-day trial

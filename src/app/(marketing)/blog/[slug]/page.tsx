@@ -15,6 +15,7 @@ import { formatGBP } from "@/core/money";
 import { quoteTotals, sectionTotal } from "@/core/quote";
 import { JsonLd } from "@/components/seo/json-ld";
 import { articleSchema, breadcrumbSchema, graph, pageMetadata } from "@/lib/seo";
+import { MagnetCard } from "@/components/magnets/magnet-card";
 import { ArticleLayout } from "@/components/blog/article-layout";
 import { ARTICLE_BODIES } from "@/components/blog/articles";
 import { BLOG_ARTICLES, blogArticlePath, findBlogArticle } from "@/lib/content/articles";
@@ -191,6 +192,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   </tbody>
                 </table>
               </div>
+
+              <MagnetCard guide="first-call-guide" from={`blog/${featuredPost.slug}`} title="Is this job worth quoting at all?" body="What to ask on the first call, how to bring up the budget, and a call sheet to print." />
 
               <H2 id="hidden">2. Price the lines everyone forgets</H2>
               <p className="mb-5">

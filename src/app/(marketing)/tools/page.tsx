@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CalendarClock, Calculator, FileText, Hammer, Home, Percent, PiggyBank, ReceiptText, TrendingUp } from "lucide-react";
+import { ArrowRight, CalendarClock, Calculator, Droplets, FileText, Hammer, Home, Percent, PiggyBank, ReceiptText, TrendingUp } from "lucide-react";
 import { Eyebrow } from "@/components/brand";
 import { Container, DarkCtaBand, H1 } from "@/components/marketing/pieces";
 import { siteLinks } from "@/components/marketing/links";
 import { JsonLd } from "@/components/seo/json-ld";
+import { GUIDES, guidePath } from "@/lib/content/guides";
 import { TOOLS, toolPath } from "@/lib/content/tools";
 import { absoluteUrl, breadcrumbSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
 
 const TITLE = "Free calculators for builders and renovation firms";
-const DESCRIPTION = "Free tools for UK builders: a CIS deduction calculator, a VAT reverse charge checker, markup vs margin, and the turnover you need for the profit you want. No sign-up.";
+const DESCRIPTION =
+  "Free tools for UK builders: a CIS deduction calculator, a VAT reverse charge checker, markup vs margin, and the turnover you need for the profit you want. No sign-up.";
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: siteLinks.tools });
 
 const ICONS: Record<string, typeof Calculator> = {
+  "profit-leak-check": Droplets,
   "renovation-cost-calculator": Home,
   "cis-calculator": Calculator,
   "reverse-charge-vat-checker": Percent,
@@ -58,7 +61,11 @@ export default function ToolsPage() {
           {TOOLS.map((t) => {
             const Icon = ICONS[t.slug] ?? Calculator;
             return (
-              <Link key={t.slug} href={toolPath(t.slug)} className="group flex flex-col gap-3 rounded-[20px] bg-card p-7 shadow-ring transition-shadow hover:shadow-[0_0_0_1px_var(--input),0_12px_32px_-16px_rgb(16_16_15/0.25)]">
+              <Link
+                key={t.slug}
+                href={toolPath(t.slug)}
+                className="group flex flex-col gap-3 rounded-[20px] bg-card p-7 shadow-ring transition-shadow hover:shadow-[0_0_0_1px_var(--input),0_12px_32px_-16px_rgb(16_16_15/0.25)]"
+              >
                 <span className="flex size-11 items-center justify-center rounded-xl bg-brand-soft text-brand">
                   <Icon className="size-5" />
                 </span>
@@ -71,6 +78,21 @@ export default function ToolsPage() {
               </Link>
             );
           })}
+        </Container>
+        <Container className="mt-14 max-w-[1000px]">
+          <h2 className="text-[28px] font-semibold tracking-[-0.03em] text-ink">Free guides to download</h2>
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            {GUIDES.map((g) => (
+              <Link key={g.slug} href={`${guidePath(g.slug)}?from=tools`} className="group flex flex-col gap-2 rounded-[20px] bg-brand-soft p-6">
+                <span className="text-[18px] font-semibold tracking-[-0.02em] text-ink">{g.name}</span>
+                <span className="text-[14.5px] leading-[1.5] text-ink-3">{g.summary}</span>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-[14.5px] font-medium text-ink">
+                  Take a look
+                  <ArrowRight className="size-3.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
         </Container>
       </section>
       <section className="px-6 pt-28 pb-28">

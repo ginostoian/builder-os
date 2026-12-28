@@ -18,6 +18,14 @@ export type Tool = {
 
 export const TOOLS: Tool[] = [
   {
+    slug: "profit-leak-check",
+    name: "Profit leak check",
+    title: "Profit Leak Check for Builders: Where Is Your Money Going?",
+    description: "Answer a few questions about your own jobs and see what unbilled extras, return visits, unpaid bills and low prices cost your building firm in a year. Free.",
+    summary: "See what unbilled extras, return visits and unpaid bills cost you in a year.",
+    updated: "2026-12-28",
+  },
+  {
     slug: "renovation-cost-calculator",
     name: "Renovation cost calculator",
     title: "Renovation Cost Calculator UK 2026: Extensions, Lofts, Kitchens",

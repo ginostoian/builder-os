@@ -1,3 +1,4 @@
+import { MagnetCard, ProfitCheckCard } from "@/components/magnets/magnet-card";
 import { blogArticle } from "@/lib/content/articles";
 import {
   AnswerCapsule,
@@ -183,6 +184,8 @@ export default function VariationOrderTemplateUk() {
         Put your day rate for extra work in the original quote. When a client asks “roughly how much?”, you’re both working from a number they’ve already seen.
       </Callout>
 
+      <MagnetCard guide="get-paid-pack" from={`blog/${article.slug}`} title="Get paid for the extras, and everything else" body="Add a stage payment plan and ready-written messages to your variation form, from the first bill to pausing the work." />
+
       <h2 id="process" className={styles.h2}>
         The six-step process, from “while you’re here” to paid
       </h2>
@@ -265,6 +268,8 @@ export default function VariationOrderTemplateUk() {
         reason to sit on £9,600. If it does reach the stage of formal letters and it’s a business that owes you, our{" "}
         <In href="/tools/late-payment-interest-calculator">late payment interest calculator</In> shows what you can add. Homeowners aren’t covered by those rules.
       </p>
+
+      <ProfitCheckCard from={`blog/${article.slug}`} title="What are unbilled extras costing you?" />
 
       <h2 id="fewer-variations" className={styles.h2}>
         How to cut down on variations before you start

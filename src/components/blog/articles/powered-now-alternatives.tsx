@@ -1,3 +1,4 @@
+import { MagnetCard } from "@/components/magnets/magnet-card";
 import { blogArticle } from "@/lib/content/articles";
 import {
   AnswerCapsule,
@@ -257,6 +258,8 @@ export default function PoweredNowAlternatives() {
         with more than 9,000 ratings. For two or three people doing small works, let the trial decide. Give both the same real job
         and see which one you’d rather use in the rain.
       </p>
+
+      <MagnetCard guide="get-paid-pack" from={`blog/${article.slug}`} />
 
       <h2 id="how-to-switch" className={styles.h2}>
         How to switch without losing a job

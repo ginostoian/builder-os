@@ -17,6 +17,8 @@ export type EmailContent = {
   details?: [string, string][];
   /** Small print under everything. */
   footer?: string;
+  /** A link at the end of the small print to stop these emails. */
+  unsubscribe?: string;
 };
 
 const SAFE_HEX = /^#[0-9a-fA-F]{6}$/;
@@ -44,7 +46,7 @@ export function renderEmail(c: EmailContent): { html: string; text: string } {
 <tr><td style="padding:24px 28px 6px;font-size:14px;font-weight:600;color:#10100F">${escapeHtml(c.company.name)}</td></tr>
 <tr><td style="padding:6px 28px 12px">${c.heading ? `<h1 style="margin:0 0 14px;font-size:21px;line-height:1.3;color:#10100F">${escapeHtml(c.heading)}</h1>` : ""}${c.paragraphs.map(p).join("")}${details}${button}</td></tr>
 </table>
-<p style="max-width:560px;margin:14px auto 0;font-size:12px;line-height:1.5;color:#8A8983">${escapeHtml(c.footer ?? `Sent by ${c.company.name} using Builder OS.`)}</p>
+<p style="max-width:560px;margin:14px auto 0;font-size:12px;line-height:1.5;color:#8A8983">${escapeHtml(c.footer ?? `Sent by ${c.company.name} using Builder OS.`)}${c.unsubscribe ? ` <a href="${escapeHtml(c.unsubscribe)}" style="color:#6B6A64;text-decoration:underline">Unsubscribe</a>` : ""}</p>
 </td></tr></table></body></html>`;
 
   const text = [
@@ -54,7 +56,7 @@ export function renderEmail(c: EmailContent): { html: string; text: string } {
     ...c.paragraphs.flatMap((s) => [s, ""]),
     ...(c.details?.length ? [...c.details.map(([k, v]) => `${k}: ${v}`), ""] : []),
     ...(c.button ? [`${c.button.label}: ${c.button.href}`, ""] : []),
-    c.footer ?? `Sent by ${c.company.name} using Builder OS.`,
+    `${c.footer ?? `Sent by ${c.company.name} using Builder OS.`}${c.unsubscribe ? ` Unsubscribe: ${c.unsubscribe}` : ""}`,
   ].join("\n");
   return { html, text };
 }

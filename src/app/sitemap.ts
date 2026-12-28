@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { BLOG_ARTICLES, blogArticlePath } from "@/lib/content/articles";
 import { featuredPost } from "@/lib/content/blog";
+import { GUIDES, guidePath } from "@/lib/content/guides";
 import { ARTICLES } from "@/lib/content/help";
 import { LEGAL } from "@/lib/content/legal";
 import { TOOLS, toolPath } from "@/lib/content/tools";
@@ -27,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/pricing", 0.9, "monthly"),
     page("/tools", 0.8, "monthly"),
     ...TOOLS.map((t) => page(toolPath(t.slug), 0.8, "monthly", new Date(`${t.updated}T12:00:00Z`))),
+    page("/guides", 0.7, "monthly"),
+    ...GUIDES.map((g) => page(guidePath(g.slug), 0.8, "monthly", new Date(`${g.updated}T12:00:00Z`))),
     page("/demo", 0.6, "yearly"),
     page("/about", 0.5, "yearly"),
     page("/blog", 0.6, "weekly"),

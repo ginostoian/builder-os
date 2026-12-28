@@ -62,12 +62,16 @@ export default function PrivacyPage() {
             <strong>Messages to us</strong>: what you send through our support page or other forms (name, email, company and your message), to reply to you.
           </li>
           <li>
+            <strong>Free guides, the profit leak check and our mailing list</strong>: your email address, first name if you give it, what you asked for, which of our pages you came from, whether you opened your link, and whether you asked for
+            tips. If you ask us to email your profit report, we also keep the figures you typed in, so your link can show them.
+          </li>
+          <li>
             <strong>Bug reports, feature requests and votes</strong>: what a signed-in person sends us from inside the app, with their name and company, any screenshots they add, the page they were on, and their
             browser and screen size, so we can find the problem and answer. Votes on our roadmap are shown to others only as totals.
           </li>
           <li>
             <strong>Usage and technical data</strong>: how many pages each signed-in person views each day, which areas of the app
-            they use (such as quotes or projects, never which quote, client or job), whether on a phone-sized screen, and in which hours of the day; how many of each kind of record a company makes, and when; server logs; and error reports with personal details removed.
+            they use (such as quotes or projects, never which quote, client or job), whether on a phone-sized screen, and in which hours of the day; how many of each kind of record a company makes, and when; server logs; and error reports with personal details removed. On our website we count how many times some pages are viewed each day, as a total, with no cookie and nothing about who viewed them.
           </li>
         </ul>
       </div>
@@ -80,6 +84,10 @@ export default function PrivacyPage() {
           <li>To keep the service secure (rate limits, fraud and abuse prevention, error monitoring): <em>legitimate interests</em>.</li>
           <li>
             To understand how companies and the people in them use the product, so we can support them and improve it: <em>legitimate interests</em>.
+          </li>
+          <li>To send a free guide or report you asked for: <em>legitimate interests</em>, because you asked us to send it.</li>
+          <li>
+            To send you tips and news about Builder OS by email: <em>consent</em>. We only do this if you tick the box or join the mailing list, and then open the link we email you. Every one of these emails has an unsubscribe link.
           </li>
           <li>To send service emails, such as sign-in codes, receipts and changes to these terms: <em>contract</em>. We don&apos;t sell data or use it for advertising.</li>
         </ul>
@@ -115,6 +123,10 @@ export default function PrivacyPage() {
           <li>Sign-in codes and links expire within a week; device sign-ins last 90 days unless signed out sooner.</li>
           <li>Rate-limit counters are kept for a day, error reports for up to 90 days, and server logs for no more than 30 days.</li>
           <li>Bug reports and feature requests sent from inside the app, and the record of what our support team did in a company, are kept while the company has an account.</li>
+          <li>
+            If you asked for a free guide or report but not for tips, we delete your details a year after your last request. If you joined the mailing list, we keep them until you ask us to delete them; after you unsubscribe, we keep your
+            email address so we don&apos;t write to you again. The figures behind a profit report are deleted after a year.
+          </li>
           <li>Messages to our support inbox are kept as long as we need them to help you, and no more than two years.</li>
         </ul>
       </div>

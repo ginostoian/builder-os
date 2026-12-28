@@ -1,3 +1,4 @@
+import { ProfitCheckCard } from "@/components/magnets/magnet-card";
 import { blogArticle } from "@/lib/content/articles";
 import { LEGAL } from "@/lib/content/legal";
 import {
@@ -341,6 +342,8 @@ export default function BestQuotingSoftwareForBuildersUk() {
         put your cancellation notice and model form in your standard quote terms (Settings → Company), so every quote link carries it. Each acceptance records the signer, time,
         IP address and the version they saw.
       </Callout>
+
+      <ProfitCheckCard from={`blog/${article.slug}`} title="Before you pay for software, find out what it needs to fix" />
 
       <h2 id="trial-script" className={styles.h2}>
         How to test quoting software on one real job

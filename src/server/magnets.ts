@@ -57,7 +57,8 @@ export async function runMarketingEmails(origin: string, now = new Date()): Prom
         heading: mail.subject,
         paragraphs: [...(d.firstName ? [`Hi ${d.firstName},`] : []), ...mail.paragraphs],
         button: { label: mail.button.label, href: `${origin}${mail.button.path}` },
-        footer: `You're getting this because you asked for tips when you downloaded ${MAGNET_INFO[d.series].name}. Don't want these emails? Unsubscribe: ${origin}/unsubscribe/${d.token}`,
+        footer: `You're getting this because you asked for tips on builder-os.co.uk. Don't want these emails?`,
+        unsubscribe: `${origin}/unsubscribe/${d.token}`,
       },
     });
     if (result.ok) run.sent++;

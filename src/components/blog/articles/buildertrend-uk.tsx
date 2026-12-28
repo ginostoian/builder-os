@@ -1,3 +1,4 @@
+import { ProfitCheckCard } from "@/components/magnets/magnet-card";
 import { blogArticle } from "@/lib/content/articles";
 import { LEGAL } from "@/lib/content/legal";
 import {
@@ -244,6 +245,8 @@ export default function BuildertrendUk() {
         If you’re comparing quoting tools more broadly, our{" "}
         <In href="/blog/best-quoting-software-for-builders-uk">best quoting software for UK builders</In> guide covers nine options side by side.
       </p>
+
+      <ProfitCheckCard from={`blog/${article.slug}`} title="Before you pay for software, find out what it needs to fix" />
 
       <h2 id="checklist" className={styles.h2}>
         A UK compliance checklist for any US platform

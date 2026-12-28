@@ -1,3 +1,4 @@
+import { MagnetCard, ProfitCheckCard } from "@/components/magnets/magnet-card";
 import { blogArticle } from "@/lib/content/articles";
 import {
   AnswerCapsule,
@@ -182,6 +183,8 @@ export default function HowToPriceBuildingWork() {
         when your accounts come back, and use the figure on every quote.
       </p>
 
+      <MagnetCard guide="pricing-guide" from={`blog/${article.slug}`} title="Get this as a workbook you can type your own figures into" body="The garage job from this article, set up in Excel, with a 15-page guide to overheads, profit and keeping your tax money safe." />
+
       <h2 id="profit-margin" className={styles.h2}>
         Step 7: add profit, and don’t mix up markup and margin
       </h2>
@@ -306,6 +309,8 @@ export default function HowToPriceBuildingWork() {
           "Compare your estimate with the real cost after each job.",
         ]}
       />
+
+      <ProfitCheckCard from={`blog/${article.slug}`} />
 
       <h2 id="conclusion" className={styles.h2}>
         The bottom line

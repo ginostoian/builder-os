@@ -66,7 +66,8 @@ export async function runCompanyAutomations(orgId: string, origin?: string, now 
         preheader: body.split("\n").find((l) => l.trim() && !/^hi\b/i.test(l.trim()))?.slice(0, 140) ?? subject,
         heading: "",
         paragraphs: toParagraphs(body),
-        footer: `You're getting this because you asked ${p.company.company} about some work. Don't want these emails? Unsubscribe: ${unsubscribe}`,
+        footer: `You're getting this because you asked ${p.company.company} about some work. Don't want these emails?`,
+        unsubscribe,
       },
     });
     const label = `${p.d.automationName} (email ${p.d.stepNo} of ${p.d.stepCount}): ${subject}`;

@@ -1,3 +1,4 @@
+import { MagnetCard, ProfitCheckCard } from "@/components/magnets/magnet-card";
 import { blogArticle } from "@/lib/content/articles";
 import {
   AnswerCapsule,
@@ -133,6 +134,8 @@ export default function StagePaymentsForBuildingWork() {
         List what you’ll spend each week, then mark when each payment would land. If the running total drops below what you can comfortably cover, move a stage earlier or split
         it in two before you send the quote.
       </Callout>
+
+      <MagnetCard guide="get-paid-pack" from={`blog/${article.slug}`} title="Get the payment plan, ready to fill in" body="A stage payment plan in Word and PDF, a form for extras, and the messages to send when a payment is late." />
 
       <h2 id="deposit" className={styles.h2}>
         How much deposit should a builder ask for?
@@ -281,6 +284,8 @@ export default function StagePaymentsForBuildingWork() {
           "For homeowners, write in your right to pause. The law won’t add it for you.",
         ]}
       />
+
+      <ProfitCheckCard from={`blog/${article.slug}`} />
 
       <h2 id="conclusion" className={styles.h2}>
         The bottom line

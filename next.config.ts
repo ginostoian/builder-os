@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
   env: { QUICKBOOKS_LIVE: quickBooksLive ? "1" : "" },
   reactStrictMode: true,
   poweredByHeader: false,
+  // The guides people ask for by email. Read from disk by one route, never public.
+  outputFileTracingIncludes: { "/free/*/*": ["./downloads/*"] },
   experimental: {
     // Uploads go through Server Actions: library CSVs (1 MB), photos (shrunk to under 2 MB) and project files
     // (4 MB, src/core/files.ts). Vercel caps a request at 4.5 MB whatever this says.

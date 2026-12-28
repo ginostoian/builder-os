@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className="bg-surface font-sans text-ink">
+      <body className="bg-surface font-sans text-ink print:bg-white">
         <ThemeSync />
         {children}
         <CookieNotice />

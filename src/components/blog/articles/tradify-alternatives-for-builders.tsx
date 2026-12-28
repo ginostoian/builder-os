@@ -1,3 +1,4 @@
+import { ProfitCheckCard } from "@/components/magnets/magnet-card";
 import { blogArticle } from "@/lib/content/articles";
 import { LEGAL } from "@/lib/content/legal";
 import {
@@ -241,6 +242,8 @@ export default function TradifyAlternativesForBuilders() {
       <Callout title="Tip:">
         ask each vendor to import your price list for you during the trial. How they handle that request tells you a lot about the support you’ll get later.
       </Callout>
+
+      <ProfitCheckCard from={`blog/${article.slug}`} title="Before you switch, find out what needs fixing" />
 
       <h2 id="switching" className={styles.h2}>
         How to switch from Tradify without losing a job

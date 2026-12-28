@@ -1,17 +1,19 @@
 "use client";
 
 import * as React from "react";
-import { Check } from "lucide-react";
+import { MailCheck } from "lucide-react";
+import { useMagnet } from "@/components/magnets/use-magnet";
 import { Button } from "@/components/ui/button";
-import { Honeypot, useSupportForm } from "./use-support-form";
+import { Honeypot } from "./use-support-form";
 
+/** Joins the mailing list, once they've pressed the button in the email we send. */
 export function NewsletterSignup() {
-  const { state, send } = useSupportForm();
+  const { state, send } = useMagnet("newsletter");
   if (state.status === "sent")
     return (
       <div role="status" className="flex items-center gap-2.5 text-[15px] text-ink-2">
-        <Check className="size-4 text-success" />
-        You&apos;re on the list. Thanks for signing up.
+        <MailCheck className="size-4 flex-none text-success" />
+        Nearly there. Press the button in the email we&apos;ve just sent you.
       </div>
     );
   return (
@@ -20,8 +22,7 @@ export function NewsletterSignup() {
       onSubmit={(e) => {
         e.preventDefault();
         const f = new FormData(e.currentTarget);
-        const email = String(f.get("email") ?? "").trim();
-        void send({ name: email.split("@")[0] || "Subscriber", email, topic: "Newsletter sign-up", message: `Please add ${email} to the newsletter.` }, String(f.get("website") ?? ""));
+        void send({ email: String(f.get("email") ?? "").trim(), tips: true }, String(f.get("website") ?? ""));
       }}
     >
       <Honeypot />

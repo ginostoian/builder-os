@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Building2, ChartNoAxesColumn, Gauge, Lock, MessageSquare, Milestone, Route, ShieldCheck, Users } from "lucide-react";
+import { ArrowLeft, Building2, ChartNoAxesColumn, Gauge, Lock, Magnet, MessageSquare, Milestone, Route, ShieldCheck, Users } from "lucide-react";
 import { lockAdminAction } from "@/app/admin/two-step/actions";
 import { LogoMark } from "@/components/brand";
 import { ThemeRow, ThemeSwitch } from "@/components/theme";
@@ -9,6 +9,7 @@ const nav = [
   { id: "overview", label: "Overview", href: "/admin", icon: Gauge },
   { id: "companies", label: "Companies", href: "/admin/companies", icon: Building2 },
   { id: "people", label: "People", href: "/admin/people", icon: Users },
+  { id: "leads", label: "Leads", href: "/admin/leads", icon: Magnet },
   { id: "journey", label: "Journey", href: "/admin/journey", icon: Route },
   { id: "feedback", label: "Feedback", href: "/admin/feedback", icon: MessageSquare },
   { id: "roadmap", label: "Roadmap", href: "/admin/roadmap", icon: Milestone },

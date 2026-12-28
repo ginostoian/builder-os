@@ -1,3 +1,4 @@
+import { MagnetCard } from "@/components/magnets/magnet-card";
 import { blogArticle } from "@/lib/content/articles";
 import {
   AnswerCapsule,
@@ -246,6 +247,8 @@ export default function ProvisionalSumVsPcSum() {
         Don’t use a provisional sum as a hidden contingency. “Sundries, £3,000 provisional” tells the client you’ve padded the price and would like them not to ask. If the job is
         risky, say what the risk is and put a figure on that.
       </p>
+
+      <MagnetCard guide="pricing-guide" from={`blog/${article.slug}`} />
 
       <h2 id="managing" className={styles.h2}>
         How to keep allowances under control on site

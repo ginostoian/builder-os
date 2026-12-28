@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand";
+import { GUIDES, guidePath } from "@/lib/content/guides";
 import { TOOLS, toolPath } from "@/lib/content/tools";
 import { siteLinks } from "./links";
 
@@ -24,6 +25,10 @@ const cols = [
   {
     title: "Free tools",
     links: [...TOOLS.slice(0, 6).map((t) => [t.name, toolPath(t.slug)]), ["All free tools", siteLinks.tools]],
+  },
+  {
+    title: "Free guides",
+    links: [...GUIDES.map((g) => [g.name, guidePath(g.slug)]), ["All free guides", siteLinks.guides]],
   },
   {
     title: "Company",
@@ -51,12 +56,10 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-hairline bg-surface text-ink print:hidden">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-14 px-6 pt-16 pb-8">
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(160px,1fr))] gap-10">
-          <div className="flex min-w-[220px] flex-col gap-3.5">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.45fr_repeat(5,1fr)]">
+          <div className="flex flex-col gap-3.5 max-lg:col-span-full">
             <Logo />
-            <p className="max-w-[260px] text-sm leading-[1.55] text-ink-2">
-              For UK renovation firms who want paying for all the work they do.
-            </p>
+            <p className="max-w-[260px] text-sm leading-[1.55] text-ink-2">For UK renovation firms who want paying for all the work they do.</p>
           </div>
           {cols.map((c) => (
             <div key={c.title} className="flex flex-col gap-2.5">
