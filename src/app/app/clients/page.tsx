@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Plus, Search, Users } from "lucide-react";
+import { ChevronLeft, ChevronRight, FileUp, Plus, Search, Users } from "lucide-react";
 import { LiveAppShell } from "@/components/app/live-app-shell";
 import { Panel, ScreenTitle } from "@/components/app/app-shell";
 import { Button } from "@/components/ui/button";
@@ -47,12 +47,20 @@ export default async function ClientsPage({ searchParams }: { searchParams: Sear
           subtitle={`${counts.active} ${counts.active === 1 ? "client" : "clients"}${counts.archived ? ` · ${counts.archived} archived` : ""}`}
         >
           {canManage && (
-            <Button asChild>
-              <Link href="/app/clients/new">
-                <Plus />
-                Add client
-              </Link>
-            </Button>
+            <>
+              <Button asChild variant="secondary">
+                <Link href="/app/clients/import">
+                  <FileUp />
+                  Import
+                </Link>
+              </Button>
+              <Button asChild>
+                <Link href="/app/clients/new">
+                  <Plus />
+                  Add client
+                </Link>
+              </Button>
+            </>
           )}
         </ScreenTitle>
 

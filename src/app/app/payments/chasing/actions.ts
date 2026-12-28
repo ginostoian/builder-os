@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { getSession, withSession } from "@/auth/session";
+import { getActionSession, withSession } from "@/auth/session";
 import { formatGBP } from "@/core/money";
 import { invoiceRef, ukToday } from "@/core/payment-plan";
 import { longDate } from "@/core/quote-snapshot";
@@ -20,7 +20,7 @@ const NOT_ALLOWED = "Your role can't manage invoices.";
 const GONE = "This client was removed somewhere else.";
 
 export async function logChaseAction(input: unknown): Promise<ChaseResult> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "invoices.manage")) return { ok: false, message: NOT_ALLOWED };
   const parsed = logChaseInput.safeParse(input);
   if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Check what you've typed." };
@@ -37,7 +37,7 @@ export async function logChaseAction(input: unknown): Promise<ChaseResult> {
 
 /** Email the client a list of everything they owe, with a link to the invoices in their portal. */
 export async function emailStatement(clientId: string): Promise<ChaseResult> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "invoices.manage")) return { ok: false, message: NOT_ALLOWED };
   if (!id.safeParse(clientId).success) return { ok: false, message: GONE };
   if (!emailConfigured()) return { ok: false, message: "Email isn't set up yet. Print the statement or save it as a PDF and send it yourself." };
@@ -78,7 +78,7 @@ export async function emailStatement(clientId: string): Promise<ChaseResult> {
 
 /** Record the letter before action as sent, and show the copy to print. */
 export async function recordLetterAction(clientId: string, to: string): Promise<ChaseResult> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "invoices.manage")) return { ok: false, message: NOT_ALLOWED };
   if (!id.safeParse(clientId).success) return { ok: false, message: GONE };
   const letterId = await withSession(session, (tx) => recordLetter(tx, session.orgId, { clientId, to: to === "company" ? "company" : "person", signedBy: session.memberName, memberId: session.memberId }));

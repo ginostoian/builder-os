@@ -8,7 +8,7 @@ import { id, sendVariationInput, variationSaveInput } from "@/core/schemas";
 import { memberEmail, ensurePortalToken } from "@/db/sending";
 import { VariationError, addVariationPhoto, createVariation, deleteVariation, removeVariationPhoto, reviseVariation, saveVariation, sendVariation, withdrawVariation, type VariationErrorReason } from "@/db/variations";
 import { hasFeature, planBlock } from "@/server/plan";
-import { getSession, withSession, type Session } from "@/auth/session";
+import { getActionSession, withSession, type Session } from "@/auth/session";
 import { emailConfigured, sendEmail } from "@/server/email";
 import { appOrigin, portalVariationUrl } from "@/server/origin";
 import { withSignIn } from "@/server/portal-auth";
@@ -31,7 +31,7 @@ const MESSAGES: Record<VariationErrorReason, string> = {
 };
 
 async function editor(): Promise<Session | null> {
-  const session = await getSession();
+  const session = await getActionSession();
   return can(session.role, "quotes.edit") && (await hasFeature("variations")) ? session : null;
 }
 

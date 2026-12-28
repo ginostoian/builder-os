@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { ActivityBeacon } from "@/components/activity-beacon";
+import { SupportBar } from "@/components/app/support-bar";
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { THEME_BAR } from "@/lib/theme";
 
@@ -17,6 +18,7 @@ export default function SiteAppLayout({ children }: { children: React.ReactNode 
   return (
     <AuthProvider>
       <ActivityBeacon site />
+      <SupportBar />
       {children}
     </AuthProvider>
   );

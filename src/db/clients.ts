@@ -145,3 +145,14 @@ export async function clientOptions(tx: Tx, orgId: string, includeId?: string) {
     .orderBy(asc(sql`lower(${clients.name})`))
     .limit(5_000);
 }
+
+/** Name, email and postcode of every client, archived ones too, to spot duplicates. `lock`: hold other imports back until this one is done. */
+export async function allClientKeys(tx: Tx, orgId: string, lock = false) {
+  if (lock) await tx.execute(sql`select pg_advisory_xact_lock(hashtext('client_import'), hashtext(${orgId}))`);
+  return tx.select({ name: clients.name, email: clients.email, postcode: sql<string | null>`${clients.address}->>'postcode'` }).from(clients).where(eq(clients.orgId, orgId));
+}
+
+export async function importClients(tx: Tx, orgId: string, inputs: ClientInput[]): Promise<number> {
+  for (let i = 0; i < inputs.length; i += 500) await tx.insert(clients).values(inputs.slice(i, i + 500).map((c) => ({ orgId, ...columns(c) })));
+  return inputs.length;
+}

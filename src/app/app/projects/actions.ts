@@ -33,7 +33,7 @@ import {
   type ProjectErrorReason,
 } from "@/db/projects";
 import { hasFeature, planBlock, projectLimit } from "@/server/plan";
-import { getSession, withSession, type Session } from "@/auth/session";
+import { getActionSession, withSession, type Session } from "@/auth/session";
 import { deleteObject, privateUrl, putObject, randomName, storageConfigured } from "@/server/storage";
 
 export type ProjectActionResult = { ok: true; id?: string } | { ok: false; message: string };
@@ -53,8 +53,8 @@ const MESSAGES: Record<ProjectErrorReason, string> = {
   too_many_photos: `A diary entry can have up to ${MAX_DIARY_PHOTOS} photos.`,
 };
 
-async function editor(): Promise<Session | null> {
-  const session = await getSession();
+async function editor(support?: string): Promise<Session | null> {
+  const session = await getActionSession(support);
   return can(session.role, "projects.edit") && (await hasFeature("projects")) ? session : null;
 }
 
@@ -62,8 +62,8 @@ async function editor(): Promise<Session | null> {
 const refused = async () => (await planBlock("projects")) ?? NOT_ALLOWED;
 
 /** Run a project change: permission, then the change, then refresh the project's pages. */
-async function change(projectId: unknown, fn: (session: Session, projectId: string) => Promise<string | void>): Promise<ProjectActionResult> {
-  const session = await editor();
+async function change(projectId: unknown, fn: (session: Session, projectId: string) => Promise<string | void>, support?: string): Promise<ProjectActionResult> {
+  const session = await editor(support);
   if (!session) return { ok: false, message: await refused() };
   const parsed = id.safeParse(projectId);
   if (!parsed.success) return { ok: false, message: MESSAGES.not_found };
@@ -83,7 +83,7 @@ const invalid = (issues: z.ZodError) => ({ ok: false as const, message: issues.i
 // ── Projects ─────────────────────────────────────────────────────────────────
 
 export async function startProjectFromQuote(input: unknown): Promise<ProjectActionResult> {
-  const session = await editor();
+  const session = await editor("Created a project");
   if (!session) return { ok: false, message: await refused() };
   const parsed = projectFromQuoteInput.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
@@ -102,7 +102,7 @@ export async function startProjectFromQuote(input: unknown): Promise<ProjectActi
 }
 
 export async function createProjectAction(input: unknown): Promise<ProjectActionResult> {
-  const session = await editor();
+  const session = await editor("Created a project");
   if (!session) return { ok: false, message: await refused() };
   const parsed = projectInput.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
@@ -122,14 +122,14 @@ export async function updateProjectAction(projectId: string, input: unknown): Pr
   const parsed = projectInput.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
   const limit = await projectLimit();
-  const r = await change(projectId, (s, pid) => withSession(s, (tx) => updateProject(tx, s.orgId, pid, parsed.data, limit)));
+  const r = await change(projectId, (s, pid) => withSession(s, (tx) => updateProject(tx, s.orgId, pid, parsed.data, limit)), "Changed a project");
   revalidatePath("/app/projects");
   return r;
 }
 
 export async function deleteProjectAction(projectId: string): Promise<ProjectActionResult> {
   // Deleting a project deletes its costs, receipts, purchase orders and timesheets too: Admins and the office only.
-  if (!can((await getSession()).role, "costs.edit")) return { ok: false, message: "Only Admins and the office can delete a project. Mark it complete instead." };
+  if (!can((await getActionSession()).role, "costs.edit")) return { ok: false, message: "Only Admins and the office can delete a project. Mark it complete instead." };
   let keys: string[] = [];
   const r = await change(projectId, async (s, pid) => {
     keys = await withSession(s, (tx) => deleteProject(tx, s.orgId, pid));
@@ -145,18 +145,18 @@ export async function deleteProjectAction(projectId: string): Promise<ProjectAct
 export async function addPhaseAction(input: unknown): Promise<ProjectActionResult> {
   const parsed = phaseInput.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
-  return change(parsed.data.projectId, (s, pid) => withSession(s, (tx) => addPhase(tx, s.orgId, pid, parsed.data.name)));
+  return change(parsed.data.projectId, (s, pid) => withSession(s, (tx) => addPhase(tx, s.orgId, pid, parsed.data.name)), "Changed a project's stages or tasks");
 }
 
 export async function renamePhaseAction(projectId: string, phaseId: string, name: string): Promise<ProjectActionResult> {
   const n = singleLine(TEXT.name).safeParse(name);
   if (!n.success || !id.safeParse(phaseId).success) return { ok: false, message: "Give the stage a name." };
-  return change(projectId, (s, pid) => withSession(s, (tx) => renamePhase(tx, s.orgId, pid, phaseId, n.data)));
+  return change(projectId, (s, pid) => withSession(s, (tx) => renamePhase(tx, s.orgId, pid, phaseId, n.data)), "Changed a project's stages or tasks");
 }
 
 export async function movePhaseAction(projectId: string, phaseId: string, dir: -1 | 1): Promise<ProjectActionResult> {
   if (!id.safeParse(phaseId).success || (dir !== -1 && dir !== 1)) return { ok: false, message: MESSAGES.unknown_phase };
-  return change(projectId, (s, pid) => withSession(s, (tx) => movePhase(tx, s.orgId, pid, phaseId, dir)));
+  return change(projectId, (s, pid) => withSession(s, (tx) => movePhase(tx, s.orgId, pid, phaseId, dir)), "Changed a project's stages or tasks");
 }
 
 export async function deletePhaseAction(projectId: string, phaseId: string): Promise<ProjectActionResult> {
@@ -170,25 +170,25 @@ export async function deletePhaseAction(projectId: string, phaseId: string): Pro
 export async function addTaskAction(input: unknown): Promise<ProjectActionResult> {
   const parsed = taskInput.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
-  return change(parsed.data.projectId, (s) => withSession(s, (tx) => addTask(tx, s.orgId, parsed.data, s.memberId)));
+  return change(parsed.data.projectId, (s) => withSession(s, (tx) => addTask(tx, s.orgId, parsed.data, s.memberId)), "Changed a project's stages or tasks");
 }
 
 export async function updateTaskAction(taskId: string, input: unknown): Promise<ProjectActionResult> {
   const parsed = taskInput.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
   if (!id.safeParse(taskId).success) return { ok: false, message: MESSAGES.not_found };
-  return change(parsed.data.projectId, (s) => withSession(s, (tx) => updateTask(tx, s.orgId, taskId, parsed.data, s.memberId)));
+  return change(parsed.data.projectId, (s) => withSession(s, (tx) => updateTask(tx, s.orgId, taskId, parsed.data, s.memberId)), "Changed a project's stages or tasks");
 }
 
 export async function setTaskStatusAction(projectId: string, taskId: string, status: TaskStatus): Promise<ProjectActionResult> {
   if (!id.safeParse(taskId).success || !(TASK_STATUSES as readonly string[]).includes(status)) return { ok: false, message: MESSAGES.not_found };
-  return change(projectId, (s, pid) => withSession(s, (tx) => setTaskStatus(tx, s.orgId, pid, taskId, status)));
+  return change(projectId, (s, pid) => withSession(s, (tx) => setTaskStatus(tx, s.orgId, pid, taskId, status)), "Changed a project's stages or tasks");
 }
 
 export async function moveTaskAction(input: unknown): Promise<ProjectActionResult> {
   const parsed = moveTaskInput.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
-  return change(parsed.data.projectId, (s) => withSession(s, (tx) => moveTask(tx, s.orgId, parsed.data)));
+  return change(parsed.data.projectId, (s) => withSession(s, (tx) => moveTask(tx, s.orgId, parsed.data)), "Changed a project's stages or tasks");
 }
 
 export async function deleteTaskAction(projectId: string, taskId: string): Promise<ProjectActionResult> {

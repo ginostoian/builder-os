@@ -7,7 +7,7 @@ import { certificateInput, id, visitTimesInput, workerInput } from "@/core/schem
 import { MAX_VISIT_HOURS, visitTimes } from "@/core/team";
 import { TeamError, addCertificate, createWorker, deleteCertificate, editVisit, linkWorker, setWorkerArchived, updateCertificate, updateWorker, type TeamErrorReason } from "@/db/team";
 import { hasFeature, planBlock } from "@/server/plan";
-import { getSession, withSession, type Session } from "@/auth/session";
+import { getActionSession, withSession, type Session } from "@/auth/session";
 
 export type TeamActionResult = { ok: true } | { ok: false; message: string };
 
@@ -21,7 +21,7 @@ const MESSAGES: Record<TeamErrorReason, string> = {
 };
 
 async function editor(): Promise<Session | null> {
-  const session = await getSession();
+  const session = await getActionSession();
   return can(session.role, "team.edit") && (await hasFeature("team")) ? session : null;
 }
 

@@ -8,6 +8,9 @@ import { BUCKET_LABEL, type CompanyBucket } from "@/core/metrics";
 import { cn } from "@/lib/utils";
 import { requirePlatformAdmin } from "@/auth/platform-admin";
 import { AttentionList, Card, StagesBar } from "@/components/admin/usage-parts";
+import { withPlatform } from "@/db";
+import { platformFeedback } from "@/db/feedback";
+import { platformSupportAccess } from "@/db/support";
 import { loadPlatformUsage } from "@/server/platform-usage";
 import { StripePlans } from "@/components/admin/stripe-plans";
 import { stripeConfigured, yearlyReady } from "@/server/stripe";
@@ -19,6 +22,9 @@ export default async function AdminOverviewPage() {
   const me = await requirePlatformAdmin();
   const u = await loadPlatformUsage();
   const { now, dashboard: d } = u;
+  const [feedback, access] = await withPlatform(async (tx) => [await platformFeedback(tx), await platformSupportAccess(tx)] as const);
+  const waiting = feedback.filter((f) => f.waiting);
+  const open = access.filter((a) => a.open);
   const mrrChange = d.mrr.now - d.mrr.lastMonthEnd;
   const days30 = d.activity.days.slice(-30);
 
@@ -39,6 +45,33 @@ export default async function AdminOverviewPage() {
           <Kpi label="Daily active users" value={num(d.activity.dau)} note={`${num(d.activity.dau7, 1)} a day, last 7 days`} />
           <Kpi label="Monthly active users" value={num(d.activity.mau)} note={`DAU/MAU ${pct(d.activity.stickiness, 0)} · WAU ${num(d.activity.wau)}`} />
         </section>
+
+        {(waiting.length > 0 || open.length > 0) && (
+          <Panel className="flex flex-col gap-1.5 p-4">
+            {waiting.length > 0 && (
+              <p>
+                <Link href="/admin/feedback" className="font-medium underline underline-offset-2">
+                  {waiting.length} {waiting.length === 1 ? "report needs" : "reports need"} a reply
+                </Link>{" "}
+                <span className="text-ink-2">({waiting.filter((f) => f.kind === "bug").length} bugs)</span>
+              </p>
+            )}
+            {open.length > 0 && (
+              <p className="text-ink-2">
+                You can go in and help{" "}
+                {open.map((a, i) => (
+                  <span key={a.orgId}>
+                    {i > 0 && ", "}
+                    <Link href={`/admin/companies/${a.orgId}`} className="font-medium text-ink underline underline-offset-2">
+                      {a.company}
+                    </Link>{" "}
+                    until {date(a.expiresAt!)}
+                  </span>
+                ))}
+              </p>
+            )}
+          </Panel>
+        )}
 
         <div className="grid gap-4 xl:grid-cols-[3fr_2fr]">
           <Card title="Needs your attention" note="Who to get in touch with, most urgent first.">

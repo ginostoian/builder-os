@@ -43,6 +43,14 @@ Clerk's free plan has no custom roles in production, so Clerk only says who is a
 4. If the user has no active company, or their company or membership was removed, they go to `/select-company`.
 5. `/select-company` sends anyone whose company opens straight to `/app`. Clerk refreshes that page as soon as a company is created, so without this the user would see a second, blank "create" form and make a duplicate company.
 
+## Support access
+
+An owner admin can work inside a company that has let them in (Settings, Help from Builder OS). Never sign in as a customer.
+
+- `startSupport` sets a signed cookie for one visit (4 hours). `loadSession` checks on every request that they're still an owner admin with a recent code, and that the company's permission is still open, so "Stop now" works at once. When it isn't, they're put out rather than falling back to their own company.
+- The session has role Admin, `support` set, and the company's "Builder OS support" member (`active = false`: no login, no seat, not on lists).
+- **Server actions and data routes use `getActionSession()`, never `getSession()`.** It refuses support unless the action passes a short description of what support is doing, which goes in the company's log. `support-guard.test.ts` fails if a new action skips it or is opened up. Only open actions that set things up: nothing that contacts a client, signs, takes money, deletes, exports, or changes plan, bank details, logins or connections.
+
 ## Keeping our tables in step with Clerk
 
 - **Webhook** (`/api/webhooks/clerk`) handles `organization.*`, `organizationMembership.*`, `user.updated` and `user.deleted`.

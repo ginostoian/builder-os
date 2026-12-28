@@ -11,6 +11,7 @@ const tabs = [
   { id: "estimator", label: "Website estimator", href: "/app/settings/estimator" },
   { id: "billing", label: "Plan & billing", href: "/app/settings/billing" },
   { id: "team", label: "Team", href: appRoutes.team },
+  { id: "support", label: "Help from Builder OS", href: "/app/settings/support" },
   { id: "guide", label: "Getting started", href: "/app/settings/getting-started" },
 ] as const;
 
@@ -43,6 +44,9 @@ export function SettingsFrame({
             {t.label}
           </Link>
         ))}
+        <Link href={`${appRoutes.feedback}?from=${appRoutes.settings}`} className="flex-none rounded-[7px] px-2.5 py-[7px] whitespace-nowrap text-ink hover:bg-hover">
+          Report a bug or request
+        </Link>
       </nav>
       <div className="flex min-w-0 flex-1 flex-col gap-4 overflow-auto bg-surface-2 px-4 py-5 lg:px-6">
         <ScreenTitle title={title} subtitle={subtitle} />

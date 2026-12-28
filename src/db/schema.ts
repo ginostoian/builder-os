@@ -44,6 +44,8 @@ import type { PlanDoc } from "../core/floorplan/plan";
 import type { ContractSnapshot } from "../core/contracts/contract";
 import { CONTRACT_KINDS, type ContractDoc } from "../core/contracts/doc";
 import { MAX_PRODUCT_DOCS, MAX_PRODUCT_OPTIONS, MAX_PRODUCT_PHOTOS, MAX_STOCK, type BasketContent, type CatalogueSettings, type ProductDoc, type ProductOption, type ProductPhoto } from "../core/products";
+import { FEEDBACK_KINDS, FEEDBACK_STATUSES, MAX_FEEDBACK_FILES, type FeedbackFile } from "../core/feedback";
+import { ROADMAP_STATUSES } from "../core/roadmap";
 import { SAFETY_KINDS, type SafetyContent, type SafetySnapshot } from "../core/safety";
 import { MAX_DIARY_PHOTOS, PROJECT_STATUSES, TASK_STATUSES, WEATHER } from "../core/projects";
 import { WORKER_KINDS } from "../core/team";
@@ -255,6 +257,8 @@ export const members = pgTable(
     /** They closed the getting-started checklist (Settings → Getting started brings it back). */
     onboardingHidden: boolean("onboarding_hidden").notNull().default(false),
     /** Guide steps they've read ("Got it"), for steps there's nothing to do but learn. */
+    /** When they last looked at "What's new" (migration 0036): anything finished since shows a dot. */
+    whatsNewAt: timestamp("whats_new_at", { withTimezone: true }),
     onboardingSeen: text("onboarding_seen").array().notNull().default(sql`'{}'::text[]`),
     ...timestamps,
   },
@@ -2244,5 +2248,171 @@ export const productBaskets = pgTable(
     len("product_baskets_email_len", t.email, TEXT.email),
     len("product_baskets_phone_len", t.phone, TEXT.phone),
     len("product_baskets_note_len", t.note, TEXT.note, 0),
+  ],
+).enableRLS();
+
+// ── Feedback, roadmap and support access (migration 0036) ────────────────────
+
+const noTenant = sql`nullif(current_setting('app.org_id', true), '') is null`;
+export const roadmapStatus = pgEnum("roadmap_status", ROADMAP_STATUSES);
+
+/**
+ * What we're planning and have finished. Ours, not any company's: written only outside every company (the
+ * owner admin), and only published items can be read inside one.
+ */
+export const roadmapItems = pgTable(
+  "roadmap_items",
+  {
+    id: pk(),
+    title: text("title").notNull(),
+    summary: text("summary").notNull().default(""),
+    area: text("area").notNull(),
+    status: roadmapStatus("status").notNull(),
+    published: boolean("published").notNull().default(false),
+    /** The day it was finished: its date under "What's new". */
+    shippedOn: date("shipped_on"),
+    link: text("link"),
+    /** When people were told it's finished, so they're only told once. */
+    announcedAt: timestamp("announced_at", { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [
+    pgPolicy("published_or_owner", { as: "permissive", for: "all", to: appRole, using: sql`${t.published} or ${noTenant}`, withCheck: noTenant }),
+    index("roadmap_items_list_idx").on(t.published, t.status, t.shippedOn),
+    len("roadmap_items_title_len", t.title, TEXT.name),
+    len("roadmap_items_summary_len", t.summary, TEXT.description, 0),
+    len("roadmap_items_area_len", t.area, TEXT.short),
+    check("roadmap_items_link_local", sql`${t.link} is null or (${t.link} like '/%' and ${t.link} not like '//%')`),
+    check("roadmap_items_shipped", sql`${t.status} <> 'done' or ${t.shippedOn} is not null`),
+  ],
+).enableRLS();
+
+/** One vote per person. Only totals ever leave the company. */
+export const roadmapVotes = pgTable(
+  "roadmap_votes",
+  {
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    memberId: uuid("member_id").notNull(),
+    itemId: uuid("item_id").notNull().references(() => roadmapItems.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    metricsPolicy(),
+    primaryKey({ name: "roadmap_votes_pkey", columns: [t.orgId, t.memberId, t.itemId] }),
+    foreignKey({ name: "roadmap_votes_member_fk", columns: [t.orgId, t.memberId], foreignColumns: [members.orgId, members.id] }).onDelete("cascade"),
+    index("roadmap_votes_item_idx").on(t.itemId),
+  ],
+).enableRLS();
+
+export const feedbackKind = pgEnum("feedback_kind", FEEDBACK_KINDS);
+export const feedbackStatus = pgEnum("feedback_status", FEEDBACK_STATUSES);
+
+/** A bug report or feature request, sent to us from inside the app. */
+export const feedback = pgTable(
+  "feedback",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    memberId: uuid("member_id").notNull(),
+    kind: feedbackKind("kind").notNull(),
+    title: text("title").notNull(),
+    body: text("body").notNull(),
+    /** The page they were on, and what they were using, to help us find a bug. */
+    page: text("page"),
+    device: text("device"),
+    files: jsonb("files").$type<FeedbackFile[]>().notNull().default([]),
+    status: feedbackStatus("status").notNull().default("new"),
+    roadmapItemId: uuid("roadmap_item_id").references(() => roadmapItems.id, { onDelete: "set null" }),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    metricsPolicy(),
+    unique("feedback_org_id_id_key").on(t.orgId, t.id),
+    foreignKey({ name: "feedback_member_fk", columns: [t.orgId, t.memberId], foreignColumns: [members.orgId, members.id] }).onDelete("cascade"),
+    index("feedback_list_idx").on(t.orgId, t.createdAt),
+    index("feedback_roadmap_idx").on(t.roadmapItemId),
+    len("feedback_title_len", t.title, TEXT.name),
+    len("feedback_body_len", t.body, TEXT.description),
+    len("feedback_page_len", t.page, 300),
+    len("feedback_device_len", t.device, 200),
+    check("feedback_files", sql`jsonb_typeof(${t.files}) = 'array' and jsonb_array_length(${t.files}) <= ${n(MAX_FEEDBACK_FILES)}`),
+  ],
+).enableRLS();
+
+/** The conversation under a report: us, and them. */
+export const feedbackMessages = pgTable(
+  "feedback_messages",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    feedbackId: uuid("feedback_id").notNull(),
+    fromUs: boolean("from_us").notNull(),
+    author: text("author").notNull(),
+    body: text("body").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    metricsPolicy(),
+    foreignKey({ name: "feedback_messages_feedback_fk", columns: [t.orgId, t.feedbackId], foreignColumns: [feedback.orgId, feedback.id] }).onDelete("cascade"),
+    index("feedback_messages_idx").on(t.orgId, t.feedbackId, t.createdAt),
+    len("feedback_messages_author_len", t.author, TEXT.name),
+    len("feedback_messages_body_len", t.body, TEXT.description),
+  ],
+).enableRLS();
+
+/** A company letting our support in, or our request to (src/core/support-access.ts). One row each time. */
+export const supportAccess = pgTable(
+  "support_access",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    /** Set when we asked. Null: they turned it on themselves. */
+    requestedAt: timestamp("requested_at", { withTimezone: true }),
+    requestedBy: text("requested_by"),
+    reason: text("reason"),
+    grantedAt: timestamp("granted_at", { withTimezone: true }),
+    grantedBy: uuid("granted_by"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }),
+    endedAt: timestamp("ended_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    metricsPolicy(),
+    unique("support_access_org_id_id_key").on(t.orgId, t.id),
+    foreignKey({ name: "support_access_granted_by_fk", columns: [t.orgId, t.grantedBy], foreignColumns: [members.orgId, members.id] }),
+    index("support_access_list_idx").on(t.orgId, t.createdAt),
+    len("support_access_requested_by_len", t.requestedBy, TEXT.email),
+    len("support_access_reason_len", t.reason, TEXT.line),
+    check("support_access_granted", sql`(${t.grantedAt} is null) = (${t.expiresAt} is null)`),
+    check("support_access_length", sql`${t.expiresAt} <= ${t.grantedAt} + interval '8 days'`),
+  ],
+).enableRLS();
+
+/** What support did while inside, for the company to read. */
+export const supportLog = pgTable(
+  "support_log",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    accessId: uuid("access_id").notNull(),
+    /** Which of our admins. */
+    staff: text("staff").notNull(),
+    note: text("note").notNull(),
+    /** The same thing done again within the hour adds to the count. */
+    times: integer("times").notNull().default(1),
+    at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
+    lastAt: timestamp("last_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    foreignKey({ name: "support_log_access_fk", columns: [t.orgId, t.accessId], foreignColumns: [supportAccess.orgId, supportAccess.id] }).onDelete("cascade"),
+    index("support_log_idx").on(t.orgId, t.at),
+    len("support_log_staff_len", t.staff, TEXT.email),
+    len("support_log_note_len", t.note, TEXT.name),
+    between("support_log_times_range", t.times, 1, 1000000),
   ],
 ).enableRLS();

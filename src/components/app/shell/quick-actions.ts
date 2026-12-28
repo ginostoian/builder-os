@@ -30,6 +30,10 @@ const ACTIONS: (QuickAction & { needs: Permission })[] = [
   { id: "go-purchases", label: "Purchases & receipts", href: "/app/purchases", icon: "page", group: "go", feature: "costs", needs: "costs.view", keywords: "expenses" },
   { id: "go-reports", label: "Job costing report", href: "/app/reports", icon: "page", group: "go", feature: "reports", needs: "costs.view", keywords: "margin profit" },
   { id: "go-team", label: "Team", href: "/app/team", icon: "page", group: "go", feature: "team", needs: "team.view", keywords: "people certificates timesheets" },
+  { id: "go-import-clients", label: "Import clients", href: "/app/clients/import", icon: "client", group: "go", needs: "clients.manage", keywords: "csv spreadsheet upload" },
+  { id: "go-bug", label: "Report a bug", href: "/app/feedback?kind=bug", icon: "page", group: "go", needs: "app.office", keywords: "problem broken help support feedback" },
+  { id: "go-idea", label: "Request a feature", href: "/app/feedback?kind=idea", icon: "page", group: "go", needs: "app.office", keywords: "idea suggestion feedback" },
+  { id: "go-news", label: "What's new and what's next", href: "/app/roadmap", icon: "page", group: "go", needs: "app.office", keywords: "roadmap updates changelog" },
   { id: "go-settings", label: "Settings", href: "/app/settings", icon: "page", group: "go", needs: "settings.view", keywords: "company branding" },
 ];
 

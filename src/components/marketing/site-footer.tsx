@@ -29,6 +29,8 @@ const cols = [
     links: [
       ["About", siteLinks.about],
       ["Blog", siteLinks.blog],
+      ["Roadmap", "/roadmap"],
+      ["What's new", "/whats-new"],
       ["Contact", siteLinks.contact],
     ],
   },

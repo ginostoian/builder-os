@@ -15,6 +15,7 @@ export const appRoutes = {
   settings: "/app/settings",
   /** Logins and roles (Clerk). The people list is `people`. */
   team: "/app/settings/team",
+  feedback: "/app/feedback",
   people: "/app/team",
   purchases: "/app/purchases",
   pipeline: "/app/pipeline",
@@ -25,5 +26,5 @@ export const appRoutes = {
   employee: "/m",
 } as const;
 
-export type AdminScreen = "dashboard" | "quote" | "templates" | "variations" | "board" | "invoices" | "crm" | "people" | "purchases" | "reports" | "pipeline" | "calendar" | "floorplans" | "contracts" | "products" | "settings";
-export type ScreenId = Exclude<AdminScreen, "settings" | "variations" | "people" | "purchases" | "reports" | "pipeline" | "calendar"> | "client" | "mobile";
+export type AdminScreen = "dashboard" | "quote" | "templates" | "variations" | "board" | "invoices" | "crm" | "people" | "purchases" | "reports" | "pipeline" | "calendar" | "floorplans" | "contracts" | "products" | "settings" | "feedback" | "roadmap";
+export type ScreenId = Exclude<AdminScreen, "settings" | "feedback" | "roadmap" | "variations" | "people" | "purchases" | "reports" | "pipeline" | "calendar"> | "client" | "mobile";

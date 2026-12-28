@@ -81,6 +81,7 @@ export default function TermsPage() {
             process the data only to provide Builder OS, on your documented instructions (these terms and how you use the app), unless the law requires otherwise, in which case we&apos;ll
             tell you if we can;
           </li>
+          <li>only go into your company in the app when one of your Admins has allowed it in Settings, for no more than 7 days at a time, and show you what we did there;</li>
           <li>make sure everyone who can access it is bound to keep it confidential;</li>
           <li>keep it secure, with encryption, separation of each company&apos;s data in the database, role-based access, and two-step verification for our own admin access;</li>
           <li>
@@ -134,7 +135,7 @@ export default function TermsPage() {
         <h2>10. Availability and support</h2>
         <p>
           We work hard to keep Builder OS running and backed up, but we can&apos;t promise it will never be interrupted, for example during maintenance or problems with our providers. We
-          offer support by email; see our <Link href="/support">support page</Link>.
+          offer support by email; see our <Link href="/support">support page</Link>. Our <Link href="/roadmap">roadmap</Link> shows what we hope to build. It isn&apos;t a promise that a feature will arrive, or when.
         </p>
       </div>
 

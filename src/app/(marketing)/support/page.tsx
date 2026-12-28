@@ -38,10 +38,10 @@ export default function SupportPage() {
         <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-start gap-10">
           <div>
             <h2 className="text-[26px] font-semibold tracking-[-0.02em]">Send us a message</h2>
-            <p className="mt-2 text-[15.5px] leading-[1.6] text-ink-2">Tell us what you were trying to do and what happened. If you&apos;re signed in, mention your company name so we can find your account.</p>
+            <p className="mt-2 text-[15.5px] leading-[1.6] text-ink-2">Already use Builder OS? <strong className="font-semibold text-ink">Report or request</strong>, in the app&apos;s sidebar, is quicker: you can add screenshots and see our answer there. Otherwise, tell us what you were trying to do and what happened. If you&apos;re signed in, mention your company name so we can find your account.</p>
             <ul className="mt-5 flex list-disc flex-col gap-1.5 pl-5 text-[15px] text-ink-2">
               <li>We never ask for your password.</li>
-              <li>We only look at your company&apos;s data if you ask us to, to fix a problem.</li>
+              <li>We only go into your company&apos;s account when one of your Admins allows it, and they can stop it at any time.</li>
               <li>
                 Your data is covered by our <Link href="/privacy" className="text-ink underline underline-offset-2">privacy policy</Link> and <Link href="/terms" className="text-ink underline underline-offset-2">terms</Link>.
               </li>

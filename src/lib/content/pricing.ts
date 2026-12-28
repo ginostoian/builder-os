@@ -163,6 +163,6 @@ export const faqs: [string, string][] = [
   ["Do you handle VAT?", "Yes. Quotes and invoices use standard, reduced or zero rates, and the domestic reverse charge for main contractor work, with HMRC's wording on the invoice. Our prices shown exclude VAT."],
   ["Does it work with Xero?", "Yes, on Essentials and Pro. Invoices and payments go to Xero automatically with the right VAT codes, and invoices paid in Xero are marked paid here. Pro adds profit per job from your Xero figures."],
   ["How do clients pay invoices?", "By bank transfer, to the account details on your invoice. The money goes straight to you. We don't handle it or take a cut."],
-  ["Can you move my existing price list across?", "Upload a CSV yourself, or on any paid plan send us your spreadsheet and we'll import it for you."],
+  ["Can you move my clients and price list across?", "Yes. You can upload both yourself from a spreadsheet, in a few minutes. Or on any paid plan, send us your files and allow us into your account for up to 7 days, and we'll do it for you. We never ask for your password, we can't send anything to your clients, and you can see what we did."],
   ["What happens if I cancel?", "An Admin can export everything (every client, quote, invoice and job) in one download from Settings, as spreadsheets. No exit fee, no notice period, and we won't ring you to talk you out of it."],
 ];

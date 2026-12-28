@@ -6,7 +6,7 @@ import { parseClientForm, type ClientErrors } from "@/core/clients";
 import { can } from "@/core/roles";
 import { id, type ClientInput } from "@/core/schemas";
 import { createClient, deleteClient, setClientArchived, updateClient } from "@/db/clients";
-import { getSession, withSession } from "@/auth/session";
+import { getActionSession, withSession } from "@/auth/session";
 import type { RecordActionResult } from "@/components/app/archive-panel";
 
 export type ClientFormState = {
@@ -26,7 +26,7 @@ const NOT_FOUND = "This client no longer exists. Refresh the page.";
  * only the client fields, so the form can't choose the company or the row's id.
  */
 export async function saveClient(clientId: string | null, form: FormData): Promise<ClientFormState> {
-  const session = await getSession();
+  const session = await getActionSession("Added or changed a client");
   if (!can(session.role, "clients.manage")) return { status: "error", message: NOT_ALLOWED };
   if (clientId !== null && !id.safeParse(clientId).success) return { status: "error", message: NOT_FOUND };
 
@@ -47,7 +47,7 @@ export async function saveClient(clientId: string | null, form: FormData): Promi
 }
 
 export async function archiveClient(clientId: string, archived: boolean): Promise<ClientActionResult> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "clients.manage")) return { ok: false, message: NOT_ALLOWED };
   if (!id.safeParse(clientId).success) return { ok: false, message: NOT_FOUND };
 
@@ -60,7 +60,7 @@ export async function archiveClient(clientId: string, archived: boolean): Promis
 
 /** Permanently delete a client with no quotes. Anyone with quotes must be archived instead. */
 export async function removeClient(clientId: string): Promise<ClientActionResult> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "clients.manage")) return { ok: false, message: NOT_ALLOWED };
   if (!id.safeParse(clientId).success) return { ok: false, message: NOT_FOUND };
 

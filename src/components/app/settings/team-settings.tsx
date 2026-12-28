@@ -15,7 +15,7 @@ export type TeamLogin = { id: string; name: string; email: string | null; role: 
  * Roles are set here, in Builder OS. Clerk's members list below handles inviting, removing and making
  * someone an Admin; everyone else joins as Employee until an Admin picks their role.
  */
-export function TeamSettings({ logins, meId, canManage }: { logins: TeamLogin[]; meId: string; canManage: boolean }) {
+export function TeamSettings({ logins, meId, canManage, members = true }: { /** Clerk's list: it shows the signed-in login's own company, so not while helping another. */ members?: boolean; logins: TeamLogin[]; meId: string; canManage: boolean }) {
   return (
     <div className="flex max-w-[880px] flex-col gap-4">
       <Panel className="p-4">
@@ -29,7 +29,7 @@ export function TeamSettings({ logins, meId, canManage }: { logins: TeamLogin[];
           ))}
         </ul>
       </Panel>
-      <OrganizationProfile
+      {members && <OrganizationProfile
         routing="path"
         path={appRoutes.team}
         appearance={{
@@ -38,7 +38,7 @@ export function TeamSettings({ logins, meId, canManage }: { logins: TeamLogin[];
             cardBox: "w-full max-w-none shadow-ring rounded-xl",
           },
         }}
-      />
+      />}
       <Panel className="p-4">
         <h2 className="mb-2.5 text-[13.5px] font-semibold">What each role can do</h2>
         <dl className="grid grid-cols-[120px_1fr] gap-x-4 gap-y-2">

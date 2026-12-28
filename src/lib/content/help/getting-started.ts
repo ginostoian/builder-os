@@ -112,6 +112,7 @@ export const GETTING_STARTED_ARTICLES: HelpArticle[] = [
           "**+ New:** start a quote, lead, client or job from any screen. See [Search and the New menu](/help/search-and-new-menu).",
         ],
       },
+      { type: "p", text: "Near the bottom of the sidebar, **Report or request** tells us about a [bug or an idea](/help/report-a-bug-or-request-a-feature), and **What's new** shows [updates and what's coming](/help/whats-new-and-roadmap)." },
       { type: "p", text: "During your trial, the top bar also shows how many days are left, with a link to choose a plan." },
       { type: "h", text: "Take the tour" },
       { type: "p", text: "The first time you open the dashboard, a short tour points out each of these. It's six stops and takes about a minute. Click **Show me round** to start, **Next** and **Back** to move, or **Not now** to skip it." },

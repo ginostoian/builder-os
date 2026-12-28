@@ -33,6 +33,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page(`/blog/${featuredPost.slug}`, 0.6, "yearly", day(featuredPost.longDate)),
     page("/help", 0.6, "weekly"),
     ...ARTICLES.map((a) => page(`/help/${a.slug}`, 0.5, "monthly")),
+    page("/roadmap", 0.4, "weekly"),
+    page("/whats-new", 0.4, "weekly"),
     page("/support", 0.4, "yearly"),
     page("/terms", 0.2, "yearly", day(LEGAL.updated)),
     page("/privacy", 0.2, "yearly", day(LEGAL.updated)),

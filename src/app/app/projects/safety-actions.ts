@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getSession, withSession, type Session } from "@/auth/session";
+import { getActionSession, withSession, type Session } from "@/auth/session";
 import { can } from "@/core/roles";
 import { safetyCreateInput, safetySaveInput } from "@/core/safety";
 import { id } from "@/core/schemas";
@@ -21,7 +21,7 @@ const MESSAGES: Record<SafetyErrorReason, string> = {
 };
 
 async function change(fn: (s: Session) => Promise<string | void>): Promise<SafetyActionResult> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "projects.edit")) return { ok: false, message: "Your role can't change projects." };
   if (!(await hasFeature("projects"))) return { ok: false, message: (await planBlock("projects")) ?? "Your plan doesn't include projects." };
   try {

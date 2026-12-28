@@ -23,6 +23,7 @@ import {
   Settings,
   ShoppingCart,
   Smartphone,
+  Sparkles,
   SquareKanban,
   Store,
   Target,
@@ -34,6 +35,7 @@ import { Button } from "@/components/ui/button";
 import { company, currentUser } from "@/lib/demo-data";
 import { cn } from "@/lib/utils";
 import { appRoutes, type AdminScreen } from "./routes";
+import { FeedbackLink } from "./shell/feedback-link";
 import { MobileNav } from "./shell/mobile-nav";
 
 type NavItem = { id: string; label: string; icon: LucideIcon; href: string; badge?: string; screen?: AdminScreen };
@@ -81,6 +83,8 @@ const crumbs: Record<AdminScreen, [string, string]> = {
   contracts: ["Contracts", "14 Elm Road"],
   products: ["Product catalogue", "Products"],
   settings: ["Settings", "Company"],
+  feedback: ["Help", "Bugs and requests"],
+  roadmap: ["Help", "What's new"],
 };
 
 /** The signed-in account, rendered by `LiveAppShell`. Screenshots leave it out and show demo data. */
@@ -98,6 +102,8 @@ export type ShellAccount = {
   banner?: React.ReactNode;
   /** Getting started: the checklist pill, guide and tour. */
   guide?: React.ReactNode;
+  /** Updates they haven't seen, for the dot on "What's new". */
+  news?: number;
 };
 
 /**
@@ -181,6 +187,16 @@ export function AppShell({
             <ArrowUpRight className="size-3 text-faint-2" />
           </a>
         )}
+        {account && (
+          <>
+            <FeedbackLink className={cn("flex h-8 items-center gap-2.5 rounded-md px-2.5", active === "feedback" ? "bg-card font-medium text-ink shadow-ring" : "text-ink-2 hover:bg-accent hover:text-ink")}>Report or request</FeedbackLink>
+            <Link href="/app/roadmap" className={cn("flex h-8 items-center gap-2.5 rounded-md px-2.5", active === "roadmap" ? "bg-card font-medium text-ink shadow-ring" : "text-ink-2 hover:bg-accent hover:text-ink")}>
+              <Sparkles className="size-[15px] w-4" strokeWidth={1.75} />
+              <span className="flex-1">What&apos;s new</span>
+              {account.news ? <span className="size-2 rounded-full bg-brand" role="img" aria-label={`${account.news} new`} /> : null}
+            </Link>
+          </>
+        )}
       </div>
       <div className="mt-auto flex flex-col gap-2.5">
         {/* Marketing screenshots only, until billing exists. */}
@@ -216,7 +232,7 @@ export function AppShell({
         embedded ? "h-full" : live ? "h-dvh lg:h-[max(100vh,800px)] lg:min-w-[1280px]" : "h-[max(100vh,800px)] min-w-[1280px]",
       )}
     >
-      <aside className={cn("w-[228px] flex-none flex-col gap-3.5 border-r border-hairline bg-surface px-2.5 py-3", live ? "hidden lg:flex" : "flex")}>{sidebar}</aside>
+      <aside className={cn("w-[228px] flex-none flex-col gap-3.5 border-r border-hairline bg-surface px-2.5 py-3", live ? "hidden overflow-y-auto lg:flex" : "flex")}>{sidebar}</aside>
 
       <main className="flex min-w-0 flex-1 flex-col bg-background">
         <div className={cn("flex h-[52px] flex-none items-center gap-2 border-b border-hairline", live ? "px-3 lg:px-5" : "px-5")}>

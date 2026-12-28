@@ -7,6 +7,7 @@ import { showsAdminLink } from "@/auth/platform-admin";
 import { getGuide } from "@/server/onboarding";
 import { CompanyQuestions } from "./onboarding/company-questions";
 import { Onboarding } from "./onboarding/onboarding";
+import { unseenNews } from "@/db/roadmap";
 import { SCREEN_FEATURE } from "./shell/screen-features";
 import { UpgradePanel } from "./shell/upgrade";
 import { requirePermission, withSession } from "@/auth/session";
@@ -53,15 +54,22 @@ export async function LiveAppShell({
       </Link>
     ) : null;
   const [offerSample, askCompany] =
-    active === "dashboard" && can(session.role, "settings.manage")
+    active === "dashboard" && !session.support && can(session.role, "settings.manage")
       ? await withSession(session, async (tx) => [await shouldOfferSampleData(tx, session.orgId), !(await hasProfile(tx, session.orgId))] as const)
       : [false, false];
   return (
     <AppShell
       active={active}
       account={{
-        company: <CompanySwitcher />,
-        user: (
+        // Clerk's own menus belong to our admin's login, not the company being helped.
+        company: session.support ? <div className="truncate p-1.5 text-[13px] font-semibold">{session.orgName}</div> : <CompanySwitcher />,
+        news: session.support ? 0 : await withSession(session, (tx) => unseenNews(tx, session.orgId, session.memberId)),
+        user: session.support ? (
+          <div className="p-1.5 text-[12.5px]">
+            <div className="font-medium">{session.memberName}</div>
+            <div className="truncate text-[11.5px] text-subtle">{session.support.staff}</div>
+          </div>
+        ) : (
           <UserMenu
             name={session.memberName}
             roleLabel={ROLE_LABELS[session.role]}
@@ -75,7 +83,7 @@ export async function LiveAppShell({
         newMenu: <NewMenu actions={actions} />,
         locked,
         banner,
-        guide: (
+        guide: session.support ? null : (
           <Suspense>
             <Onboarding
               guide={await getGuide()}

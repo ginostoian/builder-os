@@ -16,6 +16,9 @@ import { members, organizations } from "@/db/schema";
 import { FILL_ONLY, syncMember, syncOrganization } from "./clerk-sync";
 import { PLAN_LIMIT_PATH, SELECT_COMPANY_PATH } from "./paths";
 import { hasSeat } from "@/db/billing";
+import { logSupport } from "@/db/support";
+import { SUPPORT_NAME } from "@/core/support-access";
+import { SUPPORT_END_PATH, supportVisit } from "./support-session";
 
 export type Session = {
   /** Our tenant id (`organizations.id`). */
@@ -26,6 +29,8 @@ export type Session = {
   memberId: string;
   memberName: string;
   role: Role;
+  /** Set when this is one of our admins helping the company, not someone who works there. */
+  support?: { accessId: string; staff: string; until: Date };
 };
 
 export { SELECT_COMPANY_PATH };
@@ -41,12 +46,24 @@ export const getSession = cache(async (): Promise<Session> => {
   return typeof session === "string" ? redirect(session) : session;
 });
 
+/** The company one of our admins is helping right now, if they are. Never redirects. */
+export async function supportNow(): Promise<{ orgName: string; until: Date } | null> {
+  const s = await loadSession();
+  return typeof s === "string" || !s.support ? null : { orgName: s.orgName, until: s.support.until };
+}
+
 /** Whether the active company opens for this person. If so, they have nothing to choose on /select-company. */
 export const hasOpenCompany = async () => typeof (await loadSession()) !== "string";
 
 /** The current session, or where to send someone who can't have one. Never redirects itself. */
-const loadSession = cache(async (): Promise<Session | typeof SELECT_COMPANY_PATH | typeof PLAN_LIMIT_PATH> => {
+const loadSession = cache(async (): Promise<Session | typeof SELECT_COMPANY_PATH | typeof PLAN_LIMIT_PATH | typeof SUPPORT_END_PATH> => {
   const { userId, orgId: clerkOrgId, orgRole } = await auth();
+  const visit = userId ? await supportVisit(userId) : null;
+  if (visit === "over") return SUPPORT_END_PATH;
+  if (visit) {
+    const { orgId, orgName, memberId, accessId, staff, until } = visit;
+    return { orgId, orgName, clerkOrgId: visit.clerkOrgId, clerkUserId: userId!, memberId, memberName: SUPPORT_NAME, role: "admin", support: { accessId, staff, until } };
+  }
   if (!userId || !clerkOrgId) return SELECT_COMPANY_PATH;
   const clerkRole = roleFromClerk(orgRole);
 
@@ -83,6 +100,24 @@ const loadSession = cache(async (): Promise<Session | typeof SELECT_COMPANY_PATH
   const role = effectiveRole(orgRole, found.role);
   return { orgId, orgName: member.orgName, clerkOrgId, clerkUserId: userId, memberId: found.id, memberName: found.name, role };
 });
+
+/** Where support is sent when it tries something it may not do. */
+export const SUPPORT_BLOCKED_PATH = "/app/support-blocked";
+
+/**
+ * The session, for Server Actions and routes that change or hand over something. Always use this in them, not
+ * `getSession`: when it's our support helping a customer, everything is refused unless the action says what
+ * support is doing (`support`), which is then written in the company's record. "read" is for actions that
+ * only look something up: allowed, and not recorded.
+ */
+export async function getActionSession(support?: string): Promise<Session> {
+  const session = await getSession();
+  if (!session.support) return session;
+  if (!support) redirect(SUPPORT_BLOCKED_PATH);
+  const { accessId, staff } = session.support;
+  if (support !== "read") await withTenant(session.orgId, (tx) => logSupport(tx, session.orgId, accessId, staff, support));
+  return session;
+}
 
 async function resolveOrg(clerkOrgId: string): Promise<string | null> {
   const existing = await findOrgByClerkId(clerkOrgId);

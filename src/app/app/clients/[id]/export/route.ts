@@ -2,7 +2,7 @@ import { can } from "@/core/roles";
 import { id } from "@/core/schemas";
 import { ukToday } from "@/core/payment-plan";
 import { exportClient } from "@/db/export";
-import { getSession, withSession } from "@/auth/session";
+import { getActionSession, withSession } from "@/auth/session";
 import { exportZip, slug, zipResponse } from "@/server/data-export";
 import { allow } from "@/server/rate-limit";
 
@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
  * company is the controller; this gives it the copy to send.
  */
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "clients.manage")) return new Response("Your role can't export client data.", { status: 403 });
   const clientId = (await params).id;
   if (!id.safeParse(clientId).success) return new Response("Not found", { status: 404 });

@@ -9,7 +9,7 @@ import { organizations } from "@/db/schema";
 import { setPortalSignIn } from "@/db/portal-auth";
 import { planBlock } from "@/server/plan";
 import { renameClerkOrganization } from "@/auth/clerk-admin";
-import { getSession, withSession } from "@/auth/session";
+import { getActionSession, withSession } from "@/auth/session";
 import { MAX_LOGO_BYTES, keyFromCdnUrl, orgFileKey, sniffImage } from "@/core/files";
 import { cdnBaseUrl, deleteObject, publicUrl, putObject, randomName, storageConfigured } from "@/server/storage";
 import { checkStorage, type StorageCheck } from "@/server/storage-check";
@@ -28,7 +28,7 @@ export type SaveSettingsState = {
  * The database enforces the same with column grants (migration 0005).
  */
 export async function saveCompanySettings(form: FormData): Promise<SaveSettingsState> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "settings.manage")) {
     return { status: "error", message: "Only an Admin can change company settings." };
   }
@@ -77,7 +77,7 @@ export type LogoResult = { ok: true; logoUrl: string | null } | { ok: false; mes
  * file's bytes decide its type (PNG, JPEG or WebP; never SVG), whatever its name says.
  */
 export async function uploadLogo(form: FormData): Promise<LogoResult> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "settings.manage")) return { ok: false, message: "Only an Admin can change the logo." };
   const blocked = await planBlock("branding");
   if (blocked) return { ok: false, message: blocked };
@@ -105,7 +105,7 @@ export async function uploadLogo(form: FormData): Promise<LogoResult> {
 }
 
 export async function removeLogo(): Promise<LogoResult> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "settings.manage")) return { ok: false, message: "Only an Admin can change the logo." };
   const previous = await withSession(session, async (tx) => {
     const [org] = await tx.select({ logoUrl: organizations.logoUrl }).from(organizations).where(eq(organizations.id, session.orgId));
@@ -120,14 +120,14 @@ export async function removeLogo(): Promise<LogoResult> {
 
 /** Upload a test photo and fetch it back through the CDN, to find out why photos don't show. Admin only. */
 export async function checkStorageAction(): Promise<StorageCheck> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "settings.manage")) return { ok: false, summary: "Only an Admin can check file storage.", steps: [] };
   return checkStorage(session.orgId);
 }
 
 /** Whether clients confirm their email (a code, once per device) before the portal opens. */
 export async function setPortalSignInAction(on: boolean): Promise<{ ok: boolean; message?: string }> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "settings.manage")) return { ok: false, message: "Only Admins can change this." };
   await withSession(session, (tx) => setPortalSignIn(tx, session.orgId, on === true));
   revalidatePath("/app/settings");

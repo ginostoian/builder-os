@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, LayoutDashboard } from "lucide-react";
 import { NotificationBell } from "@/components/app/shell/notification-bell";
+import { FeedbackLink } from "@/components/app/shell/feedback-link";
 import { ThemeRow } from "@/components/theme";
 import { SiteSync } from "./offline/site-sync";
 
@@ -53,7 +54,10 @@ export function SiteFrame({
           ) : (
             children
           )}
-          <ThemeRow touch className="mt-auto px-1 pt-3 text-[13px] text-ink-2" />
+          <FeedbackLink base="/m/feedback" className="mt-auto flex h-11 items-center gap-2 px-1 text-[13px] text-ink-2">
+            Problem with the app? Tell us
+          </FeedbackLink>
+          <ThemeRow touch className="px-1 text-[13px] text-ink-2" />
         </main>
       </div>
     </div>

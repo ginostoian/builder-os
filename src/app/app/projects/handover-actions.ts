@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getSession, withSession, type Session } from "@/auth/session";
+import { getActionSession, withSession, type Session } from "@/auth/session";
 import { handoverRequestInput, snagInput, type SnagStatus, SNAG_STATUSES } from "@/core/handover";
 import { can } from "@/core/roles";
 import { id } from "@/core/schemas";
@@ -26,7 +26,7 @@ const MESSAGES: Record<HandoverErrorReason, string> = {
 };
 
 async function change(projectId: unknown, fn: (s: Session, projectId: string) => Promise<{ id?: string; note?: string } | void>): Promise<SnagActionResult> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "projects.edit")) return { ok: false, message: "Your role can't change projects." };
   if (!(await hasFeature("projects"))) return { ok: false, message: (await planBlock("projects")) ?? "Your plan doesn't include projects." };
   const pid = id.safeParse(projectId);
@@ -101,7 +101,7 @@ export async function requestHandoverAction(input: unknown): Promise<SnagActionR
 
 /** The client's sign-off link, to copy or send by WhatsApp. */
 export async function handoverLinkAction(projectId: string, handoverId: string, clientId: string): Promise<{ ok: true; url: string } | { ok: false; message: string }> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "projects.edit") || ![projectId, handoverId, clientId].every((x) => id.safeParse(x).success)) return { ok: false, message: MESSAGES.not_found };
   const token = await withSession(session, (tx) => ensurePortalToken(tx, session.orgId, clientId));
   return { ok: true, url: portalHandoverUrl(await appOrigin(), token, handoverId) };

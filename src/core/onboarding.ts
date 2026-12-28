@@ -169,7 +169,7 @@ export const CHAPTERS: Chapter[] = [
         id: "quote_created",
         title: "Build your first quote",
         why: "Sections, lines from your library, notes for the client, and your margin worked out as you go.",
-        how: ["Quotes → New quote, then pick a client (or add one).", "Add sections (Kitchen, Bathroom) and lines from your library.", "Margins show only to you; the client sees selling prices."],
+        how: ["Quotes → New quote, then pick a client or add one. Clients → Import brings in your whole list from a spreadsheet.", "Add sections (Kitchen, Bathroom) and lines from your library.", "Margins show only to you; the client sees selling prices."],
         href: "/app/quotes/new",
         cta: "New quote",
         needs: "quotes.edit",

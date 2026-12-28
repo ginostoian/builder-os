@@ -24,7 +24,7 @@ import {
 } from "@/db/costs";
 import { memberEmail } from "@/db/sending";
 import { hasFeature, planBlock } from "@/server/plan";
-import { getSession, withSession, type Session } from "@/auth/session";
+import { getActionSession, withSession, type Session } from "@/auth/session";
 import { emailConfigured, sendEmail } from "@/server/email";
 import { storeReceipt } from "@/server/receipts";
 import { deleteObject } from "@/server/storage";
@@ -43,7 +43,7 @@ const MESSAGES: Record<CostErrorReason, string> = {
 };
 
 async function editor(): Promise<Session | null> {
-  const session = await getSession();
+  const session = await getActionSession();
   return can(session.role, "costs.edit") && (await hasFeature("costs")) ? session : null;
 }
 

@@ -221,6 +221,12 @@ The test roles (`builderos_owner_test`, `builderos_app_test`) get fresh random p
 - `company_profiles`: a new company's optional answers (`src/core/company-profile.ts`). An empty row means they skipped.
 - To count a new feature: add it to `USES`, and to `app_platform_feature_use` in a new migration, with a column grant and `metricsPolicy()` on its table.
 
+## Feedback, roadmap and support access (migration 0036)
+
+- `feedback` and `feedback_messages` belong to the company that sent them. The owner admin's list comes from `app_platform_feedback()` (titles, people and status, no text); one report is read and answered with `withTenant` for its company, after `platformAccess()`.
+- `roadmap_items` belongs to no company. Its policy lets the app read published items anywhere, and read hidden ones or write only outside every company (`withPlatform`). `app_roadmap_votes()` gives totals; who voted is only returned outside a company.
+- `support_access` is one row per permission (asked, allowed, ended). A check keeps it to about a week. `support_log` is what support did: the app role can add lines and count repeats, not edit or delete them. The rules are in [auth.md](auth.md#support-access).
+
 ## Rate limits (migration 0020)
 
 `rate_limits` holds counters for public forms and actions: one row per key (`bucket:hmac`) and fixed window. Keys are HMACs, so no IP address or email is stored. It's visible to the app role only outside a tenant (`app.org_id` unset), through `hitRateLimit`, which runs on its own connection without `withTenant`. The daily job deletes windows that ended over a day ago.

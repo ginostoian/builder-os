@@ -36,7 +36,7 @@ export default async function TeamSettingsPage() {
             .
           </div>
         )}
-        <TeamSettings logins={logins} meId={session.memberId} canManage={can(session.role, "team.manage")} />
+        <TeamSettings members={!session.support} logins={logins} meId={session.memberId} canManage={can(session.role, "team.manage")} />
       </SettingsFrame>
     </LiveAppShell>
   );

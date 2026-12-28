@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { getSession, withSession, type Session } from "@/auth/session";
+import { getActionSession, withSession, type Session } from "@/auth/session";
 import { contractCreateInput, contractSaveInput, contractSendInput, templateFromInput, templateSaveInput } from "@/core/contracts/contract";
 import type { Problem } from "@/core/contracts/doc";
 import { can } from "@/core/roles";
@@ -43,7 +43,7 @@ const MESSAGES: Record<ContractErrorReason, string> = {
 };
 
 async function change<T extends object>(fn: (s: Session) => Promise<T>, refresh = true): Promise<ContractResult<T>> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "contracts.edit")) return { ok: false, message: "Your role can't change contracts." };
   const blocked = await planBlock("contracts");
   if (blocked) return { ok: false, message: blocked };
@@ -123,7 +123,7 @@ export async function deleteTemplateAction(templateId: string): Promise<Contract
 
 /** Read a contract they already use and save it as a template, for them to check. */
 export async function uploadContractAction(form: FormData): Promise<ContractResult<{ id: string; read: "all" | "part" | "none"; pictures: boolean; found: number }>> {
-  const session = await getSession();
+  const session = await getActionSession();
   // Checked before reading, which is the slow (and limited) part.
   if (!can(session.role, "contracts.edit")) return { ok: false, message: "Your role can't change contracts." };
   const blocked = await planBlock("contracts");

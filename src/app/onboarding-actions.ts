@@ -9,7 +9,7 @@ import { can } from "@/core/roles";
 import { changeOnboarding } from "@/db/onboarding";
 import { saveProfile } from "@/db/platform";
 import { addSampleData, declineSampleData, removeSampleData, SampleDataInUse } from "@/db/sample-data";
-import { getSession, withSession } from "@/auth/session";
+import { getActionSession, withSession } from "@/auth/session";
 
 const change = z.discriminatedUnion("op", [
   z.strictObject({ op: z.enum(["tour_done", "tour_reset", "hide", "show", "reset_skipped"]) }),
@@ -20,7 +20,7 @@ const change = z.discriminatedUnion("op", [
 export async function onboardingAction(input: unknown): Promise<{ ok: boolean }> {
   const parsed = change.safeParse(input);
   if (!parsed.success) return { ok: false };
-  const s = await getSession();
+  const s = await getActionSession();
   await withSession(s, (tx) => changeOnboarding(tx, s.orgId, s.memberId, parsed.data));
   revalidatePath("/app", "layout");
   return { ok: true };
@@ -28,7 +28,7 @@ export async function onboardingAction(input: unknown): Promise<{ ok: boolean }>
 
 /** A new company's answer to "add example data?": add it, or not. Admins only; asked once per company. */
 export async function sampleDataAction(choice: "add" | "decline"): Promise<{ ok: boolean; message?: string }> {
-  const s = await getSession();
+  const s = await getActionSession();
   if (!can(s.role, "settings.manage")) return { ok: false, message: "Only an Admin can add example data." };
   if (choice === "add") {
     try {
@@ -47,7 +47,7 @@ export async function sampleDataAction(choice: "add" | "decline"): Promise<{ ok:
 /** What a company tells us about itself. No answers means they'd rather not say; we don't ask again. */
 export async function companyProfileAction(input: unknown): Promise<{ ok: boolean }> {
   const parsed = companyProfile.safeParse(input);
-  const s = await getSession();
+  const s = await getActionSession();
   if (!parsed.success || !can(s.role, "settings.manage")) return { ok: false };
   await withSession(s, (tx) => saveProfile(tx, s.orgId, parsed.data));
   revalidatePath("/app", "layout");
@@ -56,7 +56,7 @@ export async function companyProfileAction(input: unknown): Promise<{ ok: boolea
 
 /** Remove every example record, leaving the company's own work as it is. */
 export async function removeSampleDataAction(): Promise<{ ok: boolean; message?: string }> {
-  const s = await getSession();
+  const s = await getActionSession();
   if (!can(s.role, "settings.manage")) return { ok: false, message: "Only an Admin can remove example data." };
   try {
     await withSession(s, (tx) => removeSampleData(tx, s.orgId));

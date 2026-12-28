@@ -62,6 +62,10 @@ export default function PrivacyPage() {
             <strong>Messages to us</strong>: what you send through our support page or other forms (name, email, company and your message), to reply to you.
           </li>
           <li>
+            <strong>Bug reports, feature requests and votes</strong>: what a signed-in person sends us from inside the app, with their name and company, any screenshots they add, the page they were on, and their
+            browser and screen size, so we can find the problem and answer. Votes on our roadmap are shown to others only as totals.
+          </li>
+          <li>
             <strong>Usage and technical data</strong>: how many pages each signed-in person views each day, which areas of the app
             they use (such as quotes or projects, never which quote, client or job), whether on a phone-sized screen, and in which hours of the day; how many of each kind of record a company makes, and when; server logs; and error reports with personal details removed.
           </li>
@@ -79,6 +83,10 @@ export default function PrivacyPage() {
           </li>
           <li>To send service emails, such as sign-in codes, receipts and changes to these terms: <em>contract</em>. We don&apos;t sell data or use it for advertising.</li>
         </ul>
+        <p>
+          If a company asks for our help, one of its Admins can let our support team into its account for up to 7 days, and stop it at any time. We then act on the company&apos;s instructions, as its processor. It can
+          see a list of what we did, in Settings.
+        </p>
         <p>For the data companies keep about their clients, the company chooses its own lawful basis; we process it to provide the service to them.</p>
       </div>
 
@@ -105,6 +113,7 @@ export default function PrivacyPage() {
           <li>Invoices and billing records are kept for six years, as UK tax law requires.</li>
           <li>Sign-in codes and links expire within a week; device sign-ins last 90 days unless signed out sooner.</li>
           <li>Rate-limit counters are kept for a day, error reports for up to 90 days, and server logs for no more than 30 days.</li>
+          <li>Bug reports and feature requests sent from inside the app, and the record of what our support team did in a company, are kept while the company has an account.</li>
           <li>Messages to our support inbox are kept as long as we need them to help you, and no more than two years.</li>
         </ul>
       </div>

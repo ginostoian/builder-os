@@ -2,7 +2,7 @@
 
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
-import { getSession, withSession, type Session } from "@/auth/session";
+import { getActionSession, withSession, type Session } from "@/auth/session";
 import { planProductImport, type ProductImportPlan } from "@/core/product-import";
 import { basketToQuoteInput, catalogueSettings, catalogueSlug, MAX_PRODUCTS, MAX_PRODUCT_DOCS, MAX_PRODUCT_PHOTOS, parseCode, productInput, type ProductDoc, type ProductPhoto } from "@/core/products";
 import { can } from "@/core/roles";
@@ -30,8 +30,8 @@ const MESSAGES: Record<ProductErrorReason, string> = {
 };
 
 /** Run a change for someone who may make it, and turn its errors into messages. */
-async function change<T extends object>(run: (tx: Tx, s: Session) => Promise<T>): Promise<ProductResult<T>> {
-  const session = await getSession();
+async function change<T extends object>(run: (tx: Tx, s: Session) => Promise<T>, support?: string): Promise<ProductResult<T>> {
+  const session = await getActionSession(support);
   if (!can(session.role, "products.edit")) return { ok: false, message: NOT_ALLOWED };
   try {
     const value = await withSession(session, (tx) => run(tx, session));
@@ -62,7 +62,7 @@ export async function saveProductAction(productId: string | null, input: unknown
     if (productId === null) return { id: await createProduct(tx, s.orgId, p.data, onFree) };
     await updateProduct(tx, s.orgId, productId, p.data);
     return { id: productId };
-  });
+  }, "Added or changed products");
 }
 
 export async function setProductLiveAction(productId: string, live: boolean): Promise<ProductResult> {
@@ -73,7 +73,7 @@ export async function setProductLiveAction(productId: string, live: boolean): Pr
 export async function copyProductAction(productId: string): Promise<ProductResult<{ id: string }>> {
   if (!id.safeParse(productId).success) return bad();
   const onFree = await limited();
-  return change(async (tx, s) => ({ id: await copyProduct(tx, s.orgId, productId, onFree) }));
+  return change(async (tx, s) => ({ id: await copyProduct(tx, s.orgId, productId, onFree) }), "Added or changed products");
 }
 
 export async function deleteProductAction(productId: string): Promise<ProductResult> {
@@ -88,19 +88,19 @@ export async function deleteProductAction(productId: string): Promise<ProductRes
 
 export async function addPhotoAction(form: FormData): Promise<ProductResult<{ photos: ProductPhoto[] }>> {
   const productId = id.safeParse(form.get("productId"));
-  const session = await getSession();
+  const session = await getActionSession("read");
   if (!can(session.role, "products.edit")) return bad(NOT_ALLOWED);
   if (!productId.success) return bad();
   const stored = await storeProductPhoto(session.orgId, form.get("file"));
   if (!stored.ok) return stored;
-  const r = await change(async (tx, s) => ({ photos: await addProductPhoto(tx, s.orgId, productId.data, stored.value) }));
+  const r = await change(async (tx, s) => ({ photos: await addProductPhoto(tx, s.orgId, productId.data, stored.value) }), "Added or changed products");
   if (!r.ok) await deleteObjects([stored.value.key, stored.value.thumb]);
   return r;
 }
 
 export async function leadPhotoAction(productId: string, key: string): Promise<ProductResult<{ photos: ProductPhoto[] }>> {
   if (!id.safeParse(productId).success || typeof key !== "string") return bad();
-  return change(async (tx, s) => ({ photos: await leadProductPhoto(tx, s.orgId, productId, key) }));
+  return change(async (tx, s) => ({ photos: await leadProductPhoto(tx, s.orgId, productId, key) }), "Added or changed products");
 }
 
 export async function removePhotoAction(productId: string, key: string): Promise<ProductResult<{ photos: ProductPhoto[] }>> {
@@ -113,12 +113,12 @@ export async function removePhotoAction(productId: string, key: string): Promise
 
 export async function addDocAction(form: FormData): Promise<ProductResult<{ docs: ProductDoc[] }>> {
   const productId = id.safeParse(form.get("productId"));
-  const session = await getSession();
+  const session = await getActionSession("read");
   if (!can(session.role, "products.edit")) return bad(NOT_ALLOWED);
   if (!productId.success) return bad();
   const stored = await storeProductDoc(session.orgId, form.get("file"));
   if (!stored.ok) return stored;
-  const r = await change(async (tx, s) => ({ docs: await addProductDoc(tx, s.orgId, productId.data, stored.value) }));
+  const r = await change(async (tx, s) => ({ docs: await addProductDoc(tx, s.orgId, productId.data, stored.value) }), "Added or changed products");
   if (!r.ok) await deleteObjects([stored.value.key]);
   return r;
 }
@@ -144,13 +144,13 @@ export async function saveCatalogueAction(input: { slug: unknown; live: unknown;
 export async function renameCategoryAction(from: string, to: string): Promise<ProductResult> {
   const [a, b] = [singleLine(TEXT.name).safeParse(from), singleLine(TEXT.name).safeParse(to)];
   if (!a.success || !b.success) return bad("Give the category a name.");
-  return change(async (tx, s) => (await renameCategory(tx, s.orgId, a.data, b.data), {}));
+  return change(async (tx, s) => (await renameCategory(tx, s.orgId, a.data, b.data), {}), "Added or changed products");
 }
 
 // ── Import ───────────────────────────────────────────────────────────────────
 
 export async function previewProductImportAction(text: string): Promise<ProductImportPlan> {
-  const session = await getSession();
+  const session = await getActionSession("read");
   if (!can(session.role, "products.edit")) return { ok: false, error: NOT_ALLOWED };
   if (typeof text !== "string") return { ok: false, error: "That file couldn't be read." };
   return planProductImport(text, await withSession(session, (tx) => productKeys(tx, session.orgId)), randomUUID);
@@ -166,7 +166,7 @@ export async function importProductsAction(text: string, live: boolean): Promise
     if (!plan.ok) return (problem = plan.error), { added: 0, skipped: 0, failed: 0 };
     const rows = plan.rows.flatMap((row) => (row.status === "new" ? [{ ...row.value, live: live === true }] : []));
     return { added: await importProducts(tx, s.orgId, rows, onFree), skipped: plan.counts.duplicate, failed: plan.counts.error };
-  });
+  }, "Imported a product list");
   return problem ? bad(problem) : r;
 }
 
@@ -174,7 +174,7 @@ export async function importProductsAction(text: string, live: boolean): Promise
 
 /** The basket behind a code someone read out or sent. */
 export async function findBasketAction(text: string): Promise<ProductResult<{ id: string }>> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "products.edit")) return bad(NOT_ALLOWED);
   // People paste the whole link too.
   const code = typeof text === "string" ? parseCode(text.trim().split(/[/?#]/).filter(Boolean).at(-1) ?? "") : null;
@@ -189,7 +189,7 @@ export async function deleteBasketAction(basketId: string): Promise<ProductResul
 }
 
 export async function basketToQuoteAction(input: unknown): Promise<ProductResult<{ quoteId: string }>> {
-  if (!can((await getSession()).role, "quotes.edit")) return bad("Your role can't change quotes.");
+  if (!can((await getActionSession()).role, "quotes.edit")) return bad("Your role can't change quotes.");
   const p = basketToQuoteInput.safeParse(input);
   if (!p.success) return bad("Choose who the quote is for and give it a title.");
   const r = await change(async (tx, s) => ({ quoteId: await basketToQuote(tx, s.orgId, p.data) }));

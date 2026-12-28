@@ -45,7 +45,52 @@ export const CLIENT_ARTICLES: HelpArticle[] = [
       { type: "note", text: "Site leads can see client names, contact details and addresses to run jobs, but not quote prices." },
       { type: "tip", text: "Always add an email address. It means quotes can be emailed and the portal can be protected with a sign-in code." },
     ],
-    related: ["building-a-quote", "client-portal", "portal-sign-in", "leads"],
+    related: ["importing-your-clients", "building-a-quote", "client-portal", "portal-sign-in", "leads"],
+  },
+  {
+    slug: "importing-your-clients",
+    title: "Importing your clients",
+    summary: "Bring your client list in from a spreadsheet or another app, with a check before anything is saved.",
+    category: "clients",
+    who: "Admins, the office and Estimators",
+    keywords: ["import", "csv", "excel", "spreadsheet", "google sheets", "upload", "customers", "contacts", "move", "switch"],
+    body: [
+      { type: "p", text: "If your clients are in a spreadsheet, your phone's contacts or another app, you can add them all at once. You'll see exactly what will happen before anything is saved." },
+      { type: "h", text: "Step by step" },
+      {
+        type: "steps",
+        items: [
+          "Go to **Clients** and click **Import**.",
+          "Click **Download the template** if you want a ready made layout to fill in.",
+          "Save your list as a CSV file. In Excel use File, Save as, CSV. In Google Sheets use File, Download, CSV. Most other apps have an export button that makes one.",
+          "Click **Choose a CSV file or drop it here** and pick your file.",
+          "Check the list. Each row says **Will be added**, **Already in your list**, or what's wrong with it.",
+          "Click **Import** to add them.",
+        ],
+      },
+      { type: "h", text: "What the file needs" },
+      {
+        type: "list",
+        items: [
+          "A heading row first.",
+          "**Required:** a name. First name and last name in two columns is fine, and so is a company name.",
+          "**Optional:** email, phone, address, address 2, town, postcode, type (homeowner or business), source and notes.",
+          "Columns can be in any order, and common names like 'customer', 'mobile' or 'city' are understood too. Any other columns are ignored.",
+          "Up to 2,000 clients per file, and the file must be under 1 MB.",
+        ],
+      },
+      { type: "h", text: "Good to know" },
+      {
+        type: "list",
+        items: [
+          "Anyone with the same email, or the same name and postcode, as a client you already have is skipped. It's safe to import the same file twice.",
+          "An address needs a first line, a town and a full UK postcode. If any part is missing, or an email or phone number doesn't look right, we put it in the client's notes so nothing is lost.",
+          "Nobody is contacted when you import them.",
+        ],
+      },
+      { type: "tip", text: "Short of time? On a paid plan, we can do it for you. See [Letting Builder OS help](/help/letting-builder-os-help)." },
+    ],
+    related: ["clients", "importing-your-price-list", "letting-builder-os-help"],
   },
   {
     slug: "client-portal",

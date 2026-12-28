@@ -6,7 +6,7 @@ import { can, type Permission } from "@/core/roles";
 import { bookSurveyInput, id, surveyHoursInput, surveySettingsInput } from "@/core/schemas";
 import { slotLabels } from "@/core/surveys";
 import { hasFeature, planBlock } from "@/server/plan";
-import { getSession, withSession, type Session } from "@/auth/session";
+import { getActionSession, withSession, type Session } from "@/auth/session";
 import { getLead } from "@/db/pipeline";
 import { SurveyError, bookSurvey, cancelSurvey, currentBooking, getSurveySettings, openSlots, saveSurveySettings, setSurveyHours, surveyors, type SurveyErrorReason } from "@/db/surveys";
 import { appOrigin, bookingUrl } from "@/server/origin";
@@ -25,7 +25,7 @@ const MESSAGES: Record<SurveyErrorReason, string> = {
 };
 
 async function allowed(permission: Permission): Promise<Session | null> {
-  const s = await getSession();
+  const s = await getActionSession();
   return can(s.role, permission) && (await hasFeature("pipeline")) ? s : null;
 }
 

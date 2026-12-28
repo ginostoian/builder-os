@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { BarChart, Kpi } from "@/components/admin/charts";
+import { SupportAccessPanel } from "@/components/admin/feedback-tools";
 import { CompToggle } from "@/components/admin/comp-toggle";
 import { ago, date, dayMonth, gbp, num, pct } from "@/components/admin/format";
 import { PeopleTable } from "@/components/admin/people-table";
@@ -16,7 +17,9 @@ import { PLAN_LABEL } from "@/core/plans";
 import { id as uuid } from "@/core/schemas";
 import { AREAS, JOURNEY, USES, USE_IDS } from "@/core/usage";
 import { requirePlatformAdmin } from "@/auth/platform-admin";
-import { withPlatform } from "@/db";
+import { SUPPORT_NAME, supportState } from "@/core/support-access";
+import { withPlatform, withTenant } from "@/db";
+import { latestAccess } from "@/db/support";
 import { areaUse, companyDays, people, subscriptionEventsSince } from "@/db/platform";
 import { loadPlatformUsage } from "@/server/platform-usage";
 
@@ -40,6 +43,7 @@ export default async function AdminCompanyPage({ params }: { params: Promise<{ i
         (await subscriptionEventsSince(tx, c.createdAt)).filter((e) => e.orgId === id).reverse(),
       ] as const,
   );
+  const access = await withTenant(id, (tx) => latestAccess(tx, id));
   const byDay = new Map(days.map((d) => [d.day, d]));
   const chart = Array.from({ length: 90 }, (_, i) => addDays(today, i - 89)).map((day) => ({ label: dayMonth(day), value: byDay.get(day)?.views ?? 0, title: `${dayMonth(day)}: ${byDay.get(day)?.views ?? 0} pages, ${byDay.get(day)?.people ?? 0} people` }));
   const last30 = days.filter((d) => d.day > addDays(today, -30));
@@ -134,6 +138,9 @@ export default async function AdminCompanyPage({ params }: { params: Promise<{ i
               ))}
             </dl>
           </Card>
+          <Card title="Help them set up">
+            <SupportAccessPanel orgId={id} state={supportState(access)} until={access?.expiresAt ? date(access.expiresAt) : null} />
+          </Card>
           <Card title="Set up">
             <YesNo
               rows={[
@@ -148,7 +155,7 @@ export default async function AdminCompanyPage({ params }: { params: Promise<{ i
       </div>
       <Panel className="overflow-hidden">
         <h2 className="px-4 pt-4 pb-3 font-semibold">People</h2>
-        <PeopleTable rows={team} now={u.now} />
+        <PeopleTable rows={team.filter((p) => p.active || p.name !== SUPPORT_NAME)} now={u.now} />
       </Panel>
       <div className="grid gap-4 xl:grid-cols-2">
         <Card title="What they use most" note="Page views by area, last 30 days.">

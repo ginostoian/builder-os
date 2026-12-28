@@ -13,7 +13,8 @@ export const getGuide = cache(async (): Promise<MyGuide> => {
   const [state, ent] = await Promise.all([withSession(session, (tx) => onboardingState(tx, session.orgId, session.memberId)), getEntitlement()]);
   return {
     ...guideFor(session.role, ent.plan, state.signals, state.skipped),
-    hidden: state.hidden,
+    // Not for our own support, who are there to help rather than to learn.
+    hidden: state.hidden || Boolean(session.support),
     tourDone: state.tourAt !== null,
     firstName: session.memberName.split(/\s+/)[0] ?? "",
   };

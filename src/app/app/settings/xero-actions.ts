@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { can } from "@/core/roles";
 import { xeroSettings } from "@/core/xero";
-import { getSession, withSession } from "@/auth/session";
+import { getActionSession, withSession } from "@/auth/session";
 import { deleteXeroConnection, getXeroConnection, queueXeroInvoicesSince, retryFailedXeroJobs, saveXeroSettings } from "@/db/xero";
 import { appOrigin } from "@/server/origin";
 import { hasFeature, upgradeMessage } from "@/server/plan";
@@ -20,7 +20,7 @@ const NOT_ADMIN = "Only an Admin can change the Xero connection.";
 const PAGE = "/app/settings/xero";
 
 async function admin() {
-  const session = await getSession();
+  const session = await getActionSession();
   return can(session.role, "settings.manage") ? session : null;
 }
 

@@ -7,7 +7,7 @@ import { setReleaseDate } from "@/db/retentions";
 import { InvoiceError, createInvoice as raiseInvoice, getInvoice, markPaid, markSent, markUnpaid, savePaymentSettings, voidInvoice, type InvoiceErrorReason } from "@/db/invoices";
 import { clientContact, ensurePortalToken, memberEmail } from "@/db/sending";
 import { hasFeature, planBlock } from "@/server/plan";
-import { getSession, withSession, type Session } from "@/auth/session";
+import { getActionSession, withSession, type Session } from "@/auth/session";
 import { emailConfigured } from "@/server/email";
 import { emailInvoice } from "@/server/invoice-mail";
 import { appOrigin } from "@/server/origin";
@@ -33,7 +33,7 @@ const MESSAGES: Record<InvoiceErrorReason, string> = {
 export type InvoiceActionResult = { ok: true; invoiceId?: string; emailed?: boolean; emailError?: string } | { ok: false; message: string };
 
 async function manager(): Promise<Session | null> {
-  const session = await getSession();
+  const session = await getActionSession();
   return can(session.role, "invoices.manage") && (await hasFeature("invoicing")) ? session : null;
 }
 
@@ -160,7 +160,7 @@ export type PaymentSettingsState = { status: "idle" | "saved" | "error"; errors?
 
 /** Bank details, payment terms and reminders. Admin only, like the rest of company settings. */
 export async function savePaymentDetails(form: FormData): Promise<PaymentSettingsState> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "settings.manage")) return { status: "error", message: "Only an Admin can change payment details." };
   const text = (k: string) => {
     const v = form.get(k);

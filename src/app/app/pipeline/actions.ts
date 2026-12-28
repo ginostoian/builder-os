@@ -34,7 +34,7 @@ import {
 import { memberEmail } from "@/db/sending";
 import { SurveyError } from "@/db/surveys";
 import { hasFeature, planBlock } from "@/server/plan";
-import { getSession, withSession, type Session } from "@/auth/session";
+import { getActionSession, withSession, type Session } from "@/auth/session";
 import { leadMergeValues, runCompanyAutomations, toParagraphs } from "@/server/automations";
 import { emailConfigured, sendEmail } from "@/server/email";
 import { appOrigin } from "@/server/origin";
@@ -49,7 +49,7 @@ const MESSAGES: Record<PipelineErrorReason, string> = {
 };
 
 async function allowed(permission: Permission): Promise<Session | null> {
-  const session = await getSession();
+  const session = await getActionSession();
   return can(session.role, permission) && (await hasFeature("pipeline")) ? session : null;
 }
 

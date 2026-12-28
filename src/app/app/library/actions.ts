@@ -10,7 +10,7 @@ import { id } from "@/core/schemas";
 import { parseBundleForm, parseServiceForm, type ServiceErrors } from "@/core/services";
 import { planImport, type ImportPlan } from "@/core/library-import";
 import { BundleError, createBundle, createService, deleteService, importServices, libraryKeys, setServiceArchived, updateBundle, updateService } from "@/db/services";
-import { getSession, withSession, type Session } from "@/auth/session";
+import { getActionSession, withSession, type Session } from "@/auth/session";
 import type { RecordActionResult } from "@/components/app/archive-panel";
 
 export type ServiceFormState = { status: "idle" | "saved" | "error"; errors?: ServiceErrors; message?: string };
@@ -24,8 +24,8 @@ const BUNDLE_ERRORS: Record<BundleError["reason"], ServiceFormState> = {
   too_expensive: { status: "error", message: "That would make a bundle cost more than £10m. Check the rates and quantities." },
 };
 
-async function manager(): Promise<Session | null> {
-  const session = await getSession();
+async function manager(support?: string): Promise<Session | null> {
+  const session = await getActionSession(support);
   return can(session.role, "library.manage") ? session : null;
 }
 
@@ -46,7 +46,7 @@ async function bundleSafe(run: () => Promise<ServiceFormState>): Promise<Service
 
 /** Create (`serviceId` null) or update a service. Changing a rate reprices the bundles that contain it. */
 export async function saveService(serviceId: string | null, form: FormData): Promise<ServiceFormState> {
-  const session = await manager();
+  const session = await manager("Added or changed a service");
   if (!session) return { status: "error", message: NOT_ALLOWED };
   if (serviceId !== null && !id.safeParse(serviceId).success) return { status: "error", message: NOT_FOUND };
   const parsed = parseServiceForm(form);
@@ -70,7 +70,7 @@ export async function saveService(serviceId: string | null, form: FormData): Pro
 
 /** Create (`bundleId` null) or update a bundle. Its price is worked out from its items on the server. */
 export async function saveBundle(bundleId: string | null, form: FormData): Promise<ServiceFormState> {
-  const session = await manager();
+  const session = await manager("Added or changed a bundle");
   if (!session) return { status: "error", message: NOT_ALLOWED };
   if (bundleId !== null && !id.safeParse(bundleId).success) return { status: "error", message: NOT_FOUND };
   const parsed = parseBundleForm(form);
@@ -122,7 +122,7 @@ export type ImportResult = { ok: true; added: number; skipped: number; failed: n
 
 /** Check a CSV against the library without writing anything. */
 export async function previewImport(text: string): Promise<ImportPlan> {
-  const session = await manager();
+  const session = await manager("read");
   if (!session) return { ok: false, error: NOT_ALLOWED };
   if (typeof text !== "string") return { ok: false, error: "That file couldn't be read." };
   const existing = await withSession(session, (tx) => libraryKeys(tx, session.orgId));
@@ -134,7 +134,7 @@ export async function previewImport(text: string): Promise<ImportPlan> {
  * one transaction. Duplicates and rows with errors are skipped.
  */
 export async function importLibrary(text: string): Promise<ImportResult> {
-  const session = await manager();
+  const session = await manager("Imported a price list");
   if (!session) return { ok: false, message: NOT_ALLOWED };
   if (typeof text !== "string") return { ok: false, message: "That file couldn't be read." };
   const unlimited = await hasFeature("unlimited_quotes");

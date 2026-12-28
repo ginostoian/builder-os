@@ -1,6 +1,6 @@
 "use server";
 
-import { getSession, withSession } from "@/auth/session";
+import { getActionSession, getSession, withSession } from "@/auth/session";
 import { id } from "@/core/schemas";
 import { listNotifications, markRead } from "@/db/notifications";
 import { search, type SearchHit } from "@/db/search";
@@ -14,7 +14,7 @@ import { hasFeature } from "@/server/plan";
 export type BellItem = { id: string; kind: string; title: string; body: string | null; href: string; read: boolean; at: string };
 
 export async function bellAction(): Promise<{ items: BellItem[]; unread: number }> {
-  const s = await getSession();
+  const s = await getActionSession("read");
   const { items, unread } = await withSession(s, (tx) => listNotifications(tx, s.orgId, s.memberId));
   return {
     unread,
@@ -25,13 +25,13 @@ export async function bellAction(): Promise<{ items: BellItem[]; unread: number 
 /** Mark one notification read, or all of mine with no id. */
 export async function markReadAction(notificationId?: string): Promise<void> {
   if (notificationId !== undefined && !id.safeParse(notificationId).success) return;
-  const s = await getSession();
+  const s = await getActionSession("read");
   await withSession(s, (tx) => markRead(tx, s.orgId, s.memberId, notificationId ?? null));
 }
 
 export async function searchAction(q: string): Promise<SearchHit[]> {
   if (typeof q !== "string") return [];
-  const s = await getSession();
+  const s = await getActionSession("read");
   return withSession(s, (tx) => search(tx, s.orgId, s.role, q));
 }
 
@@ -43,6 +43,8 @@ const ukHour = (d: Date) => Number(new Intl.DateTimeFormat("en-GB", { timeZone: 
 export async function activityAction(site: boolean, area?: string | null, phone?: boolean): Promise<void> {
   try {
     const s = await getSession();
+    // Our own support looking round isn't the company using the app.
+    if (s.support) return;
     const detail = isArea(area) ? area : null;
     const feature = detail && areaFeature(detail);
     const locked = Boolean(feature) && !(await hasFeature(feature!));

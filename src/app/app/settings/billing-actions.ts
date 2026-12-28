@@ -3,7 +3,7 @@
 import { and, eq } from "drizzle-orm";
 import { can } from "@/core/roles";
 import { CLIENT_ONLINE_PAYMENTS, PLAN_LABEL, type BillingInterval, type Plan } from "@/core/plans";
-import { getSession, withSession } from "@/auth/session";
+import { getActionSession, withSession } from "@/auth/session";
 import { billingFacts, setConnectAccount, setStripeCustomer } from "@/db/billing";
 import { members, organizations } from "@/db/schema";
 import { appOrigin } from "@/server/origin";
@@ -17,7 +17,7 @@ const NOT_SET_UP = "Billing isn't set up yet (Stripe keys are missing). Contact 
 
 /** Our Stripe customer for this company, made on first use. */
 async function customerFor(orgId: string, memberId: string): Promise<string> {
-  const s = await getSession();
+  const s = await getActionSession();
   const { facts, org, email } = await withSession(s, async (tx) => ({
     facts: await billingFacts(tx, orgId),
     org: (await tx.select({ name: organizations.name, tradingName: organizations.tradingName, vat: organizations.vatNumber }).from(organizations).where(eq(organizations.id, orgId)))[0],
@@ -35,7 +35,7 @@ async function customerFor(orgId: string, memberId: string): Promise<string> {
 
 /** Start paying for a plan: Stripe Checkout, then back to Settings → Billing. Changing plan goes through the portal. */
 export async function startCheckoutAction(plan: Plan, interval: BillingInterval = "month"): Promise<BillingRedirect> {
-  const s = await getSession();
+  const s = await getActionSession();
   if (!can(s.role, "settings.manage")) return { ok: false, message: NOT_ADMIN };
   if (!stripeConfigured()) return { ok: false, message: NOT_SET_UP };
   if (plan !== "essentials" && plan !== "pro") return { ok: false, message: "Choose Essentials or Pro." };
@@ -66,7 +66,7 @@ export async function startCheckoutAction(plan: Plan, interval: BillingInterval 
 
 /** Stripe's billing portal: change plan, card, invoices, cancel. */
 export async function openBillingPortalAction(): Promise<BillingRedirect> {
-  const s = await getSession();
+  const s = await getActionSession();
   if (!can(s.role, "settings.manage")) return { ok: false, message: NOT_ADMIN };
   if (!stripeConfigured()) return { ok: false, message: NOT_SET_UP };
   const facts = await withSession(s, (tx) => billingFacts(tx, s.orgId));
@@ -83,7 +83,7 @@ export async function openBillingPortalAction(): Promise<BillingRedirect> {
 
 /** Set up (or finish setting up) card and bank payments on invoices. */
 export async function connectOnboardingAction(): Promise<BillingRedirect> {
-  const s = await getSession();
+  const s = await getActionSession();
   if (!can(s.role, "settings.manage")) return { ok: false, message: "Only Admins can set up online payments." };
   if (!CLIENT_ONLINE_PAYMENTS) return { ok: false, message: "Online payments aren't available. Clients pay by bank transfer." };
   if (!stripeConfigured()) return { ok: false, message: NOT_SET_UP };
@@ -103,7 +103,7 @@ export async function connectOnboardingAction(): Promise<BillingRedirect> {
 
 /** The company's Stripe dashboard: payouts, payments, refunds. */
 export async function connectDashboardAction(): Promise<BillingRedirect> {
-  const s = await getSession();
+  const s = await getActionSession();
   if (!can(s.role, "settings.manage")) return { ok: false, message: "Only Admins can open the Stripe dashboard." };
   if (!stripeConfigured()) return { ok: false, message: NOT_SET_UP };
   const facts = await withSession(s, (tx) => billingFacts(tx, s.orgId));

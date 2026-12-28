@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { can } from "@/core/roles";
-import { getSession } from "@/auth/session";
+import { getActionSession } from "@/auth/session";
 import { appOrigin } from "@/server/origin";
 import { hasFeature } from "@/server/plan";
 import { xeroConfigured } from "@/server/xero/client";
@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   const origin = await appOrigin();
   const back = (query: string) => NextResponse.redirect(`${origin}/app/settings/xero?${query}`);
-  const session = await getSession();
+  const session = await getActionSession();
   const url = new URL(request.url);
   if (!(await checkXeroState(url.searchParams.get("state"), session.orgId))) return back("error=state");
   if (url.searchParams.get("error")) return back("error=cancelled");

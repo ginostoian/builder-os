@@ -4,13 +4,13 @@ import { revalidatePath } from "next/cache";
 import { can } from "@/core/roles";
 import { cisSettingsInput, id, workerCisInput } from "@/core/schemas";
 import { saveCisSettings, saveWorkerCis } from "@/db/cis";
-import { getSession, withSession } from "@/auth/session";
+import { getActionSession, withSession } from "@/auth/session";
 
 export type CisActionResult = { ok: true } | { ok: false; message: string };
 
 /** Turn CIS on or off and save the company's references. Admin only. */
 export async function saveCisSettingsAction(input: unknown): Promise<CisActionResult> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "settings.manage")) return { ok: false, message: "Only an Admin can change CIS settings." };
   const parsed = cisSettingsInput.safeParse(input);
   if (!parsed.success) {
@@ -30,7 +30,7 @@ export async function saveCisSettingsAction(input: unknown): Promise<CisActionRe
 
 /** A subcontractor's UTR and verified CIS status. Needs to edit the team and see costs. */
 export async function saveWorkerCisAction(workerId: string, input: unknown): Promise<CisActionResult> {
-  const session = await getSession();
+  const session = await getActionSession();
   if (!can(session.role, "team.edit") || !can(session.role, "costs.view")) return { ok: false, message: "Only Admins and the office can change CIS details." };
   if (!id.safeParse(workerId).success) return { ok: false, message: "This person was removed. Reload the page." };
   const parsed = workerCisInput.safeParse(input);

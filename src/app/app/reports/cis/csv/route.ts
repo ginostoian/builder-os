@@ -2,11 +2,11 @@ import { taxMonth } from "@/core/cis";
 import { can } from "@/core/roles";
 import { cisMonth } from "@/db/cis";
 import { toCsv } from "@/db/export";
-import { getSession, withSession } from "@/auth/session";
+import { getActionSession, withSession } from "@/auth/session";
 
 /** The tax month's CIS figures as a spreadsheet, one row per subcontractor (amounts in pounds). */
 export async function GET(request: Request) {
-  const session = await getSession();
+  const session = await getActionSession("read");
   if (!can(session.role, "costs.view")) return new Response("Not allowed", { status: 403 });
   const month = new URL(request.url).searchParams.get("month") ?? "";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(month) || Number.isNaN(Date.parse(`${month}T00:00:00Z`))) return new Response("Choose a month", { status: 400 });

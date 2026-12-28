@@ -23,7 +23,7 @@ import { formatGBP } from "@/core/money";
 import { longDate } from "@/core/quote-snapshot";
 import { appOrigin, portalUrl } from "@/server/origin";
 import { withSignIn } from "@/server/portal-auth";
-import { getSession, withSession, type Session } from "@/auth/session";
+import { getActionSession, withSession, type Session } from "@/auth/session";
 import type { RecordActionResult } from "@/components/app/archive-panel";
 
 export type NewQuoteState = { status: "idle" | "error"; errors?: { clientId?: string; title?: string }; message?: string };
@@ -31,14 +31,14 @@ export type SaveQuoteResult = { ok: true; version: number } | { ok: false; reaso
 
 const NOT_ALLOWED = "Your role can't change quotes.";
 
-async function editor(): Promise<Session | null> {
-  const session = await getSession();
+async function editor(support?: string): Promise<Session | null> {
+  const session = await getActionSession(support);
   return can(session.role, "quotes.edit") ? session : null;
 }
 
 /** Start a draft from the "New quote" form, then open it. */
 export async function startQuote(form: FormData): Promise<NewQuoteState> {
-  const session = await editor();
+  const session = await editor("Started a draft quote");
   if (!session) return { status: "error", message: NOT_ALLOWED };
   const title = form.get("title");
   const clientId = form.get("clientId");
@@ -67,7 +67,7 @@ export async function startQuote(form: FormData): Promise<NewQuoteState> {
  * save is applied in one transaction or not at all.
  */
 export async function saveQuoteChanges(input: unknown): Promise<SaveQuoteResult> {
-  const session = await editor();
+  const session = await editor("Changed a draft quote");
   if (!session) return { ok: false, reason: "not_allowed", message: NOT_ALLOWED };
   const parsed = quoteSave.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "invalid", message: "Some of these changes weren't valid, so they weren't saved. Reload and try again." };
@@ -89,7 +89,7 @@ export async function saveQuoteChanges(input: unknown): Promise<SaveQuoteResult>
 
 /** Floor plans that could go on a quote for this client. */
 export async function floorPlansForQuote(clientId: string) {
-  const session = await editor();
+  const session = await editor("read");
   if (!session) return { ok: false as const, message: NOT_ALLOWED };
   const blocked = await planBlock("floor_plans");
   if (blocked) return { ok: false as const, message: blocked };
@@ -251,7 +251,7 @@ export async function replyToClient(input: unknown): Promise<RecordActionResult>
 
 /** Copy a quote into a new draft and open it. */
 export async function duplicateQuoteAction(quoteId: string): Promise<RecordActionResult> {
-  const session = await editor();
+  const session = await editor("Copied a quote");
   if (!session) return { ok: false, message: NOT_ALLOWED };
   if (!id.safeParse(quoteId).success) return { ok: false, message: MESSAGES.not_found };
   let copy: string;
