@@ -2007,7 +2007,10 @@ export const qboConnections = pgTable(
     orgId: tenantId()
       .primaryKey()
       .references(() => organizations.id, { onDelete: "cascade" }),
+    /** A keyed fingerprint of the QuickBooks company id, for webhooks and "is it the same company?". */
     realmId: text("realm_id").notNull(),
+    /** The company id itself, encrypted like the tokens. */
+    realmSealed: text("realm_sealed").notNull().default(""),
     companyName: text("company_name").notNull(),
     accessToken: text("access_token").notNull(),
     refreshToken: text("refresh_token").notNull(),

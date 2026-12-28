@@ -1,0 +1,1 @@
+ALTER TABLE "qbo_connections" ADD COLUMN "realm_sealed" text DEFAULT '' NOT NULL;

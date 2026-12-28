@@ -267,6 +267,13 @@
       "when": 1798425304634,
       "tag": "0037_quickbooks",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1798491275712,
+      "tag": "0038_qbo_realm_sealed",
+      "breakpoints": true
     }
   ]
 }
