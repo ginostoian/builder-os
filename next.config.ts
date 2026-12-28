@@ -14,7 +14,28 @@ const common = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), payment=(), usb=(), interest-cohort=()" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
 ];
-const csp = (frameAncestors: string) => `base-uri 'self'; object-src 'none'; frame-ancestors ${frameAncestors}; upgrade-insecure-requests`;
+/**
+ * The public pages are built once and shared, so they can't carry a per-visit code: they allow inline scripts,
+ * but scripts, connections and forms only to ourselves. Signed-in pages get a stricter policy in src/proxy.ts.
+ */
+const dev = process.env.NODE_ENV === "development";
+const csp = (frameAncestors: string) =>
+  [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    `connect-src 'self'${dev ? " ws:" : ""}`,
+    "worker-src 'self' blob:",
+    "form-action 'self' https://checkout.stripe.com",
+    "base-uri 'self'",
+    "object-src 'none'",
+    `frame-ancestors ${frameAncestors}`,
+    ...(dev ? [] : ["upgrade-insecure-requests"]),
+  ].join("; ");
+/** Pages whose policy comes from src/proxy.ts. Keep in step with its matcher. */
+const SIGNED_IN = "app|m|admin|sign-in|sign-up|select-company|plan-limit|api";
 
 /** QuickBooks opens to customers when its live keys are set (src/core/quickbooks-live.ts). */
 const quickBooksLive = Boolean(
@@ -36,9 +57,11 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      { source: "/((?!enquire/|estimate/).*)", headers: [...common, { key: "X-Frame-Options", value: "DENY" }, { key: "Content-Security-Policy", value: csp("'none'") }] },
-      { source: "/enquire/:path*", headers: [...common, { key: "Content-Security-Policy", value: csp("https:") }] },
-      { source: "/estimate/:path*", headers: [...common, { key: "Content-Security-Policy", value: csp("https:") }] },
+      { source: "/:path*", headers: common },
+      { source: "/((?!enquire/|estimate/).*)", headers: [{ key: "X-Frame-Options", value: "DENY" }] },
+      { source: `/((?!(?:enquire|estimate)/|(?:${SIGNED_IN})(?:/|$)).*)`, headers: [{ key: "Content-Security-Policy", value: csp("'none'") }] },
+      { source: "/enquire/:path*", headers: [{ key: "Content-Security-Policy", value: csp("https:") }] },
+      { source: "/estimate/:path*", headers: [{ key: "Content-Security-Policy", value: csp("https:") }] },
     ];
   },
 };

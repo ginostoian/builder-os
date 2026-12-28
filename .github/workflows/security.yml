@@ -1,0 +1,23 @@
+name: Security check
+
+# Every morning: does anything the live app runs have a known serious security problem? A failed run emails
+# whoever last changed this file. Fix: update the package it names, run the tests, release.
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pnpm audit --prod --audit-level high

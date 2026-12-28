@@ -287,9 +287,9 @@ export async function findOrgsWithXero(): Promise<string[]> {
   return rows.map((row) => row.org_id);
 }
 
-/** The company connected to this QuickBooks company (its realm id), or null. For QuickBooks' webhooks. */
-export async function findOrgByQboRealm(realmId: string): Promise<string | null> {
-  const parsed = z.string().regex(/^\d{1,30}$/).safeParse(realmId);
+/** The company connected to this QuickBooks company (the fingerprint of its id, `realmKey`), or null. For QuickBooks' webhooks. */
+export async function findOrgByQboRealm(realmKey: string): Promise<string | null> {
+  const parsed = z.string().regex(/^[0-9a-f]{64}$/).safeParse(realmKey);
   if (!parsed.success) return null;
   const database = await checkedDb();
   const rows = await database.execute<{ org_id: string }>(sql`select org_id from app_qbo_org_by_realm(${parsed.data}) as org_id`);

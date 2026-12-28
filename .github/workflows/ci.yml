@@ -3,7 +3,8 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    # Working branches too, so a commit has already passed when it reaches main (which can then require it).
+    branches: [main, "claude/**"]
 
 concurrency:
   group: ci-${{ github.ref }}

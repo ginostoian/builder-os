@@ -32,7 +32,7 @@ export async function lockQboConnection(tx: Tx, orgId: string): Promise<QboConne
 export async function saveQboConnection(
   tx: Tx,
   orgId: string,
-  c: { realmId: string; companyName: string; accessToken: string; refreshToken: string; accessExpiresAt: Date; memberId: string },
+  c: { realmId: string; realmSealed: string; companyName: string; accessToken: string; refreshToken: string; accessExpiresAt: Date; memberId: string },
 ) {
   const existing = await getQboConnection(tx, orgId);
   const sameCompany = existing?.realmId === c.realmId;
@@ -41,6 +41,7 @@ export async function saveQboConnection(
   if (existing && !sameCompany) await tx.delete(qboJobs).where(eq(qboJobs.orgId, orgId));
   const values = {
     realmId: c.realmId,
+    realmSealed: c.realmSealed,
     companyName: c.companyName.slice(0, 200) || "QuickBooks",
     accessToken: c.accessToken,
     refreshToken: c.refreshToken,

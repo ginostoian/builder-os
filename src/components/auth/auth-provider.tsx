@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { ClerkProvider } from "@clerk/nextjs";
 import { SELECT_COMPANY_PATH } from "@/auth/paths";
 
@@ -5,9 +6,10 @@ import { SELECT_COMPANY_PATH } from "@/auth/paths";
  * Clerk, styled with the Design Guidelines tokens. Mounted only by the signed-in surfaces (/app, /m and the
  * auth pages), so the marketing site never loads Clerk's script.
  */
-export function AuthProvider({ children }: { children: React.ReactNode }) {
+export async function AuthProvider({ children }: { children: React.ReactNode }) {
   return (
     <ClerkProvider
+      nonce={(await headers()).get("x-nonce") ?? undefined}
       signInUrl="/sign-in"
       signUpUrl="/sign-up"
       signInFallbackRedirectUrl="/app"

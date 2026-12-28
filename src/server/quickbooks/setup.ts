@@ -9,7 +9,7 @@ import { ukToday } from "@/core/payment-plan";
 import { withTenant } from "@/db";
 import { getQboConnection, saveQboConnection, saveQboSettings } from "@/db/quickbooks";
 import { getXeroConnection } from "@/db/xero";
-import { callQuickBooks, exchangeCode, QboClient, revokeToken, sealTokens } from "./client";
+import { callQuickBooks, exchangeCode, QboClient, realmKey, revokeToken, sealToken, sealTokens } from "./client";
 
 /** That QuickBooks company is already connected to a different Builder OS company. */
 export class QuickBooksTakenError extends Error {}
@@ -57,7 +57,8 @@ export async function completeConnection(orgId: string, memberId: string, code: 
   try {
     await withTenant(orgId, (tx) =>
       saveQboConnection(tx, orgId, {
-        realmId,
+        realmId: realmKey(realmId),
+        realmSealed: sealToken(realmId),
         companyName,
         memberId,
         ...sealTokens(tokens),

@@ -1,0 +1,17 @@
+# Weekly pull requests for updates, grouped so there are only a few. Security fixes come straight away once
+# "Dependabot security updates" is on (repository Settings, Advanced Security).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

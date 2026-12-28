@@ -18,7 +18,7 @@ import { createQuote, getQuote, saveQuote } from "@/db/quotes";
 import { organizations, qboConnections, qboJobs } from "@/db/schema";
 import { sendQuote } from "@/db/sending";
 import { saveXeroConnection } from "@/db/xero";
-import { openToken, sealToken } from "./client";
+import { openToken, realmKey, sealToken } from "./client";
 import { runQuickBooksDaily } from "./daily";
 import { quickBooksReport } from "./reports";
 import { completeConnection, NotUkError, QuickBooksTakenError, XeroConnectedError } from "./setup";
@@ -320,6 +320,7 @@ async function newOrg() {
   return { orgId, memberId };
 }
 
+const realm = (id: string) => ({ realmId: realmKey(id), realmSealed: sealToken(id) });
 const tokens = () => ({
   accessToken: sealToken("access-0"),
   refreshToken: sealToken("refresh-0"),
@@ -338,7 +339,7 @@ async function connectedOrg() {
   const { orgId, memberId } = await newOrg();
   await withTenant(orgId, async (tx) => {
     await saveQboConnection(tx, orgId, {
-      realmId: newRealm(),
+      ...realm(newRealm()),
       companyName: "Sparks Electrical Ltd",
       memberId,
       ...tokens(),
@@ -730,8 +731,8 @@ describe("QuickBooks sync", () => {
 describe("Connecting QuickBooks", () => {
   it("sets a company up, finds it for webhooks, and keeps it to one owner and one set of books", async () => {
     const { orgId, memberId } = await newOrg();
-    const realm = newRealm();
-    expect(await completeConnection(orgId, memberId, "code", realm, "https://x.test/cb")).toBe("Sparks Electrical Ltd");
+    const realmId = newRealm();
+    expect(await completeConnection(orgId, memberId, "code", realmId, "https://x.test/cb")).toBe("Sparks Electrical Ltd");
     const conn = (await withTenant(orgId, (tx) => getQboConnection(tx, orgId)))!;
     expect(conn.settings).toMatchObject({
       itemId: fake.x.items[0].Id,
@@ -747,12 +748,16 @@ describe("Connecting QuickBooks", () => {
       IncomeAccountRef: { value: "1" },
     });
     expect(conn.accessToken).not.toContain("access");
-    expect(await findOrgByQboRealm(realm)).toBe(orgId);
+    expect(await findOrgByQboRealm(realmKey(realmId))).toBe(orgId);
+    // The company's id is never stored readably.
+    const saved = (await withTenant(orgId, (tx) => getQboConnection(tx, orgId)))!;
+    expect(JSON.stringify(saved)).not.toContain(realmId);
+    expect(openToken(saved.realmSealed)).toBe(realmId);
     expect(await findOrgByQboRealm("x' or 1=1")).toBeNull();
     expect(await findOrgsWithQbo()).toContain(orgId);
 
     const other = await newOrg();
-    await expect(completeConnection(other.orgId, other.memberId, "code", realm, "https://x.test/cb")).rejects.toBeInstanceOf(QuickBooksTakenError);
+    await expect(completeConnection(other.orgId, other.memberId, "code", realmId, "https://x.test/cb")).rejects.toBeInstanceOf(QuickBooksTakenError);
     fake.x.currency = "USD";
     await expect(completeConnection(other.orgId, other.memberId, "code", newRealm(), "https://x.test/cb")).rejects.toBeInstanceOf(NotUkError);
     expect(fake.x.revoked).toHaveLength(1);
@@ -779,6 +784,7 @@ describe("Connecting QuickBooks", () => {
       withTenant(orgId, (tx) =>
         saveQboConnection(tx, orgId, {
           realmId: r,
+          realmSealed: sealToken("1"),
           companyName: "S",
           memberId,
           ...tokens(),

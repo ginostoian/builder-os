@@ -6,7 +6,8 @@ export const dynamic = "force-dynamic";
 /**
  * Stored files (photos, documents, receipts, logos), read from storage and passed on. Everything but logos
  * and product catalogue pictures (both are shown to anyone) needs a signed link that hasn't expired (`privateUrl`): only pages that already checked who's asking hand
- * those out. File names are random and never reused, so browsers may keep their copy.
+ * those out. Browsers may keep the public ones (names are random and
+ * never reused) but no copy of anything private.
  */
 export async function GET(request: Request, { params }: { params: Promise<{ key: string[] }> }) {
   const key = (await params).key.join("/");
@@ -22,7 +23,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ key:
       "Content-Type": file.mime,
       ...(stored.length ? { "Content-Length": stored.length } : {}),
       "Content-Disposition": "inline",
-      "Cache-Control": isPublic ? "public, max-age=31536000, s-maxage=31536000, immutable" : "private, max-age=43200, immutable",
+      "Cache-Control": isPublic ? "public, max-age=31536000, s-maxage=31536000, immutable" : "private, no-store",
       "X-Robots-Tag": "noindex",
     },
   });

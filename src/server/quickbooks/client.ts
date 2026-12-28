@@ -8,10 +8,14 @@ import { explainQboError, qboFaults, QBO_API, QBO_AUTHORIZE_URL, QBO_MINOR_VERSI
 import { TOKEN_REFRESH_MARGIN_MS } from "@/core/xero";
 import { withTenant } from "@/db";
 import { lockQboConnection, markQboReconnect, saveQboTokens } from "@/db/quickbooks";
+import { appSignature } from "../rate-limit";
 import { tokenBox } from "../token-box";
 
 const TIMEOUT_MS = 20_000;
 export const { seal: sealToken, open: openToken } = tokenBox("QUICKBOOKS_TOKEN_KEY", "quickbooks-tokens");
+
+/** How we recognise a QuickBooks company without storing its id: a keyed fingerprint. The id itself is stored encrypted. */
+export const realmKey = (realmId: string) => appSignature(`quickbooks-realm\n${realmId}`);
 
 const sandbox = () => process.env.QUICKBOOKS_ENVIRONMENT?.trim().toLowerCase() === "sandbox";
 export const quickBooksConfigured = () => Boolean(process.env.QUICKBOOKS_CLIENT_ID?.trim() && process.env.QUICKBOOKS_CLIENT_SECRET?.trim());
@@ -97,8 +101,13 @@ async function accessToken(orgId: string, force = false): Promise<{ token: strin
   const result = await withTenant(orgId, async (tx) => {
     const c = await lockQboConnection(tx, orgId);
     if (!c || c.status === "reconnect") return { status: 401 };
+    const realmId = openToken(c.realmSealed);
+    if (!realmId) {
+      await markQboReconnect(tx, orgId, "QuickBooks needs you to connect again (the saved sign-in couldn't be read).");
+      return { status: 401 };
+    }
     const current = openToken(c.accessToken);
-    if (current && !force && c.accessExpiresAt.getTime() - Date.now() > TOKEN_REFRESH_MARGIN_MS) return { token: current, realmId: c.realmId };
+    if (current && !force && c.accessExpiresAt.getTime() - Date.now() > TOKEN_REFRESH_MARGIN_MS) return { token: current, realmId };
     const refresh = openToken(c.refreshToken);
     if (!refresh) {
       await markQboReconnect(tx, orgId, "QuickBooks needs you to connect again (the saved sign-in couldn't be read).");
@@ -111,7 +120,7 @@ async function accessToken(orgId: string, force = false): Promise<{ token: strin
       });
       // Nothing after this may throw: the new refresh token must be saved, or the connection is lost.
       await saveQboTokens(tx, orgId, sealTokens(fresh));
-      return { token: fresh.access_token, realmId: c.realmId };
+      return { token: fresh.access_token, realmId };
     } catch (error) {
       const problem = error instanceof QboApiError ? explainQboError(error.status, error.body) : null;
       if (!problem?.reconnect) return { status: 503 };

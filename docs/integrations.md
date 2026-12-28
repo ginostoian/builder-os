@@ -207,7 +207,7 @@ How it differs from Xero:
 - **Numbers are kept only if the company has Custom transaction numbers on.** Settings warns when it's off.
 - **Repeats are safe**: every create carries a `requestid`, and we look for the invoice number first.
 - Voided invoices have a zero balance like paid ones, so `isPaid` never trusts the balance alone.
-- Links remember which QuickBooks company (`realm_id`) they belong to: its ids are small numbers that repeat between companies.
+- Links remember which QuickBooks company (`realm_id`) they belong to: its ids are small numbers that repeat between companies. `realm_id` holds a keyed fingerprint (`realmKey`), and the id itself is encrypted in `realm_sealed`.
 
 Setup:
 1. At developer.intuit.com, create an app with the **QuickBooks Online Accounting** scope (My Hub, App dashboard). It has **Development** (sandbox) and **Production** settings, each with its own keys, redirect URIs and webhooks.
@@ -245,7 +245,7 @@ No personal data is sent: no user details, cookies, headers, request bodies or q
 
 - `GET /api/health` answers 200 with `{ ok: true }` when the app is up and can reach its database, and 503 when it can't. Point an uptime monitor at it (Better Stack, UptimeRobot or similar; every minute, alert by email or SMS).
 - **Daily job heartbeat.** Create a heartbeat check in the same monitor (expect one ping a day, with a few hours' grace) and set `CRON_HEARTBEAT_URL` to its URL. The daily job pings it when it finishes, so you hear if reminders stop going out.
-- **Free backstop.** The GitHub workflow `.github/workflows/uptime.yml` checks `/api/health` and the home page every 10 minutes. Set the repository variable `PRODUCTION_URL` (Settings → Secrets and variables → Actions → Variables). A failed run emails whoever last changed the workflow.
+- **Free backstop.** The GitHub workflow `.github/workflows/uptime.yml` checks `/api/health` and the home page every hour (a private repository has a monthly allowance of minutes). Set the repository variable `PRODUCTION_URL` (Settings → Secrets and variables → Actions → Variables). A failed run emails whoever last changed the workflow.
 
 ## Search engines (SEO)
 
@@ -272,7 +272,7 @@ The quote and invoice templates run entirely in the browser: drafts and the logo
 
 - `APP_SECRET`: a long random value (`openssl rand -hex 32`) that signs public form tokens and keys the rate-limit counters. Without it, one is derived from `CLERK_SECRET_KEY`. If you set it later, open forms need a reload.
 - **Rate limits and bots.** Public forms and actions are rate-limited per visitor (IP address) and per target (email address): enquiries, "find my portal", sign-in codes and links, bookings, portal comments and decisions, paying online, and reading receipts. Counters live in Postgres (`rate_limits`) and only hold hashes. The enquiry form and "find my portal" also carry a signed token from when the page was served. Instant or forged submissions, the hidden honeypot field, and messages full of links are dropped quietly, without telling the bot.
-- **Headers.** Every response sends HSTS, `X-Content-Type-Options: nosniff`, a strict referrer policy and a permissions policy. Pages can't be framed by other sites, except the web enquiry form, which is meant to be embedded.
+- **Headers.** Every response sends HSTS, `X-Content-Type-Options: nosniff`, a strict referrer policy and a permissions policy. Pages can't be framed by other sites, except the web enquiry form and cost estimator, which are meant to be embedded. The Content Security Policy, breach plan and regular checks are in `security.md`.
 - In production, links in emails always use `APP_URL` (or Vercel's production domain), never the request's host.
 
 ## Privacy (UK GDPR)

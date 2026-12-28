@@ -1,6 +1,7 @@
 import { after } from "next/server";
 import { validQuickBooksSignature, webhookChanges } from "@/core/quickbooks";
 import { findOrgByQboRealm } from "@/db";
+import { realmKey } from "@/server/quickbooks/client";
 import { pullPayments } from "@/server/quickbooks/sync";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +32,7 @@ export async function POST(request: Request) {
     after(async () => {
       for (const [realmId, r] of byRealm) {
         try {
-          const orgId = await findOrgByQboRealm(realmId);
+          const orgId = await findOrgByQboRealm(realmKey(realmId));
           if (orgId) await pullPayments(orgId, r.all ? undefined : [...r.ids]);
         } catch (error) {
           console.error("QuickBooks webhook processing failed", error instanceof Error ? error.message : error);
