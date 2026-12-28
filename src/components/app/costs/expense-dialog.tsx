@@ -386,7 +386,7 @@ export function ReceiptThumb({ url, pdf, onRemove, disabled }: { url: string; pd
         )}
       </a>
       {onRemove && (
-        <button type="button" onClick={onRemove} disabled={disabled} aria-label="Remove receipt" className="absolute -top-1.5 -right-1.5 hidden size-5 items-center justify-center rounded-full bg-ink text-on-ink group-hover:flex">
+        <button type="button" onClick={onRemove} disabled={disabled} aria-label="Remove receipt" className="absolute -top-1.5 -right-1.5 hidden size-5 items-center justify-center rounded-full bg-ink text-on-ink group-hover:flex pointer-coarse:flex">
           <X className="size-3" />
         </button>
       )}

@@ -503,7 +503,7 @@ function Photos({ variationId, initial, enabled }: { variationId: string; initia
                   if (r.ok) setPhotos((ps) => ps.filter((x) => x.key !== p.key));
                   else setError(r.message);
                 }}
-                className="absolute top-1.5 right-1.5 grid size-7 place-items-center rounded-full bg-night/70 text-white opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [&_svg]:size-3.5"
+                className="absolute top-1.5 right-1.5 grid size-7 place-items-center rounded-full bg-night/70 text-white opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 focus-visible:opacity-100 [&_svg]:size-3.5"
               >
                 <X />
               </button>

@@ -142,7 +142,7 @@ function SampleDataQuestion({ firstName, askCompany, onDone }: { firstName: stri
     <Dialog.Root open onOpenChange={(o) => !o && !pending && (aboutThem ? setAboutThem(false) : answer("decline"))}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-night/30 dark:bg-black/60 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 w-[min(480px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-card p-6 text-[13.5px] text-ink shadow-pop outline-none">
+        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-32px)] w-[min(480px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-2xl bg-card p-6 text-[13.5px] text-ink shadow-pop outline-none">
           <Sparkles className="size-5 text-brand" />
           <Dialog.Title className="mt-3 text-[19px] font-semibold tracking-[-0.01em]">Welcome to Builder OS{firstName ? `, ${firstName}` : ""}</Dialog.Title>
           {aboutThem ? (

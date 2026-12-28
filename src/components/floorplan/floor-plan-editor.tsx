@@ -230,7 +230,7 @@ export function FloorPlanEditor({ plan, links, quotes }: { plan: Plan; links: Pl
             </Button>
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
-            <DropdownMenu.Content align="end" sideOffset={6} className="z-50 w-[220px] rounded-xl bg-popover p-1 text-[13px] text-ink shadow-pop">
+            <DropdownMenu.Content align="end" sideOffset={6} className="z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] w-[220px] overflow-y-auto rounded-xl bg-popover p-1 text-[13px] text-ink shadow-pop">
               {canQuote && (
                 <DropdownMenu.Item className={cn(menuItem, "sm:hidden")} onSelect={() => setDialog("quote")}>
                   <FileSpreadsheet />
