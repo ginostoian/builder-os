@@ -6,6 +6,7 @@ import { can } from "@/core/roles";
 import { xeroSettings } from "@/core/xero";
 import { getActionSession, withSession } from "@/auth/session";
 import { deleteXeroConnection, getXeroConnection, queueXeroInvoicesSince, retryFailedXeroJobs, saveXeroSettings } from "@/db/xero";
+import { getQboConnection } from "@/db/quickbooks";
 import { appOrigin } from "@/server/origin";
 import { hasFeature, upgradeMessage } from "@/server/plan";
 import { authorizeUrl, removeTenant, revokeRefreshToken, xeroConfigured } from "@/server/xero/client";
@@ -30,6 +31,7 @@ export async function connectXeroAction(): Promise<XeroActionResult> {
   if (!session) return { ok: false, message: NOT_ADMIN };
   if (!xeroConfigured()) return { ok: false, message: "Xero isn't available yet. Contact Builder OS support." };
   if (!(await hasFeature("invoicing"))) return { ok: false, message: upgradeMessage("invoicing") };
+  if (await withSession(session, (tx) => getQboConnection(tx, session.orgId))) return { ok: false, message: "You're connected to QuickBooks. Disconnect it in Settings, QuickBooks first." };
   const state = await startXeroState(session.orgId);
   return { ok: true, url: authorizeUrl(xeroRedirectUri(await appOrigin()), state) };
 }

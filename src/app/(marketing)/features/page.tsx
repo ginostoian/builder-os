@@ -29,7 +29,8 @@ import type { ScreenId } from "@/components/app/routes";
 import { siteLinks } from "@/components/marketing/links";
 import { CheckItem, Container, H1, H2, LightCtaCard, PrimaryCta, SecondaryCta } from "@/components/marketing/pieces";
 import { Badge } from "@/components/ui/badge";
-import { ReverseChargeInvoice, XeroFlow } from "@/components/marketing/books";
+import { QUICKBOOKS_LIVE } from "@/core/quickbooks-live";
+import { BOOKS_NAMES, BooksFlow, ReverseChargeInvoice } from "@/components/marketing/books";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({ title: "Features: quoting, invoicing, projects and CRM for builders", description: "Get quotes out the same day, extras signed before you start, stages paid on time and every job in view. Built for how UK renovation jobs run.", path: "/features" });
@@ -161,7 +162,7 @@ const jump: [string, LucideIcon, string][] = [
   ["Client portal", Globe, "portal"],
   ["Variations", FileDiff, "variations"],
   ["Payments", Receipt, "payments"],
-  ["Xero & VAT", BookCheck, "accounts"],
+  ["Accounts & VAT", BookCheck, "accounts"],
   ["Contracts", FilePenLine, "contracts"],
   ["Projects", SquareKanban, "projects"],
   ["Safety", ShieldCheck, "safety"],
@@ -334,16 +335,16 @@ export default function FeaturesPage() {
             <div className="flex flex-col gap-3.5">
               <Eyebrow className="flex items-center gap-2">
                 <BookCheck className="size-3.5" />
-                Xero & VAT
+                Accounts & VAT
               </Eyebrow>
               <H2 className="text-[clamp(30px,3.6vw,44px)] leading-[1.05]">Do it once, not twice.</H2>
             </div>
             <div className="flex flex-col gap-[18px] pt-1">
               <p className="text-[17px] leading-[1.6] text-pretty text-ink-2">
-                Every invoice you retype into Xero is a chance to get it wrong. Raise it here and it&apos;s there, with the right VAT code and the job it belongs to. When the money&apos;s matched in Xero, it&apos;s marked paid here and the reminders stop. Working for a main contractor? The reverse charge is handled on every quote and invoice, with HMRC&apos;s wording.
+                Every invoice you retype into {BOOKS_NAMES} is a chance to get it wrong. Raise it here and it&apos;s there, with the right VAT code and the job it belongs to. When the money&apos;s matched in your books, it&apos;s marked paid here and the reminders stop. Working for a main contractor? The reverse charge is handled on every quote and invoice, with HMRC&apos;s wording.
               </p>
               <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-x-5 gap-y-2.5">
-                {["Never type an invoice into Xero again", "Payments matched both ways, never twice", "Reverse charge invoices right first time", "Real profit per job from Xero's figures"].map((p) => (
+                {["Never type an invoice twice", "Payments matched both ways, never twice", "Reverse charge invoices right first time", `Real profit per job from ${BOOKS_NAMES}`].map((p) => (
                   <CheckItem key={p} iconClassName="text-ink">
                     {p}
                   </CheckItem>
@@ -352,11 +353,14 @@ export default function FeaturesPage() {
             </div>
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] items-start gap-4 rounded-[22px] bg-line p-[clamp(16px,3vw,32px)] shadow-[inset_0_0_0_1px_var(--border)]">
-            <XeroFlow />
+            <BooksFlow />
             <div className="flex flex-col gap-3">
               <ReverseChargeInvoice />
               <Link href="/integrations/xero" className="rounded-[14px] bg-card px-4 py-3 text-[14px] font-medium shadow-ring hover:bg-hover">
                 How Builder OS works with Xero →
+              </Link>
+              <Link href="/integrations/quickbooks" className="rounded-[14px] bg-card px-4 py-3 text-[14px] font-medium shadow-ring hover:bg-hover">
+                {QUICKBOOKS_LIVE ? "How Builder OS works with QuickBooks" : "QuickBooks: coming soon"} →
               </Link>
             </div>
           </div>

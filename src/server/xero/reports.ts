@@ -7,19 +7,10 @@ import { addDays, ukToday } from "@/core/payment-plan";
 import { bankBalances, profitAndLoss, profitByOption, xeroDate } from "@/core/xero";
 import { withTenant } from "@/db";
 import { getXeroConnection } from "@/db/xero";
+import type { BooksReport } from "../books-report";
 import { XeroApiError, XeroClient } from "./client";
 
-export type XeroReport = {
-  organisation: string;
-  from: string;
-  to: string;
-  bank: { account: string; balance: number }[];
-  pnl: ReturnType<typeof profitAndLoss>;
-  owed: { total: number; overdue: number; count: number };
-  jobs: { option: string; income: number; costs: number; profit: number }[] | null;
-};
-
-export async function xeroReport(orgId: string): Promise<XeroReport | { error: string } | null> {
+export async function xeroReport(orgId: string): Promise<BooksReport | { error: string } | null> {
   const conn = await withTenant(orgId, (tx) => getXeroConnection(tx, orgId));
   if (!conn?.settings) return null;
   const to = ukToday();

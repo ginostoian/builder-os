@@ -5,6 +5,7 @@
  * apply to them. Steps a role can't do, or a plan doesn't include, are left out or shown locked.
  */
 import { planHas, type Feature, type Plan } from "./plans";
+import { QUICKBOOKS_LIVE } from "./quickbooks-live";
 import { can, type Permission, type Role } from "./roles";
 
 /** What the company has done, read from its data (see `onboardingSignals`). */
@@ -24,6 +25,7 @@ export const SIGNALS = [
   "payment_plan",
   "invoice",
   "online_payments",
+  "books",
   "project",
   "contract",
   "site_app",
@@ -217,6 +219,20 @@ export const CHAPTERS: Chapter[] = [
         href: "/app/payments",
         cta: "Go to payments",
         needs: "invoices.manage",
+        feature: "invoicing",
+      },
+      {
+        id: "books",
+        title: "Connect Xero or QuickBooks",
+        why: "Invoices and payments go into your accounts by themselves, so you never type them in twice.",
+        how: [
+          QUICKBOOKS_LIVE ? "Go to Settings, choose Xero or QuickBooks, and sign in. It takes about a minute." : "Go to Settings, choose Xero, and sign in. It takes about a minute.",
+          "Each invoice goes across with the right VAT code and its job. When it's paid there, it's marked paid here.",
+          QUICKBOOKS_LIVE ? "Use something else, or nothing? Skip this step." : "QuickBooks is coming soon. If that's yours, or you use something else, skip this step.",
+        ],
+        href: "/app/settings/xero",
+        cta: "Connect your accounts",
+        needs: "settings.manage",
         feature: "invoicing",
       },
     ],

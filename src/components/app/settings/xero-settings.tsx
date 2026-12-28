@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, CheckCircle2, RefreshCw } from "lucide-react";
+import { CheckCircle2, RefreshCw } from "lucide-react";
 import {
   connectXeroAction,
   createJobsCategoryAction,
@@ -16,10 +16,9 @@ import {
 import { Panel } from "@/components/app/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { formatGBP } from "@/core/money";
-import { invoiceRef } from "@/core/payment-plan";
 import type { XeroSettings } from "@/core/xero";
 import { Field, control } from "../form-fields";
+import { SentList, Warning, type BooksJobView } from "./books-panels";
 
 export type XeroChoicesView = {
   salesAccounts: { code: string; name: string }[];
@@ -28,21 +27,10 @@ export type XeroChoicesView = {
   reverseChargeReady: boolean;
 };
 
-export type XeroJobView = {
-  id: string;
-  status: "pending" | "done" | "failed";
-  lastError: string | null;
-  updatedAt: string;
-  invoiceId: string;
-  invoiceNumber: number;
-  invoiceStatus: string;
-  totalPence: number;
-};
-
 export type XeroView =
   | { state: "unavailable" }
   | { state: "upgrade" }
-  | { state: "disconnected" }
+  | { state: "disconnected"; other: boolean }
   | {
       state: "connected" | "reconnect";
       tenantName: string;
@@ -53,7 +41,7 @@ export type XeroView =
       choicesError: string | null;
       usesReverseCharge: boolean;
       takesOnlinePayments: boolean;
-      activity: { recent: XeroJobView[]; pending: number; failed: number; done: number };
+      activity: { recent: BooksJobView[]; pending: number; failed: number; done: number };
     };
 
 const BENEFITS = [
@@ -113,7 +101,15 @@ export function XeroSettingsPanel({ view, canEdit, notice }: { view: XeroView; c
     return (
       <Panel className="flex max-w-[720px] flex-col gap-4 p-5">
         <Intro />
-        {canEdit ? (
+        {view.other ? (
+          <p className="text-ink-2">
+            You&apos;re connected to QuickBooks. A company uses one or the other, so{" "}
+            <Link href="/app/settings/quickbooks" className="underline underline-offset-2">
+              disconnect QuickBooks
+            </Link>{" "}
+            first.
+          </p>
+        ) : canEdit ? (
           <div className="flex flex-wrap items-center gap-3">
             <Button onClick={() => run(connectXeroAction)} disabled={pending}>
               {pending ? "Opening Xero…" : "Connect to Xero"}
@@ -124,6 +120,14 @@ export function XeroSettingsPanel({ view, canEdit, notice }: { view: XeroView; c
           <p className="text-[12.5px] text-subtle">Ask an Admin to connect your Xero.</p>
         )}
         {status}
+        {!view.other && (
+          <p className="border-t border-muted pt-3 text-[12.5px] text-subtle">
+            Use QuickBooks instead?{" "}
+            <Link href="/app/settings/quickbooks" className="underline underline-offset-2">
+              Go to QuickBooks
+            </Link>
+          </p>
+        )}
       </Panel>
     );
 
@@ -199,33 +203,7 @@ export function XeroSettingsPanel({ view, canEdit, notice }: { view: XeroView; c
             </div>
           )}
         </div>
-        {activity.recent.length === 0 ? (
-          <p className="mt-2 text-ink-2">New invoices go to Xero as soon as you raise them. To send earlier ones, set the start date below and press Send invoices from.</p>
-        ) : (
-          <ul className="mt-3 flex flex-col divide-y divide-muted">
-            {activity.recent.map((j) => (
-              <li key={j.id} className="flex items-start gap-3 py-2.5">
-                {j.status === "done" ? (
-                  <CheckCircle2 className="mt-0.5 size-4 flex-none text-success" />
-                ) : j.status === "failed" ? (
-                  <AlertTriangle className="mt-0.5 size-4 flex-none text-danger" />
-                ) : (
-                  <RefreshCw className="mt-0.5 size-4 flex-none text-subtle" />
-                )}
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline gap-x-2">
-                    <Link href={`/app/invoices/${j.invoiceId}`} className="font-mono text-[12.5px] underline-offset-2 hover:underline">
-                      {invoiceRef(j.invoiceNumber)}
-                    </Link>
-                    <span className="tabular text-[12.5px] text-ink-2">{formatGBP(j.totalPence)}</span>
-                    <span className="text-[12px] text-subtle">{j.status === "done" ? "In Xero" : j.status === "failed" ? "Needs attention" : "Waiting to send"}</span>
-                  </div>
-                  {j.lastError && <p className={j.status === "failed" ? "text-[12.5px] text-danger" : "text-[12.5px] text-ink-2"}>{j.lastError}</p>}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+        <SentList system="Xero" recent={activity.recent} />
       </Panel>
     </div>
   );
@@ -244,15 +222,6 @@ function Intro() {
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-function Warning({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="mt-3 flex items-start gap-2 rounded-lg bg-warning-soft px-3 py-2.5 text-[12.5px] text-ink">
-      <AlertTriangle className="mt-0.5 size-4 flex-none text-warning" />
-      <div>{children}</div>
     </div>
   );
 }

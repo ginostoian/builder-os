@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BOOKS_NAMES } from "@/components/marketing/books";
 import Link from "next/link";
 import { ReverseChargeChecker } from "@/components/tools/reverse-charge-checker";
 import { ToolPage, type Faq } from "@/components/tools/tool-page";
@@ -59,8 +60,8 @@ export default function ReverseChargeCheckerPage() {
       calculator={<ReverseChargeChecker />}
       cta={{
         title: "Never check the reverse charge rules again.",
-        body: "Mark a client as a reverse charge contractor once. Every quote, variation and invoice for them then shows the VAT without charging it, with HMRC's wording, and goes to Xero with the right tax code.",
-        points: ["The reverse charge on every quote and invoice", "HMRC's wording added for you", "Synced to Xero with the right VAT codes", "CIS deductions on subcontractor payments"],
+        body: `Mark a client as a reverse charge contractor once. Every quote, variation and invoice for them then shows the VAT without charging it, with HMRC's wording, and invoices go to ${BOOKS_NAMES} with the right tax code.`,
+        points: ["The reverse charge on every quote and invoice", "HMRC's wording added for you", `Synced to ${BOOKS_NAMES} with the right VAT codes`, "CIS deductions on subcontractor payments"],
       }}
       faqs={faqs}
       disclaimer="This checker follows HMRC's VAT domestic reverse charge guidance as of October 2026. It's a guide, not tax advice: for unusual cases, check HMRC's technical guide or ask your accountant."

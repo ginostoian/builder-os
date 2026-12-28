@@ -1,6 +1,10 @@
 /**
  * Plans are per company, not per seat. Amounts must match src/core/plans.ts.
  */
+import { QUICKBOOKS_LIVE } from "@/core/quickbooks-live";
+
+const BOOKS = QUICKBOOKS_LIVE ? "Xero or QuickBooks" : "Xero";
+
 export type Plan = {
   id: "free" | "essentials" | "pro";
   name: string;
@@ -61,7 +65,7 @@ export const plans: Plan[] = [
       "Payment plans & stage payments",
       "Invoices with automatic reminders",
       "Retention tracked until it's paid",
-      "Invoices & payments synced to Xero",
+      `Invoices & payments synced to ${BOOKS}`,
       "Unlimited service library & bundles",
       "Your branding on quotes & invoices",
     ],
@@ -87,7 +91,7 @@ export const plans: Plan[] = [
       "One calendar for every job & visit",
       "Email automations",
       "Margins across every job & win rate",
-      "Profit per job from your Xero",
+      `Profit per job from your ${BOOKS}`,
       "Priority support & free data import",
     ],
   },
@@ -122,6 +126,7 @@ export const comparison: { group: string; rows: [string, Cell, Cell, Cell][] }[]
       ["Aged debt, statements & letters before action", false, true, true],
       ["VAT reverse charge", "On quotes", true, true],
       ["Xero: invoices & payments synced", false, true, true],
+      ["QuickBooks: invoices & payments synced", false, ...(QUICKBOOKS_LIVE ? ([true, true] as const) : (["Coming soon", "Coming soon"] as const))],
     ],
   },
   {
@@ -161,7 +166,9 @@ export const faqs: [string, string][] = [
   ["Will my lads actually use it?", "They check in, tick off a job and take a photo. It works without signal and never shows them your prices."],
   ["Can I switch plans later?", "Any time. Changes apply straight away, and what you've already paid counts towards the new plan. Your data stays put."],
   ["Do you handle VAT?", "Yes. Quotes and invoices use standard, reduced or zero rates, and the domestic reverse charge for main contractor work, with HMRC's wording on the invoice. Our prices shown exclude VAT."],
-  ["Does it work with Xero?", "Yes, on Essentials and Pro. Invoices and payments go to Xero automatically with the right VAT codes, and invoices paid in Xero are marked paid here. Pro adds profit per job from your Xero figures."],
+  QUICKBOOKS_LIVE
+    ? ["Does it work with Xero or QuickBooks?", "Yes, both, on Essentials and Pro. Invoices and payments go across automatically with the right VAT codes, and invoices paid there are marked paid here. Pro adds profit per job from their figures."]
+    : ["Does it work with Xero or QuickBooks?", "Xero, yes, on Essentials and Pro. Invoices and payments go to Xero automatically with the right VAT codes, and invoices paid in Xero are marked paid here. Pro adds profit per job from your Xero figures. QuickBooks is coming soon, on the same plans."],
   ["How do clients pay invoices?", "By bank transfer, to the account details on your invoice. The money goes straight to you. We don't handle it or take a cut."],
   ["Can you move my clients and price list across?", "Yes. You can upload both yourself from a spreadsheet, in a few minutes. Or on any paid plan, send us your files and allow us into your account for up to 7 days, and we'll do it for you. We never ask for your password, we can't send anything to your clients, and you can see what we did."],
   ["What happens if I cancel?", "An Admin can export everything (every client, quote, invoice and job) in one download from Settings, as spreadsheets. No exit fee, no notice period, and we won't ring you to talk you out of it."],

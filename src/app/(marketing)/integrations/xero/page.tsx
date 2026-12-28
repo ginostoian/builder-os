@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { BadgeCheck, BookCheck, ChartColumn, Landmark, ReceiptText, ShieldCheck } from "lucide-react";
 import { Eyebrow } from "@/components/brand";
-import { ReverseChargeInvoice, XeroFlow } from "@/components/marketing/books";
+import { BooksFlow, ReverseChargeInvoice } from "@/components/marketing/books";
 import { siteLinks } from "@/components/marketing/links";
 import { Container, DarkCtaBand, H1, H2, PrimaryCta, SecondaryCta } from "@/components/marketing/pieces";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -107,7 +107,7 @@ export default function XeroIntegrationPage() {
             </div>
           </div>
           <div className="rounded-[22px] bg-line p-[clamp(16px,3vw,28px)] shadow-[inset_0_0_0_1px_var(--border)]">
-            <XeroFlow />
+            <BooksFlow />
           </div>
         </Container>
       </section>

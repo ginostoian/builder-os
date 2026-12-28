@@ -2,7 +2,7 @@
 
 import { CancelError, cancelContract } from "@/db/cancellations";
 import { emailCancelled } from "@/server/contract-mail";
-import { xeroLater } from "@/server/xero/sync";
+import { booksLater } from "@/server/books";
 import { FREE_QUOTES_PER_MONTH } from "@/core/plans";
 import { ukToday } from "@/core/payment-plan";
 import { londonToUtc } from "@/core/surveys";
@@ -197,7 +197,7 @@ export async function recordCancellation(quoteId: string, input: unknown): Promi
   if (!id.safeParse(quoteId).success || !parsed.success) return { ok: false, message: "Say who told you, and check your note." };
   try {
     const r = await withSession(session, (tx) => cancelContract(tx, session.orgId, { quoteId }, { ...parsed.data, memberId: session.memberId }));
-    for (const invoiceId of r.voided) xeroLater(session.orgId, invoiceId);
+    for (const invoiceId of r.voided) booksLater(session.orgId, invoiceId);
     after(() => emailCancelled(session.orgId, quoteId));
   } catch (error) {
     if (error instanceof CancelError) return { ok: false, message: "This quote isn't accepted any more. Reload the page." };

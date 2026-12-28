@@ -10,6 +10,7 @@ import { PROJECT_STATUS_LABEL } from "@/core/projects";
 import { formatMinutes } from "@/core/team";
 import { costingReport } from "@/db/costs";
 import { cisSettings } from "@/db/cis";
+import { getQboConnection } from "@/db/quickbooks";
 import { getXeroConnection } from "@/db/xero";
 import { Button } from "@/components/ui/button";
 import { requirePermission, withSession } from "@/auth/session";
@@ -32,9 +33,10 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   const session = await requirePermission("costs.view");
   const raw = (await searchParams).filter;
   const filter = FILTERS.find((f) => f.key === (Array.isArray(raw) ? raw[0] : raw))?.key ?? "current";
-  const { report, cis, xero } = await withSession(session, async (tx) => ({
+  const { report, cis, xero, quickbooks } = await withSession(session, async (tx) => ({
     report: await costingReport(tx, session.orgId),
     cis: (await cisSettings(tx, session.orgId)).enabled,
+    quickbooks: Boolean((await getQboConnection(tx, session.orgId))?.settings),
     xero: Boolean((await getXeroConnection(tx, session.orgId))?.settings),
   }));
   const rows = report.rows.filter((r) => (filter === "all" ? true : filter === "complete" ? r.status === "complete" : r.status !== "complete"));
@@ -50,6 +52,11 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
           {cis && (
             <Button variant="secondary" asChild>
               <Link href="/app/reports/cis">CIS monthly figures</Link>
+            </Button>
+          )}
+          {quickbooks && (
+            <Button variant="secondary" asChild>
+              <Link href="/app/reports/quickbooks">QuickBooks figures</Link>
             </Button>
           )}
           {xero && (

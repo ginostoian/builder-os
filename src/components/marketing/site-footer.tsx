@@ -15,6 +15,7 @@ const cols = [
       ["Client portal", "/features#portal"],
       ["Payments & invoicing", "/features#payments"],
       ["Xero integration", "/integrations/xero"],
+      ["QuickBooks integration", "/integrations/quickbooks"],
       ["Projects", "/features#projects"],
       ["Team app", "/features#team"],
       ["CRM & reporting", "/features#crm"],

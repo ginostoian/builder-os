@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BOOKS_NAMES } from "@/components/marketing/books";
 import Link from "next/link";
 import { DocumentTemplate } from "@/components/tools/document-template";
 import { ToolPage, type Faq } from "@/components/tools/tool-page";
@@ -48,7 +49,7 @@ export default function InvoiceTemplatePage() {
       cta={{
         title: "Invoices that get paid faster.",
         body: "Builder OS turns your quote's payment stages into invoices, and sends polite reminders until they're paid.",
-        points: ["Invoices straight from your quote", "Paid straight into your bank", "Automatic payment reminders", "In Xero without retyping"],
+        points: ["Invoices straight from your quote", "Paid straight into your bank", "Automatic payment reminders", `In ${BOOKS_NAMES} without retyping`],
       }}
       faqs={faqs}
     >

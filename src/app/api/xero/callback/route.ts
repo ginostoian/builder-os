@@ -4,7 +4,7 @@ import { getActionSession } from "@/auth/session";
 import { appOrigin } from "@/server/origin";
 import { hasFeature } from "@/server/plan";
 import { xeroConfigured } from "@/server/xero/client";
-import { completeConnection, XeroTakenError } from "@/server/xero/setup";
+import { completeConnection, QuickBooksConnectedError, XeroTakenError } from "@/server/xero/setup";
 import { checkXeroState, xeroRedirectUri } from "@/server/xero/state";
 
 export const dynamic = "force-dynamic";
@@ -25,6 +25,7 @@ export async function GET(request: Request) {
     return back(`connected=1${r.extra ? "&extra=1" : ""}`);
   } catch (error) {
     if (error instanceof XeroTakenError) return back("error=taken");
+    if (error instanceof QuickBooksConnectedError) return back("error=other");
     console.error("Xero connection failed", error instanceof Error ? error.message : error);
     return back("error=failed");
   }

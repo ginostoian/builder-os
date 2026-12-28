@@ -12,7 +12,7 @@ import { after } from "next/server";
 import { refundBy } from "@/core/cancellation";
 import { CancelError, cancelContract } from "@/db/cancellations";
 import { emailAccepted, emailCancelled } from "@/server/contract-mail";
-import { xeroLater } from "@/server/xero/sync";
+import { booksLater } from "@/server/books";
 import { cancelContractInput, portalCommentInput, portalDecisionInput } from "@/core/schemas";
 import { withTenant, type Tx } from "@/db";
 import { requirePortal } from "@/server/portal-auth";
@@ -97,7 +97,7 @@ export async function cancelContractAction(token: string, number: number, input:
         return r.quoteId;
       },
       async (orgId, quoteId) => {
-        for (const invoiceId of voided) xeroLater(orgId, invoiceId);
+        for (const invoiceId of voided) booksLater(orgId, invoiceId);
         await notifyTeam(orgId, quoteId, { kind: "cancelled", name: parsed.data.fullName, note: parsed.data.note, refundBy: refundBy(new Date()) });
         await emailCancelled(orgId, quoteId);
         await runCompanyAutomations(orgId).catch(() => undefined);

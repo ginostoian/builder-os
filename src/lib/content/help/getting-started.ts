@@ -323,7 +323,7 @@ export const GETTING_STARTED_ARTICLES: HelpArticle[] = [
           "A bathroom quote waiting on the client.",
         ],
       },
-      { type: "p", text: "Everything is marked \"(example)\". Nothing is emailed to anyone, example invoices never go to Xero, and example quotes don't count towards the Free plan's monthly allowance." },
+      { type: "p", text: "Everything is marked \"(example)\". Nothing is emailed to anyone, example invoices never go to Xero or QuickBooks, and example quotes don't count towards the Free plan's monthly allowance." },
       { type: "h", text: "Removing it" },
       {
         type: "steps",

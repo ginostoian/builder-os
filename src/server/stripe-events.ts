@@ -18,7 +18,7 @@ import { withTenant } from "@/db";
 import { billingFacts, markPaidOnline, refundOnline } from "@/db/billing";
 import { membersWithRoles, notify } from "@/db/notifications";
 import { orgIdFrom, stripe, syncConnectAccount, syncSubscription } from "./stripe";
-import { xeroLater } from "./xero/sync";
+import { booksLater } from "@/server/books";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -67,8 +67,8 @@ export async function invoicePaid(accountId: string, cs: Stripe.Checkout.Session
     });
     return "invoice paid";
   });
-  // Recorded in Xero against the Stripe account, if the company uses Xero.
-  if (outcome === "invoice paid") xeroLater(orgId, invoiceId);
+  // Recorded in Xero or QuickBooks against the Stripe account, if the company uses one.
+  if (outcome === "invoice paid") booksLater(orgId, invoiceId);
   return outcome;
 }
 
@@ -95,7 +95,7 @@ export async function chargeRefunded(accountId: string, chargeId: string): Promi
     });
     return result.reopened ? "invoice reopened" : "part refund noted";
   });
-  // The payment comes off in Xero too.
-  if (outcome === "invoice reopened") xeroLater(orgId, invoiceId);
+  // The payment comes off in Xero or QuickBooks too.
+  if (outcome === "invoice reopened") booksLater(orgId, invoiceId);
   return outcome;
 }

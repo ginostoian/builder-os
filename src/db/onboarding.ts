@@ -29,6 +29,7 @@ export async function onboardingState(tx: Tx, orgId: string, memberId: string): 
       exists (select 1 from quotes q where q.org_id = o.id and q.payment_plan is not null and jsonb_array_length(q.payment_plan) > 0) as payment_plan,
       exists (select 1 from invoices i where i.org_id = o.id) as invoice,
       o.connect_charges_enabled as online_payments,
+      (exists (select 1 from xero_connections xc where xc.org_id = o.id) or exists (select 1 from qbo_connections qc where qc.org_id = o.id)) as books,
       exists (select 1 from projects p where p.org_id = o.id) as project,
       exists (select 1 from contracts ct where ct.org_id = o.id) as contract,
       (o.catalogue_live and exists (select 1 from products pr where pr.org_id = o.id and pr.live)) as catalogue,

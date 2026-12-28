@@ -7,6 +7,7 @@ import { XeroSettingsPanel, type XeroView } from "@/components/app/settings/xero
 import { can } from "@/core/roles";
 import { planAllows } from "@/db/billing";
 import { quotes } from "@/db/schema";
+import { getQboConnection } from "@/db/quickbooks";
 import { getXeroConnection, xeroActivity } from "@/db/xero";
 import { requirePermission, withSession } from "@/auth/session";
 import { onlinePaymentsReady } from "@/server/payments";
@@ -22,6 +23,7 @@ const NOTICES: Record<string, { ok: boolean; text: string }> = {
   cancelled: { ok: false, text: "Xero wasn't connected. Press Connect to Xero to try again." },
   not_allowed: { ok: false, text: "Only an Admin on the Essentials or Pro plan can connect Xero." },
   failed: { ok: false, text: "Xero didn't finish connecting. Please try again in a minute." },
+  other: { ok: false, text: "You're connected to QuickBooks. Disconnect it first, then connect Xero." },
   taken: { ok: false, text: "That Xero organisation is already connected to another company in Builder OS. Disconnect it there first, or choose a different organisation." },
 };
 
@@ -38,6 +40,7 @@ export default async function XeroSettingsPage({ searchParams }: { searchParams:
   const data = await withSession(session, async (tx) => ({
     allowed: await planAllows(tx, session.orgId, "invoicing"),
     conn: await getXeroConnection(tx, session.orgId),
+    other: Boolean(await getQboConnection(tx, session.orgId)),
     activity: await xeroActivity(tx, session.orgId),
     usesReverseCharge:
       (
@@ -53,7 +56,7 @@ export default async function XeroSettingsPage({ searchParams }: { searchParams:
   let view: XeroView;
   if (!xeroConfigured()) view = { state: "unavailable" };
   else if (!data.allowed) view = { state: "upgrade" };
-  else if (!data.conn) view = { state: "disconnected" };
+  else if (!data.conn) view = { state: "disconnected", other: data.other };
   else {
     const active = data.conn.status === "active";
     const choices =

@@ -7,11 +7,14 @@ import "server-only";
 import { JOBS_CATEGORY, xeroSettings, type XeroSettings } from "@/core/xero";
 import { ukToday } from "@/core/payment-plan";
 import { withTenant } from "@/db";
+import { getQboConnection } from "@/db/quickbooks";
 import { getXeroConnection, saveXeroConnection, saveXeroSettings } from "@/db/xero";
 import { authEventOf, exchangeCode, listTenants, removeTenant, sealTokens, XeroClient } from "./client";
 
 /** The Xero organisation is already connected to a different Builder OS company. */
 export class XeroTakenError extends Error {}
+/** The company uses QuickBooks. One set of books at a time, or a payment would bounce between them. */
+export class QuickBooksConnectedError extends Error {}
 
 type XAccount = { AccountID: string; Code?: string; Name: string; Type: string; Status: string; EnablePaymentsToAccount?: boolean };
 type XCategory = { TrackingCategoryID: string; Name: string; Status: string; Options?: { Status: string }[] };
@@ -22,6 +25,7 @@ type XTaxRate = { TaxType: string; Status: string; Name: string };
  * picked (one per company), save the connection and set it up. Returns the organisation's name.
  */
 export async function completeConnection(orgId: string, memberId: string, code: string, redirectUri: string): Promise<{ tenantName: string; extra: number }> {
+  if (await withTenant(orgId, (tx) => getQboConnection(tx, orgId))) throw new QuickBooksConnectedError();
   const tokens = await exchangeCode(code, redirectUri);
   const tenants = await listTenants(tokens.access_token);
   const event = authEventOf(tokens.access_token);

@@ -227,6 +227,10 @@ The test roles (`builderos_owner_test`, `builderos_app_test`) get fresh random p
 - `roadmap_items` belongs to no company. Its policy lets the app read published items anywhere, and read hidden ones or write only outside every company (`withPlatform`). `app_roadmap_votes()` gives totals; who voted is only returned outside a company.
 - `support_access` is one row per permission (asked, allowed, ended). A check keeps it to about a week. `support_log` is what support did: the app role can add lines and count repeats, not edit or delete them. The rules are in [auth.md](auth.md#support-access).
 
+## QuickBooks (migration 0037)
+
+`qbo_connections`, `qbo_links` and `qbo_jobs` mirror the Xero tables (0025): forced RLS per company, encrypted tokens, and one company per QuickBooks company. `app_qbo_org_by_realm()`, `app_orgs_with_due_qbo_jobs()` and `app_orgs_with_qbo()` return company ids only, for webhooks and the daily job.
+
 ## Rate limits (migration 0020)
 
 `rate_limits` holds counters for public forms and actions: one row per key (`bucket:hmac`) and fixed window. Keys are HMACs, so no IP address or email is stored. It's visible to the app role only outside a tenant (`app.org_id` unset), through `hitRateLimit`, which runs on its own connection without `withTenant`. The daily job deletes windows that ended over a day ago.

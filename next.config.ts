@@ -16,7 +16,13 @@ const common = [
 ];
 const csp = (frameAncestors: string) => `base-uri 'self'; object-src 'none'; frame-ancestors ${frameAncestors}; upgrade-insecure-requests`;
 
+/** QuickBooks opens to customers when its live keys are set (src/core/quickbooks-live.ts). */
+const quickBooksLive = Boolean(
+  process.env.QUICKBOOKS_CLIENT_ID?.trim() && process.env.QUICKBOOKS_CLIENT_SECRET?.trim() && process.env.QUICKBOOKS_ENVIRONMENT?.trim().toLowerCase() !== "sandbox",
+);
+
 const nextConfig: NextConfig = {
+  env: { QUICKBOOKS_LIVE: quickBooksLive ? "1" : "" },
   reactStrictMode: true,
   poweredByHeader: false,
   experimental: {

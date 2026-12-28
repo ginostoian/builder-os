@@ -159,7 +159,7 @@ function SampleDataQuestion({ firstName, askCompany, onDone }: { firstName: stri
           <ul className="mt-3 flex flex-col gap-1.5 text-ink-2">
             <li className="flex items-start gap-2">
               <Check className="mt-0.5 size-3.5 flex-none text-success" />
-              Nothing is emailed to anyone, and it never goes to Xero.
+              Nothing is emailed to anyone, and it never goes to Xero or QuickBooks.
             </li>
             <li className="flex items-start gap-2">
               <Check className="mt-0.5 size-3.5 flex-none text-success" />

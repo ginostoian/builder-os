@@ -287,6 +287,29 @@ export async function findOrgsWithXero(): Promise<string[]> {
   return rows.map((row) => row.org_id);
 }
 
+/** The company connected to this QuickBooks company (its realm id), or null. For QuickBooks' webhooks. */
+export async function findOrgByQboRealm(realmId: string): Promise<string | null> {
+  const parsed = z.string().regex(/^\d{1,30}$/).safeParse(realmId);
+  if (!parsed.success) return null;
+  const database = await checkedDb();
+  const rows = await database.execute<{ org_id: string }>(sql`select org_id from app_qbo_org_by_realm(${parsed.data}) as org_id`);
+  return rows[0]?.org_id ?? null;
+}
+
+/** Companies with QuickBooks work due by `now`. The scheduled run calls this, then works in each tenant. */
+export async function findOrgsWithDueQboJobs(now: Date): Promise<string[]> {
+  const database = await checkedDb();
+  const rows = await database.execute<{ org_id: string }>(sql`select org_id from app_orgs_with_due_qbo_jobs(${now.toISOString()}::timestamptz) as org_id`);
+  return rows.map((row) => row.org_id);
+}
+
+/** Companies connected to QuickBooks (the daily check for invoices paid there). */
+export async function findOrgsWithQbo(): Promise<string[]> {
+  const database = await checkedDb();
+  const rows = await database.execute<{ org_id: string }>(sql`select org_id from app_orgs_with_qbo() as org_id`);
+  return rows.map((row) => row.org_id);
+}
+
 /** Close the pool (scripts and tests; Next.js keeps it for the process lifetime). */
 export async function closeDb(): Promise<void> {
   await client?.end();

@@ -100,6 +100,7 @@ export default function PrivacyPage() {
             </li>
           ))}
         </ul>
+        <p>If a company connects its own Xero or QuickBooks, we send its invoices and payments there, with the names, contact details and addresses of the clients on them. The company chooses this and can disconnect at any time.</p>
         <p>
           Where data leaves the UK, it&apos;s protected by UK adequacy regulations or the UK International Data Transfer Addendum to the EU Standard Contractual Clauses. We&apos;ll share data
           with authorities only when the law requires it.

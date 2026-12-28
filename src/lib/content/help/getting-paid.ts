@@ -1,3 +1,4 @@
+import { QUICKBOOKS_LIVE } from "@/core/quickbooks-live";
 import type { HelpArticle } from "./types";
 
 export const GETTING_PAID_ARTICLES: HelpArticle[] = [
@@ -313,7 +314,7 @@ export const GETTING_PAID_ARTICLES: HelpArticle[] = [
           "Quotes, variations and invoices still show the VAT rate and the VAT amount, marked **not charged**, with the wording HMRC needs: \"Reverse charge: customer to pay the VAT to HMRC\".",
           "Invoice emails explain it and show the VAT your client pays to HMRC.",
           "Variations on the job follow the quote, so they're reverse charge too.",
-          "If you use [Xero](/help/xero), invoices go across with Xero's reverse charge VAT codes.",
+          "If you connect [Xero](/help/xero) or [QuickBooks](/help/quickbooks), invoices go across with their reverse charge VAT codes.",
         ],
       },
       { type: "h", text: "Before you send" },
@@ -326,7 +327,7 @@ export const GETTING_PAID_ARTICLES: HelpArticle[] = [
         text: "The reverse charge doesn't apply to work for homeowners (end users) or to work that's zero-rated. If you're unsure, check with your accountant.",
       },
     ],
-    related: ["raising-invoices", "cis", "xero"],
+    related: ["raising-invoices", "cis", "xero", "quickbooks"],
   },
   {
     slug: "xero",
@@ -385,7 +386,85 @@ export const GETTING_PAID_ARTICLES: HelpArticle[] = [
         ],
       },
     ],
-    related: ["raising-invoices", "marking-invoices-paid", "reverse-charge-vat"],
+    related: ["raising-invoices", "marking-invoices-paid", "reverse-charge-vat", "quickbooks"],
+  },
+  {
+    slug: "quickbooks",
+    title: "Connecting QuickBooks",
+    summary: "Your invoices and payments go into QuickBooks by themselves, with the right VAT codes, so you never type them in twice.",
+    category: "getting-paid",
+    plan: "essentials",
+    who: "Admins set it up",
+    keywords: ["quickbooks", "quick books", "intuit", "accounting", "bookkeeping", "accountant", "sync", "reconcile", "bank feed", "profit per job"],
+    body: [
+      ...(QUICKBOOKS_LIVE
+        ? []
+        : [
+            {
+              type: "note" as const,
+              text: "QuickBooks is coming soon. It's built, and we're finishing the last checks. This guide shows how it will work, and the Connect button appears in Settings → QuickBooks once it's ready.",
+            },
+          ]),
+      {
+        type: "p",
+        text: "Connect QuickBooks once and your books keep themselves up to date. Raise an invoice here and it's in QuickBooks within seconds. Get paid and the payment is there too, ready to match to your bank feed.",
+      },
+      { type: "h", text: "Before you start" },
+      {
+        type: "list",
+        items: [
+          "You need **QuickBooks Online** for the UK, working in pounds. QuickBooks Desktop won't connect.",
+          "If you charge VAT, switch it on in QuickBooks first: **Taxes**, then **VAT**.",
+          "In QuickBooks, open **Account and settings**, then **Sales**, and switch on **Custom transaction numbers**. Your invoices then keep the numbers your clients see.",
+          "You can connect QuickBooks or [Xero](/help/xero), not both at once.",
+        ],
+      },
+      { type: "h", text: "Connecting" },
+      {
+        type: "steps",
+        items: [
+          "Go to [Settings → QuickBooks](/app/settings/quickbooks) and click **Connect to QuickBooks**.",
+          "Sign in to QuickBooks, choose your company and click **Connect**.",
+          "You come back to Builder OS. We pick sensible choices for you: a **Building work** service on your sales account, your bank account, and a Stripe account if you have one. Check them and click **Save**.",
+        ],
+      },
+      { type: "h", text: "What goes to QuickBooks" },
+      {
+        type: "list",
+        items: [
+          "**Invoices**, as you raise them: the client (we use your existing customer if there is one), every line, the VAT, and the job they're for.",
+          "**Payments** you mark here.",
+          "**Changes**: mark an invoice unpaid and our payment comes off in QuickBooks; cancel an invoice and it's voided in QuickBooks.",
+        ],
+      },
+      { type: "h", text: "What comes back" },
+      {
+        type: "p",
+        text: "When a client pays by bank transfer and you (or your bookkeeper) match it in QuickBooks, the invoice is marked paid here and the reminders stop. You can switch this off in Settings → QuickBooks.",
+      },
+      { type: "h", text: "Profit per job" },
+      {
+        type: "p",
+        text: "Each job is added under its client in QuickBooks, as a sub-customer. Ask your bookkeeper to put supplier bills against the job too, and on Pro, [Reports → QuickBooks figures](/app/reports/quickbooks) shows real profit for every job, alongside your cash in the bank and what you're owed.",
+      },
+      { type: "h", text: "If something can't go" },
+      {
+        type: "p",
+        text: "Settings → QuickBooks lists everything that's been sent. If QuickBooks is busy, we try again by ourselves. If something needs you, like a closing date or VAT that isn't switched on, it says exactly what to do. Fix it and click **Retry**.",
+      },
+      { type: "h", text: "Good to know" },
+      {
+        type: "list",
+        items: [
+          "Only invoices from the start date you choose go to QuickBooks. To send older ones, set the date and click **Send invoices from**. Anything already in QuickBooks is matched, not copied twice.",
+          "If QuickBooks already has its own INV-0001, ours get a prefix (BOS-INV-0001) so they never clash.",
+          "Using the reverse charge? Those invoices use QuickBooks' **RC CIS** VAT codes. Check the first one with your accountant.",
+          "Changes you make to an invoice inside QuickBooks don't come back here, apart from it being paid.",
+          "Disconnecting never deletes anything in QuickBooks.",
+        ],
+      },
+    ],
+    related: ["raising-invoices", "marking-invoices-paid", "reverse-charge-vat", "xero"],
   },
   {
     slug: "retention",

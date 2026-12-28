@@ -1,3 +1,5 @@
+import { QUICKBOOKS_LIVE } from "@/core/quickbooks-live";
+
 /** The help centre article for each getting-started step (src/core/onboarding.ts). */
 export const STEP_GUIDES: Record<string, string> = {
   tour: "finding-your-way-around",
@@ -14,6 +16,7 @@ export const STEP_GUIDES: Record<string, string> = {
   quote_accepted: "accepted-quotes-and-signatures",
   payment_plan: "payment-plans",
   invoice: "raising-invoices",
+  books: QUICKBOOKS_LIVE ? "quickbooks" : "xero",
   project: "projects",
   contract: "contracts",
   site_app: "site-app",

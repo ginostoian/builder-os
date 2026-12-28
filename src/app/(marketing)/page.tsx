@@ -23,7 +23,7 @@ import { siteLinks } from "@/components/marketing/links";
 import { ArrowLink, Container, DarkCtaBand, H1, H2, PrimaryCta } from "@/components/marketing/pieces";
 import { PlanToQuote } from "@/components/marketing/plan-to-quote";
 import { ProductTour } from "@/components/marketing/product-tour";
-import { ReverseChargeInvoice, XeroFlow } from "@/components/marketing/books";
+import { BOOKS_NAMES, BooksFlow, QuickBooksNote, ReverseChargeInvoice } from "@/components/marketing/books";
 import { Button } from "@/components/ui/button";
 import { FOUNDER } from "@/lib/content/founder";
 import { plans } from "@/lib/content/pricing";
@@ -364,15 +364,16 @@ export default function HomePage() {
             <Eyebrow>04 · The paperwork</Eyebrow>
             <H2 className="text-[clamp(32px,4vw,48px)] leading-[1.05]">Do the invoice once. Then leave it alone.</H2>
             <p className="text-[17px] leading-[1.6] text-ink-2">
-              Typing it into Xero again is an evening you don&apos;t get back. Getting the VAT wrong is worse. Raise it here and both are taken care of.
+              Typing it into {BOOKS_NAMES} again is an evening you don&apos;t get back. Getting the VAT wrong is worse. Raise it here and both are taken care of.
             </p>
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-4">
             <FeatureCard
-              title="Your evenings aren't for typing into Xero"
-              body="Every invoice lands in Xero with the right VAT code and its job tagged. Paid in Builder OS, the payment's there too; matched in Xero, it's marked paid here. Nothing typed twice, nothing counted twice."
+              title={`Your evenings aren't for typing into ${BOOKS_NAMES}`}
+              body={`Every invoice lands in ${BOOKS_NAMES} with the right VAT code and its job. Paid in Builder OS, the payment's there too; matched in your books, it's marked paid here. Nothing typed twice, nothing counted twice.`}
             >
-              <XeroFlow />
+              <BooksFlow />
+              <QuickBooksNote className="mt-4 block" />
             </FeatureCard>
             <FeatureCard
               title="Don't have an invoice bounced over VAT"

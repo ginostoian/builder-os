@@ -1,9 +1,17 @@
+import Link from "next/link";
 import { ArrowDown, Check, CircleCheck } from "lucide-react";
+import { QUICKBOOKS_LIVE } from "@/core/quickbooks-live";
 import { REVERSE_CHARGE_WORDING } from "@/core/vat";
 import { cn } from "@/lib/utils";
 
-/** An invoice raised in Builder OS arriving in Xero, then paid and matched: the "books keep themselves" picture. */
-export function XeroFlow({ className }: { className?: string }) {
+const BOOKS = {
+  xero: { name: "Xero", state: "Approved", lines: ["Contact: Sarah Hale", "Sales 200 · 20% (VAT on Income)", "Tracking: Jobs › Q-0012 Elm Road kitchen"] },
+  quickbooks: { name: "QuickBooks", state: "Open", lines: ["Customer: Sarah Hale", "Building work · 20.0% S", "Job: Q-0012 Elm Road kitchen"] },
+};
+
+/** An invoice raised in Builder OS arriving in Xero or QuickBooks, then paid and matched: the "books keep themselves" picture. */
+export function BooksFlow({ system = "xero", className }: { system?: keyof typeof BOOKS; className?: string }) {
+  const books = BOOKS[system];
   return (
     <div className={cn("flex flex-col gap-2.5 text-[13.5px]", className)} aria-hidden>
       <div className="rounded-[14px] bg-card p-4 shadow-ring">
@@ -20,21 +28,21 @@ export function XeroFlow({ className }: { className?: string }) {
       <ArrowDown className="mx-auto size-4 text-subtle" />
       <div className="rounded-[14px] bg-card p-4 shadow-ring">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[11.5px] text-subtle">In Xero, seconds later</span>
+          <span className="font-mono text-[11.5px] text-subtle">In {books.name}, seconds later</span>
           <span className="flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-[11px] text-success">
             <Check className="size-3" />
-            Approved
+            {books.state}
           </span>
         </div>
         <ul className="mt-2 flex flex-col gap-1 text-ink-2">
-          <li>Contact: Sarah Hale</li>
-          <li>Sales 200 · 20% (VAT on Income)</li>
-          <li>Tracking: Jobs › Q-0012 Elm Road kitchen</li>
+          {books.lines.map((l) => (
+            <li key={l}>{l}</li>
+          ))}
         </ul>
       </div>
       <div className="flex items-center gap-2.5 rounded-[14px] bg-success-soft px-4 py-3 text-ink">
         <CircleCheck className="size-4 flex-none text-success" />
-        Paid by bank transfer and matched in Xero. Marked paid in Builder OS, reminders stopped.
+        Paid by bank transfer and matched in {books.name}. Marked paid in Builder OS, reminders stopped.
       </div>
     </div>
   );
@@ -64,5 +72,17 @@ export function ReverseChargeInvoice({ className }: { className?: string }) {
         </div>
       </div>
     </div>
+  );
+}
+
+/** Which accounts packages we connect to, true to what's switched on. */
+export const BOOKS_NAMES = QUICKBOOKS_LIVE ? "Xero or QuickBooks" : "Xero";
+
+/** A pointer to QuickBooks for people who don't use Xero. */
+export function QuickBooksNote({ className }: { className?: string }) {
+  return (
+    <Link href="/integrations/quickbooks" className={cn("text-[14.5px] text-ink-2 underline underline-offset-4 hover:text-ink", className)}>
+      {QUICKBOOKS_LIVE ? "How it works with QuickBooks" : "On QuickBooks? It's coming soon"}
+    </Link>
   );
 }
