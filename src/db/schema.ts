@@ -2510,3 +2510,83 @@ export const supportLog = pgTable(
     between("support_log_times_range", t.times, 1, 1000000),
   ],
 ).enableRLS();
+
+// ── Website downloads and the mailing list (migration 0039) ──────────────────
+
+/**
+ * People who asked for something on our website. Ours, not any company's, so nothing here can be seen or
+ * changed inside a company. Marketing emails go only to people who ticked the box and then opened the link
+ * we sent (`confirmedAt`), and never after `unsubscribedAt`.
+ */
+export const marketingLeads = pgTable(
+  "marketing_leads",
+  {
+    id: pk(),
+    email: text("email").notNull(),
+    firstName: text("first_name"),
+    /** The secret in their unsubscribe link. */
+    token: text("token").notNull(),
+    confirmedAt: timestamp("confirmed_at", { withTimezone: true }),
+    optedInAt: timestamp("opted_in_at", { withTimezone: true }),
+    unsubscribedAt: timestamp("unsubscribed_at", { withTimezone: true }),
+    /** The follow-up emails they're on, how many have gone, and when the next is due. */
+    series: text("series"),
+    step: integer("step").notNull().default(0),
+    nextEmailAt: timestamp("next_email_at", { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [
+    pgPolicy("ours_only", { as: "permissive", for: "all", to: appRole, using: noTenant, withCheck: noTenant }),
+    unique("marketing_leads_email_key").on(t.email),
+    unique("marketing_leads_token_key").on(t.token),
+    index("marketing_leads_due_idx").on(t.nextEmailAt),
+    check("marketing_leads_email_lower", sql`${t.email} = lower(${t.email})`),
+    len("marketing_leads_email_len", t.email, TEXT.email),
+    len("marketing_leads_first_name_len", t.firstName, 60),
+    between("marketing_leads_step_range", t.step, 0, 100),
+    check("marketing_leads_consent", sql`${t.nextEmailAt} is null or (${t.optedInAt} is not null and ${t.confirmedAt} is not null and ${t.unsubscribedAt} is null)`),
+  ],
+).enableRLS();
+
+/** Each thing they asked for, with its own private link. `answers` is the profit check's figures. */
+export const marketingRequests = pgTable(
+  "marketing_requests",
+  {
+    id: pk(),
+    leadId: uuid("lead_id").notNull().references(() => marketingLeads.id, { onDelete: "cascade" }),
+    magnet: text("magnet").notNull(),
+    token: text("token").notNull(),
+    /** They ticked "send me tips". It counts once they open the link. */
+    tips: boolean("tips").notNull().default(false),
+    source: text("source"),
+    answers: jsonb("answers"),
+    openedAt: timestamp("opened_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    pgPolicy("ours_only", { as: "permissive", for: "all", to: appRole, using: noTenant, withCheck: noTenant }),
+    unique("marketing_requests_token_key").on(t.token),
+    index("marketing_requests_lead_idx").on(t.leadId, t.createdAt),
+    len("marketing_requests_magnet_len", t.magnet, 50),
+    len("marketing_requests_source_len", t.source, 100),
+    check("marketing_requests_answers_size", sql`char_length(${t.answers}::text) <= 5000`),
+  ],
+).enableRLS();
+
+/** How many times each download's page was looked at, a day at a time. Totals only: nobody is followed. */
+export const marketingViews = pgTable(
+  "marketing_views",
+  {
+    day: date("day").notNull(),
+    magnet: text("magnet").notNull(),
+    source: text("source").notNull().default(""),
+    views: integer("views").notNull().default(0),
+  },
+  (t) => [
+    pgPolicy("ours_only", { as: "permissive", for: "all", to: appRole, using: noTenant, withCheck: noTenant }),
+    primaryKey({ name: "marketing_views_pkey", columns: [t.day, t.magnet, t.source] }),
+    len("marketing_views_magnet_len", t.magnet, 50),
+    len("marketing_views_source_len", t.source, 100, 0),
+    between("marketing_views_range", t.views, 0, 100000000),
+  ],
+).enableRLS();

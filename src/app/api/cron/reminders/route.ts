@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { sweepRateLimits } from "@/db";
 import { appOrigin } from "@/server/origin";
 import { runAutomations } from "@/server/automations";
+import { runMarketingEmails } from "@/server/magnets";
 import { runCertificateReminders, runReminders, runRetentionReminders } from "@/server/reminders";
 import { runSurveyReminders } from "@/server/surveys";
 import { runQuickBooksDaily } from "@/server/quickbooks/daily";
@@ -12,7 +13,7 @@ export const maxDuration = 300;
 
 /**
  * The daily run: payment reminders to clients, expiring team certificates and retention that has fallen due to the office, and the
- * pipeline's automation emails due today, reminders for tomorrow's survey visits, and the Xero and QuickBooks catch-up. Vercel Cron calls this (vercel.json) with `Authorization: Bearer $CRON_SECRET`;
+ * pipeline's automation emails due today, reminders for tomorrow's survey visits, our own follow-up emails to people who asked for them, and the Xero and QuickBooks catch-up. Vercel Cron calls this (vercel.json) with `Authorization: Bearer $CRON_SECRET`;
  * anything else is refused. Without CRON_SECRET the endpoint is off.
  */
 export async function GET(request: Request) {
@@ -27,10 +28,11 @@ export async function GET(request: Request) {
   const retention = await runRetentionReminders(origin);
   const automations = await runAutomations(origin);
   const surveys = await runSurveyReminders(origin);
+  const marketing = await runMarketingEmails(origin).catch((error) => ({ error: error instanceof Error ? error.message : "failed" }));
   const xero = await runXeroDaily().catch((error) => ({ error: error instanceof Error ? error.message : "failed" }));
   const quickbooks = await runQuickBooksDaily().catch((error) => ({ error: error instanceof Error ? error.message : "failed" }));
   const rateLimitsSwept = await sweepRateLimits().catch(() => 0);
-  const result = { ...payments, certificates, retention, automations, surveys, xero, quickbooks, rateLimitsSwept };
+  const result = { ...payments, certificates, retention, automations, surveys, marketing, xero, quickbooks, rateLimitsSwept };
   await heartbeat(result);
   return Response.json(result);
 }
