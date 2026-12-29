@@ -25,7 +25,7 @@ export const SUBPROCESSORS: { name: string; purpose: string; location: string }[
   { name: "Vercel", purpose: "Hosting the app and website", location: "UK and EU (London region), with US-based support" },
   { name: "Neon", purpose: "Database", location: "EU or UK region, as configured" },
   { name: "Clerk", purpose: "Sign-in and team accounts", location: "United States" },
-  { name: "Resend", purpose: "Sending email (quotes, invoices, reminders, sign-in codes)", location: "United States and EU" },
+  { name: "Resend", purpose: "Sending email (quotes, invoices, reminders, sign-in codes, and our own guides and newsletter)", location: "United States and EU" },
   { name: "Bunny.net", purpose: "Storing and serving files (logos, photos, documents, receipts)", location: "United Kingdom (London storage), global CDN" },
   { name: "Stripe", purpose: "Subscription billing", location: "United States and EU" },
   { name: "Anthropic", purpose: "Reading receipt photos into expense details, when a company uses it", location: "United States" },

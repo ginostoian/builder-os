@@ -55,7 +55,7 @@ it("unsubscribing stops everything, and only the person can start it again", asy
   const r = await ask();
   await withPlatform((tx) => confirmRequest(tx, r.requestToken, T0));
   const [due] = await mine(r.email, at(2));
-  expect(await withPlatform((tx) => stopEmails(tx, r.unsubscribeToken, at(2)))).toBe(true);
+  expect(await withPlatform((tx) => stopEmails(tx, r.unsubscribeToken, at(2)))).toBe(r.email);
   await withPlatform((tx) => retryFollowUp(tx, due!, at(2)));
   expect((await lead(r.email)).nextEmailAt).toBeNull();
   // Somebody typing their address again doesn't put them back; opening the emailed link does.
@@ -64,7 +64,7 @@ it("unsubscribing stops everything, and only the person can start it again", asy
   expect((await lead(r.email)).unsubscribedAt).not.toBeNull();
   await withPlatform((tx) => confirmRequest(tx, again.requestToken, at(3)));
   expect(await lead(r.email)).toMatchObject({ unsubscribedAt: null, optedInAt: at(3), series: "get-paid-pack", nextEmailAt: at(5) });
-  expect(await withPlatform((tx) => stopEmails(tx, t()))).toBe(false);
+  expect(await withPlatform((tx) => stopEmails(tx, t()))).toBeNull();
   // The database itself refuses to line up an email without consent.
   await expect(withPlatform((tx) => tx.execute(sql`update marketing_leads set opted_in_at = null where email = ${r.email}`))).rejects.toThrow();
 });

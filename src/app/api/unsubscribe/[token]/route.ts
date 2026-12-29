@@ -1,6 +1,8 @@
+import { after } from "next/server";
 import { findLeadForUnsubscribe, withPlatform, withTenant } from "@/db";
 import { stopEmails } from "@/db/magnets";
 import { optOut } from "@/db/pipeline";
+import { forgetContact } from "@/server/newsletter";
 
 export const dynamic = "force-dynamic";
 
@@ -9,6 +11,9 @@ export async function POST(_request: Request, { params }: { params: Promise<{ to
   const { token } = await params;
   const found = await findLeadForUnsubscribe(token);
   if (found) await withTenant(found.orgId, (tx) => optOut(tx, found.orgId, found.leadId));
-  else await withPlatform((tx) => stopEmails(tx, token));
+  else {
+    const email = await withPlatform((tx) => stopEmails(tx, token));
+    if (email) after(() => forgetContact(email));
+  }
   return new Response(null, { status: 204 });
 }

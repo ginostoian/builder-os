@@ -63,7 +63,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Free guides, the profit leak check and our mailing list</strong>: your email address, first name if you give it, what you asked for, which of our pages you came from, whether you opened your link, and whether you asked for
-            tips. If you ask us to email your profit report, we also keep the figures you typed in, so your link can show them.
+            tips. If you ask us to email your profit report, we also keep the figures you typed in, so your link can show them. To send our newsletter, Resend keeps a copy of the email address and first name of everyone on the list, and removes it when they unsubscribe.
           </li>
           <li>
             <strong>Bug reports, feature requests and votes</strong>: what a signed-in person sends us from inside the app, with their name and company, any screenshots they add, the page they were on, and their

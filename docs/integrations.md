@@ -21,6 +21,22 @@ How messages look:
 
 Code: `src/server/email.ts` (sending), `src/server/notify.ts` (team alerts), `src/core/invoice-email.ts` (invoice and reminder wording).
 
+## Marketing email and the newsletter: Resend
+
+Our own marketing (guide downloads, the four follow-up tips, the newsletter) goes from a separate subdomain, so spam complaints about it don't count against the domain that sends customers' quotes. Until `MARKETING_EMAIL_FROM` is set, guides and tips use `EMAIL_FROM` and the newsletter can't be sent.
+
+1. In Resend, add a domain such as `news.yourdomain.co.uk` (region: Ireland), and add the DNS records it gives you. Leave open and click tracking off: the privacy policy doesn't mention them.
+2. Create an API key with "Full access" for the newsletter. It manages contacts, segments and broadcasts, which a "Sending access" key can't. Keep the quotes key as "Sending access".
+3. In Vercel, for **Production only**, set `MARKETING_EMAIL_FROM` (e.g. `Builder OS <hello@news.yourdomain.co.uk>`) and `MARKETING_RESEND_API_KEY`, then redeploy. The Newsletter page in the owner admin says whether each part works.
+
+How it works:
+- Newsletters are written at `/admin/newsletter` and sent as Resend Broadcasts, which count towards the marketing plan (contacts), not the emails-per-day limit. Guides and tips are ordinary emails and do count towards it.
+- `marketing_leads` is the real list: people who ticked the box and opened the link we emailed. Resend's "Builder OS newsletter" segment is a copy, matched before every send and in the daily job. Don't add people to that segment by hand: they'd be removed.
+- An unsubscribe through Resend's link is picked up by the next match, and stops the tips too. One through our own link removes them from Resend straight away. No webhook is needed.
+- Preview deployments never touch the list, even if the key is set there.
+
+Code: `src/core/newsletter.ts` (content and layout), `src/server/newsletter.ts` (Resend), `src/db/newsletters.ts`.
+
 ## Payment reminders: Vercel Cron
 
 Clients get an email about an unpaid invoice 3 days before it's due, on the day, then 3 and 7 days late. Each reminder goes out once at most. Reminders stop when the invoice is marked paid or cancelled, and a company can switch them off in Settings → Payments.

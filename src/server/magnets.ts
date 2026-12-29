@@ -14,6 +14,7 @@ const US = { name: "Builder OS", brandColour: "#DB6235" };
 export function sendMagnet(origin: string, to: string, magnet: MagnetId, requestToken: string, firstName?: string) {
   const info = MAGNET_INFO[magnet];
   return sendEmail({
+    marketing: true,
     to,
     replyTo: LEGAL.supportEmail,
     subject: info.subject,
@@ -47,6 +48,7 @@ export async function runMarketingEmails(origin: string, now = new Date()): Prom
     }
     const mail = SERIES[d.series][d.step]!;
     const result = await sendEmail({
+      marketing: true,
       to: d.email,
       replyTo: LEGAL.supportEmail,
       subject: mail.subject,

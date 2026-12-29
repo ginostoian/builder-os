@@ -3,7 +3,8 @@
  * app still works, and the send dialog offers "copy link" and "open in your email app" instead.
  *
  * Every message is built with `renderEmail` (src/core/email-template.ts) and sent from the verified
- * EMAIL_FROM address, shown under the company's name.
+ * EMAIL_FROM address, shown under the company's name. Our own marketing goes from MARKETING_EMAIL_FROM, a
+ * separate address, so what people think of it can't land a company's quotes in junk.
  */
 import "server-only";
 import { randomUUID } from "node:crypto";
@@ -12,6 +13,12 @@ import { fromWithName, renderEmail, type EmailContent } from "@/core/email-templ
 export { escapeHtml } from "@/core/email-template";
 
 export const emailConfigured = () => Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
+
+/** Where our own marketing comes from. Until the separate address is set up, guides use the usual one. */
+export const marketingSender = () => {
+  const from = process.env.MARKETING_EMAIL_FROM?.trim();
+  return from ? { from, key: process.env.MARKETING_RESEND_API_KEY?.trim() || process.env.RESEND_API_KEY, own: true } : { from: process.env.EMAIL_FROM, key: process.env.RESEND_API_KEY, own: false };
+};
 
 /** `retry`: nothing wrong with the message, so trying again later may work (the service was busy or down). */
 export type EmailResult = { ok: true } | { ok: false; message: string; retry?: boolean };
@@ -26,18 +33,18 @@ export async function sendEmail(mail: {
   to: string | string[];
   replyTo?: string | null;
   subject: string;
-  content: EmailContent;
   fromName?: string;
   headers?: Record<string, string>;
   /** Small text files only (e.g. a calendar invite); sent base64-encoded. */
   attachments?: EmailAttachment[];
-}): Promise<EmailResult> {
-  const key = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM;
+  /** Our own marketing: guides, tips and newsletter tests. Never anything a company sends. */
+  marketing?: boolean;
+} & ({ content: EmailContent; rendered?: undefined } | { /** Already built, e.g. a newsletter. */ rendered: { html: string; text: string }; content?: undefined })): Promise<EmailResult> {
+  const { key, from } = mail.marketing ? marketingSender() : { key: process.env.RESEND_API_KEY, from: process.env.EMAIL_FROM };
   if (!key || !from) return { ok: false, message: "Email isn't set up yet." };
-  const { html, text } = renderEmail(mail.content);
+  const { html, text } = mail.rendered ?? renderEmail(mail.content);
   const body = JSON.stringify({
-    from: fromWithName(from, mail.fromName ?? mail.content.company.name),
+    from: fromWithName(from, mail.fromName ?? mail.content?.company.name ?? ""),
     to: Array.isArray(mail.to) ? mail.to : [mail.to],
     reply_to: mail.replyTo ? [mail.replyTo] : undefined,
     subject: mail.subject,

@@ -3,6 +3,7 @@ import { sweepRateLimits } from "@/db";
 import { appOrigin } from "@/server/origin";
 import { runAutomations } from "@/server/automations";
 import { runMarketingEmails } from "@/server/magnets";
+import { syncList } from "@/server/newsletter";
 import { runCertificateReminders, runReminders, runRetentionReminders } from "@/server/reminders";
 import { runSurveyReminders } from "@/server/surveys";
 import { runQuickBooksDaily } from "@/server/quickbooks/daily";
@@ -28,11 +29,13 @@ export async function GET(request: Request) {
   const retention = await runRetentionReminders(origin);
   const automations = await runAutomations(origin);
   const surveys = await runSurveyReminders(origin);
+  // First, so anyone who unsubscribed from a newsletter is off the list before today's tips go.
+  const newsletter = await syncList(45_000).catch((error) => ({ error: error instanceof Error ? error.message : "failed" }));
   const marketing = await runMarketingEmails(origin).catch((error) => ({ error: error instanceof Error ? error.message : "failed" }));
   const xero = await runXeroDaily().catch((error) => ({ error: error instanceof Error ? error.message : "failed" }));
   const quickbooks = await runQuickBooksDaily().catch((error) => ({ error: error instanceof Error ? error.message : "failed" }));
   const rateLimitsSwept = await sweepRateLimits().catch(() => 0);
-  const result = { ...payments, certificates, retention, automations, surveys, marketing, xero, quickbooks, rateLimitsSwept };
+  const result = { ...payments, certificates, retention, automations, surveys, newsletter, marketing, xero, quickbooks, rateLimitsSwept };
   await heartbeat(result);
   return Response.json(result);
 }

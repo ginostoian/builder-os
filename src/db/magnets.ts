@@ -63,15 +63,15 @@ export async function confirmRequest(tx: Tx, token: string, now = new Date()): P
     .where(eq(marketingLeads.id, lead.id));
 }
 
-/** Off the list. True if the link was one of ours. */
-export async function stopEmails(tx: Tx, token: string, now = new Date()): Promise<boolean> {
-  if (!TOKEN.test(token)) return false;
+/** Off the list. Their address, or null if the link wasn't one of ours. */
+export async function stopEmails(tx: Tx, token: string, now = new Date()): Promise<string | null> {
+  if (!TOKEN.test(token)) return null;
   const rows = await tx
     .update(marketingLeads)
     .set({ unsubscribedAt: now, nextEmailAt: null, updatedAt: now })
     .where(eq(marketingLeads.token, token))
-    .returning({ id: marketingLeads.id });
-  return rows.length > 0;
+    .returning({ email: marketingLeads.email });
+  return rows[0]?.email ?? null;
 }
 
 export type DueFollowUp = { leadId: string; email: string; firstName: string | null; token: string; series: MagnetId; step: number };
@@ -164,7 +164,8 @@ export async function viewTotals(tx: Tx, from: string): Promise<{ magnet: string
     .groupBy(marketingViews.magnet, marketingViews.source);
 }
 
-/** Someone asked to be forgotten. */
-export async function deleteLead(tx: Tx, id: string) {
-  await tx.delete(marketingLeads).where(eq(marketingLeads.id, id));
+/** Someone asked to be forgotten. Their address, so our email service can forget it too. */
+export async function deleteLead(tx: Tx, id: string): Promise<string | null> {
+  const [row] = await tx.delete(marketingLeads).where(eq(marketingLeads.id, id)).returning({ email: marketingLeads.email });
+  return row?.email ?? null;
 }
