@@ -281,6 +281,13 @@
       "when": 1798496582998,
       "tag": "0039_website_downloads",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1798501865083,
+      "tag": "0040_newsletters",
+      "breakpoints": true
     }
   ]
 }

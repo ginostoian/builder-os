@@ -2590,3 +2590,39 @@ export const marketingViews = pgTable(
     between("marketing_views_range", t.views, 0, 100000000),
   ],
 ).enableRLS();
+
+// ── The newsletter (migration 0040) ──────────────────────────────────────────
+
+/** Newsletters written in the owner admin. Resend sends them; `broadcastId` is what it calls each one. */
+export const newsletters = pgTable(
+  "newsletters",
+  {
+    id: pk(),
+    subject: text("subject").notNull().default(""),
+    preview: text("preview").notNull().default(""),
+    doc: jsonb("doc").notNull(),
+    buttonLabel: text("button_label").notNull().default(""),
+    buttonUrl: text("button_url").notNull().default(""),
+    /** Goes up with each save, so two open tabs can't overwrite each other. */
+    revision: integer("revision").notNull().default(1),
+    status: text("status").notNull().default("draft"),
+    broadcastId: text("broadcast_id"),
+    /** When somebody pressed send. Holds everyone else off while it's being handed over. */
+    sendingAt: timestamp("sending_at", { withTimezone: true }),
+    scheduledFor: timestamp("scheduled_for", { withTimezone: true }),
+    sentAt: timestamp("sent_at", { withTimezone: true }),
+    /** How many were on the list when it was sent or scheduled. */
+    recipients: integer("recipients"),
+    ...timestamps,
+  },
+  (t) => [
+    pgPolicy("ours_only", { as: "permissive", for: "all", to: appRole, using: noTenant, withCheck: noTenant }),
+    len("newsletters_subject_len", t.subject, TEXT.name, 0),
+    len("newsletters_preview_len", t.preview, TEXT.name, 0),
+    len("newsletters_button_label_len", t.buttonLabel, TEXT.short, 0),
+    len("newsletters_button_url_len", t.buttonUrl, 500, 0),
+    len("newsletters_broadcast_len", t.broadcastId, 100),
+    check("newsletters_status_known", sql`${t.status} in ('draft', 'sending', 'scheduled', 'sent')`),
+    check("newsletters_doc_size", sql`char_length(${t.doc}::text) <= 400000`),
+  ],
+).enableRLS();
