@@ -1,3 +1,4 @@
+import { COMPANY, COMPANY_LINE } from "@/core/company";
 import Link from "next/link";
 import { Logo } from "@/components/brand";
 import { GUIDES, guidePath } from "@/lib/content/guides";
@@ -73,7 +74,9 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-6 text-[13px] text-subtle">
-          <span>© 2026 Builder OS Ltd · Registered in England &amp; Wales</span>
+          <span className="max-w-[640px] leading-normal">
+            © 2026 {COMPANY_LINE} VAT number {COMPANY.vatNumber}.
+          </span>
           <div className="flex gap-5">
             {[
               ["Terms", "/terms"],

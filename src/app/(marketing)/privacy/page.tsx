@@ -22,8 +22,9 @@ export default function PrivacyPage() {
       <div>
         <h2>Who we are</h2>
         <p>
-          {LEGAL.company} (company number {LEGAL.companyNumber}, registered office {LEGAL.registeredOffice}) runs Builder OS. We&apos;re registered with the Information
-          Commissioner&apos;s Office (registration {LEGAL.icoNumber}). Questions about privacy, or a request about your data: <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a>.
+          {LEGAL.company} (company number {LEGAL.companyNumber}, registered office {LEGAL.registeredOffice}) runs Builder OS. {LEGAL.icoNumber && <>We&apos;re registered with the
+          Information Commissioner&apos;s Office (registration {LEGAL.icoNumber}). </>}
+          Questions about privacy, or a request about your data: <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a>.
         </p>
       </div>
 

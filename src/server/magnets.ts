@@ -1,5 +1,6 @@
 /** Sending what people asked for on the website, and the follow-up emails for those who wanted them. */
 import "server-only";
+import { COMPANY_LINE } from "@/core/company";
 import { MAGNET_INFO, SERIES, type MagnetId } from "@/core/magnets/magnets";
 import { ukToday } from "@/core/payment-plan";
 import { withPlatform } from "@/db";
@@ -24,7 +25,7 @@ export function sendMagnet(origin: string, to: string, magnet: MagnetId, request
       heading: info.name,
       paragraphs: [...(firstName ? [`Hi ${firstName},`] : []), info.intro],
       button: { label: info.button, href: `${origin}/free/${requestToken}` },
-      footer: "You're getting this because someone typed this address on builder-os.co.uk. If it wasn't you, ignore it and you won't hear from us again.",
+      footer: `You're getting this because someone typed this address on builder-os.co.uk. If it wasn't you, ignore it and you won't hear from us again. ${COMPANY_LINE}`,
     },
   });
 }
@@ -59,7 +60,7 @@ export async function runMarketingEmails(origin: string, now = new Date()): Prom
         heading: mail.subject,
         paragraphs: [...(d.firstName ? [`Hi ${d.firstName},`] : []), ...mail.paragraphs],
         button: { label: mail.button.label, href: `${origin}${mail.button.path}` },
-        footer: `You're getting this because you asked for tips on builder-os.co.uk. Don't want these emails?`,
+        footer: `${COMPANY_LINE} You're getting this because you asked for tips on builder-os.co.uk. Don't want these emails?`,
         unsubscribe: `${origin}/unsubscribe/${d.token}`,
       },
     });

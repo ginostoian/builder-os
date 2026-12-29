@@ -3,6 +3,7 @@
  * editor (Tiptap) uses, rebuilt from known parts on the way in (`cleanNewsletter`), never stored as sent.
  */
 import { z } from "zod";
+import { COMPANY_LINE } from "@/core/company";
 import { escapeHtml, renderEmail } from "@/core/email-template";
 import { TEXT } from "@/core/limits";
 
@@ -181,7 +182,7 @@ export function renderNewsletter(n: Newsletter, fields: { greeting: string; unsu
       paragraphs: [fields.greeting],
       body: body(n.doc),
       button: href ? { label: noFields(n.buttonLabel.trim()), href: noFieldsUrl(href) } : undefined,
-      footer: "You're getting this because you asked for tips on builder-os.co.uk. Don't want these emails?",
+      footer: `${COMPANY_LINE} You're getting this because you asked for tips on builder-os.co.uk. Don't want these emails?`,
       unsubscribe: fields.unsubscribe,
     }),
   };

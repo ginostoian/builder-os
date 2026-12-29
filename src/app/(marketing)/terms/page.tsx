@@ -18,7 +18,7 @@ export default function TermsPage() {
       updated={LEGAL.updated}
       intro={
         <p>
-          These terms are the agreement between {LEGAL.company} (&ldquo;we&rdquo;) and the business that signs up for Builder OS (&ldquo;you&rdquo;). We&apos;ve tried to write them plainly. By
+          These terms are the agreement between {LEGAL.company}, trading as Builder OS (&ldquo;we&rdquo;), and the business that signs up for Builder OS (&ldquo;you&rdquo;). We&apos;ve tried to write them plainly. By
           creating an account, or using Builder OS for your business, you agree to them on your business&apos;s behalf. Builder OS is for businesses, not for personal use.
         </p>
       }
@@ -167,7 +167,7 @@ export default function TermsPage() {
         <p>
           These terms, the privacy policy and the pricing page are the whole agreement between us. If a part of them can&apos;t be enforced, the rest still applies. They&apos;re governed by the
           law of England and Wales, and the courts of England and Wales deal with any dispute. {LEGAL.company}, company number {LEGAL.companyNumber}, registered office{" "}
-          {LEGAL.registeredOffice}.
+          {LEGAL.registeredOffice}, VAT number {LEGAL.vatNumber}.
         </p>
       </div>
     </LegalPage>

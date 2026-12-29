@@ -53,6 +53,6 @@ CI (`.github/workflows/ci.yml`) runs all of these on every pull request, with a 
 
 ## Still to confirm
 
-- `src/lib/content/legal.ts`: company number, ICO number and registered office.
+- `src/lib/content/legal.ts`: the ICO registration number, once the fee is paid. The privacy policy leaves it out until then.
 - `src/lib/content/founder.ts`: the founder's story and figures. Everything the site says about the founder comes from here, so change it here.
 - Don't publish customer names, quotes or results unless they're real and you hold the evidence. Fake reviews are banned by the Digital Markets, Competition and Consumers Act 2024.

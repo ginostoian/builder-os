@@ -1,20 +1,17 @@
-/**
- * The legal facts the privacy and cookie policies rely on. Check each one before launch: the company
- * number, registered office and ICO registration number below must match Companies House and the ICO
- * register exactly.
- */
+import { COMPANY } from "@/core/company";
+
+/** The legal facts the policies rely on. The company's own details are in src/core/company.ts. */
 export const LEGAL = {
-  company: "Builder OS Ltd",
-  /** Companies House number. TO CONFIRM before launch. */
-  companyNumber: "to be confirmed",
-  /** Registered office address. TO CONFIRM before launch. */
-  registeredOffice: "Bristol, United Kingdom",
-  /** ICO data protection fee registration number. TO CONFIRM before launch. */
-  icoNumber: "to be confirmed",
+  company: COMPANY.name,
+  companyNumber: COMPANY.number,
+  registeredOffice: COMPANY.registeredOffice,
+  vatNumber: COMPANY.vatNumber,
+  /** ICO data protection fee registration number. Null until it's registered: the privacy policy then says nothing about it. */
+  icoNumber: null as string | null,
   privacyEmail: "privacy@builder-os.co.uk",
   supportEmail: "hello@builder-os.co.uk",
   /** Shown as "last updated" on the policies. Change it whenever they change. */
-  updated: "28 December 2026",
+  updated: "29 December 2026",
 } as const;
 
 /**

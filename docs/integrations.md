@@ -294,5 +294,5 @@ The quote and invoice templates run entirely in the browser: drafts and the logo
 ## Privacy (UK GDPR)
 
 - `/privacy` and `/cookies` are linked from the site footer. Builder OS sets only strictly necessary cookies; a one-time notice says so.
-- **Before launch**, check the company details in `src/lib/content/legal.ts`: company number, registered office and ICO registration number. Also check the sub-processor list matches the services you've switched on.
+- **Before launch**, check the company details in `src/core/company.ts` against Companies House, and add the ICO registration number to `src/lib/content/legal.ts`. Also check the sub-processor list matches the services you've switched on.
 - Admins can download everything their company holds from Settings → Company → **Export all data** (a ZIP of JSON and CSV files). Any client's data, for answering their request, comes from **Export data** on that client's page. Exports leave out sign-in codes and sessions, and blank any token or secret. Spreadsheet cells can't run as formulas.
