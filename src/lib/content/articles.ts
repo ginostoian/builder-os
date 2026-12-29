@@ -49,7 +49,7 @@ const GINO: BlogAuthor = {
   description: "Founder of Builder OS and co-owner of a UK renovation company, with a background in software engineering.",
 };
 
-export const BLOG_ARTICLES: BlogArticle[] = [
+const ALL: BlogArticle[] = [
   {
     slug: "provisional-sum-vs-pc-sum",
     title: "Provisional Sum vs PC Sum: A UK Builder’s Guide",
@@ -170,6 +170,43 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       { title: "Houzz Pro UK pricing", url: "https://www.houzz.co.uk/houzz-pro/pricing", publisher: "Houzz" },
       { title: "What is the Construction Industry Scheme", url: "https://www.gov.uk/what-is-the-construction-industry-scheme", publisher: "GOV.UK" },
       { title: "VAT reverse charge for building and construction services", url: "https://www.gov.uk/guidance/vat-domestic-reverse-charge-for-building-and-construction-services", publisher: "GOV.UK" },
+    ],
+  },
+    {
+    slug: "how-to-quote-a-kitchen-extension",
+    title: "How to Quote a Kitchen Extension: A Line-by-Line Example",
+    seoTitle: "How to Quote a Kitchen Extension (Example)",
+    description: "How to quote a kitchen extension, line by line: a worked example for a 22m² extension, the costs builders forget, PC sums and a payment plan to copy.",
+    excerpt: "A worked example for a 22m² rear extension: every line, the costs that get forgotten, and why a flat 15% on top would lose money.",
+    category: "Quoting",
+    keywords: ["how to quote a kitchen extension", "kitchen extension quote example", "kitchen extension quote breakdown", "building extension quote example", "how to price an extension"],
+    author: GINO,
+    published: "2026-09-24",
+    modified: "2026-12-29",
+    readMins: 9,
+    hero: { src: "/blog/images/how-to-quote-a-kitchen-extension/kitchen-extension-quote-breakdown-example.png", alt: "Example £65,831 kitchen extension quote before VAT, split into site running costs, groundworks, structure, internal works and kitchen", width: 1200, height: 777 },
+    toc: [
+      { id: "before-you-price", label: "Before you price it" },
+      { id: "structure", label: "Lay it out in build order" },
+      { id: "worked-example", label: "The worked example" },
+      { id: "forgotten-costs", label: "Costs that get forgotten" },
+      { id: "allowances", label: "PC and provisional sums" },
+      { id: "overheads-profit", label: "Overheads and profit" },
+      { id: "sense-check", label: "Check the price per m²" },
+      { id: "payment-plan", label: "Add the payment plan" },
+      { id: "send", label: "Send it and follow up" },
+      { id: "faqs", label: "FAQs" },
+    ],
+    faqs: [
+      { q: "What should a kitchen extension quote include?", a: "The price for each section of work, what’s included, what isn’t, any PC or provisional sums, VAT, a payment plan, how long the price stands and roughly how long the job takes. Say which drawings you priced from, with their date or revision." },
+      { q: "How much does a 22m² kitchen extension cost to build?", a: "Our worked example comes to £65,831 plus VAT, including fitting a kitchen the client supplies. The figures are made up to show the method. Prices change a lot with area, ground and finish, so build yours from your own costs." },
+      { q: "How much profit should I add to an extension quote?", a: "Cover contingency and your overheads first, then add profit as a share of the price. The example uses 5% contingency, 20% overheads and a 10% profit margin, which works out at 1.4 times the direct costs. Work out your own overhead figure before copying that." },
+      { q: "Should the kitchen itself be in the builder’s quote?", a: "Either way works, as long as the quote says so. If the client buys the kitchen, price the fitting, worktops, plumbing and electrics, and list the units and appliances as not included. If you supply it, make the kitchen order its own payment stage." },
+      { q: "Who pays for building control on an extension?", a: "Usually the client, but it’s a common argument. Say in the quote whether the application and inspection fees are included. The same goes for drawings, the structural engineer and any party wall costs." },
+    ],
+    references: [
+      { title: "Party walls and building work", url: "https://www.gov.uk/party-walls-building-works", publisher: "GOV.UK" },
+      { title: "Building regulations approval", url: "https://www.gov.uk/building-regulations-approval", publisher: "GOV.UK" },
     ],
   },
   {
@@ -351,7 +388,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
       {
         q: "Do builders need a cancellation notice on quotes?",
-        a: "Usually, for homeowners. A quote accepted at the client’s home or online is normally an off-premises or distance contract under the Consumer Contracts Regulations 2013, which gives a 14-day cancellation right. Without the cancellation information, that period can extend by up to 12 months.",
+        a: "It’s the cautious choice for homeowners. Contracts agreed at the client’s home, or entirely at a distance, usually give them a 14-day right to cancel under the Consumer Contracts Regulations 2013. Whether it applies depends how the contract was made. If it does and you gave no notice, it can last up to 12 months longer.",
       },
       {
         q: "What is the difference between quoting software and estimating software?",
@@ -413,7 +450,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
       {
         q: "Is there a Tradify alternative without per-user pricing?",
-        a: "Yes. Builder OS charges one price per company: £49 a month on Essentials or £119 on Pro (£89 for the first 100 companies), plus VAT, whatever the size of your team. Buildxact also charges per company, from £119 a month.",
+        a: "Yes. Builder OS charges one price per company: £49 a month on Essentials or £89 on Pro (£119 after the first 100 companies), plus VAT, whatever the size of your team. Buildxact also charges per company, from £119 a month.",
       },
       {
         q: "Does Tradify work for building and renovation companies?",
@@ -501,6 +538,9 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
 ];
 
+/** Every article, newest first. */
+export const BLOG_ARTICLES: BlogArticle[] = [...ALL].sort((a, b) => b.published.localeCompare(a.published));
+
 export const blogArticlePath = (slug: string) => `/blog/${slug}`;
 
 export function findBlogArticle(slug: string): BlogArticle | undefined {
@@ -512,4 +552,10 @@ export function blogArticle(slug: string): BlogArticle {
   const article = findBlogArticle(slug);
   if (!article) throw new Error(`Unknown blog article: ${slug}`);
   return article;
+}
+
+/** What to read next: the same category first, newest first. */
+export function relatedArticles(article: BlogArticle, count = 3): BlogArticle[] {
+  const others = BLOG_ARTICLES.filter((a) => a.slug !== article.slug);
+  return [...others.filter((a) => a.category === article.category), ...others.filter((a) => a.category !== article.category)].slice(0, count);
 }

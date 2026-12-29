@@ -144,7 +144,7 @@ export const LEAK_INFO: Record<LeakId, { name: string; fix: Fix }> = {
         "Keep one day in the price of every job for snags, so going back is already paid for.",
         "Note why you went back each time. Three visits for the same reason is something to fix, not bad luck.",
       ],
-      link: { label: "Keep snag lists in Builder OS", href: "/features#projects" },
+      link: { label: "Keep snag lists in Builder OS", href: "/features/job-management-software" },
     },
   },
   unpaid: {

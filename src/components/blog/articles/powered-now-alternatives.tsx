@@ -136,12 +136,12 @@ export default function PoweredNowAlternatives() {
       </h2>
       <p className={styles.lead}>
         For one person, Powered Now is the cheapest paid plan here, by £1. At three, Builder OS Essentials costs less than any per-user tool on this list. At six, Powered Now is £192 to £240 a
-        month, against £104 for YourTradebase and £49 or £119 for Builder OS.
+        month, against £104 for YourTradebase and £49 or £89 for Builder OS.
       </p>
       <Figure
         src={img("powered-now-alternatives-cost-by-team-size.png")}
         height={961}
-        alt="Monthly cost before VAT for a six-person firm. Builder OS Essentials £49, YourTradebase £104, Builder OS Pro £119, Buildxact Foundation £119, Powered Now Professional £192, Tradify Pro £222, Fergus Essentials £234."
+        alt="Monthly cost before VAT for a six-person firm. Builder OS Essentials £49, Builder OS Pro £89 (£119 after our first 100 companies), YourTradebase £104, Buildxact Foundation £119, Powered Now Professional £192, Tradify Lite £204, Fergus Essentials £234."
         caption="Monthly billing before VAT, 26 December 2026. Plans differ in what they include, so compare features as well as price."
       />
       <DataTable
@@ -153,11 +153,11 @@ export default function PoweredNowAlternatives() {
           ["Tradify", "£34–£44", "£102–£132", "£204–£264", "£408–£528"],
           ["Fergus", "£39–£45", "£117–£135", "£234–£270", "Ask: 10+ is custom"],
           ["Buildxact", "£119–£349", "£119–£349", "£119–£349", "£119–£349"],
-          ["Builder OS", "£49 or £119", "£49 or £119", "£49 or £119", "£49 or £119"],
+          ["Builder OS", "£49 or £89", "£49 or £89", "£49 or £89", "£49 or £89"],
         ]}
       />
       <p className={styles.p}>
-        Builder OS Pro is £89 for our first 100 companies, and there’s a free plan for one person sending up to three quotes a month. Fergus also sells timesheet-only logins from
+        Builder OS Pro goes up to £119 after our first 100 companies, and there’s a free plan for one person sending up to three quotes a month. Fergus also sells timesheet-only logins from
         £12 a month, which can bring its total down a lot if most of your team only clock in.
       </p>
       <p className={styles.p}>
@@ -183,13 +183,11 @@ export default function PoweredNowAlternatives() {
       </h3>
       <p className={styles.p}>
         This is ours. It’s built around jobs that last weeks or months. The client signs the quote on their phone, and your{" "}
-        <In href="/features#payments">payment plan</In> turns into stage invoices with reminders. When something changes, you price the{" "}
-        <In href="/features#variations">variation</In> and send it for approval. Work taken out shows as a credit. Pro adds projects, a client portal with progress
-        photos, job costing and CIS deductions. <strong>Price:</strong> Free, £49 or £119 a month per company.
+        <In href="/features/invoicing-and-stage-payments">payment plan</In> turns into stage invoices with reminders. When something changes, you price the{" "}
+        <In href="/features/variation-orders">variation</In> and send it for approval. Work taken out shows as a credit. Both paid plans include projects, contracts, a client portal with progress photos, job costs and CIS deductions. Essentials covers two live projects at a time and Pro has no limit. <strong>Price:</strong> Free, £49 a month per company, or £89 for Pro (£119 after our first 100 companies).
       </p>
       <p className={styles.p}>
-        <strong>You give up:</strong> gas and electrical certificates, a QuickBooks link and card payments. Clients pay you by bank transfer. We’re also much newer than everyone else here,
-        so there are fewer reviews to go on.
+        <strong>You give up:</strong> gas and electrical certificates, a QuickBooks link (we’re working on it) and card payments. Clients pay you by bank transfer. We’re also much newer than everyone else here, so there are no reviews to go on yet.
       </p>
 
       <h3 id="yourtradebase" className={styles.h3}>
@@ -245,9 +243,9 @@ export default function PoweredNowAlternatives() {
           ["Staged invoices", "✓", "✓ from Essentials", "Ask", "✓ from Pro"],
           ["Client-approved variations", "Ask", "✓ from Essentials", "Ask", "Ask"],
           ["Certificates and forms", "80+, from Professional", "✕", "✓", "✓ from Pro"],
-          ["CIS", "✓", "✓ on Pro", "Ask", "Ask"],
+          ["CIS", "✓", "✓ from Essentials", "Ask", "Ask"],
           ["Xero", "✓ from Professional", "✓ from Essentials", "✓", "✓"],
-          ["QuickBooks", "✓ from Professional", "✕", "✓", "✓"],
+          ["QuickBooks", "✓ from Professional", "Coming soon", "✓", "✓"],
         ]}
       />
       <h3 id="vs-tradify" className={styles.h3}>

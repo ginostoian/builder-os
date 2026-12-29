@@ -13,6 +13,11 @@ describe("CIS", () => {
     expect(cisDeduction(333, 0, 2000)).toBe(66);
   });
 
+  it("matches HMRC's example for a subcontractor who isn't VAT registered (CIS 340)", () => {
+    // Labour £300 and materials £240 including the VAT they paid: 20% of £300.
+    expect(cisDeduction(54_000, 24_000, 2000)).toBe(6_000);
+  });
+
   it("works out tax months from the 6th to the 5th", () => {
     expect(taxMonth("2026-10-05")).toMatchObject({ start: "2026-09-06", end: "2026-10-05", dueBy: "2026-10-19" });
     expect(taxMonth("2026-10-06")).toMatchObject({ start: "2026-10-06", end: "2026-11-05", dueBy: "2026-11-19" });

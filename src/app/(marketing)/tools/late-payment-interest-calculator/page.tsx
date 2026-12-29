@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const tool = toolBySlug("late-payment-interest-calculator")!;
 
-export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug) });
+export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug), ownImage: true });
 
 const latest = REFERENCE_RATES[REFERENCE_RATES.length - 1]!;
 const halfYear = (from: string) => {
@@ -27,7 +27,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Can I charge a homeowner late payment interest?",
-    a: "Not under the late payment law, which only covers business-to-business invoices. You can charge a homeowner interest only if your contract with them says so and the rate is fair. Put it in your terms before the job starts.",
+    a: "Not under the late payment law, which only covers business-to-business invoices. You can charge a homeowner interest if your contract says so and the rate is fair, so put it in your terms before the job starts. If you go to court over an unpaid bill, you can also ask the court to add interest, even if your contract didn't mention it. In England and Wales that comes from section 69 of the County Courts Act 1984, and it's up to the court.",
   },
   {
     q: "When does late payment interest start?",

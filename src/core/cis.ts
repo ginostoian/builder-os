@@ -7,7 +7,9 @@
  * - standard: registered with HMRC, 20% off the labour part
  * - higher: not registered (or not verified), 30% off the labour part
  *
- * The labour part is the payment before VAT, less materials. Deductions are rounded down to the penny.
+ * The labour part is the payment before VAT, less materials. Materials are what they cost the subcontractor:
+ * before VAT if they're VAT registered, including VAT if they aren't (HMRC's CIS 340 guide). Deductions are
+ * rounded down to the penny.
  * Tax months run from the 6th of one month to the 5th of the next; the monthly return (CIS300) is due by
  * the 19th after the tax month ends.
  */

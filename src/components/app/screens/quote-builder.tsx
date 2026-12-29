@@ -172,7 +172,7 @@ export function QuoteBuilderScreen() {
         <div className="flex items-start gap-4 px-6 pt-[18px] pb-3.5">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2.5">
-              <h1 className="text-[19px] font-semibold tracking-[-0.02em]">{quote.title}</h1>
+              <div className="text-[19px] font-semibold tracking-[-0.02em]">{quote.title}</div>
               <Badge tone={status === "Draft" ? "grey" : "amber"}>{status}</Badge>
             </div>
             <div className="mt-1 flex gap-3.5 whitespace-nowrap text-subtle">

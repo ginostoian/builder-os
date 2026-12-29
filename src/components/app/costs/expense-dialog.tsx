@@ -261,7 +261,7 @@ export function ExpenseDialog({
                   </select>
                 </Field>
                 {cisSub && (
-                  <Field label="Materials (before VAT)" hint="Not taxed under CIS.">
+                  <Field label="Materials" hint="Not taxed under CIS. Enter the cost before VAT, or including VAT if they aren't VAT registered.">
                     <Money value={cis.materials} onChange={(e) => setCis((x) => ({ ...x, materials: e.target.value }))} disabled={locked} />
                   </Field>
                 )}

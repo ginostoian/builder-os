@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const tool = toolBySlug("builders-invoice-template")!;
 
-export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug) });
+export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug), ownImage: true });
 
 const faqs: Faq[] = [
   {
@@ -37,7 +37,7 @@ export default function InvoiceTemplatePage() {
   return (
     <ToolPage
       tool={tool}
-      heading="Free builder's invoice template"
+      heading="Free builders invoice template with VAT and CIS"
       intro={
         <p>
           Create a professional invoice in a couple of minutes: your logo and bank details, VAT or the domestic reverse charge, and the CIS deduction if you&apos;re a subcontractor.

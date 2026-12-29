@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const tool = toolBySlug("builders-quote-template")!;
 
-export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug) });
+export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug), ownImage: true });
 
 const faqs: Faq[] = [
   {
@@ -36,7 +36,7 @@ export default function QuoteTemplatePage() {
   return (
     <ToolPage
       tool={tool}
-      heading="Free builder's quote template"
+      heading="Free builders quote template"
       intro={
         <p>
           Fill in your quote on the left and watch it take shape on the right: your logo, the work line by line, VAT or the reverse charge, payment stages and what&apos;s not

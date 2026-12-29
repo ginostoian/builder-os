@@ -24,7 +24,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "pricing-guide",
     name: "Price It Right",
-    title: "How to Price Jobs and Keep Your Profit: Free Builder's Guide",
+    title: "Job Pricing Spreadsheet for Builders (Free)",
     description: "A free 15-page guide and Excel workbook for UK builders: work out your overheads, true day cost and markup, then keep VAT, tax and profit in separate pots.",
     heading: "Price it right, and keep the profit",
     summary: "What to charge, how much to put away for VAT and tax, and how to keep your profit from getting spent. With a workbook that does the sums.",
@@ -47,7 +47,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "get-paid-pack",
     name: "The Get Paid Pack",
-    title: "Payment Plan Template, Extras Form and Chasing Messages for Builders",
+    title: "Builder Payment Schedule Template (Word)",
     description: "A free pack for UK builders: a stage payment plan, a form for extras, and the exact messages to send when a client pays late. PDF and editable Word versions.",
     heading: "Get paid on time, for all the work you do",
     summary: "A stage payment plan, a form for extras, and the exact words to use when the money's late. In PDF and Word.",
@@ -70,7 +70,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "first-call-guide",
     name: "The First Call",
-    title: "Questions Builders Should Ask on the First Call (Free Guide)",
+    title: "Questions to Ask Clients: Builder's Call Sheet",
     description: "A free 13-page guide for UK builders: what to ask a new enquiry, how to talk about budget, and how to tell in ten minutes if the job is worth a visit.",
     heading: "Know which jobs are worth a visit",
     summary: "What to ask, what to say about money, and how to tell in ten minutes whether a job is a good fit. With a call sheet to print.",

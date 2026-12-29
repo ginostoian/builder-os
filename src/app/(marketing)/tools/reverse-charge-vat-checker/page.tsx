@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const tool = toolBySlug("reverse-charge-vat-checker")!;
 
-export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug) });
+export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug), ownImage: true });
 
 const faqs: Faq[] = [
   {
@@ -42,7 +42,7 @@ const faqs: Faq[] = [
   },
   {
     q: "What if only a small part of the job is covered?",
-    a: "If a single supply mixes reverse charge services with other services, the reverse charge applies to the whole supply. HMRC's 5% disregard is different: it lets a customer who is mostly an end user still tell you they're an end user when 5% or less of what they buy, by value over the contract, is sold on. Both sides must agree it at the start of the contract.",
+    a: "If a single supply mixes reverse charge work with other work, the reverse charge normally applies to all of it. The exception is when the reverse charge part is 5% or less of the value: you can ignore it and charge VAT as normal. There's a separate rule for customers. An end user who sells on only a very small share of what they buy (less than 5% by value) can still tell you they're an end user.",
   },
 ];
 
@@ -64,7 +64,7 @@ export default function ReverseChargeCheckerPage() {
         points: ["The reverse charge on every quote and invoice", "HMRC's wording added for you", `Synced to ${BOOKS_NAMES} with the right VAT codes`, "CIS deductions on subcontractor payments"],
       }}
       faqs={faqs}
-      disclaimer="This checker follows HMRC's VAT domestic reverse charge guidance as of October 2026. It's a guide, not tax advice: for unusual cases, check HMRC's technical guide or ask your accountant."
+      disclaimer="This checker follows HMRC's VAT domestic reverse charge guidance as of December 2026. It's a guide, not tax advice: for unusual cases, check HMRC's technical guide or ask your accountant."
     >
       <div>
         <h2>When the reverse charge applies</h2>

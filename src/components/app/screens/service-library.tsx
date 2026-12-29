@@ -45,7 +45,7 @@ export function ServiceLibraryScreen() {
         ))}
       </nav>
       <div className="flex min-w-0 flex-1 flex-col gap-4 overflow-auto bg-surface-2 px-6 py-5">
-        <ScreenTitle title="Service library" subtitle="142 priced services and 12 bundles. Drop any into a quote and adjust.">
+        <ScreenTitle picture title="Service library" subtitle="142 priced services and 12 bundles. Drop any into a quote and adjust.">
           <Button variant="secondary">
             <Upload className="text-ink-2" />
             Import CSV

@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const tool = toolBySlug("cis-calculator")!;
 
-export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug) });
+export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug), ownImage: true });
 
 const faqs: Faq[] = [
   {
@@ -16,7 +16,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Is CIS deducted from materials?",
-    a: "No. The deduction is only taken from the labour part of the payment. Materials the subcontractor bought for the job, plant hire, fuel for plant and the CITB levy are taken off first. Ask for the materials cost to be shown on the invoice so you can prove it.",
+    a: "No. The deduction is only taken from the labour part of the payment. Materials the subcontractor bought for the job, plant hire, fuel for plant and the CITB levy are taken off first. If the subcontractor isn't VAT registered, include any VAT they paid on those materials. If they are, use the cost before VAT. Ask for the materials cost to be shown on the invoice so you can prove it.",
   },
   {
     q: "Is CIS deducted from VAT?",
@@ -28,7 +28,7 @@ const faqs: Faq[] = [
   },
   {
     q: "What happens if I file my CIS return late?",
-    a: "HMRC charges a £100 penalty as soon as the return is late, with more after 2, 6 and 12 months. You still have to file a return for months when you paid subcontractors, and you can tell HMRC when you've paid nobody so you don't get penalties for those months.",
+    a: "HMRC charges a £100 penalty as soon as the return is late, with more after 2, 6 and 12 months. If you paid no subcontractors in a month, you still need to send a nil return or tell HMRC you're inactive, or you could get a penalty. An inactivity request lasts up to 6 months.",
   },
   {
     q: "Do I have to give my subcontractors a statement?",
@@ -58,7 +58,7 @@ export default function CisCalculatorPage() {
         points: ["Deductions worked out on every payment", "Monthly CIS300 figures in one click", "Payment and deduction statements for each subcontractor", "The due date on every month's report"],
       }}
       faqs={faqs}
-      disclaimer="This calculator follows HMRC's CIS rules as of October 2026. It's a guide, not tax advice: check anything unusual with your accountant or HMRC."
+      disclaimer="This calculator follows HMRC's CIS rules as of December 2026. It's a guide, not tax advice: check anything unusual with your accountant or HMRC."
     >
       <div>
         <h2>How CIS deductions work</h2>
@@ -97,6 +97,10 @@ export default function CisCalculatorPage() {
           Only the labour. Start with the amount before VAT, then take off what the subcontractor spent on materials for the job, plant hire, fuel for plant and any CITB levy. The
           deduction is the rate applied to what&apos;s left.
         </p>
+        <p>
+          Whether you count VAT on the materials depends on the subcontractor. If they <strong>aren&apos;t VAT registered</strong>, they can&apos;t claim that VAT back, so it&apos;s part of
+          what the materials cost them: use the price including VAT. If they <strong>are VAT registered</strong>, use the price before VAT.
+        </p>
         <h3>A worked example</h3>
         <p>
           A registered subcontractor invoices £1,000 for labour and £250 for materials, plus VAT under the domestic reverse charge. The deduction is 20% of £1,000, which is{" "}
@@ -111,6 +115,7 @@ export default function CisCalculatorPage() {
           <li>Verify every new subcontractor with HMRC before you pay them, and record their verification number.</li>
           <li>Take the right deduction from each payment and keep a record of the labour, materials and deduction.</li>
           <li>File your CIS300 return by the 19th after each tax month ends (tax months run from the 6th to the 5th).</li>
+          <li>Paid no subcontractors that month? Send a nil return, or tell HMRC you&apos;re inactive (for up to 6 months), so you don&apos;t get a penalty.</li>
           <li>Pay the deductions to HMRC by the 22nd, or the 19th if you pay by post.</li>
           <li>Give each subcontractor a payment and deduction statement within 14 days of the end of the tax month.</li>
         </ol>

@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const tool = toolBySlug("profit-leak-check")!;
 
-export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug) });
+export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug), ownImage: true });
 
 const faqs: Faq[] = [
   {
@@ -36,7 +36,7 @@ export default function ProfitLeakCheckPage() {
   return (
     <ToolPage
       tool={tool}
-      heading="Where is your profit going?"
+      heading="Profit leak check: where is your building firm losing money?"
       intro={
         <p>
           Busy all year and not much to show for it? Answer a few questions about your own jobs. In about three minutes you&apos;ll see what&apos;s getting out, and which hole to
@@ -50,7 +50,7 @@ export default function ProfitLeakCheckPage() {
         points: [
           "Extras priced and signed on the client's phone",
           "Stage bills, with polite reminders when they're late",
-          "What each job really made, on Pro",
+          "What each job is costing, next to what you quoted",
           "Free for 3 quotes a month, with no card",
         ],
       }}

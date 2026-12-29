@@ -34,7 +34,7 @@ export default function GuidesPage() {
       <section className="px-6 pt-[72px] text-center">
         <div className="mx-auto flex max-w-[760px] flex-col items-center gap-[18px]">
           <Eyebrow>Free guides</Eyebrow>
-          <H1 className="text-[clamp(36px,5.2vw,60px)]">The bits nobody teaches you.</H1>
+          <H1 className="text-[clamp(36px,5.2vw,60px)]">Free guides and templates for builders</H1>
           <p className="max-w-[580px] text-lg leading-[1.55] text-ink-2">
             Pricing, getting paid, and picking the right jobs. Short guides with real sums, and forms you can use tomorrow.
           </p>

@@ -315,7 +315,7 @@ export const COST_ARTICLES: HelpArticle[] = [
         items: [
           "Add their invoice as an expense, as usual, with the type **Subcontractor**. See [Expenses and receipts](/help/expenses-and-receipts).",
           "In the **CIS** box, choose the subcontractor.",
-          "Enter the materials on their invoice, before VAT. Materials aren't taxed under CIS.",
+          "Enter the materials on their invoice. Materials aren't taxed under CIS. If the subcontractor is VAT registered, use the cost before VAT. If they aren't, include any VAT they paid, because they can't claim it back.",
           "Check the figures: the labour part, the deduction, and what to pay them. Then save.",
         ],
       },
@@ -328,6 +328,7 @@ export const COST_ARTICLES: HelpArticle[] = [
           "You'll see each subcontractor you paid, with the gross amount, materials and deduction, and the total to pay HMRC.",
           "Enter the figures in HMRC's CIS online service (or your payroll software) by the 19th. **Download CSV** gives you a spreadsheet of them.",
           "Click **Open** next to each subcontractor for their payment and deduction statement. Print it or save it as a PDF, and send it to them within 14 days of the month ending.",
+          "If you paid no subcontractors that month, send HMRC a nil return or tell them you're inactive. If you do nothing, you could get a penalty.",
         ],
       },
       { type: "tip", text: "Builder OS works out the figures, but it doesn't file anything with HMRC for you. If you're not sure about a rate or a return, check with your accountant." },

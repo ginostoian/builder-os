@@ -452,11 +452,11 @@ export const QUOTE_ARTICLES: HelpArticle[] = [
   {
     slug: "right-to-cancel",
     title: "The 14-day right to cancel",
-    summary: "Give homeowners the notice the law asks for, know when it's safe to start, and what to do if they cancel.",
+    summary: "Give homeowners the cancellation notice, know when it's safe to start, and what to do if they cancel.",
     category: "quotes",
     keywords: ["cancel", "cancellation", "14 days", "cooling off", "consumer contracts regulations", "homeowner", "start early", "deposit", "refund", "notice"],
     body: [
-      { type: "p", text: "A homeowner who signs at home, or online without meeting you, can usually cancel within 14 days and doesn't have to say why. It's the law (the Consumer Contracts Regulations 2013), and it's on you to tell them in writing. If you don't, they get up to a year longer. And if you start before the 14 days are up without them asking you to, you can't charge for that work if they cancel." },
+      { type: "p", text: "A homeowner who signs at home, or online without meeting you, can usually cancel within 14 days and doesn't have to say why. The rules are the Consumer Contracts Regulations 2013. Whether they apply depends how the contract was made, so Builder OS includes the notice on homeowner quotes to be on the safe side. If the right applies and you didn't tell them in writing, it can last up to a year longer. And if you start before the 14 days are up without them asking you to, you can't charge for that work if they cancel." },
       { type: "h", text: "Set it up once" },
       {
         type: "steps",

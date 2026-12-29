@@ -8,9 +8,9 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema, faqSchema, graph, pageMetadata, softwareSchema, webPageSchema } from "@/lib/seo";
 
 const PATH = "/integrations/xero";
-const TITLE = "Xero integration for builders: invoices and payments, synced";
+const TITLE = "Xero Invoice Sync for UK Builders";
 const DESCRIPTION =
-  "Builder OS sends every invoice and payment to Xero with the right VAT codes, the reverse charge included, tags each job for profit per job, and marks invoices paid when they're reconciled.";
+  "Xero integration for builders. Your invoices and payments go to Xero with the right VAT codes, reverse charge included, and paid invoices are marked for you.";
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
 
@@ -96,7 +96,7 @@ export default function XeroIntegrationPage() {
         <Container className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-12">
           <div className="flex flex-col gap-5">
             <Eyebrow>Builder OS + Xero</Eyebrow>
-            <H1 className="text-[clamp(40px,5.2vw,64px)]">Stop typing invoices into Xero.</H1>
+            <H1 className="text-[clamp(40px,5.2vw,64px)]">Xero integration for builders: stop typing invoices twice</H1>
             <p className="max-w-[560px] text-lg leading-[1.55] text-ink-2">
               Raise an invoice in Builder OS and it&apos;s in Xero seconds later, with the right VAT and the job it belongs to. Payments follow, and anything paid in Xero is marked
               paid here. You don&apos;t sit down to do it on Sunday.

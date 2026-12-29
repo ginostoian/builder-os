@@ -8,15 +8,14 @@ import { Avatar, Eyebrow, Placeholder } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { blogCategories, featuredPost, posts } from "@/lib/content/blog";
 import { cn } from "@/lib/utils";
-import { siteLinks } from "./links";
+import { FOUNDER } from "@/lib/content/founder";
 import { Container, H1, H2 } from "./pieces";
 
 const categories = ["All", ...blogCategories] as const;
 
-/** Counts include the featured article, which sits outside the grid. */
+
 function countFor(cat: (typeof categories)[number]) {
-  const all = [...posts, featuredPost];
-  return cat === "All" ? all.length : all.filter((p) => p.category === cat).length;
+  return cat === "All" ? posts.length : posts.filter((p) => p.category === cat).length;
 }
 
 export function BlogIndex() {
@@ -26,7 +25,7 @@ export function BlogIndex() {
   const q = query.trim().toLowerCase();
   const filtering = category !== "All" || q.length > 0;
   const visible = posts.filter(
-    (p) => (category === "All" || p.category === category) && (!q || `${p.title} ${p.excerpt}`.toLowerCase().includes(q)),
+    (p) => (filtering || p !== featuredPost) && (category === "All" || p.category === category) && (!q || `${p.title} ${p.excerpt}`.toLowerCase().includes(q)),
   );
   const heading = filtering ? (category === "All" ? "Search results" : category) : "Latest";
 
@@ -81,7 +80,7 @@ export function BlogIndex() {
       {!filtering && (
         <section className="px-6 pt-10">
           <Link
-            href={siteLinks.article}
+            href={featuredPost.href}
             className="mx-auto block max-w-[1200px] rounded-[22px] bg-card p-[clamp(24px,4vw,44px)] text-ink shadow-ring hover:text-ink"
           >
             <div className="flex flex-col gap-4">
@@ -92,7 +91,7 @@ export function BlogIndex() {
               <H2 className="text-[clamp(28px,3.2vw,40px)] leading-[1.08]">{featuredPost.title}</H2>
               <p className="max-w-[640px] text-[16.5px] leading-[1.6] text-ink-2">{featuredPost.excerpt}</p>
               <div className="mt-1 flex items-center gap-2.5">
-                <Avatar initials={featuredPost.authorInitials} size={32} className="text-xs" />
+                <Avatar initials={FOUNDER.initials} size={32} className="text-xs" />
                 <span className="text-sm">
                   <b className="font-medium">{featuredPost.author}</b>
                   <span className="text-subtle"> · {featuredPost.date}</span>

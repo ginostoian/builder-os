@@ -268,11 +268,23 @@ export function AppShell({
 }
 
 /** Page title block used at the top of most app screens. */
-export function ScreenTitle({ title, subtitle, children }: { title: React.ReactNode; subtitle?: React.ReactNode; children?: React.ReactNode }) {
+export function ScreenTitle({
+  title,
+  subtitle,
+  children,
+  picture = false,
+}: {
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
+  children?: React.ReactNode;
+  /** A picture of the app on the marketing site, where the page has its own H1. */
+  picture?: boolean;
+}) {
+  const Title = picture ? "div" : "h1";
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
       <div className="min-w-0">
-        <h1 className="text-[19px] font-semibold tracking-[-0.02em]">{title}</h1>
+        <Title className="text-[19px] font-semibold tracking-[-0.02em]">{title}</Title>
         {subtitle && <div className="mt-0.5 text-subtle">{subtitle}</div>}
       </div>
       {children && <div className="flex flex-wrap gap-2">{children}</div>}

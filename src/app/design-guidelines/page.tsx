@@ -90,7 +90,7 @@ const typeScale: [string, string, string, string][] = [
   ["Body", "16 / 1.6 · 400", "text-base leading-[1.6] text-ink-3", "Clients open your quote on any device and sign in two taps."],
   ["App body", "13 / 1.4 · 400–500", "text-[13px] leading-[1.4]", "Excavate strip foundations, 600×900mm"],
   ["Caption", "11.5–12 · 500", "text-xs font-medium text-subtle", "Saved just now · 3 opened today"],
-  ["Mono", "11.5–12.5 · 400", "font-mono text-[12.5px] text-ink-2", "INV-0231 · builderos.app/q/1042"],
+  ["Mono", "11.5–12.5 · 400", "font-mono text-[12.5px] text-ink-2", "INV-0231 · www.builder-os.co.uk/q/1042"],
 ];
 
 const spacing = [

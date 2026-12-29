@@ -32,7 +32,7 @@ export function EmployeeAppScreen() {
       <div className="flex items-center gap-3 px-5 pt-2 pb-3.5">
         <div className="flex-1">
           <div className="text-[13px] text-subtle">{employeeDay.date}</div>
-          <h1 className="text-2xl font-semibold tracking-[-0.025em]">{employeeDay.greeting}</h1>
+          <div className="text-2xl font-semibold tracking-[-0.025em]">{employeeDay.greeting}</div>
         </div>
         <div className="flex size-10 items-center justify-center rounded-full bg-av-sage text-[13px] font-semibold text-ink-3">{employeeDay.initials}</div>
       </div>

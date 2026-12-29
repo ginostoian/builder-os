@@ -295,8 +295,8 @@ export default function HowToPriceBuildingWork() {
         look for costs that weren’t in the quote at all, and add them to your standard list.
       </p>
       <p className={styles.p}>
-        In Builder OS you price in a spreadsheet-style grid from your own <In href="/features#quoting">saved rates</In>, and your margin updates as you type, so you see it before
-        the client sees the price. It’s free for three quotes a month. Job costs against the quote are on the Pro plan.
+        In Builder OS you price in a spreadsheet-style grid from your own <In href="/features/quoting-software">saved rates</In>, and your margin updates as you type, so you see it before
+        the client sees the price. It’s free for three quotes a month. Job costs against the quote come with projects, on Essentials (two at a time) and Pro.
       </p>
 
       <TakeawayList

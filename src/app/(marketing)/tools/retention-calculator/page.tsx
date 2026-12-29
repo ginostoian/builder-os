@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const tool = toolBySlug("retention-calculator")!;
 
-export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug) });
+export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug), ownImage: true });
 
 const faqs: Faq[] = [
   {
@@ -85,8 +85,7 @@ export default function RetentionCalculatorPage() {
           <li>statutory interest on late payments would become mandatory, so it can&apos;t be written out of contracts.</li>
         </ul>
         <p>
-          Until the bill becomes law and the transition ends, the retention terms in your contracts still apply. Late payment is a devolved matter, so Scotland, Wales and Northern
-          Ireland may follow their own timetable.
+          Until the bill becomes law and the transition ends, the retention terms in your contracts still apply. If you work outside England, check which parts of the UK it covers before you rely on it.
         </p>
       </div>
 

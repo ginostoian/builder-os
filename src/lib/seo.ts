@@ -13,23 +13,29 @@ import { plans } from "@/lib/content/pricing";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.builder-os.co.uk").replace(/\/+$/, "");
 export const SITE_NAME = "Builder OS";
 export const SITE_DESCRIPTION =
-  "Quoting, signed variations, stage invoices and job tracking for UK renovation companies, so you get paid for all the work you do.";
+  "Quoting, variation, invoicing and job management software for UK building and renovation firms, so you get paid for all the work you do.";
+
+/** What the site's share picture says (src/app/opengraph-image.tsx). */
+export const SHARE_IMAGE_ALT = "Builder OS: job software for UK builders. Get paid for all the work you do.";
 
 export const absoluteUrl = (path = "/") => `${SITE_URL}${path === "/" ? "" : path.startsWith("/") ? path : `/${path}`}`;
 
 /**
  * Metadata for a public page: its title and description, a canonical link (so tracking parameters and
  * preview hosts never compete with the real page), and the Open Graph and X cards used when it's shared.
- * Images come from the nearest `opengraph-image` file.
+ *
+ * The share picture is the site's own (`/opengraph-image`) unless the page has an `opengraph-image` file
+ * beside it: say so with `ownImage`, because setting images here would replace that file's.
  */
-export function pageMetadata({ title, description, path, absoluteTitle = false, type = "website" }: { title: string; description: string; path: string; absoluteTitle?: boolean; type?: "website" | "article" }): Metadata {
+export function pageMetadata({ title, description, path, absoluteTitle = false, type = "website", ownImage = false }: { title: string; description: string; path: string; absoluteTitle?: boolean; type?: "website" | "article"; ownImage?: boolean }): Metadata {
   const shareTitle = absoluteTitle ? title : `${title} · ${SITE_NAME}`;
+  const images = ownImage ? {} : { images: [{ url: absoluteUrl("/opengraph-image"), width: 1200, height: 630, alt: SHARE_IMAGE_ALT }] };
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: absoluteUrl(path) },
-    openGraph: { title: shareTitle, description, url: absoluteUrl(path), siteName: SITE_NAME, locale: "en_GB", type },
-    twitter: { card: "summary_large_image", title: shareTitle, description },
+    openGraph: { title: shareTitle, description, url: absoluteUrl(path), siteName: SITE_NAME, locale: "en_GB", type, ...images },
+    twitter: { card: "summary_large_image", title: shareTitle, description, ...images },
   };
 }
 

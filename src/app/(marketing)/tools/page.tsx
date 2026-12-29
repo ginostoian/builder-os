@@ -9,11 +9,11 @@ import { GUIDES, guidePath } from "@/lib/content/guides";
 import { TOOLS, toolPath } from "@/lib/content/tools";
 import { absoluteUrl, breadcrumbSchema, graph, pageMetadata, webPageSchema } from "@/lib/seo";
 
-const TITLE = "Free calculators for builders and renovation firms";
+const TITLE = "Free Calculators for Builders: CIS, VAT, Profit";
 const DESCRIPTION =
-  "Free tools for UK builders: a CIS deduction calculator, a VAT reverse charge checker, markup vs margin, and the turnover you need for the profit you want. No sign-up.";
+  "Free tools for UK builders: a CIS deduction calculator, a VAT reverse charge checker, markup vs margin, quote and invoice templates. No sign-up.";
 
-export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: siteLinks.tools });
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: siteLinks.tools, ownImage: true });
 
 const ICONS: Record<string, typeof Calculator> = {
   "profit-leak-check": Droplets,
@@ -50,7 +50,7 @@ export default function ToolsPage() {
       <section className="px-6 pt-[72px] text-center">
         <div className="mx-auto flex max-w-[760px] flex-col items-center gap-[18px]">
           <Eyebrow>Free tools · no sign-up</Eyebrow>
-          <H1 className="text-[clamp(36px,5.2vw,60px)]">Free calculators for builders.</H1>
+          <H1 className="text-[clamp(36px,5.2vw,60px)]">Free calculators and templates for builders</H1>
           <p className="max-w-[580px] text-lg leading-[1.55] text-ink-2">
             CIS, VAT, day rates, retention: the sums that cost you money when they&apos;re wrong. Free, with nothing to sign up for.
           </p>

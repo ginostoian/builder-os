@@ -209,7 +209,7 @@ export default function BuildxactUk() {
       <Figure
         src={img("buildxact-alternatives-uk.png")}
         height={696}
-        alt="Buildxact and four alternatives for UK builders. Buildxact: £119 to £349, cloud takeoffs with unlimited users. HBXL Take-off and Estimate Kit: from £109, UK estimating with 3D models. Builder OS: £49 or £119, stage payments and signed variations, no takeoffs. Houzz Pro: £89 or £139 plus £47 per extra user, design-led firms. Buildertrend: price on request, larger residential builders."
+        alt="Buildxact and four alternatives for UK builders. Buildxact: £119 to £349, cloud takeoffs with unlimited users. HBXL Take-off and Estimate Kit: from £109, UK estimating with 3D models. Builder OS: £49 or £89, stage payments and signed variations, no takeoffs. Houzz Pro: £89 or £139 plus £47 per extra user, design-led firms. Buildertrend: price on request, larger residential builders."
         caption="Prices per month before VAT. Rechecked 26 December 2026."
       />
       <h3 id="hbxl" className={styles.h3}>
@@ -225,8 +225,8 @@ export default function BuildxactUk() {
       </h3>
       <p className={styles.p}>
         Ours, and not a replacement for takeoffs, because we don’t do them. You price from your own rates, then the client signs on their phone and the job runs from there:{" "}
-        <In href="/features#payments">stage payments</In>, <In href="/features#variations">signed variations</In>, reminders, retention, job costing and CIS on Essentials at £49, for up to
-        two ongoing projects. Pro has no project limit, at £119 (£89 for our first 100 companies). It syncs with Xero but not QuickBooks. If you measure by hand or pay an estimator per job, this costs less.
+        <In href="/features/invoicing-and-stage-payments">stage payments</In>, <In href="/features/variation-orders">signed variations</In>, reminders, retention, job costing and CIS on Essentials at £49, for up to
+        two ongoing projects. Pro has no project limit, at £89 (£119 after our first 100 companies). It syncs with Xero but not QuickBooks yet. If you measure by hand or pay an estimator per job, this costs less.
       </p>
       <h3 id="vs-houzz-pro" className={styles.h3}>
         Buildxact vs Houzz Pro

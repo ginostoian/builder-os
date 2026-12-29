@@ -28,7 +28,7 @@ export const quote = {
   siteShort: "14 Elm Road, Bristol BS6",
   siteAddress: "14 Elm Road, Bristol",
   validUntil: "5 Nov 2026",
-  link: "builderos.app/q/hale-sons/1042",
+  link: "www.builder-os.co.uk/q/hale-sons/1042",
   intro:
     "Hi Sarah and Ben — thanks for having us round on Thursday. Here's everything we talked through, priced line by line. Tap any section to see the detail, and leave a comment if anything's unclear.",
 };

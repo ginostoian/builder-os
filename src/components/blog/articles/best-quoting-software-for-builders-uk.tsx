@@ -26,7 +26,7 @@ export default function BestQuotingSoftwareForBuildersUk() {
       <AnswerCapsule>
         For a UK renovation firm with 3 to 15 people, the best quoting software turns your price list into a signed quote, stage payments and invoices without retyping
         anything. Tradify and Powered Now suit reactive trade work at £32 to £44 per user a month for a team. Buildxact and EstimatorXpress suit takeoff-heavy estimating. Builder OS
-        charges £49 or £119 per company (£89 for the first 100).
+        charges £49 per company, or £89 for Pro (£119 after the first 100).
       </AnswerCapsule>
 
       <TakeawayList
@@ -35,7 +35,7 @@ export default function BestQuotingSoftwareForBuildersUk() {
           "Per-user pricing hides the real cost: six logins on a £37 per-user plan is £222 a month before VAT.",
           "Quoting tools split into two camps. Some are built for lots of small reactive jobs, others for big projects priced from drawings. Pick the one that matches how you work.",
           "For renovation work, variations and stage payments matter as much as the quote itself. Test both before you commit.",
-          "A quote signed at the client’s kitchen table or through a link can carry a 14-day cancellation right. Your quote terms need to cover it.",
+          "A quote signed at the client’s kitchen table or through a link can carry a 14-day right to cancel. Giving the notice every time is the cautious choice.",
           "Run any trial on one real job you’re pricing this week, not on demo data.",
           "No tool on this list does everything. Takeoffs, certificates and accounting sync are where they differ most.",
         ]}
@@ -83,7 +83,7 @@ export default function BestQuotingSoftwareForBuildersUk() {
         Spreadsheet speed and a proper price list
       </h3>
       <p className={styles.p}>
-        Most firms we speak to price in an Excel sheet they’ve refined for years. Any replacement has to be at least as quick: type a quantity, tab across, see the total move.
+        Plenty of building firms price in an Excel sheet they’ve refined for years. Any replacement has to be at least as quick: type a quantity, tab across, see the total move.
         It also needs a service library, so your rate for a square metre of block-and-beam floor sits in one place and drops into every quote. Check whether you can import your
         existing rates from a CSV. Retyping 300 rates is how trials die.
       </p>
@@ -140,7 +140,7 @@ export default function BestQuotingSoftwareForBuildersUk() {
       <Figure
         src={img("quoting-software-monthly-cost-6-person-firm.png")}
         height={908}
-        alt="Bar chart of monthly cost for a six-person UK building firm, excluding VAT: Builder OS Essentials £49, Builder OS Pro £119, YourTradebase £104, Buildxact £119 to £349, Powered Now £192 to £240, Tradify £204 to £264, Fergus £234 to £270, Buildertrend about £230 to £845."
+        alt="Bar chart of monthly cost for a six-person UK building firm, excluding VAT: Builder OS Essentials £49, Builder OS Pro £89 (£119 after our first 100 companies), YourTradebase £104, Buildxact £119 to £349, Powered Now £192 to £240, Tradify £204 to £264, Fergus £234 to £270, Buildertrend about £230 to £845."
         caption="Six logins, monthly, before VAT. Ranges show the vendor’s cheapest and most expensive plans. Buildertrend is converted from US dollars at $1.30 to £1."
       />
 
@@ -173,8 +173,7 @@ export default function BestQuotingSoftwareForBuildersUk() {
         invoices from it, send automatic reminders, and have it all in Xero. Clients pay by bank transfer; it doesn’t take card payments. Variations are priced on site, carry photos and get signed by the client in their portal.
       </p>
       <p className={styles.p}>
-        <strong>Price:</strong> Free (3 quotes a month, 1 user), Essentials £49 or Pro £119 a month per company, plus VAT (Pro is £89 for the first 100 companies). <strong>Where it falls short:</strong> it’s new, so
-        it has fewer reviews than the established names. It doesn’t do digital takeoffs from drawings, and it syncs with Xero but not QuickBooks. If you need gas or electrical
+        <strong>Price:</strong> Free (3 quotes a month, 1 user), Essentials £49 or Pro £89 a month per company, plus VAT (Pro is £119 after our first 100 companies). <strong>Where it falls short:</strong> it’s new, so there are no reviews to go on yet. It doesn’t do digital takeoffs from drawings, and it syncs with Xero but not QuickBooks yet. If you need gas or electrical
         certificates, look at Powered Now or YourTradebase.
       </p>
 
@@ -271,10 +270,10 @@ export default function BestQuotingSoftwareForBuildersUk() {
         an add-on or a workaround.
       </p>
       <DataTable
-        caption="Checked 26 December 2026 on vendor pricing pages. Prices per month, before VAT."
+        caption="Checked 26 December 2026 on vendor pricing pages. Prices per month, before VAT. Builder OS Pro is £119 after our first 100 companies."
         head={["Tool", "Price model", "Online acceptance", "Stage payments", "CIS / reverse charge", "Best for"]}
         rows={[
-          ["Builder OS", "£0 / £49 / £119 per company", "✓ typed signature", "✓ payment plans", "CIS ✓", "Renovation firms, 3–15 people"],
+          ["Builder OS", "£0 / £49 / £89 per company", "✓ typed signature", "✓ payment plans", "CIS ✓", "Renovation firms, 3–15 people"],
           ["Tradify", "£34–£44 per user", "✓ from Pro", "✓ % of quote", "Check in trial", "Reactive trade teams"],
           ["Powered Now", "£28 for one, £32–£40 per user for teams", "✓", "✓", "CIS ✓", "Small UK trade firms, certificates"],
           ["YourTradebase", "£29, plus £15 per extra user", "✓ optional signature", "Check in trial", "Check in trial", "Sole-trader builders"],
@@ -317,20 +316,20 @@ export default function BestQuotingSoftwareForBuildersUk() {
         The 14-day cancellation rule most quoting tools ignore
       </h2>
       <p className={styles.lead}>
-        When a homeowner accepts your quote in their own home, or through a link without meeting you at your premises, they usually get 14 days to cancel. Leave the cancellation
-        information out and that window can stretch to a year. Your quoting software should make it easy to include.
+        When a homeowner agrees a job in their own home, or without ever meeting you, they may have 14 days to cancel. If the right applies and you didn’t tell them about it, it can last up to a year longer. Your quoting software should make the notice easy to include.
       </p>
       <p className={styles.p}>
         This catches more builders than any software bug. Under the{" "}
-        <Cite href="https://www.legislation.gov.uk/uksi/2013/3134/contents">Consumer Contracts Regulations 2013</Cite>, a contract agreed away from your business premises (an
-        “off-premises” contract) or entirely at a distance (a quote accepted by email or link) gives a consumer a 14-day right to cancel. You must give them the cancellation
-        information and a cancellation form before they’re bound. Skip that and the period extends by up to 12 months. A client who cancels inside that longer window may owe you
-        nothing for the work already done.
+        <Cite href="https://www.legislation.gov.uk/uksi/2013/3134/contents">Consumer Contracts Regulations 2013</Cite>, most contracts agreed with a consumer face to face away from your business premises (“off-premises”), or set up entirely at a distance, come with a 14-day right to cancel. Where it applies, you must give them the cancellation information and a cancellation form before they’re bound. Skip that and the period can extend by up to 12 months. A client who cancels in that time may owe you nothing for the work already done.
+      </p>
+      <p className={styles.p}>
+        The grey area is the usual way builders work: you visit the house, go away and price it, then the client accepts by link or email days later. Whether that counts depends
+        on exactly how the contract was made. Giving the notice anyway costs you very little, and leaving it out can cost you a lot. If it matters on a big job, ask a solicitor.
       </p>
       <Figure
         src={img("consumer-contracts-14-day-cancellation-quotes.png")}
-        height={700}
-        alt="Flow chart of the Consumer Contracts Regulations for builders: a quote accepted at the client’s home or online gives the client 14 days to cancel; with cancellation information given, the window closes after 14 days; without it, the window extends by up to 12 months; to start work sooner, get the client’s express request in writing."
+        height={628}
+        alt="Flow chart of the Consumer Contracts Regulations for builders: where the right applies, a homeowner has 14 days to cancel; with cancellation information given, the window closes after 14 days; without it, the window can extend by up to 12 months; to start work sooner, get the client’s express request in writing."
       />
       <p className={styles.p}>
         Want to start within the 14 days, because the skip is booked for Monday? Get the client’s express request in writing. If they then cancel, they pay a proportionate
@@ -339,8 +338,7 @@ export default function BestQuotingSoftwareForBuildersUk() {
         the consumer side clearly; read it once, because that’s exactly what your client will read.
       </p>
       <Callout title="In Builder OS:">
-        put your cancellation notice and model form in your standard quote terms (Settings → Company), so every quote link carries it. Each acceptance records the signer, time,
-        IP address and the version they saw.
+        quotes to homeowners carry the cancellation notice and form without you adding them. When the client signs, they can ask you to start before the 14 days are up. Each acceptance records the signer, time, IP address and the version they saw.
       </Callout>
 
       <ProfitCheckCard from={`blog/${article.slug}`} title="Before you pay for software, find out what it needs to fix" />
@@ -360,7 +358,7 @@ export default function BestQuotingSoftwareForBuildersUk() {
       </p>
       <p className={styles.p}>
         <strong>Minutes 20 to 25: send it to yourself.</strong> Open it on your phone, as your client would. Is it readable without zooming? Can you accept it in under a minute?{" "}
-        <strong>Minutes 25 to 30: get paid.</strong> Attach a payment plan, raise the deposit invoice and pay it with a test card. Then price a variation and sign it on your
+        <strong>Minutes 25 to 30: get paid.</strong> Attach a payment plan, raise the deposit invoice and mark it as paid. Then price a variation and sign it on your
         phone.
       </p>
       <p className={styles.p}>

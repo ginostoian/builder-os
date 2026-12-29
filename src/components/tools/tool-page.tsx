@@ -6,9 +6,25 @@ import { NewsletterSignup } from "@/components/marketing/newsletter";
 import { Container, H1 } from "@/components/marketing/pieces";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
+import { blogArticle, blogArticlePath } from "@/lib/content/articles";
 import { TOOLS, toolPath, type Tool } from "@/lib/content/tools";
 import { breadcrumbSchema, faqSchema, graph, toolSchema, webPageSchema } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+
+/** Where each tool leads: the product page about the same job, and what to read about it. */
+const TOOL_NEXT: Record<string, { feature: [label: string, href: string]; reads: string[] }> = {
+  "profit-leak-check": { feature: ["How variation orders work", siteLinks.variations], reads: ["variation-order-template-uk", "how-to-price-building-work"] },
+  "renovation-cost-calculator": { feature: ["Quoting software for builders", siteLinks.quoting], reads: ["how-to-quote-a-kitchen-extension", "provisional-sum-vs-pc-sum"] },
+  "cis-calculator": { feature: ["Invoicing and CIS software", siteLinks.invoicing], reads: ["how-to-price-building-work", "stage-payments-for-building-work"] },
+  "reverse-charge-vat-checker": { feature: ["Invoicing software for builders", siteLinks.invoicing], reads: ["stage-payments-for-building-work", "best-quoting-software-for-builders-uk"] },
+  "markup-margin-calculator": { feature: ["Quoting software for builders", siteLinks.quoting], reads: ["how-to-price-building-work", "how-to-quote-a-kitchen-extension"] },
+  "revenue-profit-calculator": { feature: ["Job management software", siteLinks.jobs], reads: ["how-to-price-building-work", "stage-payments-for-building-work"] },
+  "retention-calculator": { feature: ["Invoicing and stage payments", siteLinks.invoicing], reads: ["stage-payments-for-building-work", "variation-order-template-uk"] },
+  "late-payment-interest-calculator": { feature: ["Invoicing and reminders", siteLinks.invoicing], reads: ["stage-payments-for-building-work", "variation-order-template-uk"] },
+  "day-rate-calculator": { feature: ["Quoting software for builders", siteLinks.quoting], reads: ["how-to-price-building-work", "how-to-quote-a-kitchen-extension"] },
+  "builders-quote-template": { feature: ["Quoting software for builders", siteLinks.quoting], reads: ["how-to-quote-a-kitchen-extension", "best-quoting-software-for-builders-uk"] },
+  "builders-invoice-template": { feature: ["Invoicing software for builders", siteLinks.invoicing], reads: ["stage-payments-for-building-work", "variation-order-template-uk"] },
+};
 
 export type Faq = { q: string; a: string };
 
@@ -41,6 +57,7 @@ export function ToolPage({
   printOnlyCalculator?: boolean;
 }) {
   const path = toolPath(tool.slug);
+  const next = TOOL_NEXT[tool.slug] ?? { feature: ["See how it works", siteLinks.features], reads: [] };
   // The next few tools in the list, wrapping round, so every tool links to a handful of others.
   const at = TOOLS.findIndex((t) => t.slug === tool.slug);
   const related = Array.from({ length: Math.min(4, TOOLS.length - 1) }, (_, i) => TOOLS[(at + 1 + i) % TOOLS.length]!);
@@ -101,7 +118,7 @@ export function ToolPage({
                   </Link>
                 </Button>
                 <Button asChild variant="night" size="lg" className="hover:text-white">
-                  <Link href={siteLinks.features}>See how it works</Link>
+                  <Link href={next.feature[1]}>{next.feature[0]}</Link>
                 </Button>
               </div>
             </div>
@@ -146,8 +163,22 @@ export function ToolPage({
           </article>
 
           <aside className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
+            {next.reads.length > 0 && (
+              <div className="rounded-[20px] bg-card p-5 shadow-ring">
+                <h2 className="text-[13px] font-medium text-subtle">Worth reading</h2>
+                <ul className="mt-3 flex flex-col gap-3">
+                  {next.reads.map((slug) => (
+                    <li key={slug}>
+                      <Link href={blogArticlePath(slug)} className="text-[15px] leading-[1.35] font-medium text-ink hover:text-ink-2">
+                        {blogArticle(slug).title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <div className="rounded-[20px] bg-card p-5 shadow-ring">
-              <div className="text-[13px] font-medium text-subtle">More free tools</div>
+              <h2 className="text-[13px] font-medium text-subtle">More free tools</h2>
               <ul className="mt-3 flex flex-col gap-3">
                 {related.map((t) => (
                   <li key={t.slug}>

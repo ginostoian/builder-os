@@ -75,7 +75,7 @@ export function ReverseChargeChecker() {
               <div className="text-[13px] font-medium text-subtle">
                 Question {answered.length + 1} of up to {DRC_QUESTIONS.length}
               </div>
-              <h3 className="mt-1.5 text-[19px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink">{step.next.question}</h3>
+              <h2 className="mt-1.5 text-[19px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink">{step.next.question}</h2>
               <p className="mt-2 text-[14px] leading-[1.55] text-ink-2">{step.next.help}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {step.next.options.map((o) => (

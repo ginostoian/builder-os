@@ -20,7 +20,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "profit-leak-check",
     name: "Profit leak check",
-    title: "Profit Leak Check for Builders: Where Is Your Money Going?",
+    title: "Profit Leak Check for Builders (Free)",
     description: "Answer a few questions about your own jobs and see what unbilled extras, return visits, unpaid bills and low prices cost your building firm in a year. Free.",
     summary: "See what unbilled extras, return visits and unpaid bills cost you in a year.",
     updated: "2026-12-28",
@@ -28,7 +28,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "renovation-cost-calculator",
     name: "Renovation cost calculator",
-    title: "Renovation Cost Calculator UK 2026: Extensions, Lofts, Kitchens",
+    title: "Renovation Cost Calculator UK 2026",
     description:
       "How much will your extension, loft conversion, kitchen or bathroom cost? Get a guide price for your project and region in seconds, with VAT and what's not included.",
     summary: "Guide prices for extensions, lofts, kitchens and more, by region. Builders can embed it.",
@@ -100,7 +100,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "builders-quote-template",
     name: "Builder's quote template",
-    title: "Free Builder's Quote Template (Fill In and Download PDF)",
+    title: "Free Builders Quote Template UK (PDF)",
     description:
       "A free builder's quote template you fill in online: your logo, line items, VAT or reverse charge, payment stages and terms. Download it as a PDF. No sign-up.",
     summary: "Fill in a professional quote online and download it as a PDF.",
@@ -109,7 +109,7 @@ export const TOOLS: Tool[] = [
   {
     slug: "builders-invoice-template",
     name: "Builder's invoice template",
-    title: "Free Builder's Invoice Template with VAT and CIS (PDF)",
+    title: "Free Builders Invoice Template UK (PDF)",
     description:
       "A free invoice template for builders: VAT, the reverse charge and CIS handled, bank details and due date. Fill it in online and download a PDF. No sign-up.",
     summary: "A ready-to-send invoice with VAT, reverse charge and CIS handled.",

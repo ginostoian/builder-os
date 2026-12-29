@@ -14,10 +14,13 @@ import { lineTotal, quoteTotals, sectionTotal, stageAmounts } from "@/core/quote
 import { cn } from "@/lib/utils";
 
 /**
- * What the homeowner sees at builderos.app/q/… — the contractor's brand first, Builder OS last.
+ * What the homeowner sees at www.builder-os.co.uk/q/… — the contractor's brand first, Builder OS last.
  * Uses container queries so the same component lays out correctly inside a scaled screenshot.
  */
 export function ClientQuoteScreen({ embedded = false }: { embedded?: boolean }) {
+  // As a picture on the marketing site it has no headings of its own, so each page keeps one H1.
+  const Title = embedded ? "div" : "h1";
+  const Heading = embedded ? "div" : "h2";
   const [open, setOpen] = React.useState<Set<string>>(() => new Set(["2"]));
   const [signOpen, setSignOpen] = React.useState(false);
   const [askOpen, setAskOpen] = React.useState(false);
@@ -54,7 +57,7 @@ export function ClientQuoteScreen({ embedded = false }: { embedded?: boolean }) 
             <div className="text-[12.5px] text-subtle">
               Prepared for {quote.client} · {quote.siteAddress}
             </div>
-            <h1 className="mt-1.5 mb-2.5 text-2xl font-semibold tracking-[-0.025em]">{quote.title}</h1>
+            <Title className="mt-1.5 mb-2.5 text-2xl font-semibold tracking-[-0.025em]">{quote.title}</Title>
             <p className="max-w-[600px] leading-[1.55] text-ink-2">{quote.intro}</p>
             <div className="mt-4 flex items-center gap-2.5">
               <Avatar initials={currentUser.initials} size={28} className="text-[11px]" />
@@ -141,7 +144,7 @@ export function ClientQuoteScreen({ embedded = false }: { embedded?: boolean }) 
             </div>
           </section>
           <section className="rounded-[14px] bg-card px-[22px] py-[18px] shadow-ring">
-            <h2 className="mb-2 font-semibold">How you&apos;ll pay</h2>
+            <Heading className="mb-2 font-semibold">How you&apos;ll pay</Heading>
             {paymentPlan.map((p, i) => (
               <div key={p.label} className="flex gap-2.5 border-t border-muted py-2 tabular">
                 <span className="flex-1 text-ink-3">{p.label}</span>

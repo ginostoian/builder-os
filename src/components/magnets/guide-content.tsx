@@ -255,7 +255,7 @@ export const GUIDE_CONTENT: Record<GuideId, Content> = {
       },
       {
         q: "Can I charge interest on a late payment?",
-        a: "If your client is a business, yes: 8% a year over the Bank of England rate, plus £40, £70 or £100 for each bill, depending on its size. That law doesn't cover homeowners. With them, you can only charge what your contract says, and it has to be fair.",
+        a: "If your client is a business, yes: 8% a year over the Bank of England rate, plus £40, £70 or £100 for each bill, depending on its size. That law doesn't cover homeowners. With them, you can charge what your contract says, if it's fair. If you take the bill to court, you can also ask the court to add interest.",
       },
       {
         q: "How much deposit should I ask for?",

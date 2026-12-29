@@ -7,7 +7,7 @@ import { siteLinks } from "@/components/marketing/links";
 import { ArrowLink, Container, H1 } from "@/components/marketing/pieces";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
-import { BLOG_ARTICLES, blogArticlePath, type BlogArticle } from "@/lib/content/articles";
+import { relatedArticles, blogArticlePath, type BlogArticle } from "@/lib/content/articles";
 import { articleSchema, breadcrumbSchema, faqSchema, graph } from "@/lib/seo";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -19,7 +19,7 @@ const longDate = (iso: string) => {
 /** The page around a long-form article: header, sticky contents, the body, then more to read. */
 export function ArticleLayout({ article, children }: { article: BlogArticle; children: React.ReactNode }) {
   const path = blogArticlePath(article.slug);
-  const related = BLOG_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
+  const related = relatedArticles(article);
 
   return (
     <>

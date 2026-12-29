@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const tool = toolBySlug("renovation-cost-calculator")!;
 
-export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug) });
+export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug), ownImage: true });
 
 /** The guide-price table: each project at a standard finish, in a mid-priced region and in London, with VAT. */
 const rows = PROJECT_TYPES.flatMap((t) => {

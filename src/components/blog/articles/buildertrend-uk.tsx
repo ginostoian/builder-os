@@ -92,8 +92,8 @@ export default function BuildertrendUk() {
       </p>
       <Figure
         src={img("buildertrend-pricing-in-pounds.png")}
-        height={680}
-        alt="Buildertrend monthly pricing converted to pounds at $1.30 per £1: entry plan $299 to $499, about £230 to £384; middle plan $499 to $799, about £384 to £615; top plan $829 to $1,099, about £638 to £845. For comparison, Builder OS Pro is £119 a month per company."
+        height={678}
+        alt="Buildertrend monthly pricing converted to pounds at $1.30 per £1: entry plan $299 to $499, about £230 to £384; middle plan $499 to $799, about £384 to £615; top plan $829 to $1,099, about £638 to £845. For comparison, Builder OS Pro is £89 a month per company (£119 after our first 100)."
         caption="Third-party estimates of US list prices, converted at $1.30 per £1. Onboarding fees come on top. Buildertrend doesn’t publish its prices, so get a written quote."
       />
       <DataTable
@@ -169,8 +169,7 @@ export default function BuildertrendUk() {
       </h3>
       <p className={styles.p}>
         Since March 2021, work you do as a subcontractor for another VAT-registered contractor usually falls under the{" "}
-        <Cite href="https://www.gov.uk/guidance/vat-reverse-charge-technical-guide">VAT domestic reverse charge</Cite>. Your invoice shows no VAT and carries specific wording,
-        and the customer accounts for it. Software that only knows “add tax” makes those invoices by hand. Check yours with our{" "}
+        <Cite href="https://www.gov.uk/guidance/vat-reverse-charge-technical-guide">VAT domestic reverse charge</Cite>. Your invoice says the reverse charge applies and shows how much VAT is due, but doesn’t add it to the total. The customer pays that VAT to HMRC instead. Software that only knows “add tax” makes those invoices by hand. Check yours with our{" "}
         <In href="/tools/reverse-charge-vat-checker">reverse charge VAT checker</In>.
       </p>
 
@@ -228,7 +227,7 @@ export default function BuildertrendUk() {
         caption="Prices before VAT. Buildxact and Houzz Pro rechecked 26 December 2026. Check current pricing with each vendor."
         head={["Tool", "Built in", "Price", "Best for", "Watch out for"]}
         rows={[
-          ["Builder OS", "UK", "£49 or £119 a month per company (£89 for the first 100)", "Renovation firms, 3–15 people: quotes, variations, stage payments, CIS", "No takeoffs from drawings; no QuickBooks sync"],
+          ["Builder OS", "UK", "£49 a month per company, or £89 for Pro (£119 after the first 100)", "Renovation firms, 3–15 people: quotes, variations, stage payments, CIS", "No takeoffs from drawings; no QuickBooks sync"],
           ["Buildxact", "Australia (UK since 2022)", "£119–£349 a month", "Estimating and takeoffs from drawings", "Learning curve"],
           ["JobTread", "US", "From about $199 a month plus users (third-party estimate)", "US-style remodeler workflow at lower cost", "USD pricing, US terms"],
           ["Houzz Pro", "US", "£89 or £139 a month, plus £47 per extra user", "Design-led kitchen and bath firms who want Houzz leads", "Billing and contract complaints"],
@@ -237,8 +236,8 @@ export default function BuildertrendUk() {
       />
       <p className={styles.p}>
         <strong>Builder OS</strong> (ours) covers the parts of Buildertrend a UK renovation firm uses daily: a spreadsheet-fast{" "}
-        <In href="/features#quoting">quote builder</In>, client e-signatures, variations signed in the client portal,{" "}
-        <In href="/features#payments">one-click stage invoices</In>, CIS for subcontractors, a project board and a site app. It costs one price per company: £119 a month on Pro, or £1,428 a year, about the same as six months of Buildertrend’s entry plan. The first 100 companies pay £89. If you run one or two jobs at a time, Essentials does it for £49. It doesn’t do Gantt dependencies or selections management at
+        <In href="/features/quoting-software">quote builder</In>, client e-signatures, variations signed in the client portal,{" "}
+        <In href="/features/invoicing-and-stage-payments">one-click stage invoices</In>, CIS for subcontractors, a project board and a site app. It costs one price per company: £89 a month on Pro, or £1,068 over a year, which is less than five months of Buildertrend’s entry plan at the estimates above. After our first 100 companies, Pro is £119. If you run one or two jobs at a time, Essentials does it for £49. It doesn’t do Gantt dependencies or selections management at
         Buildertrend’s depth.
       </p>
       <p className={styles.p}>
@@ -257,8 +256,8 @@ export default function BuildertrendUk() {
       </p>
       <Figure
         src={img("uk-compliance-checklist-construction-software.png")}
-        height={820}
-        alt="UK compliance checklist for construction software: CIS deductions, monthly CIS300 returns and statements; domestic reverse charge VAT invoices; Making Tax Digital records and accounting software sync; UK GDPR data hosting, transfers and client data export; Consumer Contracts Regulations cancellation notice on quotes signed at home or online; quotes in sterling showing net, VAT at 20% and gross."
+        height={796}
+        alt="UK compliance checklist for construction software: CIS deductions, monthly CIS300 returns and statements; domestic reverse charge VAT invoices; Making Tax Digital records and accounting software sync; UK GDPR data hosting, transfers and client data export; Consumer Contracts Regulations cancellation notice where the 14-day right applies; quotes in sterling showing net, VAT at 20% and gross."
       />
       <p className={styles.p}>
         <strong>Making Tax Digital</strong> matters even for limited companies, because your VAT returns already go through MTD-compatible software. Sole traders earning over
@@ -266,12 +265,11 @@ export default function BuildertrendUk() {
         invoices has to get them to your accountant cleanly.
       </p>
       <p className={styles.p}>
-        <strong>Consumer Contracts Regulations</strong> catch out more builders than any software bug. A quote accepted at the client’s home, or online, usually gives them 14
-        days to cancel. Leave out the cancellation information and that can stretch by up to 12 months. Whatever tool sends your quotes, make sure your terms carry the notice.
+        <strong>Consumer Contracts Regulations</strong> catch out more builders than any software bug. A homeowner who agrees a job at home, or without ever meeting you, may have 14 days to cancel. It depends how the contract was made. If the right applies and you left out the cancellation information, it can last up to 12 months longer. Giving the notice every time is the cautious choice, so check that your quoting tool can carry it.
         The <Cite href="https://www.legislation.gov.uk/uksi/2013/3134/contents">regulations</Cite> are short enough to read in an evening.
       </p>
       <Callout title="Worth knowing:">
-        Builder OS records the signer’s name, time, IP address and the exact quote version on every acceptance, and lets you export all your company’s data, or one client’s,
+        Builder OS adds the cancellation notice to homeowner quotes for you. It records the signer’s name, time, IP address and the exact quote version on every acceptance, and lets you export all your company’s data, or one client’s,
         whenever you like.
       </Callout>
 
@@ -297,7 +295,7 @@ export default function BuildertrendUk() {
       <p className={styles.p}>
         If you’re a large design-and-build firm with high-spec projects and a finance team, that trade can make sense. Book the demo and get the quote in writing. If you’re one
         of the thousands of UK firms doing £20,000 to £150,000 extensions, lofts and refurbs with a small office, you need the core of what Buildertrend does, done the UK way:
-        quotes clients can sign, variations agreed before the work goes in, stage payments invoiced in a click, and CIS handled. That’s what Builder OS is for, at £119 a month for the whole company (£89 for the first 100), with a Free plan to try it on a real job first.
+        quotes clients can sign, variations agreed before the work goes in, stage payments invoiced in a click, and CIS handled. That’s what Builder OS is for, at £49 a month for the whole company, or £89 for Pro (£119 after our first 100 companies), with a Free plan to try it on a real job first.
       </p>
 
       <ArticleCta title="See the UK way of doing it" body="Price your next extension in Builder OS. Free plan, no card, no sales call." />

@@ -276,7 +276,7 @@ export default function ProvisionalSumVsPcSum() {
       </p>
       <p className={styles.p}>
         In Builder OS you can mark any quote line as a <strong>PC sum</strong> or a <strong>provisional sum</strong>, and the client sees that label on their copy. When the real
-        cost is known, you send the difference as a <In href="/features#variations">variation</In> for them to approve on their phone. PC and provisional lines are on the Free
+        cost is known, you send the difference as a <In href="/features/variation-orders">variation</In> for them to approve on their phone. PC and provisional lines are on the Free
         plan. Variations start on Essentials, at £49 a month plus VAT for the whole company.
       </p>
 

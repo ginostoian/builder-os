@@ -205,7 +205,7 @@ export const getPaid = {
         ],
         { right: [1, 2] },
       )}
-      ${card("amber", "This isn't for homeowners", "<p>You can't use this law with someone having work done on their own home. You can only charge them what your contract says, and it has to be fair.</p>")}
+      ${card("amber", "This isn't for homeowners", "<p>You can't use this law with someone having work done on their own home. You can charge what your contract says, if it's fair. If you take the bill to court, you can also ask the court to add interest.</p>")}
       <p class="small" style="margin-top:auto">The 12% is for bills that become late from 1 January to 30 June 2027. The rate is set again every six months. This page is general information about England and Wales, not legal advice. For a large amount, or if they dispute it, speak to a solicitor.</p>`),
     p(
       `${head("7 · THE CHECKLIST", "For every job, from today", "Print it and stick it inside the van door.")}

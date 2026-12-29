@@ -33,7 +33,7 @@ export function ProjectBoardScreen() {
       <div className="flex items-start gap-4 px-6 pt-[18px]">
         <div className="flex-1">
           <div className="flex items-center gap-2.5">
-            <h1 className="text-[19px] font-semibold tracking-[-0.02em]">{project.title}</h1>
+            <div className="text-[19px] font-semibold tracking-[-0.02em]">{project.title}</div>
             <Badge tone="green">{project.status}</Badge>
           </div>
           <div className="mt-1 text-subtle">{project.meta}</div>

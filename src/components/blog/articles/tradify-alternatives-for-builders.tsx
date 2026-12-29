@@ -25,7 +25,7 @@ export default function TradifyAlternativesForBuilders() {
     <>
       <AnswerCapsule>
         The best Tradify alternative depends on why you’re leaving. Renovation firms that need stage payments, client-signed variations and one price for the whole team should
-        look at Builder OS, at £49 or £119 per company (£89 for the first 100). Powered Now, at £32 to £40 per user for a team, is the closest UK swap, and YourTradebase is the cheapest. Fergus is strongest on job costing and Buildxact on
+        look at Builder OS, at £49 per company, or £89 for Pro (£119 after the first 100). Powered Now, at £32 to £40 per user for a team, is the closest UK swap, and YourTradebase is the cheapest. Fergus is strongest on job costing and Buildxact on
         estimating from drawings.
       </AnswerCapsule>
 
@@ -113,26 +113,25 @@ export default function TradifyAlternativesForBuilders() {
       </h2>
       <p className={styles.lead}>
         Per-user pricing looks cheap for a small team and expensive as you grow. Before VAT, Tradify Pro costs £74 a month for two users, £222 for six and £444 for twelve.
-        Builder OS stays at £119 for any team size on Pro, so price any Tradify alternative for your whole team.
+        Builder OS Pro stays at £89 for any team size (£119 after our first 100 companies), so price any Tradify alternative for your whole team.
       </p>
       <Figure
         src={img("tradify-vs-alternatives-cost-by-team-size.png")}
-        height={910}
-        alt="Bar chart of monthly software cost before VAT by team size. Two users: Tradify Pro £74, Powered Now £64, Builder OS Pro £119. Six users: Tradify Pro £222, Powered Now £192, Builder OS Pro £119. Twelve users: Tradify Pro £444, Powered Now £384, Builder OS Pro £119."
-        caption="Tradify Pro at £37 per user and Powered Now’s middle plan at £32 per user, against Builder OS Pro at £119 per company. Monthly, before VAT."
+        height={938}
+        alt="Bar chart of monthly software cost before VAT by team size. Two users: Tradify Pro £74, Powered Now £64, Builder OS Pro £89. Six users: Tradify Pro £222, Powered Now £192, Builder OS Pro £89. Twelve users: Tradify Pro £444, Powered Now £384, Builder OS Pro £89."
+        caption="Tradify Pro at £37 per user and Powered Now’s middle plan at £32 per user, against Builder OS Pro at £89 per company (£119 after our first 100). Monthly, before VAT."
       />
       <DataTable
-        caption="Monthly cost before VAT. Per-user prices from each vendor’s UK pricing page, 26 December 2026."
+        caption="Monthly cost before VAT. Per-user prices from each vendor’s UK pricing page, 26 December 2026. Builder OS Pro is £119 after our first 100 companies."
         head={["Team size", "Tradify (£34–£44/user)", "Powered Now (£32–£40/user)", "Fergus (£39–£45/user)", "Builder OS Essentials", "Builder OS Pro"]}
         rows={[
-          ["2 users", "£68–£88", "£64–£80", "£78–£90", "£49", "£119"],
-          ["6 users", "£204–£264", "£192–£240", "£234–£270", "£49", "£119"],
-          ["12 users", "£408–£528", "£384–£480", "£468–£540", "£49", "£119"],
+          ["2 users", "£68–£88", "£64–£80", "£78–£90", "£49", "£89"],
+          ["6 users", "£204–£264", "£192–£240", "£234–£270", "£49", "£89"],
+          ["12 users", "£408–£528", "£384–£480", "£468–£540", "£49", "£89"],
         ]}
       />
       <p className={styles.p}>
-        For a two-person firm, Tradify and Powered Now are cheaper than Builder OS Pro, and that’s fine. The lines cross at four users. By twelve, the per-user tools cost three
-        to four times as much. The bigger difference is behaviour. When a login costs nothing extra, you give one to the apprentice who takes the progress photos, and the
+        For a two-person firm, Tradify and Powered Now are cheaper than Builder OS Pro, and that’s fine. Pro costs less from three users up, or from four once it’s £119. By twelve, the per-user tools cost four to six times as much. The bigger difference is behaviour. When a login costs nothing extra, you give one to the apprentice who takes the progress photos, and the
         office stops getting them by WhatsApp.
       </p>
 
@@ -150,9 +149,8 @@ export default function TradifyAlternativesForBuilders() {
       <p className={styles.p}>
         This is ours, so weigh it accordingly. Builder OS was built around the renovation job rather than the callout. You price in a spreadsheet-style grid from your{" "}
         <In href="/features#library">service library</In>, which imports your existing price list. You send the client a link they sign on their phone, and attach a{" "}
-        <In href="/features#payments">payment plan</In> that raises each stage invoice. Variations get priced on site with photos and signed in the client portal before the
-        work goes in. <strong>Price:</strong> Free, then £49 or £119 a month per company (£89 for the first 100). It syncs with Xero. <strong>You give up:</strong> a QuickBooks sync and the depth of reviews
-        that years in the market bring.
+        <In href="/features/invoicing-and-stage-payments">payment plan</In> that raises each stage invoice. Variations get priced on site with photos and signed in the client portal before the
+        work goes in. <strong>Price:</strong> Free, then £49 a month per company, or £89 for Pro (£119 after our first 100 companies). It syncs with Xero. <strong>You give up:</strong> a QuickBooks sync, which we’re still working on, and a track record. We’ve only just launched, so there are no reviews to go on yet.
       </p>
 
       <h3 id="powered-now" className={styles.h3}>
@@ -209,7 +207,7 @@ export default function TradifyAlternativesForBuilders() {
       <Figure
         src={img("tradify-alternatives-at-a-glance.png")}
         height={696}
-        alt="Summary grid of six Tradify alternatives for UK builders: Builder OS for renovation firms paid in stages at £49 or £119 per company; Powered Now as the closest UK swap at £32 to £40 per user for teams; Fergus for job costing at £39 to £45 per user; YourTradebase for simplicity at £29 a month plus £15 per extra user; Buildxact for estimating from drawings at £119 to £349; Jobber for a large polished platform, priced in US dollars."
+        alt="Summary grid of six Tradify alternatives for UK builders: Builder OS for renovation firms paid in stages at £49 or £89 per company; Powered Now as the closest UK swap at £32 to £40 per user for teams; Fergus for job costing at £39 to £45 per user; YourTradebase for simplicity at £29 a month plus £15 per extra user; Buildxact for estimating from drawings at £119 to £349; Jobber for a large polished platform, priced in US dollars."
       />
       <DataTable
         head={["If you’re leaving because…", "Look at", "Why"]}
@@ -270,7 +268,7 @@ export default function TradifyAlternativesForBuilders() {
       </h3>
       <p className={styles.p}>
         Import your 50 most-used rates rather than all of them. In Builder OS that’s a CSV import with a check before anything is saved. Set up your logo, payment terms, bank
-        details and standard quote terms, including your 14-day cancellation notice for homeowners.
+        details and standard quote terms. Builder OS adds the 14-day cancellation notice to homeowner quotes for you.
       </p>
       <h3 id="week-3" className={styles.h3}>
         Week 3: new work only
@@ -306,7 +304,7 @@ export default function TradifyAlternativesForBuilders() {
         title="Quick takeaways"
         items={[
           "Stay with Tradify if your work is mostly short, single-invoice jobs and your team is small.",
-          "From four users up, per-company pricing beats per-user pricing.",
+          "From three or four users up, one price per company beats paying per user.",
           "Powered Now and Fergus are like-for-like swaps; Builder OS and Buildxact change how you quote.",
           "Switch on new work only and let live jobs finish where they started.",
           "Export your price list as a CSV before you do anything else.",

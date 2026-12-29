@@ -9,16 +9,18 @@ const cols = [
   {
     title: "Product",
     links: [
-      ["Quoting", "/features#quoting"],
+      ["Quoting software", siteLinks.quoting],
+      ["Variation orders", siteLinks.variations],
+      ["Client portal", siteLinks.clientPortal],
+      ["Invoicing & stage payments", siteLinks.invoicing],
+      ["Job management", siteLinks.jobs],
       ["Floor plans", "/features#floor-plans"],
       ["Contracts", "/features#contracts"],
       ["Product catalogue", "/features#catalogue"],
-      ["Variations", "/features#variations"],
-      ["Client portal", "/features#portal"],
-      ["Payments & invoicing", "/features#payments"],
+
       ["Xero integration", "/integrations/xero"],
       ["QuickBooks integration", "/integrations/quickbooks"],
-      ["Projects", "/features#projects"],
+
       ["Team app", "/features#team"],
       ["CRM & reporting", "/features#crm"],
     ],
@@ -60,17 +62,21 @@ export function SiteFooter() {
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.45fr_repeat(5,1fr)]">
           <div className="flex flex-col gap-3.5 max-lg:col-span-full">
             <Logo />
-            <p className="max-w-[260px] text-sm leading-[1.55] text-ink-2">For UK renovation firms who want paying for all the work they do.</p>
+            <p className="max-w-[260px] text-sm leading-[1.55] text-ink-2">Quoting and job management software for UK building and renovation firms who want paying for all the work they do.</p>
           </div>
           {cols.map((c) => (
-            <div key={c.title} className="flex flex-col gap-2.5">
-              <div className="mb-1 text-[13px] font-medium text-subtle">{c.title}</div>
-              {c.links.map(([label, href]) => (
-                <Link key={label} href={href} className="text-sm text-ink-3 hover:text-ink-2">
-                  {label}
-                </Link>
-              ))}
-            </div>
+            <nav key={c.title} aria-label={c.title}>
+              <p className="mb-3 text-[13px] font-medium text-subtle">{c.title}</p>
+              <ul className="flex flex-col gap-2.5 text-sm">
+                {c.links.map(([label, href]) => (
+                  <li key={label}>
+                    <Link href={href} className="text-ink-3 hover:text-ink-2">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           ))}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-6 text-[13px] text-subtle">

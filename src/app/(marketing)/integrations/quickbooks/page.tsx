@@ -113,7 +113,7 @@ export default function QuickBooksIntegrationPage() {
               <Eyebrow>Builder OS + QuickBooks</Eyebrow>
               {!QUICKBOOKS_LIVE && <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-[12px] font-medium text-brand">Coming soon</span>}
             </div>
-            <H1 className="text-[clamp(40px,5.2vw,64px)]">Stop typing invoices into QuickBooks.</H1>
+            <H1 className="text-[clamp(40px,5.2vw,64px)]">QuickBooks integration for builders: stop typing invoices twice</H1>
             <p className="max-w-[560px] text-lg leading-[1.55] text-ink-2">
               Raise an invoice in Builder OS and it&apos;s in QuickBooks seconds later, with the right VAT and the job it belongs to. Payments follow, and anything paid in QuickBooks
               is marked paid here.{QUICKBOOKS_LIVE ? " You don't sit down to do it on Sunday." : " It's built, and we're finishing the last checks before opening it up."}

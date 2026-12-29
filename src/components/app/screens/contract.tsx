@@ -32,7 +32,7 @@ export function ContractScreen() {
     <div className="flex min-h-0 flex-1 flex-col">
       <header className="flex h-[52px] flex-none items-center gap-2 border-b border-hairline px-4">
         <ChevronLeft className="size-4 text-ink-2" />
-        <h1 className="text-[14px] font-semibold tracking-[-0.01em]">{READY_MADE.homeowner.title}</h1>
+        <div className="text-[14px] font-semibold tracking-[-0.01em]">{READY_MADE.homeowner.title}</div>
         <span className="px-1.5 text-[12.5px] text-subtle">14 Elm Road · Sarah Okafor</span>
         <span className="flex items-center gap-1 text-[12px] text-subtle">
           <Check className="size-3.5" />

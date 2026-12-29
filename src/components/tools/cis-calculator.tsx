@@ -57,7 +57,11 @@ export function CisCalculator() {
               <MoneyInput id="cis-labour" value={s.labour} onChange={(v) => set("labour", v)} invalid={s.labour !== "" && labour === null} />
             </Field>
           )}
-          <Field label="Materials" htmlFor="cis-materials" hint="What the subcontractor paid for materials on this job, before VAT. No deduction is taken from it.">
+          <Field label="Materials" htmlFor="cis-materials" hint={
+              vat === "none"
+                ? "What the subcontractor paid for materials on this job. They aren't VAT registered, so include any VAT they paid. No deduction is taken from it."
+                : "What the subcontractor paid for materials on this job, before VAT. No deduction is taken from it."
+            }>
             <MoneyInput id="cis-materials" value={s.materials} onChange={(v) => set("materials", v)} invalid={s.materials !== "" && materials === null} />
           </Field>
           <Field label="Subcontractor's CIS status" hint="From verifying them with HMRC.">

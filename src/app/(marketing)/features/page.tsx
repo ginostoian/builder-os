@@ -7,7 +7,6 @@ import {
   PiggyBank,
   CalendarDays,
   ChartColumn,
-  Check,
   Clock,
   FileDiff,
   FilePenLine,
@@ -23,17 +22,19 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { Eyebrow, Placeholder } from "@/components/brand";
+import { Eyebrow } from "@/components/brand";
 import { Screenshot } from "@/components/app/screenshot";
 import type { ScreenId } from "@/components/app/routes";
 import { siteLinks } from "@/components/marketing/links";
-import { CheckItem, Container, H1, H2, LightCtaCard, PrimaryCta, SecondaryCta } from "@/components/marketing/pieces";
-import { Badge } from "@/components/ui/badge";
+import { ArrowLink, CheckItem, Container, H1, H2, LightCtaCard, PrimaryCta, SecondaryCta } from "@/components/marketing/pieces";
+
 import { QUICKBOOKS_LIVE } from "@/core/quickbooks-live";
 import { BOOKS_NAMES, BooksFlow, ReverseChargeInvoice } from "@/components/marketing/books";
-import { pageMetadata } from "@/lib/seo";
+import { VariationCard } from "@/components/marketing/variation-card";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, graph, pageMetadata, softwareSchema, webPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({ title: "Features: quoting, invoicing, projects and CRM for builders", description: "Get quotes out the same day, extras signed before you start, stages paid on time and every job in view. Built for how UK renovation jobs run.", path: "/features" });
+export const metadata: Metadata = pageMetadata({ title: "Builder Software Features: Quotes to Payment", description: "Software for UK building firms, from first quote to final payment. Win work faster, get extras signed, bill every stage and see which jobs make money.", path: "/features" });
 
 type Module = {
   id: string;
@@ -46,15 +47,18 @@ type Module = {
   url?: string;
   /** Small print under the points. */
   note?: string;
+  /** The page with more about it. */
+  more?: [label: string, href: string];
 };
 
 const before: Module[] = [
   {
     id: "quoting",
     icon: FileSpreadsheet,
-    eyebrow: "Quoting",
+    eyebrow: "Quoting software",
+    more: ["More about quoting software", siteLinks.quoting],
     title: "Get the price out while they still want you.",
-    body: "The longer a quote takes, the more time they have to find someone else. Work down a familiar grid of sections, quantities and rates, and see your margin before you send, not after you've built it.",
+    body: "The longer a quote takes, the more time they have to find someone else. Price the job from your own rates in a grid that feels like your spreadsheet, and see your margin before you send, not after you've built it.",
     points: ["Your real margin on screen as you price", "Markup set line by line, so risky items are covered", "Copy a similar job instead of starting again", "Notes that say what's included, and what isn't"],
     screen: "quote",
     url: "app.builder-os.co.uk/quotes/Q-1042",
@@ -62,7 +66,7 @@ const before: Module[] = [
   {
     id: "library",
     icon: Library,
-    eyebrow: "Service library",
+    eyebrow: "Service library and price list",
     title: "Stop carrying your prices in your head.",
     body: "If only you can price a job, you can never have a night off from it. Save your rates once and anyone you trust can put together a quote at your numbers. Materials gone up? Change it in one place.",
     points: ["A standard bathroom added as one bundle", "Upload the price list you already have", "Change a rate for one job without touching the rest", "The small items nobody forgets any more"],
@@ -92,12 +96,13 @@ const before: Module[] = [
   {
     id: "portal",
     icon: Globe,
-    eyebrow: "Client links & portal",
+    eyebrow: "Client portal",
+    more: ["More about the client portal", siteLinks.clientPortal],
     title: "Stop wondering what they thought of it.",
     body: "You send a PDF, then silence. With a private link you can see they've opened it, answer the question that's holding them up, and get a signature without another visit. Once you're on site, the same link shows them progress, so they don't need to ring.",
-    points: ["See when it's been opened", "Questions answered on the line they're about", "Signed on a phone, with a dated record", "The 14-day cancellation notice homeowners must get, sent with the quote", "Progress photos instead of “any news?” calls"],
+    points: ["See when it's been opened", "Questions answered on the line they're about", "Signed on a phone, with a dated record", "The 14-day cancellation notice included for homeowners", "Progress photos instead of “any news?” calls"],
     screen: "client",
-    url: "builderos.app/q/hale-sons/1042",
+    url: "www.builder-os.co.uk/q/hale-sons/1042",
   },
 ];
 
@@ -105,7 +110,8 @@ const after: Module[] = [
   {
     id: "payments",
     icon: Receipt,
-    eyebrow: "Payment plans & invoicing",
+    eyebrow: "Stage payments and invoicing",
+    more: ["More about invoicing and stage payments", siteLinks.invoicing],
     title: "Don't be your client's bank.",
     body: "Buying materials for a job that hasn't paid you yet is a loan you never agreed to. Settle the deposit and stages on the quote, turn each one into an invoice in one click, and let the reminders do the chasing so you don't have to.",
     points: ["Stages agreed before you lift a tool", "Each stage becomes an invoice in one click", "Polite reminders before and after it's due", "Still not paid? The letter before action is already written", "Paid straight into your bank, no cut taken"],
@@ -115,7 +121,7 @@ const after: Module[] = [
   {
     id: "contracts",
     icon: FilePenLine,
-    eyebrow: "Contracts",
+    eyebrow: "Building contracts",
     title: "Get it in writing before you pick up a tool.",
     body: "Most rows about money start with “I thought that was included”. Start from a contract that's already written, for a homeowner or a business. The client, the work, the price and the payments come from the job. Change any word you like, sign it, and your client signs on their phone.",
     points: ["Your quote goes in as the list of work", "Changes, delays, defects and cancelling all covered", "Upload the contract you use now and make it a template", "Signed copies locked and kept for both of you"],
@@ -126,7 +132,8 @@ const after: Module[] = [
   {
     id: "projects",
     icon: SquareKanban,
-    eyebrow: "Project management",
+    eyebrow: "Job management software",
+    more: ["More about job management software", siteLinks.jobs],
     title: "Find out what's gone wrong before the client does.",
     body: "The sparky wasn't booked. The tiles went to the wrong address. You find out at 7:30 with four people standing about. Put each job's stages, tasks, drawings and diary in one place, and late things show up while you can still move them.",
     points: ["What's late, across every job", "Stages carried over from the signed quote", "A dated diary and photos if there's ever a dispute", "The current drawing, not last month's"],
@@ -136,7 +143,7 @@ const after: Module[] = [
   {
     id: "team",
     icon: HardHat,
-    eyebrow: "Team & employee app",
+    eyebrow: "Team and site app",
     title: "Fewer 7am phone calls.",
     body: "Everyone opens their phone and sees where they're going, what they're doing and what they need. They check in, take a photo and crack on. You get their hours without chasing a paper timesheet on Friday.",
     points: ["Today's site, tasks and directions", "Hours recorded when they check in", "Works in a basement with no signal", "They never see your prices or margins"],
@@ -145,7 +152,7 @@ const after: Module[] = [
   {
     id: "crm",
     icon: ChartColumn,
-    eyebrow: "CRM & reporting",
+    eyebrow: "CRM and job costing",
     title: "Being busy isn't the same as making money.",
     body: "One bad job can eat the profit from three good ones, and you usually find out from your accountant. See what each job is costing against what you priced, and which enquiries turn into work, while there's still time to act.",
     points: ["Costs against your estimate, job by job", "Follow-up emails that go without you", "Where your won work really comes from", "Why you lose the ones you lose"],
@@ -203,14 +210,15 @@ function ModuleSection({ m }: { m: Module }) {
           </div>
           <div className="flex flex-col gap-[18px] pt-1">
             <p className="text-[17px] leading-[1.6] text-pretty text-ink-2">{m.body}</p>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-x-5 gap-y-2.5">
+            <ul className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-x-5 gap-y-2.5">
               {m.points.map((p) => (
                 <CheckItem key={p} iconClassName="text-ink">
                   {p}
                 </CheckItem>
               ))}
-            </div>
+            </ul>
             {m.note && <p className="text-[13px] leading-normal text-subtle">{m.note}</p>}
+            {m.more && <ArrowLink href={m.more[1]}>{m.more[0]}</ArrowLink>}
           </div>
         </div>
         {m.screen === "phone" ? (
@@ -226,8 +234,8 @@ function ModuleSection({ m }: { m: Module }) {
               {teamCards.map((t) => (
                 <div key={t.title} className="flex flex-1 flex-col gap-2 rounded-[18px] bg-card p-6 shadow-ring">
                   <t.icon className="size-[19px]" strokeWidth={1.5} />
-                  <div className="mt-1.5 text-[16.5px] font-semibold tracking-[-0.01em]">{t.title}</div>
-                  <div className="text-[14.5px] leading-[1.55] text-ink-2">{t.body}</div>
+                  <h3 className="mt-1.5 text-[16.5px] font-semibold tracking-[-0.01em]">{t.title}</h3>
+                  <p className="text-[14.5px] leading-[1.55] text-ink-2">{t.body}</p>
                 </div>
               ))}
             </div>
@@ -243,12 +251,22 @@ function ModuleSection({ m }: { m: Module }) {
 export default function FeaturesPage() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          webPageSchema({ path: "/features", name: "Builder OS features", description: "Quoting, variations, invoicing, job management and CRM software for UK building firms." }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Features", path: "/features" },
+          ]),
+          softwareSchema(),
+        )}
+      />
       <section className="px-6 pt-[88px] pb-12">
         <Container className="flex flex-col gap-5">
           <Eyebrow>Features</Eyebrow>
-          <H1 className="max-w-[900px] text-[clamp(40px,5.6vw,68px)]">Fix the parts of the job that cost you money.</H1>
+          <H1 className="max-w-[900px] text-[clamp(40px,5.6vw,68px)]">Software for building firms, from first quote to final payment</H1>
           <p className="max-w-[640px] text-lg leading-[1.55] text-ink-2">
-            Slow quotes, unsigned extras, late payments, and never quite knowing which job is making money. Start with whichever one hurts most.
+            Fix the parts of the job that cost you money: slow quotes, unsigned extras, late payments, and never quite knowing which job is making any. Start with whichever one hurts most.
           </p>
         </Container>
       </section>
@@ -277,53 +295,24 @@ export default function FeaturesPage() {
           <div className="flex flex-col gap-4">
             <Eyebrow className="flex items-center gap-2">
               <FileDiff className="size-3.5" />
-              Variations
+              Variation orders
             </Eyebrow>
             <H2 className="text-[clamp(30px,3.6vw,44px)] leading-[1.05] text-white">Get paid for the extras. All of them.</H2>
             <p className="text-[17px] leading-[1.6] text-night-text">
               Most arguments over the final bill come down to one thing: nobody wrote it down. Price the change on the spot, send it with a photo, and wait for the signature before you start. It takes a minute, and it&apos;s the difference between an invoice and a favour.
             </p>
-            <div className="mt-1.5 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-x-5 gap-y-2.5">
+            <ul className="mt-1.5 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-x-5 gap-y-2.5">
               {["Priced on site, with photos", "Signed by the client on their phone", "A dated record of who agreed what", "Added to the next invoice with a tick"].map((p) => (
                 <CheckItem key={p} className="text-night-ink">
                   {p}
                 </CheckItem>
               ))}
-            </div>
+            </ul>
+            <ArrowLink href={siteLinks.variations} className="mt-2 text-night-ink hover:text-white">
+              More about variation orders
+            </ArrowLink>
           </div>
-          <div className="flex w-full max-w-[460px] flex-col gap-3 justify-self-center">
-            <div className="rounded-[18px] bg-card p-[22px] text-ink shadow-[0_30px_60px_-30px_rgb(0_0_0/0.7)]">
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-subtle">V-03 · 14 Elm Road</span>
-                <Badge tone="amber" className="px-[9px] py-[3px] text-xs">
-                  Awaiting you
-                </Badge>
-              </div>
-              <div className="mt-2.5 mb-1.5 text-[19px] font-semibold tracking-[-0.015em]">Move island socket 600mm left</div>
-              <div className="text-[14.5px] leading-[1.55] text-ink-2">
-                To line up with the new hob position you chose on Friday. Re-route under the slab before the screed goes down.
-              </div>
-              <div className="my-4 grid grid-cols-2 gap-2">
-                <Placeholder label="site photo" variant="xs" className="aspect-[4/3] rounded-[10px] text-[11px]" />
-                <Placeholder label="marked-up plan" variant="xs" className="aspect-[4/3] rounded-[10px] text-[11px]" />
-              </div>
-              <div className="flex items-baseline justify-between border-t border-hairline py-3">
-                <span className="text-sm text-ink-2">Change to contract</span>
-                <span className="text-[22px] font-semibold tracking-[-0.02em]">+£102.00</span>
-              </div>
-              <div className="flex gap-2">
-                <span className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[11px] bg-ink font-medium text-on-ink">
-                  <Check className="size-4" />
-                  Approve
-                </span>
-                <span className="flex h-11 flex-1 items-center justify-center rounded-[11px] font-medium shadow-ring-input">Discuss</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-2.5 rounded-[14px] bg-[#1A1A18] px-4 py-3 text-sm text-night-text shadow-[inset_0_0_0_1px_#2A2A27]">
-              <Receipt className="size-[15px] text-night-ink" />
-              Signed, then added to your next invoice
-            </div>
-          </div>
+          <VariationCard />
         </Container>
       </section>
 
@@ -343,13 +332,13 @@ export default function FeaturesPage() {
               <p className="text-[17px] leading-[1.6] text-pretty text-ink-2">
                 Every invoice you retype into {BOOKS_NAMES} is a chance to get it wrong. Raise it here and it&apos;s there, with the right VAT code and the job it belongs to. When the money&apos;s matched in your books, it&apos;s marked paid here and the reminders stop. Working for a main contractor? The reverse charge is handled on every quote and invoice, with HMRC&apos;s wording.
               </p>
-              <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-x-5 gap-y-2.5">
+              <ul className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-x-5 gap-y-2.5">
                 {["Never type an invoice twice", "Payments matched both ways, never twice", "Reverse charge invoices right first time", `Real profit per job from ${BOOKS_NAMES}`].map((p) => (
                   <CheckItem key={p} iconClassName="text-ink">
                     {p}
                   </CheckItem>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] items-start gap-4 rounded-[22px] bg-line p-[clamp(16px,3vw,32px)] shadow-[inset_0_0_0_1px_var(--border)]">
@@ -387,8 +376,8 @@ export default function FeaturesPage() {
             {safetyCards.map((c) => (
               <div key={c.title} className="flex flex-col gap-2 rounded-[18px] bg-card p-6 shadow-ring">
                 <c.icon className="size-[19px]" strokeWidth={1.5} />
-                <div className="mt-1.5 text-[16.5px] font-semibold tracking-[-0.01em]">{c.title}</div>
-                <div className="text-[14.5px] leading-[1.55] text-ink-2">{c.body}</div>
+                <h3 className="mt-1.5 text-[16.5px] font-semibold tracking-[-0.01em]">{c.title}</h3>
+                  <p className="text-[14.5px] leading-[1.55] text-ink-2">{c.body}</p>
               </div>
             ))}
           </div>
@@ -413,8 +402,8 @@ export default function FeaturesPage() {
             {finishCards.map((c) => (
               <div key={c.title} className="flex flex-col gap-2 rounded-[18px] bg-card p-6 shadow-ring">
                 <c.icon className="size-[19px]" strokeWidth={1.5} />
-                <div className="mt-1.5 text-[16.5px] font-semibold tracking-[-0.01em]">{c.title}</div>
-                <div className="text-[14.5px] leading-[1.55] text-ink-2">{c.body}</div>
+                <h3 className="mt-1.5 text-[16.5px] font-semibold tracking-[-0.01em]">{c.title}</h3>
+                  <p className="text-[14.5px] leading-[1.55] text-ink-2">{c.body}</p>
               </div>
             ))}
           </div>

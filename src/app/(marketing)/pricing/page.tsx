@@ -4,14 +4,14 @@ import { ArrowRight, Check, Minus } from "lucide-react";
 import { Eyebrow } from "@/components/brand";
 import { siteLinks } from "@/components/marketing/links";
 import { Container, DarkCtaBand, H1, H2 } from "@/components/marketing/pieces";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { FaqDetails } from "@/components/marketing/faq-details";
 import { PlanCards } from "@/components/marketing/plan-cards";
 import { comparison, faqs, plans, type Cell } from "@/lib/content/pricing";
 import { cn } from "@/lib/utils";
 import { breadcrumbSchema, faqSchema, graph, pageMetadata, softwareSchema, webPageSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 
-export const metadata: Metadata = pageMetadata({ title: "Pricing: one price for the whole company", description: "One price for the whole company. Free, Essentials £49 and Pro £89 a month plus VAT for our first 100 companies, or pay yearly and get 2 months free. Add your whole team at no extra cost.", path: "/pricing" });
+export const metadata: Metadata = pageMetadata({ title: "Pricing: Builder Software from £49 a Month", description: "Builder software with one price for your whole company. Start free, or from £49 a month plus VAT. No charge per person, and 2 months free if you pay yearly.", path: "/pricing" });
 
 function CompareCell({ value }: { value: Cell }) {
   if (value === true)
@@ -46,8 +46,8 @@ export default function PricingPage() {
       <section className="px-6 pt-[88px] text-center">
         <div className="mx-auto flex max-w-[760px] flex-col items-center gap-[18px]">
           <Eyebrow>Pricing</Eyebrow>
-          <H1 className="text-[clamp(40px,5.6vw,64px)]">Growing your team shouldn&apos;t grow your software bill.</H1>
-          <p className="max-w-[560px] text-lg leading-[1.55] text-ink-2">One price covers the office and everyone on site. Start free, pay monthly or yearly, and cancel when you like.</p>
+          <H1 className="text-[clamp(40px,5.6vw,64px)]">One price for your whole building firm</H1>
+          <p className="max-w-[560px] text-lg leading-[1.55] text-ink-2">Growing your team shouldn&apos;t grow your software bill. The office and everyone on site are included. Start free, pay monthly or yearly, and cancel when you like.</p>
         </div>
       </section>
 
@@ -55,8 +55,8 @@ export default function PricingPage() {
         <PlanCards />
         <Container className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-card px-8 py-6 shadow-ring">
           <div>
-            <div className="text-base font-semibold">Dreading moving everything across?</div>
-            <div className="mt-1 text-[14.5px] text-ink-2">Send us your price list and clients and we&apos;ll put them in for you, free on any paid plan. We&apos;ll set up your first quote with you too.</div>
+            <h2 className="text-base font-semibold">Dreading moving everything across?</h2>
+            <p className="mt-1 text-[14.5px] text-ink-2">Send us your price list and clients and we&apos;ll put them in for you, free on any paid plan. We&apos;ll set up your first quote with you too.</p>
           </div>
           <Link
             href={siteLinks.demo}
@@ -75,9 +75,11 @@ export default function PricingPage() {
             <table className="w-full min-w-[720px] border-collapse text-[14.5px]">
               <thead>
                 <tr className="border-b border-hairline text-[15px]">
-                  <th className="w-1/2 px-6 py-[18px]" />
+                  <th scope="col" className="w-1/2 px-6 py-[18px]">
+                    <span className="sr-only">What&apos;s included</span>
+                  </th>
                   {plans.map((p) => (
-                    <th key={p.id} className="py-[18px] text-center font-semibold">
+                    <th key={p.id} scope="col" className="py-[18px] text-center font-semibold">
                       {p.name}
                     </th>
                   ))}
@@ -86,7 +88,7 @@ export default function PricingPage() {
               {comparison.map((g) => (
                 <tbody key={g.group}>
                   <tr>
-                    <th colSpan={4} className="px-6 pt-[22px] pb-2 text-left font-mono text-[12.5px] font-medium text-subtle">
+                    <th colSpan={4} scope="colgroup" className="px-6 pt-[22px] pb-2 text-left font-mono text-[12.5px] font-medium text-subtle">
                       {g.group}
                     </th>
                   </tr>
@@ -126,14 +128,7 @@ export default function PricingPage() {
               and a person will reply, usually within one working day.
             </p>
           </div>
-          <Accordion type="single" collapsible defaultValue="0" className="border-t border-border">
-            {faqs.map(([q, a], i) => (
-              <AccordionItem key={q} value={String(i)}>
-                <AccordionTrigger>{q}</AccordionTrigger>
-                <AccordionContent>{a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <FaqDetails faqs={faqs.map(([q, a]) => ({ q, a }))} />
         </Container>
       </section>
 

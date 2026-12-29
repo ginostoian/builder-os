@@ -33,7 +33,7 @@ export function PaymentsScreen() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4 bg-surface-2 px-6 py-5">
-      <ScreenTitle title="Payments" subtitle={paymentsOverview.subtitle}>
+      <ScreenTitle picture title="Payments" subtitle={paymentsOverview.subtitle}>
         <Button variant="secondary">
           14 Elm Road
           <ChevronDown className="size-[13px] text-subtle" />

@@ -12,7 +12,7 @@ export function DashboardScreen() {
     <div className="flex min-h-0 flex-1 flex-col gap-[18px] bg-surface-2 px-7 py-6">
       <div className="flex items-end justify-between">
         <div>
-          <h1 className="text-[22px] font-semibold tracking-[-0.02em]">{dashboard.greeting}</h1>
+          <div className="text-[22px] font-semibold tracking-[-0.02em]">{dashboard.greeting}</div>
           <div className="mt-0.5 text-subtle">{dashboard.date}</div>
         </div>
         <button type="button" className="flex h-8 items-center gap-1.5 rounded-md bg-card px-3 shadow-ring">
@@ -35,7 +35,7 @@ export function DashboardScreen() {
       <div className="grid grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] gap-3">
         <Panel className="px-[18px] py-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-semibold">Invoiced vs collected</h2>
+            <div className="font-semibold">Invoiced vs collected</div>
             <div className="flex gap-3.5 text-xs text-ink-2">
               <span className="flex items-center gap-1.5">
                 <span className="size-2 rounded-[2px] bg-ink" />
@@ -78,7 +78,7 @@ export function DashboardScreen() {
 
         <Panel className="flex flex-col px-[18px] py-4">
           <div className="flex justify-between">
-            <h2 className="font-semibold">Upcoming stage payments</h2>
+            <div className="font-semibold">Upcoming stage payments</div>
             <span className="text-xs text-subtle">View all</span>
           </div>
           <div className="mt-2 flex flex-col">

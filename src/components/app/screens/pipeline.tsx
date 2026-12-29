@@ -8,7 +8,7 @@ export function PipelineScreen() {
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-end justify-between border-b border-hairline px-6 pt-[18px] pb-3.5">
         <div>
-          <h1 className="text-[19px] font-semibold tracking-[-0.02em]">Pipeline</h1>
+          <div className="text-[19px] font-semibold tracking-[-0.02em]">Pipeline</div>
           <div className="mt-0.5 text-subtle">{pipeline.summary}</div>
         </div>
         <div className="flex gap-2">

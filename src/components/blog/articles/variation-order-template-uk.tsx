@@ -303,7 +303,7 @@ export default function VariationOrderTemplateUk() {
         Any row with a signature and no invoice is money you’ve earned and haven’t asked for.
       </p>
       <p className={styles.p}>
-        In Builder OS, <In href="/features#variations">variations</In> are priced with photos, sent to the client’s phone and signed there, and the new total carries through to
+        In Builder OS, <In href="/features/variation-orders">variations</In> are priced with photos, sent to the client’s phone and signed there, and the new total carries through to
         the job. It’s on the Essentials plan, which is £49 a month plus VAT for the whole company.
       </p>
 

@@ -1,7 +1,6 @@
 /**
  * Blog index content: the featured article, and the long-form articles in ./articles. Only posts that exist.
  */
-import { FOUNDER } from "./founder";
 import { BLOG_ARTICLES, blogArticlePath } from "./articles";
 
 export const blogCategories = ["Quoting", "Getting paid", "Choosing software"] as const;
@@ -17,21 +16,6 @@ export type Post = {
   image: string;
   href: string;
   cover: { src: string; alt: string };
-};
-
-export const featuredPost = {
-  slug: "how-to-quote-a-kitchen-extension",
-  category: "Quoting" as BlogCategory,
-  title: "How to quote a kitchen extension without leaving money on the table",
-  excerpt:
-    "A line-by-line walkthrough of an example £35k extension quote: where firms under-price, how to show provisional sums, and the payment plan that protects your cash flow.",
-  author: FOUNDER.name,
-  authorInitials: FOUNDER.initials,
-  authorRole: FOUNDER.role,
-  date: "24 Sep 2026",
-  longDate: "24 September 2026",
-  read: "9 min read",
-  image: "feature image · kitchen extension site",
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -54,3 +38,6 @@ const articlePosts: Post[] = BLOG_ARTICLES.map((a) => ({
 }));
 
 export const posts: Post[] = articlePosts;
+
+/** The article at the top of the blog. */
+export const featuredPost: Post = posts.find((p) => p.href === blogArticlePath("how-to-price-building-work")) ?? posts[0]!;

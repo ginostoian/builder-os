@@ -154,7 +154,7 @@ export default function StagePaymentsForBuildingWork() {
         Watch the 14-day cancellation period
       </h3>
       <p className={styles.p}>
-        When a homeowner signs at home or online, they usually have 14 days to cancel. If they want you to start sooner, get that request in writing. Under{" "}
+        When a homeowner signs at home, or without ever meeting you, they may have 14 days to cancel. It depends how the contract was made, so the cautious choice is to give them the notice every time. If they want you to start sooner, get that request in writing. Under{" "}
         <Cite href="https://www.legislation.gov.uk/uksi/2013/3134/regulation/36">regulation 36 of the Consumer Contracts Regulations</Cite>, a client who asked you to start
         and then cancels pays for what you’ve done so far. If you skipped the paperwork, they may owe nothing for it. So don’t spend the deposit on special orders until the 14
         days are up or you have that request.
@@ -270,7 +270,7 @@ export default function StagePaymentsForBuildingWork() {
         For business clients, the <In href="/tools/late-payment-interest-calculator">late payment interest calculator</In> gives you the figure.
       </p>
       <p className={styles.p}>
-        In Builder OS you attach the <In href="/features#payments">payment plan</In> to the quote, so the client agrees to both with one signature. Each stage becomes an invoice,
+        In Builder OS you attach the <In href="/features/invoicing-and-stage-payments">payment plan</In> to the quote, so the client agrees to both with one signature. Each stage becomes an invoice,
         with automatic reminders if it runs late. That’s on the Essentials plan, at £49 a month plus VAT per company.
       </p>
 

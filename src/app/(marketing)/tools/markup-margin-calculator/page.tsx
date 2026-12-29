@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const tool = toolBySlug("markup-margin-calculator")!;
 
-export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug) });
+export const metadata: Metadata = pageMetadata({ title: tool.title, description: tool.description, path: toolPath(tool.slug), ownImage: true });
 
 const faqs: Faq[] = [
   {

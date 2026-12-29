@@ -135,7 +135,7 @@ export function LatePaymentCalculator() {
                 {estimated && " For debts that became late after our latest known rate, check the Bank of England rate before claiming."}
               </Callout>
             )}
-            <Callout tone="warn">This applies to invoices to other businesses. Homeowners aren&apos;t covered by the late payment law: you can only charge them interest if your contract says so.</Callout>
+            <Callout tone="warn">This applies to invoices to other businesses. Homeowners aren&apos;t covered by the late payment law. You can charge them interest if your contract says so, and if you take an unpaid bill to court, you can ask the court to add interest.</Callout>
             {late.length > 0 && <ClaimLetter late={late} asOf={asOf} interest={totalInterest} comp={totalComp} perDay={perDay} />}
             <ShareActions />
           </>

@@ -1,9 +1,10 @@
 import { OG_SIZE, ogImage } from "@/lib/og-image";
+import { SHARE_IMAGE_ALT } from "@/lib/seo";
 
-export const alt = "Builder OS: stop doing work you never get paid for";
+export const alt = SHARE_IMAGE_ALT;
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default function OpengraphImage() {
-  return ogImage({ label: "For UK renovation firms", title: "Stop doing work you never get paid for." });
+  return ogImage({ label: "Job software for UK builders", title: "Get paid for all the work you do." });
 }

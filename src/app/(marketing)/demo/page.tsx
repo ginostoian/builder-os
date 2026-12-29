@@ -4,7 +4,7 @@ import { DemoBooking } from "@/components/marketing/demo-booking";
 import { CheckItem, Container, H1 } from "@/components/marketing/pieces";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({ title: "Book a demo", description: "Twenty minutes on video. Bring an old quote or spreadsheet and we'll rebuild it in Builder OS live.", path: "/demo" });
+export const metadata: Metadata = pageMetadata({ title: "Book a Demo for Your Building Firm", description: "Book a free 20-minute demo of Builder OS. Bring one of your own quotes and we'll rebuild it with you, live, in quoting software made for UK builders.", path: "/demo" });
 
 const cover = [
   "One of your real quotes, rebuilt while you watch",
@@ -19,17 +19,17 @@ export default function DemoPage() {
       <Container className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] items-start gap-x-16 gap-y-12">
         <div className="flex flex-col gap-5 pt-3">
           <Eyebrow>Book a demo</Eyebrow>
-          <H1 className="text-[clamp(36px,4.8vw,56px)] leading-[1.02]">Bring a quote you&apos;ve been putting off.</H1>
+          <H1 className="text-[clamp(36px,4.8vw,56px)] leading-[1.02]">Book a 20-minute demo with one of your own quotes</H1>
           <p className="max-w-[480px] text-[17px] leading-[1.6] text-ink-2">
-            Twenty minutes on video. We&apos;ll build it with you, and by the end you&apos;ll have a quote you can send. That&apos;s the worst that can happen.
+            Bring the one you&apos;ve been putting off. We&apos;ll build it with you, and by the end you&apos;ll have a quote you can send. That&apos;s the worst that can happen.
           </p>
-          <div className="mt-2 flex flex-col gap-3">
+          <ul className="mt-2 flex flex-col gap-3">
             {cover.map((c) => (
               <CheckItem key={c} className="gap-3 text-[15.5px] text-ink" iconClassName="size-4">
                 {c}
               </CheckItem>
             ))}
-          </div>
+          </ul>
         </div>
         <DemoBooking />
       </Container>

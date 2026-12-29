@@ -17,13 +17,13 @@ export function H2({ className, ...props }: React.ComponentProps<"h2">) {
   return <h2 className={cn("m-0 font-semibold tracking-[-0.035em] text-balance", className)} {...props} />;
 }
 
-/** Tick list item used across Features, Pricing, Book a demo and articles. */
+/** Tick list item: put these inside a <ul>. */
 export function CheckItem({ children, className, iconClassName }: { children: React.ReactNode; className?: string; iconClassName?: string }) {
   return (
-    <div className={cn("flex gap-2.5 text-[15px] leading-[1.45] text-ink-4", className)}>
-      <Check className={cn("mt-0.5 size-[15px] flex-none", iconClassName)} />
+    <li className={cn("flex gap-2.5 text-[15px] leading-[1.45] text-ink-4", className)}>
+      <Check className={cn("mt-0.5 size-[15px] flex-none", iconClassName)} aria-hidden />
       <span>{children}</span>
-    </div>
+    </li>
   );
 }
 
