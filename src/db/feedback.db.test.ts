@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import type { RoadmapInput } from "@/core/roadmap";
+import { ROADMAP_STARTER, starterLeft } from "@/core/roadmap-starter";
 import { SUPPORT_NAME, supportState } from "@/core/support-access";
 import { appUrl } from "@/test/db-urls";
 import { allClientKeys, importClients } from "./clients";
@@ -137,4 +138,20 @@ it("imports clients in one go", async () => {
   const a = await setUp();
   expect(await a.run((tx) => importClients(tx, a.orgId, Array.from({ length: 1_100 }, (_, i) => ({ name: `Client ${i}` }) as never)))).toBe(1_100);
   expect(await a.run((tx) => allClientKeys(tx, a.orgId, true))).toHaveLength(1_100);
+});
+
+it("the ready-written items save as they are, then stop being suggested, and people can vote on the ideas", async () => {
+  const a = await setUp();
+  const ids = await withPlatform(async (tx) => {
+    const out: string[] = [];
+    for (const i of ROADMAP_STARTER) out.push((await saveItem(tx, null, i))!);
+    return out;
+  });
+  const seen = (await a.run(publishedItems)).filter((i) => ids.includes(i.id));
+  expect(seen).toHaveLength(ROADMAP_STARTER.length);
+  expect(starterLeft(seen.map((i) => i.title))).toEqual([]);
+  for (const i of seen) expect(await a.run((tx) => setVote(tx, a.orgId, a.memberId, i.id, true)), i.title).toBe(i.status !== "done");
+  await withPlatform(async (tx) => {
+    for (const id of ids) await deleteItem(tx, id);
+  });
 });

@@ -6,13 +6,14 @@ import { FEEDBACK_STATUSES, feedbackReply, type FeedbackStatus } from "@/core/fe
 import { TEXT } from "@/core/limits";
 import { ukToday } from "@/core/payment-plan";
 import { FEEDBACK_STATUS_FOR, roadmapInput } from "@/core/roadmap";
+import { starterLeft } from "@/core/roadmap-starter";
 import { id, singleLine } from "@/core/schemas";
 import { SUPPORT_DAYS, supportState } from "@/core/support-access";
 import { withPlatform, withTenant } from "@/db";
 import { addFeedbackMessage, getFeedback, linkFeedback, setFeedbackStatus } from "@/db/feedback";
 import { members } from "@/db/schema";
 import { membersWithRoles, notify } from "@/db/notifications";
-import { deleteItem, getItem, saveItem } from "@/db/roadmap";
+import { allItems, deleteItem, getItem, saveItem } from "@/db/roadmap";
 import { askForAccess, latestAccess, logSupport } from "@/db/support";
 import { platformAccess } from "@/auth/platform-admin";
 import { startSupport } from "@/auth/support-session";
@@ -82,6 +83,22 @@ export async function saveRoadmapAction(itemId: string | null, input: unknown, f
   await followRoadmapItem(saved);
   refresh();
   return { ok: true, id: saved };
+}
+
+/** Publish the ready-written items with these titles. Any already on the roadmap are left alone. */
+export async function publishSuggestionsAction(titles: string[]): Promise<AdminResult> {
+  if (!(await platformAccess()).ok) return NOT_ALLOWED;
+  if (!Array.isArray(titles)) return GONE;
+  const added = await withPlatform(async (tx) => {
+    const chosen = starterLeft((await allItems(tx)).map((i) => i.title)).filter((i) => titles.includes(i.title));
+    const ids: string[] = [];
+    for (const i of chosen) ids.push((await saveItem(tx, null, i))!);
+    return ids;
+  });
+  forgetRoadmap();
+  for (const itemId of added) await followRoadmapItem(itemId);
+  refresh();
+  return { ok: true, message: added.length ? `Published ${added.length}. They can take a minute to show on the website.` : "Those are already on the roadmap." };
 }
 
 export async function deleteRoadmapAction(itemId: string): Promise<AdminResult> {

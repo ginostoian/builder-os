@@ -3,10 +3,12 @@ import Link from "next/link";
 import { ChevronRight, ExternalLink, Plus } from "lucide-react";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { num } from "@/components/admin/format";
+import { RoadmapSuggestions } from "@/components/admin/roadmap-suggestions";
 import { Panel, ScreenTitle } from "@/components/app/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ROADMAP_COLUMNS, ROADMAP_LABEL } from "@/core/roadmap";
+import { starterLeft } from "@/core/roadmap-starter";
 import { requirePlatformAdmin } from "@/auth/platform-admin";
 import { withPlatform } from "@/db";
 import { platformFeedback } from "@/db/feedback";
@@ -33,6 +35,7 @@ export default async function AdminRoadmapPage() {
           </Link>
         </Button>
       </ScreenTitle>
+      <RoadmapSuggestions items={starterLeft(items.map((i) => i.title))} open={items.length === 0} />
       {[...ROADMAP_COLUMNS, "done" as const].map((c) => {
         const list = items.filter((i) => i.status === c).sort((a, b) => (c === "done" ? 0 : (votes.get(b.id) ?? 0) - (votes.get(a.id) ?? 0)));
         return (
