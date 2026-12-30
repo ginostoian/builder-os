@@ -173,7 +173,7 @@ export default function BestQuotingSoftwareForBuildersUk() {
         invoices from it, send automatic reminders, and have it all in Xero. Clients pay by bank transfer; it doesn’t take card payments. Variations are priced on site, carry photos and get signed by the client in their portal.
       </p>
       <p className={styles.p}>
-        <strong>Price:</strong> Free (3 quotes a month, 1 user), Essentials £49 or Pro £89 a month per company, plus VAT (Pro is £119 after our first 100 companies). <strong>Where it falls short:</strong> it’s new, so there are no reviews to go on yet. It doesn’t do digital takeoffs from drawings, and it syncs with Xero but not QuickBooks yet. If you need gas or electrical
+        <strong>Price:</strong> Free (3 quotes a month, 1 user), Essentials £49 or Pro £89 a month per company, plus VAT (Pro is £119 after our first 100 companies). <strong>Where it falls short:</strong> it’s new, so there are no reviews to go on yet. Takeoffs from PDF drawings are on Pro only, and you trace them yourself: there’s no AI measuring and no price book. It syncs with Xero but not QuickBooks yet. If you need gas or electrical
         certificates, look at Powered Now or YourTradebase.
       </p>
 

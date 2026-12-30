@@ -10,6 +10,7 @@ const cols = [
     title: "Product",
     links: [
       ["Quoting software", siteLinks.quoting],
+      ["Takeoff software", siteLinks.takeoffs],
       ["Variation orders", siteLinks.variations],
       ["Client portal", siteLinks.clientPortal],
       ["Invoicing & stage payments", siteLinks.invoicing],

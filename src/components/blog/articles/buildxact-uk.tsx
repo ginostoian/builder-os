@@ -203,13 +203,13 @@ export default function BuildxactUk() {
         Buildxact alternatives for UK builders
       </h2>
       <p className={styles.lead}>
-        If you need takeoffs, look at HBXL’s Take-off and Estimate Kit. If your problem starts after the quote is signed, look at Builder OS. For design-led work,
+        If you want takeoffs with UK prices built in, look at HBXL’s Take-off and Estimate Kit. If you also need help after the quote is signed, look at Builder OS. For design-led work,
         Houzz Pro. For larger firms wanting everything in one place, Buildertrend.
       </p>
       <Figure
         src={img("buildxact-alternatives-uk.png")}
         height={696}
-        alt="Buildxact and four alternatives for UK builders. Buildxact: £119 to £349, cloud takeoffs with unlimited users. HBXL Take-off and Estimate Kit: from £109, UK estimating with 3D models. Builder OS: £49 or £89, stage payments and signed variations, no takeoffs. Houzz Pro: £89 or £139 plus £47 per extra user, design-led firms. Buildertrend: price on request, larger residential builders."
+        alt="Buildxact and four alternatives for UK builders. Buildxact: £119 to £349, cloud takeoffs with unlimited users. HBXL Take-off and Estimate Kit: from £109, UK estimating with 3D models. Builder OS: £49 or £89, stage payments and signed variations, with takeoffs on Pro. Houzz Pro: £89 or £139 plus £47 per extra user, design-led firms. Buildertrend: price on request, larger residential builders."
         caption="Prices per month before VAT. Rechecked 26 December 2026."
       />
       <h3 id="hbxl" className={styles.h3}>
@@ -224,9 +224,9 @@ export default function BuildxactUk() {
         Builder OS: for what happens after the quote
       </h3>
       <p className={styles.p}>
-        Ours, and not a replacement for takeoffs, because we don’t do them. You price from your own rates, then the client signs on their phone and the job runs from there:{" "}
+        Ours. On Pro you can <In href="/features/construction-takeoff-software">trace an architect’s PDF</In> and send the quantities to a quote. It’s simpler than Buildxact at that end: no AI measuring, and no price book or merchant prices, so you use your own rates. Then the client signs on their phone and the job runs from there:{" "}
         <In href="/features/invoicing-and-stage-payments">stage payments</In>, <In href="/features/variation-orders">signed variations</In>, reminders, retention, job costing and CIS on Essentials at £49, for up to
-        two ongoing projects. Pro has no project limit, at £89 (£119 after our first 100 companies). It syncs with Xero but not QuickBooks yet. If you measure by hand or pay an estimator per job, this costs less.
+        two ongoing projects. Pro has no project limit, at £89 (£119 after our first 100 companies). It syncs with Xero but not QuickBooks yet. If estimating is all you want, a dedicated tool goes further.
       </p>
       <h3 id="vs-houzz-pro" className={styles.h3}>
         Buildxact vs Houzz Pro

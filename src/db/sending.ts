@@ -10,6 +10,7 @@ import { PlanError, buildSnapshot, canonicalJson, type QuoteSnapshot } from "@/c
 import { entitlement, planHas } from "@/core/plans";
 import { billingFacts } from "./billing";
 import type { Tx } from "./index";
+import { takeoffsOnQuote } from "./takeoffs";
 import { leadQuoteSent } from "./pipeline";
 import { QuoteError, attachedFloorPlans, getQuote } from "./quotes";
 import { clients, members, organizations, portalAccess, quoteComments, quoteDecisions, quoteEvents, quoteVersions, quotes } from "./schema";
@@ -82,6 +83,10 @@ export async function sendQuote(tx: Tx, orgId: string, input: { quoteId: string;
   const plans = await attachedFloorPlans(tx, orgId, input.quoteId);
   if (plans.some((p) => p.clientId && p.clientId !== loaded.quote.clientId)) throw new QuoteError("floor_plan_client");
 
+  // Takeoff drawings the team chose to show, already without rates.
+  const drawings = (await takeoffsOnQuote(tx, orgId, input.quoteId)).filter((t) => t.pages.length > 0);
+  if (drawings.some((t) => t.clientId && t.clientId !== loaded.quote.clientId)) throw new QuoteError("takeoff_client");
+
   const [found] = await tx
     .select({ name: organizations.name, tradingName: organizations.tradingName, vatNumber: organizations.vatNumber, logoUrl: organizations.logoUrl, brandColour: organizations.brandColour, terms: organizations.quoteTerms, address: organizations.contactAddress, email: organizations.contactEmail, phone: organizations.contactPhone })
     .from(organizations)
@@ -108,6 +113,8 @@ export async function sendQuote(tx: Tx, orgId: string, input: { quoteId: string;
     paymentPlan: q.paymentPlan?.length ? q.paymentPlan : DEFAULT_PLAN(randomUUID()),
     sections: loaded.sections,
     floorPlans: plans.map((p) => ({ id: p.id, name: p.name, doc: p.content })),
+    drawings: drawings.map((t) => ({ id: t.id, name: t.name, pages: t.pages })),
+
     cancellation: cancellable ? { address, email: email ?? (await memberEmail(tx, orgId, input.memberId)), phone } : undefined,
     });
   } catch (error) {

@@ -48,6 +48,7 @@ export const ACCOUNT_ARTICLES: HelpArticle[] = [
       {
         type: "list",
         items: [
+          "[Takeoffs](/help/takeoffs): measure from an architect's PDF and send the quantities to a quote.",
           "Unlimited ongoing [projects](/help/projects).",
           "[Reports](/help/job-costing-reports): costs and margins across every job.",
           "The sales [pipeline](/help/pipeline), your [web enquiry form](/help/web-enquiry-form) and [online survey booking](/help/online-survey-booking).",
@@ -332,7 +333,7 @@ export const ACCOUNT_ARTICLES: HelpArticle[] = [
       },
       { type: "p", text: "It turns itself off after 7 days. To end it sooner, click **Stop now**, and we're out straight away." },
       { type: "h", text: "What we can do" },
-      { type: "p", text: "We see what an Admin sees. We can add and change clients, your price list, products, draft quotes, floor plans and projects." },
+      { type: "p", text: "We see what an Admin sees. We can add and change clients, your price list, products, draft quotes, floor plans, takeoffs and projects." },
       { type: "h", text: "What we can't do" },
       {
         type: "list",

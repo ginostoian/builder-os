@@ -18,6 +18,7 @@ import {
   PenLine,
     Receipt,
   Ruler,
+  Scaling,
   ShieldCheck,
   SquareKanban,
 } from "lucide-react";
@@ -81,6 +82,7 @@ const modules = [
   { icon: ChartColumn, name: "Job costing", desc: "Spot the job that's losing money while you can still do something about it.", href: "/features#crm" },
   { icon: Contact, name: "CRM for builders", desc: "Every enquiry followed up, so work doesn't go to whoever rang back first.", href: "/features#crm" },
   { icon: FilePenLine, name: "Building contracts", desc: "The terms agreed in writing, before “I thought that was included”.", href: "/features#contracts" },
+  { icon: Scaling, name: "Takeoffs from drawings", desc: "Trace the architect's PDF, and the quantities go onto the quote with your rates.", href: siteLinks.takeoffs },
   { icon: Ruler, name: "Floor plans", desc: "Measure once, and the sizes go straight onto the quote.", href: "/features#floor-plans" },
   { icon: ShieldCheck, name: "Site safety", desc: "RAMS and phase plans done, signed and ready if anyone asks.", href: "/features#safety" },
 ];
@@ -295,6 +297,11 @@ export default function HomePage() {
             <div className="md:col-span-2">
               <FeatureCard title="Measure once, and never drive back for a missing size" body="Sketch the floor plan to scale and the floor, wall and ceiling sizes go straight onto the quote. Attach the plan, and your client can see what they're paying for.">
                 <PlanToQuote />
+              </FeatureCard>
+            </div>
+            <div className="md:col-span-2">
+              <FeatureCard title="Price the extension without losing Sunday to a scale ruler" body="Upload the architect's PDF and trace each room once. Walls, floors and roofs become boarding, skim, flooring and tiles, with waste added and doors taken off, then go onto the quote at your rates. On Pro.">
+                <Screenshot screen="takeoffs" chrome={false} baseHeight={700} className="rounded-xl shadow-ring" />
               </FeatureCard>
             </div>
             <div className="md:col-span-2">

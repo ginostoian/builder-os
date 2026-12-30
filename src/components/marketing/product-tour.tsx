@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ChartColumn, Contact, FilePenLine, FileSpreadsheet, Globe, Library, Receipt, Ruler, SquareKanban, Store } from "lucide-react";
+import { ChartColumn, Contact, FilePenLine, FileSpreadsheet, Globe, Library, Receipt, Ruler, Scaling, SquareKanban, Store } from "lucide-react";
 import { Screenshot } from "@/components/app/screenshot";
 import type { ScreenId } from "@/components/app/routes";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 const tabs: { label: string; icon: typeof Globe; screen: ScreenId; url: string; caption: string }[] = [
   { label: "Quote builder", icon: FileSpreadsheet, screen: "quote", url: "app.builder-os.co.uk/quotes/Q-1042", caption: "See what you'll make on every quote before you send it." },
   { label: "Service library", icon: Library, screen: "templates", url: "app.builder-os.co.uk/library", caption: "Price the next job from the last one, at rates you trust." },
+  { label: "Takeoffs", icon: Scaling, screen: "takeoffs", url: "app.builder-os.co.uk/takeoffs", caption: "Trace the architect's drawing once, and price every trade from it." },
   { label: "Floor plans", icon: Ruler, screen: "floorplans", url: "app.builder-os.co.uk/floor-plans", caption: "Measure once. The sizes and the plan go out with your quote." },
   { label: "Contracts", icon: FilePenLine, screen: "contracts", url: "app.builder-os.co.uk/contracts", caption: "Agreed in writing before you start. Your client signs it online." },
   { label: "Product catalogue", icon: Store, screen: "products", url: "www.builder-os.co.uk/catalogue/hale-and-sons", caption: "Clients choose from what you supply, so the right one gets ordered." },

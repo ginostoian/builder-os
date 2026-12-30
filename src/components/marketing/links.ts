@@ -6,6 +6,7 @@ export const siteLinks = {
   tools: "/tools",
   guides: "/guides",
   quoting: "/features/quoting-software",
+  takeoffs: "/features/construction-takeoff-software",
   variations: "/features/variation-orders",
   clientPortal: "/features/client-portal",
   invoicing: "/features/invoicing-and-stage-payments",

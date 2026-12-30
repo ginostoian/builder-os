@@ -17,5 +17,6 @@ export const QUOTE_MESSAGES: Record<QuoteErrorReason, string> = {
   no_vat_number: "A reverse charge quote must show your VAT number. Add it in Settings, then send again.",
   unknown_floor_plan: "A floor plan on this quote was deleted somewhere else. Reload to see the latest version.",
   floor_plan_client: "A floor plan on this quote belongs to another client. Remove it, or change who the plan is for.",
+  takeoff_client: "A drawing on this quote is from another client's takeoff. Take it off, or change who the takeoff is for.",
   too_many_floor_plans: `A quote can have up to ${MAX_PLANS_PER_QUOTE} floor plans. Remove one first.`,
 };

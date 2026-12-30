@@ -37,7 +37,7 @@ import { cn } from "@/lib/utils";
 import { Field, control } from "../form-fields";
 import { PaymentPlanEditor } from "./payment-plan-editor";
 import { DuplicateButton } from "./duplicate-button";
-import { FloorPlansTab, type QuotePlan } from "./floor-plans-tab";
+import { FloorPlansTab, type QuotePlan, type QuoteTakeoff } from "./floor-plans-tab";
 import { SendDialog } from "./send-dialog";
 import { useQuoteSaver, type SaveStatus } from "./use-quote-saver";
 import type { VatTreatment } from "@/core/vat";
@@ -73,7 +73,9 @@ export type BuilderQuote = {
   vatTreatment: VatTreatment;
   sections: BuilderSection[];
   paymentPlan: PlanStage[];
-  floorPlans: QuotePlan[];
+    floorPlans: QuotePlan[];
+  /** From takeoffs. */
+  drawings?: QuoteTakeoff[];
 };
 export type LibraryOption = {
   id: string;
@@ -153,7 +155,8 @@ export function QuoteBuilder({
   const [collapsed, setCollapsed] = React.useState<Set<string>>(() => new Set());
   const [tab, setTab] = React.useState<"items" | "plan" | "floorplans" | "details">("items");
   const [floorPlans, setFloorPlans] = React.useState<QuotePlan[]>(initial.floorPlans);
-  const showFloorPlans = floorPlansOn || initial.floorPlans.length > 0;
+    const [drawings, setDrawings] = React.useState<QuoteTakeoff[]>(initial.drawings ?? []);
+  const showFloorPlans = floorPlansOn || initial.floorPlans.length > 0 || (initial.drawings?.length ?? 0) > 0;
   const [plan, setPlan] = React.useState<PlanStage[]>(initial.paymentPlan);
   const blocked = saver.status === "blocked";
 
@@ -350,7 +353,7 @@ export function QuoteBuilder({
                 onClick={() => setTab(t)}
                 className={cn("-mb-px border-b-2 py-2.5 font-medium whitespace-nowrap", tab === t ? "border-ink text-ink" : "border-transparent text-subtle hover:text-ink-2")}
               >
-                {{ items: "Items", plan: "Payment plan", floorplans: floorPlans.length ? `Floor plans (${floorPlans.length})` : "Floor plans", details: "Details" }[t]}
+                {{ items: "Items", plan: "Payment plan", floorplans: drawings.length ? `Drawings (${drawings.length + floorPlans.length})` : floorPlans.length ? `Floor plans (${floorPlans.length})` : "Floor plans", details: "Details" }[t]}
               </button>
             ))}
           </div>
@@ -412,7 +415,7 @@ export function QuoteBuilder({
         ) : tab === "plan" ? (
           <PaymentPlanEditor plan={plan} total={totals.total} disabled={blocked} onChange={commitPlan} />
         ) : tab === "floorplans" ? (
-          <FloorPlansTab attached={floorPlans} clientId={header.clientId} clientName={client?.name ?? clientName} library={library} disabled={blocked} onChange={commitFloorPlans} onAddSections={addMeasured} />
+          <FloorPlansTab quoteId={initial.id} drawings={drawings} onDetached={(id) => setDrawings((had) => had.filter((d) => d.id !== id))} floorPlansOn={floorPlansOn} attached={floorPlans} clientId={header.clientId} clientName={client?.name ?? clientName} library={library} disabled={blocked} onChange={commitFloorPlans} onAddSections={addMeasured} />
         ) : (
           <DetailsTab header={header} clients={clients} quoteId={initial.id} disabled={blocked} onChange={commitHeader} />
         )}

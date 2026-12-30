@@ -8,7 +8,7 @@ const clerkBoundary = { group: ["@clerk/*"], message: "Use @/auth (getSession, w
 
 const config = [
   ...next,
-  { ignores: ["project/**", ".next/**"] },
+  { ignores: ["project/**", ".next/**", "public/pdfjs/**"] },
   {
     // Pure domain logic: no framework, no database, no app code. Runs anywhere and is trivially testable.
     files: ["src/core/**"],

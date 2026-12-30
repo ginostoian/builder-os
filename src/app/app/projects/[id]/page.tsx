@@ -29,6 +29,8 @@ import { ContractList } from "@/components/contracts/contract-list";
 import { NewContractButton } from "@/components/contracts/new-contract";
 import { contractProject, contractTemplateList, listContracts } from "@/db/contracts";
 import { listFloorPlans } from "@/db/floorplans";
+import { listTakeoffs } from "@/db/takeoffs";
+import { TakeoffList } from "@/components/takeoff/takeoff-list";
 import { assignableMembers, assignableWorkers, getProject, listDiary, listFiles, projectMoney } from "@/db/projects";
 import { projectSafety, safetyToCopy } from "@/db/safety";
 import { listSnags, projectHandover } from "@/db/handover";
@@ -52,7 +54,8 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   const canEdit = can(session.role, "projects.edit");
   const seesMoney = can(session.role, "quotes.edit");
   const today = ukToday();
-  const planHasFloorPlans = await hasFeature("floor_plans");
+    const planHasFloorPlans = await hasFeature("floor_plans");
+  const planHasTakeoffs = await hasFeature("takeoffs");
 
   const data = await withSession(session, async (tx) => {
     const found = await getProject(tx, session.orgId, id);
@@ -71,6 +74,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
       handover: view === "snags" ? await projectHandover(tx, session.orgId, id) : null,
       client: view === "snags" ? await clientContact(tx, session.orgId, found.project.clientId) : undefined,
       files: await listFiles(tx, session.orgId, id),
+            takeoffs: view === "files" && planHasTakeoffs ? (await listTakeoffs(tx, session.orgId, { projectId: id })).takeoffs : null,
       floorPlans: view === "files" && planHasFloorPlans ? (await listFloorPlans(tx, session.orgId, { projectId: id })).plans : null,
       contracts: view === "contracts" ? { list: await listContracts(tx, session.orgId, { projectId: id }), templates: await contractTemplateList(tx, session.orgId), client: (await contractProject(tx, session.orgId, id))! } : null,
       money: q && seesMoney ? await projectMoney(tx, session.orgId, q) : null,
@@ -80,7 +84,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
     };
   });
   if (!data) notFound();
-  const { found, floorPlans } = data;
+  const { found, floorPlans, takeoffs } = data;
   const p = found.project;
   const tasks = found.tasks;
 
@@ -169,6 +173,19 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
           storageEnabled={storageConfigured()}
           shareProgress={p.shareProgress}
         />
+                    {takeoffs && (
+            <section className="mt-5 flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-[13.5px] font-semibold">Takeoffs</h2>
+                {canEdit && (
+                  <Button variant="secondary" asChild>
+                    <Link href={`/app/takeoffs?new=1&project=${p.id}`}>New takeoff</Link>
+                  </Button>
+                )}
+              </div>
+              {takeoffs.length > 0 ? <TakeoffList takeoffs={takeoffs} /> : <p className="text-subtle">None for this project yet.</p>}
+            </section>
+          )}
           {floorPlans && (
             <section className="mt-5 flex flex-col gap-3">
               <div className="flex items-center justify-between gap-3">

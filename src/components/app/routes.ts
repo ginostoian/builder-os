@@ -8,6 +8,7 @@ export const appRoutes = {
   projects: "/app/projects",
   variations: "/app/variations",
   floorPlans: "/app/floor-plans",
+  takeoffs: "/app/takeoffs",
   contracts: "/app/contracts",
   products: "/app/products",
   payments: "/app/payments",
@@ -26,5 +27,5 @@ export const appRoutes = {
   employee: "/m",
 } as const;
 
-export type AdminScreen = "dashboard" | "quote" | "templates" | "variations" | "board" | "invoices" | "crm" | "people" | "purchases" | "reports" | "pipeline" | "calendar" | "floorplans" | "contracts" | "products" | "settings" | "feedback" | "roadmap";
+export type AdminScreen = "dashboard" | "quote" | "templates" | "variations" | "board" | "invoices" | "crm" | "people" | "purchases" | "reports" | "pipeline" | "calendar" | "floorplans" | "takeoffs" | "contracts" | "products" | "settings" | "feedback" | "roadmap";
 export type ScreenId = Exclude<AdminScreen, "settings" | "feedback" | "roadmap" | "variations" | "people" | "purchases" | "reports" | "pipeline" | "calendar"> | "client" | "mobile";

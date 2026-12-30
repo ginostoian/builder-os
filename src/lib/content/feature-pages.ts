@@ -88,6 +88,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
         title: "Price from the drawing, not the back of a receipt",
         body: [
           "On Essentials and Pro you can draw the rooms to scale and send the floor, wall and skirting sizes straight to the quote. Your client sees the plan next to the price.",
+          "On Pro you can also measure from the architect's PDF. Trace a room once, and the boarding, skim, paint and skirting go onto the quote at your rates.",
           "If you supply products too, share them on one page. Your client picks what they like, gives you a code, and their choices go onto the quote.",
         ],
       },
@@ -99,7 +100,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
       },
     ],
     limits: [
-      "It doesn't measure quantities from an architect's PDF. If you price large jobs from drawings, you'll want an estimating tool with takeoffs.",
+      "It doesn't measure an architect's PDF for you. On Pro you trace the drawing yourself and the quantities work themselves out.",
       "It doesn't come with a database of building prices. You use your own rates, because those are the ones that make you money.",
     ],
     faqs: [
@@ -119,7 +120,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
       { q: "Can I hide my markup from the client?", a: "Yes. Your client sees prices with the markup already in them. They never see your costs, your markup or your margin." },
       {
         q: "What's the difference between quoting and estimating software?",
-        a: "Estimating software works out quantities and costs, often from drawings. Quoting software turns your costs into a price the client can accept, then carries on into payments and changes. Builder OS is quoting software.",
+        a: "Estimating software works out quantities and costs, often from drawings. Quoting software turns your costs into a price the client can accept, then carries on into payments and changes. Builder OS is quoting software, and Pro adds takeoffs so you can measure from drawings too.",
       },
     ],
     related: [
@@ -127,9 +128,83 @@ export const FEATURE_PAGES: FeaturePage[] = [
       { label: "How to quote a kitchen extension", href: "/blog/how-to-quote-a-kitchen-extension", note: "A line-by-line example" },
       { label: "Free builder's quote template", href: "/tools/builders-quote-template", note: "Fill it in and print it" },
       { label: "Markup vs margin calculator", href: "/tools/markup-margin-calculator", note: "What to add to keep the profit you want" },
+      { label: "Takeoff software", href: "/features/construction-takeoff-software", note: "Measure from an architect's PDF" },
       { label: "Variation orders", href: "/features/variation-orders", note: "When the job changes after they've signed" },
     ],
     cta: { title: "Send the quote you've been putting off.", body: "Your first 3 this month are free, with no card. We'll set up the first one with you if you'd like a hand." },
+  },
+  {
+    slug: "construction-takeoff-software",
+    name: "Takeoff software",
+    title: "Construction Takeoff Software UK",
+    description: "Construction takeoff software for UK builders. Trace an architect's PDF once, get areas, walls, roofs and waste, and send it to a quote at your own rates.",
+    eyebrow: "Construction takeoff software",
+    h1: "Takeoff software that turns the architect's drawing into a priced quote",
+    intro:
+      "Measuring an extension with a scale ruler and a calculator can eat a whole Sunday, for a job you might not win. Trace the drawing on screen instead. The quantities work themselves out and go straight onto the quote.",
+    plans: "Included in Pro, for your whole company. Try it free for 14 days, with no card.",
+    screen: "takeoffs",
+    url: "app.builder-os.co.uk/takeoffs",
+    outcomesTitle: "Price from drawings, without the late night",
+    outcomes: [
+      { title: "Trace a room once, price every trade", body: "One line around the kitchen walls gives you the boarding, skim, paint and skirting. Each has its own quantity and waste, so you're not measuring the same wall four times." },
+      { title: "Know the scale is right", body: "A PDF saved at the wrong paper size makes every measurement wrong. You set the scale from one written size and prove it with another before you trust it." },
+      { title: "Stop missing things", body: "Everything you've measured is coloured in on the drawing. Whatever's still white hasn't been priced." },
+      { title: "Cope with a new revision", body: "The architect sends revision C on Thursday night. Lay it over the old one, see what moved, and change only the measurements that did." },
+      { title: "Order what you need", body: "Waste goes on and doors and windows come off. Send your merchant a spreadsheet of the quantities, with none of your prices on it." },
+      { title: "Straight onto the quote", body: "Quantities arrive in sections with the rates from your own library. Nothing gets copied across at 11pm with a digit missing." },
+    ],
+    stepsTitle: "From PDF to priced",
+    steps: [
+      { title: "Upload the drawing", body: "Add the architect's PDF and pick the pages you need. A scan or a clear photo works too." },
+      { title: "Set the scale", body: "Click both ends of a written size and type it in. Check it against a second one." },
+      { title: "Trace the work", body: "Floors, walls, roofs, foundations and counts. Your pointer jumps to the corners on the drawing." },
+      { title: "Send it to a quote", body: "Your rates are filled in. Check it, add your markup and send it for signing." },
+    ],
+    sections: [
+      {
+        title: "What is a takeoff in construction?",
+        body: [
+          "A takeoff is the list of quantities you “take off” a drawing before you price a job: so many square metres of plasterboard, so many metres of skirting, so many sockets. Get it right and the quote is mostly multiplication. Get it wrong and you pay for the difference.",
+          "On paper it means a scale ruler, a highlighter and a calculator. Takeoff software does the same job on screen: you trace, and it adds up.",
+        ],
+      },
+      {
+        title: "Made for extensions, lofts and refurbishments",
+        body: [
+          "Trace a roof on the plan, type its pitch, and you get the true sloping area to tile. A 30 degree roof is about 15% bigger than it looks on the plan. Cut the stairwell out of a loft floor. Give a trench its width and depth and you have the concrete in cubic metres.",
+          "Ready-made sets cover common work such as stud walls, cavity walls, slabs, pitched roofs and wall finishes. Change them to how you build, save your own, and the next takeoff is quicker.",
+        ],
+      },
+      {
+        title: "Your measurements stay yours",
+        body: [
+          "Clients see nothing unless you choose to attach the marked-up drawing to their quote. Even then they see sizes, never your rates or costs. It can help when someone asks what they're paying for.",
+        ],
+      },
+    ],
+    limits: [
+      "It doesn't measure the drawing for you with AI. You trace it, so you know what's been counted.",
+      "It doesn't read CAD or BIM files. Ask the architect for a PDF.",
+      "It doesn't come with a price book. You use your own rates.",
+    ],
+    faqs: [
+      { q: "How much does the takeoff software cost?", a: "It's part of Pro, at £89 a month for our first 100 companies and £119 after that, plus VAT. That covers your whole company and everything else in Pro. There's a 14-day free trial, with no card." },
+      { q: "Can I do a takeoff from a PDF?", a: "Yes. Upload the architect's PDF, up to 60 MB, and choose the pages. PDFs made from CAD work best, because the pointer can snap to their lines. Scans and photos work, but you place each point by eye." },
+      { q: "How accurate is an on-screen takeoff?", a: "It's as accurate as the drawing, the scale and your tracing. That's why we ask you to check the scale against a second written size, and show how far out it is. Always check sizes on site before you order or build." },
+      { q: "Does it work out waste?", a: "Yes. Every line has its own waste, so you can add 10% to plasterboard and none to skimming. You can also round up to whole sheets, packs or lengths." },
+      { q: "What happens when the drawings change?", a: "Replace the page with the new one. The old drawing shows in red and the new one in blue, and your measurements carry over for you to check. Send it to the same draft quote again and the quantities update." },
+      { q: "Is there free takeoff software?", a: "Our takeoffs are free for 14 days with the Pro trial, then part of the Pro plan. For one room you're measuring yourself, floor plans on Essentials may be all you need." },
+      { q: "Can I use it on a phone or tablet?", a: "Yes. You can pinch to zoom and tap to measure. A computer with a mouse is quicker for a full job." },
+    ],
+    related: [
+      { label: "Quoting software", href: "/features/quoting-software", note: "Turn the quantities into a price" },
+      { label: "How to quote a kitchen extension", href: "/blog/how-to-quote-a-kitchen-extension", note: "A line-by-line example" },
+      { label: "Buildxact UK", href: "/blog/buildxact-uk", note: "What the best-known takeoff tool costs here" },
+      { label: "How to price building work", href: "/blog/how-to-price-building-work", note: "Labour, overheads and profit" },
+      { label: "Markup vs margin calculator", href: "/tools/markup-margin-calculator", note: "What to add to keep the profit you want" },
+    ],
+    cta: { title: "Got a drawing in your inbox?", body: "Try it on that one. 14 days of Pro, free, with no card." },
   },
   {
     slug: "variation-orders",

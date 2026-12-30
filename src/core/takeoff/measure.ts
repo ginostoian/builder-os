@@ -1,5 +1,5 @@
 /** Turning what's been traced into quantities. All sizes in metres, square metres and cubic metres. */
-import { area as signedArea, dist, inside, type Pt } from "../floorplan/geometry";
+import { area as signedArea, dist, inside, type Pt } from "@/core/floorplan/geometry";
 import type { Item, Kind, Measure, Shape, Sheet, TakeoffDoc, WorkLine } from "./doc";
 
 type MeasureDef = { label: string; unit: "m²" | "m³" | "m" | "each" };
@@ -26,7 +26,8 @@ export const mainMeasure = (kind: Kind): Measure => MEASURES_FOR[kind][0];
 
 const polygonArea = (points: Pt[]) => Math.abs(signedArea(points));
 export const slope = (degrees: number) => 1 / Math.cos((degrees * Math.PI) / 180);
-export const pathLength = (points: Pt[], closed = false) => points.reduce((sum, p, i) => (i ? sum + dist(points[i - 1], p) : 0), 0) + (closed && points.length > 2 ? dist(points.at(-1)!, points[0]) : 0);
+export const pathLength = (points: Pt[], closed = false) =>
+  points.reduce((sum, p, i) => (i ? sum + dist(points[i - 1], p) : 0), 0) + (closed && points.length > 2 ? dist(points.at(-1)!, points[0]) : 0);
 
 /** Two edges of an outline cross, so its area would be wrong. */
 export function crosses(points: Pt[]): boolean {
@@ -125,7 +126,8 @@ export function lineQty(line: WorkLine, values: ItemMeasures["values"]): number 
 }
 
 export const fmtQty = (n: number) => n.toLocaleString("en-GB", { maximumFractionDigits: 2 });
-export const fmtMeasure = (measure: Measure, n: number) => (measure === "count" ? fmtQty(round2(n)) : `${round2(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${MEASURE[measure].unit}`);
+export const fmtMeasure = (measure: Measure, n: number) =>
+  measure === "count" ? fmtQty(round2(n)) : `${round2(n).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${MEASURE[measure].unit}`;
 
 /** What a unit in the library measures ("m2", "sq m", "lin m"), or null for anything else. */
 export function unitOf(unit: string): MeasureDef["unit"] | null {
@@ -160,3 +162,19 @@ export function checkScale(c: { stated: number; measured: number }): ScaleVerdic
   const off = (c.measured - c.stated) / c.stated;
   return { off, ok: Math.abs(off) <= 0.01 };
 }
+
+const PAPER: [name: string, short: number, long: number][] = [
+  ["A0", 841, 1189],
+  ["A1", 594, 841],
+  ["A2", 420, 594],
+  ["A3", 297, 420],
+  ["A4", 210, 297],
+];
+/** A PDF page's paper size, to compare with "1:50 at A1" in the corner of a drawing. */
+export function paperSize(w: number, h: number): string {
+  const [short, long] = [Math.min(w, h) * PDF_UNIT_MM, Math.max(w, h) * PDF_UNIT_MM];
+  return PAPER.find(([, s, l]) => Math.abs(short - s) < 6 && Math.abs(long - l) < 6)?.[0] ?? `${Math.round(long)} × ${Math.round(short)} mm`;
+}
+/** 2400 → "2.4 m", 838 → "838 mm". Reads back with `parseLength`. */
+export const showLength = (mm: number) => (mm >= 1000 && mm % 10 === 0 ? `${mm / 1000} m` : `${mm} mm`);
+export const showScale = (s: Sheet["scale"]) => (s ? (s.ratio ? `1:${s.ratio}` : s.how === "carried" ? "Scale carried over" : "Scale set") : "No scale");

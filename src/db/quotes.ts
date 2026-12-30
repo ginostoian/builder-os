@@ -15,6 +15,7 @@ import { placeAt, quoteTotals, type QuoteTotals } from "@/core/quote";
 import type { VatTreatment } from "@/core/vat";
 import type { NewQuoteInput, QuoteOp, QuoteSave } from "@/core/schemas";
 import type { Tx } from "./index";
+import { copyTakeoffPages } from "./takeoffs";
 import { clients, floorPlans, organizations, quoteFloorPlans, quoteLines, quoteSections, quoteVersions, quotes, serviceBundleItems, services } from "./schema";
 
 export const QUOTES_PAGE_SIZE = 50;
@@ -34,6 +35,7 @@ export type QuoteErrorReason =
   | "unknown_floor_plan"
   | "floor_plan_client"
   | "too_many_floor_plans"
+  | "takeoff_client"
   | "no_vat_number";
 
 /** A save that can't be applied. Nothing from it is written (the transaction rolls back). */
@@ -553,7 +555,8 @@ export async function duplicateQuote(tx: Tx, orgId: string, quoteId: string): Pr
   if (source.sections.length === 0) await tx.insert(quoteSections).values({ orgId, quoteId: newId, position: 0, name: "Works" });
   // Same client, so the same plans. One that's since been given to another client stays behind.
   const plans = (await attachedFloorPlans(tx, orgId, quoteId)).filter((p) => !p.clientId || p.clientId === q.clientId);
-  await setFloorPlans(tx, orgId, newId, plans.map((p) => p.id));
+    await setFloorPlans(tx, orgId, newId, plans.map((p) => p.id));
+  await copyTakeoffPages(tx, orgId, quoteId, newId, q.clientId);
   await refreshUsage(tx, orgId, [...serviceIds]);
   return newId;
 }

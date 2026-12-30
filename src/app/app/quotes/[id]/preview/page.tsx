@@ -6,6 +6,7 @@ import { id as uuid } from "@/core/schemas";
 import { cancelRights, contractCancellation } from "@/db/cancellations";
 import { getQuote } from "@/db/quotes";
 import { latestVersion, quoteActivity } from "@/db/sending";
+import { withDrawingLinks } from "@/server/quote-drawings";
 import { requirePermission, withSession } from "@/auth/session";
 
 export const metadata: Metadata = { title: "Preview" };
@@ -27,7 +28,7 @@ export default async function QuotePreviewPage({ params }: { params: Promise<{ i
   return (
     <PortalQuote
       token={null}
-      snapshot={version.snapshot}
+      snapshot={withDrawingLinks(version.snapshot)}
       version={{ versionNo: version.versionNo, sentAt: version.sentAt, contentHash: version.contentHash }}
       decision={decision}
       cancelled={data.cancelled}

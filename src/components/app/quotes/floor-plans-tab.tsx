@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { AlertTriangle, Pencil, Plus, Ruler, X } from "lucide-react";
 import { floorPlansForQuote } from "@/app/app/quotes/actions";
+import { detachPagesAction } from "@/app/app/takeoffs/actions";
 import { MeasureFields, measureSummary, useMeasures } from "@/components/floorplan/measure-fields";
 import { PlanSvg } from "@/components/floorplan/plan-svg";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,8 @@ import { planTotals } from "@/core/floorplan/rooms";
 import type { LibraryPickOption } from "@/core/library-search";
 import { MAX_PLANS_PER_QUOTE } from "@/core/limits";
 
+/** Marked-up drawings from a takeoff that the client will see. */
+export type QuoteTakeoff = { id: string; name: string; clientId: string | null; pages: { name: string; url: string; w: number; h: number }[] };
 export type QuotePlan = { id: string; name: string; clientId: string | null; content: PlanDoc };
 
 function Picture({ plan }: { plan: QuotePlan }) {
@@ -28,6 +31,10 @@ const sizes = (doc: PlanDoc) => {
 
 /** Which floor plans go out with this quote, and a way to turn their sizes into lines. */
 export function FloorPlansTab({
+  quoteId,
+  drawings,
+  onDetached,
+  floorPlansOn,
   attached,
   clientId,
   clientName,
@@ -36,6 +43,10 @@ export function FloorPlansTab({
   onChange,
   onAddSections,
 }: {
+  quoteId: string;
+  drawings: QuoteTakeoff[];
+  onDetached: (takeoffId: string) => void;
+  floorPlansOn: boolean;
   attached: QuotePlan[];
   clientId: string;
   clientName: string;
@@ -61,10 +72,12 @@ export function FloorPlansTab({
 
   return (
     <fieldset disabled={disabled} className="min-h-0 flex-1 overflow-auto bg-surface-2 p-4 lg:p-6">
-      <div className="flex max-w-[860px] flex-col gap-7">
+            <div className="flex max-w-[860px] flex-col gap-7">
+        {drawings.length > 0 && <Drawings quoteId={quoteId} clientId={clientId} clientName={clientName} drawings={drawings} onDetached={onDetached} />}
+        {(floorPlansOn || attached.length > 0) && (
         <section className="flex flex-col gap-3">
           <div>
-            <h2 className="text-[13.5px] font-semibold">On this quote</h2>
+            <h2 className="text-[13.5px] font-semibold">{drawings.length ? "Floor plans on this quote" : "On this quote"}</h2>
             <p className="text-subtle">{clientName} sees these with the prices, as they look when you send it.</p>
           </div>
           {attached.length === 0 && <p className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-subtle">No floor plans attached.</p>}
@@ -99,10 +112,12 @@ export function FloorPlansTab({
                   </div>
                 </div>
               </div>
-            ))}
+                        ))}
           </div>
         </section>
+        )}
 
+        {floorPlansOn && (
         <section className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-3">
             <div>
@@ -132,9 +147,10 @@ export function FloorPlansTab({
                   </Button>
                 </div>
               </div>
-            ))}
+                        ))}
           </div>
         </section>
+        )}
       </div>
       <Dialog open={measuring !== null} onOpenChange={(o) => !o && setMeasuring(null)}>
         <DialogContent className="flex max-h-[calc(100dvh-32px)] max-w-[680px] flex-col p-0 text-[13px]">
@@ -151,6 +167,61 @@ export function FloorPlansTab({
         </DialogContent>
       </Dialog>
     </fieldset>
+  );
+}
+
+/** Drawings put here from a takeoff. Changed there, and taken off here. */
+function Drawings({ quoteId, clientId, clientName, drawings, onDetached }: { quoteId: string; clientId: string; clientName: string; drawings: QuoteTakeoff[]; onDetached: (takeoffId: string) => void }) {
+  const [error, setError] = React.useState("");
+  const [pending, start] = React.useTransition();
+  return (
+    <section className="flex flex-col gap-3">
+      <div>
+        <h2 className="text-[13.5px] font-semibold">Marked-up drawings</h2>
+        <p className="text-subtle">{clientName} sees these with the prices. To change one, send it again from the takeoff.</p>
+      </div>
+      {error && <p role="alert" className="text-danger">{error}</p>}
+      {drawings.map((d) => (
+        <div key={d.id} className="overflow-hidden rounded-xl bg-card shadow-card-soft">
+          <div className="flex gap-3 overflow-x-auto border-b border-hairline p-3">
+            {d.pages.map((p) => (
+              <a key={p.url} href={p.url} target="_blank" rel="noreferrer" title={p.name} className="flex-none overflow-hidden rounded-lg bg-white shadow-ring">
+                {/* eslint-disable-next-line @next/next/no-img-element -- a signed link to a private file */}
+                <img src={p.url} alt={p.name} width={p.w} height={p.h} loading="lazy" className="block h-[150px] w-auto" />
+              </a>
+            ))}
+          </div>
+          <div className="flex items-center gap-2 p-3">
+            <div className="min-w-0 flex-1">
+              <div className="truncate font-semibold">{d.name}</div>
+              <div className="text-xs text-subtle">
+                {d.pages.length} {d.pages.length === 1 ? "page" : "pages"}
+              </div>
+              {d.clientId && d.clientId !== clientId && <p role="alert" className="mt-1 text-[12px] text-danger">This takeoff is another client&apos;s. Remove it before you send.</p>}
+            </div>
+            <Button variant="secondary" asChild>
+              <Link href={`/app/takeoffs/${d.id}`}>Open the takeoff</Link>
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              disabled={pending}
+              aria-label={`Remove ${d.name} from the quote`}
+              title="Remove from the quote"
+              onClick={() =>
+                start(async () => {
+                  const r = await detachPagesAction(quoteId, d.id).catch(() => ({ ok: false as const, message: "Couldn't remove it. Check your connection and try again." }));
+                  setError(r.ok ? "" : r.message);
+                  if (r.ok) onDetached(d.id);
+                })
+              }
+            >
+              <X />
+            </Button>
+          </div>
+        </div>
+      ))}
+    </section>
   );
 }
 

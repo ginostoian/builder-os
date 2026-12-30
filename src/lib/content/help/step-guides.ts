@@ -9,6 +9,7 @@ export const STEP_GUIDES: Record<string, string> = {
   team: "logins-and-roles",
   library: "service-library",
   bundle: "bundles",
+  takeoff: "takeoffs",
   floor_plan: "floor-plans",
   catalogue: "product-catalogue",
   quote_created: "building-a-quote",

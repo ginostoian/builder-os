@@ -86,6 +86,7 @@ export const plans: Plan[] = [
     includesLabel: "Everything in Essentials, plus",
     includes: [
       "Unlimited ongoing projects",
+      "Takeoffs from architects' PDFs, sent to your quotes",
       "CRM & enquiry pipeline",
       "Online survey booking",
       "One calendar for every job & visit",
@@ -109,6 +110,7 @@ export const comparison: { group: string; rows: [string, Cell, Cell, Cell][] }[]
       ["Service library", "25 items", "Unlimited", "Unlimited"],
       ["Bundles & templates", false, true, true],
       ["Floor plans, with sizes sent to the quote", false, true, true],
+      ["Takeoffs from PDF drawings", false, false, true],
       ["Product catalogue with saved baskets", "10 products", "Up to 1,000 products", "Up to 1,000 products"],
       ["Client links, comments & e-signature", true, true, true],
       ["14-day right-to-cancel notice for homeowners", true, true, true],

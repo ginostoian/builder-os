@@ -12,7 +12,7 @@ import type { DiaryInput, ProjectInput, TaskInput } from "@/core/schemas";
 import { hasSignedContract, withdrawForOtherClients } from "./contracts";
 import type { Tx } from "./index";
 import { notify } from "./notifications";
-import { clients, floorPlans, invoices, members, workers, projectDiary, projectFiles, projectPhases, projectSnags, projectTasks, projects, quoteDecisions, quoteFloorPlans, quoteVersions, quotes, sampleRecords, variations } from "./schema";
+import { clients, floorPlans, invoices, members, workers, projectDiary, projectFiles, projectPhases, projectSnags, projectTasks, projects, quoteDecisions, quoteFloorPlans, quoteVersions, quotes, sampleRecords, takeoffs, quoteTakeoffs, variations } from "./schema";
 
 export type ProjectErrorReason = "not_found" | "not_accepted" | "exists" | "unknown_client" | "unknown_member" | "unknown_worker" | "unknown_phase" | "too_many" | "too_many_photos" | "contract_signed" | "plan_limit";
 
@@ -155,6 +155,11 @@ export async function createProjectFromQuote(tx: Tx, orgId: string, input: { quo
     .update(floorPlans)
     .set({ projectId })
     .where(and(eq(floorPlans.orgId, orgId), eq(floorPlans.clientId, q.clientId), isNull(floorPlans.projectId), inArray(floorPlans.id, attached)));
+  const measured = tx.select({ id: quoteTakeoffs.takeoffId }).from(quoteTakeoffs).where(and(eq(quoteTakeoffs.orgId, orgId), eq(quoteTakeoffs.quoteId, input.quoteId)));
+  await tx
+    .update(takeoffs)
+    .set({ projectId })
+    .where(and(eq(takeoffs.orgId, orgId), eq(takeoffs.clientId, q.clientId), isNull(takeoffs.projectId), inArray(takeoffs.id, measured)));
   return projectId;
 }
 
@@ -187,6 +192,10 @@ export async function updateProject(tx: Tx, orgId: string, projectId: string, in
     .update(floorPlans)
     .set({ clientId: input.clientId })
     .where(and(eq(floorPlans.orgId, orgId), eq(floorPlans.projectId, projectId), ne(floorPlans.clientId, input.clientId)));
+  await tx
+    .update(takeoffs)
+    .set({ clientId: input.clientId })
+    .where(and(eq(takeoffs.orgId, orgId), eq(takeoffs.projectId, projectId), ne(takeoffs.clientId, input.clientId)));
   await withdrawForOtherClients(tx, orgId, projectId, input.clientId);
 }
 

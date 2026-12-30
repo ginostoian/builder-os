@@ -10,6 +10,7 @@ const screenNames: Record<ScreenId, string> = {
   quote: "the quote builder",
   templates: "the service library",
   board: "a project board",
+  takeoffs: "a takeoff measured from a drawing",
   floorplans: "the floor plan editor",
   contracts: "a contract ready to sign",
   products: "a company's product catalogue",

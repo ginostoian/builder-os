@@ -5,6 +5,7 @@
  */
 import type { Contact } from "./cancellation";
 import type { PlanDoc } from "./floorplan/plan";
+import type { MarkupPage } from "./takeoff/quote";
 import type { Address } from "./schemas";
 import { computePlan, type DueKind, type PlanStage } from "./payment-plan";
 import { lineTotal, quoteRef, quoteTotals, sellRate } from "./quote";
@@ -27,9 +28,13 @@ export type QuoteSnapshot = {
   /** Set when the quote carries the 14-day right to cancel: who to tell. */
   cancellation?: Contact;
   /** Floor plans attached to the quote, as they were when it was sent. Left out when there are none. */
-  floorPlans?: SnapshotPlan[];
+    floorPlans?: SnapshotPlan[];
+  /** Marked-up drawings from takeoffs attached to the quote: pictures, with no rates or costs. Left out when there are none. */
+  drawings?: SnapshotDrawing[];
 };
 
+/** `url` is never stored: it's a link that expires, added just before the page is shown. */
+export type SnapshotDrawing = { id: string; name: string; pages: (MarkupPage & { url?: string })[] };
 export type SnapshotPlan = { id: string; name: string; doc: PlanDoc };
 export type SnapshotStage = { id: string; label: string; amount: number; dueKind: DueKind; dueDate: string | null };
 
@@ -41,7 +46,8 @@ export type SnapshotInput = {
   /** The quote's plan; buildSnapshot throws PlanError if it doesn't add up. Empty means the default. */
   paymentPlan: PlanStage[];
   cancellation?: Contact;
-  floorPlans?: SnapshotPlan[];
+    floorPlans?: SnapshotPlan[];
+  drawings?: SnapshotDrawing[];
   sections: {
     id: string;
     name: string;
@@ -85,6 +91,7 @@ export function buildSnapshot(input: SnapshotInput): QuoteSnapshot {
     paymentPlan: plan.stages.map((st) => ({ id: st.id, label: st.label, amount: st.amount, dueKind: st.dueKind, dueDate: st.dueKind === "date" ? (st.dueDate ?? null) : null })),
     ...(input.cancellation ? { cancellation: input.cancellation } : {}),
     ...(input.floorPlans?.length ? { floorPlans: input.floorPlans.map(({ id, name, doc }) => ({ id, name, doc })) } : {}),
+    ...(input.drawings?.length ? { drawings: input.drawings.map(({ id, name, pages }) => ({ id, name, pages: pages.map(({ key, name, w, h }) => ({ key, name, w, h })) })) } : {}),
   };
 }
 

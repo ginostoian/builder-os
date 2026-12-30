@@ -6,11 +6,11 @@ export type PlanLinks = { projects: { id: string; name: string }[]; clients: { i
 export type Details = { name: string; projectId: string; clientId: string };
 
 /** Name, project and client. A project already has a client, so choosing one hides the other. */
-export function PlanDetailsFields({ value, onChange, links, error }: { value: Details; onChange: (v: Details) => void; links: PlanLinks; error?: string }) {
+export function PlanDetailsFields({ value, onChange, links, error, placeholder = "e.g. Ground floor, option A" }: { value: Details; onChange: (v: Details) => void; links: PlanLinks; error?: string; placeholder?: string }) {
   return (
     <>
       <Field label="Name" error={error}>
-        <input className={control} value={value.name} maxLength={200} placeholder="e.g. Ground floor, option A" onChange={(e) => onChange({ ...value, name: e.target.value })} />
+        <input className={control} value={value.name} maxLength={200} placeholder={placeholder} onChange={(e) => onChange({ ...value, name: e.target.value })} />
       </Field>
       {links.projects.length > 0 && (
         <Field label="Project">

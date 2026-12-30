@@ -227,7 +227,7 @@ export default function BuildertrendUk() {
         caption="Prices before VAT. Buildxact and Houzz Pro rechecked 26 December 2026. Check current pricing with each vendor."
         head={["Tool", "Built in", "Price", "Best for", "Watch out for"]}
         rows={[
-          ["Builder OS", "UK", "£49 a month per company, or £89 for Pro (£119 after the first 100)", "Renovation firms, 3–15 people: quotes, variations, stage payments, CIS", "No takeoffs from drawings; no QuickBooks sync"],
+          ["Builder OS", "UK", "£49 a month per company, or £89 for Pro (£119 after the first 100)", "Renovation firms, 3–15 people: quotes, variations, stage payments, CIS", "Takeoffs on Pro only; no QuickBooks sync"],
           ["Buildxact", "Australia (UK since 2022)", "£119–£349 a month", "Estimating and takeoffs from drawings", "Learning curve"],
           ["JobTread", "US", "From about $199 a month plus users (third-party estimate)", "US-style remodeler workflow at lower cost", "USD pricing, US terms"],
           ["Houzz Pro", "US", "£89 or £139 a month, plus £47 per extra user", "Design-led kitchen and bath firms who want Houzz leads", "Billing and contract complaints"],

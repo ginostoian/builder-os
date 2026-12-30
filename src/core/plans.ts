@@ -66,6 +66,7 @@ export const FEATURES = {
   /** Payment plans, invoices and payment reminders. */
   invoicing: "essentials",
   floor_plans: "essentials",
+  takeoffs: "pro",
   /** Essentials: up to `ESSENTIALS_ONGOING_PROJECTS` at once. */
   projects: "essentials",
   contracts: "essentials",
@@ -86,6 +87,7 @@ export const FEATURE_LABEL: Record<Feature, string> = {
   variations: "Variations",
   invoicing: "Payment plans, invoices and reminders",
   floor_plans: "Floor plans",
+  takeoffs: "Takeoffs from drawings",
   projects: "Projects",
   contracts: "Contracts",
   team: "Team, timesheets and certificates",

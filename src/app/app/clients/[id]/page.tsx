@@ -20,6 +20,8 @@ import { id as uuid } from "@/core/schemas";
 import { countClientQuotes, getClient } from "@/db/clients";
 import { listQuotes } from "@/db/quotes";
 import { listFloorPlans } from "@/db/floorplans";
+import { listTakeoffs } from "@/db/takeoffs";
+import { TakeoffList } from "@/components/takeoff/takeoff-list";
 import { PlanCard } from "@/components/floorplan/plan-card";
 import { hasFeature } from "@/server/plan";
 import { requirePermission, withSession } from "@/auth/session";
@@ -35,6 +37,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
   if (!uuid.safeParse(id).success) notFound();
 
   const showPlans = can(session.role, "projects.edit") && (await hasFeature("floor_plans"));
+  const showTakeoffs = can(session.role, "projects.edit") && (await hasFeature("takeoffs"));
   const found = await withSession(session, async (tx) => {
     const client = await getClient(tx, session.orgId, id);
     return (
@@ -43,6 +46,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
         quoteCount: await countClientQuotes(tx, session.orgId, id),
         // Quote totals are prices, so only roles that work on quotes see them.
         clientQuotes: can(session.role, "quotes.edit") ? (await listQuotes(tx, session.orgId, { clientId: id })).quotes : [],
+                takeoffs: showTakeoffs ? await listTakeoffs(tx, session.orgId, { clientId: id }) : null,
         floorPlans: showPlans ? await listFloorPlans(tx, session.orgId, { clientId: id }) : null,
         portalSignIn: await getPortalSignIn(tx, session.orgId),
         portalDevices: (await portalDevices(tx, session.orgId, id)).length,
@@ -50,7 +54,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
     );
   });
   if (!found) notFound();
-  const { client, quoteCount, clientQuotes, floorPlans } = found;
+  const { client, quoteCount, clientQuotes, floorPlans, takeoffs } = found;
   const canQuote = can(session.role, "quotes.edit");
   const canManage = can(session.role, "clients.manage");
 
@@ -90,6 +94,27 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
             initial={{ name: client.name, email: client.email, phone: client.phone, address: client.address, source: client.source, notes: client.notes, vatTreatment: client.vatTreatment, kind: client.kind }}
             canEdit={canManage}
           />
+                    {takeoffs && (
+            <section className="flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-3">
+                <SectionHeading title="Takeoffs" />
+                {!client.archivedAt && (
+                  <Button variant="secondary" asChild>
+                    <Link href={`/app/takeoffs?new=1&client=${client.id}`}>
+                      <Plus />
+                      New takeoff
+                    </Link>
+                  </Button>
+                )}
+              </div>
+              {takeoffs.takeoffs.length > 0 ? <TakeoffList takeoffs={takeoffs.takeoffs.map((t) => ({ ...t, clientName: null }))} /> : <p className="text-ink-2">None yet. Takeoffs on their projects show here too.</p>}
+              {takeoffs.hasMore && (
+                <Link href={`/app/takeoffs?q=${encodeURIComponent(client.name)}`} className="text-ink-2 underline underline-offset-2 hover:text-ink">
+                  See all their takeoffs
+                </Link>
+              )}
+            </section>
+          )}
           {floorPlans && (
             <section className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-3">

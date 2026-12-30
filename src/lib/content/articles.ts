@@ -161,7 +161,7 @@ const ALL: BlogArticle[] = [
       { q: "Does Buildxact have a free trial?", a: "Yes, 14 days. Test it on a job you’ve already finished, so you can compare its estimate with what the job really cost." },
       { q: "Does Buildxact handle CIS?", a: "We found no mention of CIS or the VAT reverse charge on the six UK pages we read. Ask Buildxact to show you, and check whether your accounting software will cover it." },
       { q: "Does Buildxact work with Xero and QuickBooks?", a: "Yes. Its UK accounting page lists Xero, QuickBooks and MYOB. Ask which plan includes the connection you need." },
-      { q: "What is the best alternative to Buildxact in the UK?", a: "For takeoffs, HBXL’s Take-off and Estimate Kit, from £109 a month plus VAT. For stage payments and signed variations, Builder OS, from £49. For design-led firms, Houzz Pro, from £89." },
+      { q: "What is the best alternative to Buildxact in the UK?", a: "For takeoffs, HBXL’s Take-off and Estimate Kit, from £109 a month plus VAT. For stage payments and signed variations, Builder OS, from £49, with takeoffs on Pro at £89. For design-led firms, Houzz Pro, from £89." },
     ],
     references: [
       { title: "Buildxact UK pricing", url: "https://www.buildxact.com/uk/pricing/", publisher: "Buildxact" },

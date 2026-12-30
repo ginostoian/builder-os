@@ -6,6 +6,7 @@ import { ContractScreen } from "./screens/contract";
 import { DashboardScreen } from "./screens/dashboard";
 import { EmployeeAppScreen } from "./screens/employee-app";
 import { FloorPlanScreen } from "./screens/floor-plan";
+import { TakeoffDemoScreen } from "./screens/takeoff";
 import { PaymentsScreen } from "./screens/payments";
 import { PipelineScreen } from "./screens/pipeline";
 import { ProjectBoardScreen } from "./screens/project-board";
@@ -28,6 +29,7 @@ export function EmbeddedScreen({ screen }: { screen: ScreenId }) {
           {screen === "quote" && <QuoteBuilderScreen />}
           {screen === "templates" && <ServiceLibraryScreen />}
           {screen === "board" && <ProjectBoardScreen />}
+          {screen === "takeoffs" && <TakeoffDemoScreen />}
           {screen === "floorplans" && <FloorPlanScreen />}
           {screen === "contracts" && <ContractScreen />}
           {screen === "invoices" && <PaymentsScreen />}

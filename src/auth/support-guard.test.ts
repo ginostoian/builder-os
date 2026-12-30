@@ -34,6 +34,8 @@ it("support is only let into setting-up actions", () => {
     "app/projects/actions.ts",
     "app/quotes/actions.ts",
     "app/reports/cis/csv/route.ts",
+    "app/takeoffs/actions.ts",
+    "app/takeoffs/files/[id]/route.ts",
     "shell-actions.ts",
   ]);
   const quotes = files.find(({ f }) => f === "src/app/app/quotes/actions.ts")!.text;

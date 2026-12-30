@@ -1,8 +1,8 @@
 /** What a takeoff puts on a quote and in a spreadsheet. */
 import { z } from "zod";
-import { csvField } from "../csv";
-import { MAX_QTY, TEXT } from "../limits";
-import type { Item, TakeoffDoc } from "./doc";
+import { csvField } from "@/core/csv";
+import { MAX_QTY, TEXT } from "@/core/limits";
+import type { Item, TakeoffDoc, WorkLine } from "./doc";
 import { MEASURE, lineQty, mainMeasure, measureItem, round2 } from "./measure";
 
 export type OutLine = { key: string; name: string; unit: string; qty: number; serviceId?: string };
@@ -11,7 +11,7 @@ export const DEFAULT_SECTION = "Measured work";
 const sectionOf = (it: Item) => it.section.trim() || DEFAULT_SECTION;
 
 /** The lines of one item: its work, or its own measurement if no work has been added. */
-export function itemLines(doc: TakeoffDoc, it: Item) {
+export function itemLines(doc: TakeoffDoc, it: Item): { name: string; unit: string; qty: number; serviceId: string | null; line: WorkLine | null }[] {
   const { values } = measureItem(doc, it);
   if (it.lines.length) return it.lines.map((l) => ({ name: l.name, unit: l.unit, qty: lineQty(l, values), serviceId: l.serviceId, line: l }));
   const m = mainMeasure(it.kind);
@@ -46,7 +46,17 @@ export const takeoffToQuoteInput = z.strictObject({
   takeoffId: id,
   target: z.union([z.strictObject({ quoteId: id }), z.strictObject({ clientId: id, title: text(TEXT.name) })]),
   sections: z
-    .array(z.strictObject({ name: text(TEXT.name), lines: z.array(z.strictObject({ key: z.string().min(1).max(1_000), name: text(TEXT.line), unit: text(TEXT.short), qty: z.number().positive().max(MAX_QTY), serviceId: id.optional() })).min(1).max(500) }))
+    .array(
+      z.strictObject({
+        name: text(TEXT.name),
+        lines: z
+          .array(
+            z.strictObject({ key: z.string().min(1).max(1_000), name: text(TEXT.line), unit: text(TEXT.short), qty: z.number().positive().max(MAX_QTY), serviceId: id.optional() }),
+          )
+          .min(1)
+          .max(500),
+      }),
+    )
     .max(200),
   /** The quote already has lines from this takeoff: change their quantities instead of adding them again. */
   update: z.boolean(),
@@ -68,7 +78,19 @@ export function takeoffCsv(doc: TakeoffDoc): string {
     const drawings = [...new Set(it.shapes.map((s) => names.get(s.sheetId)).filter(Boolean))].join("; ");
     for (const l of itemLines(doc, it)) {
       const m = l.line?.measure ?? mainMeasure(it.kind);
-      rows.push([safe(sectionOf(it)), safe(it.name), safe(l.name), String(l.qty), safe(l.unit), String(round2(values[m] ?? 0)), MEASURE[m].unit, String(l.line?.waste ?? 0), safe(drawings)].join(","));
+      rows.push(
+        [
+          safe(sectionOf(it)),
+          safe(it.name),
+          safe(l.name),
+          String(l.qty),
+          safe(l.unit),
+          String(round2(values[m] ?? 0)),
+          MEASURE[m].unit,
+          String(l.line?.waste ?? 0),
+          safe(drawings),
+        ].join(","),
+      );
     }
   }
   // The mark at the start tells Excel it's UTF-8, so m² reads properly.

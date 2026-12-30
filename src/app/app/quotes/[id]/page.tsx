@@ -7,6 +7,9 @@ import { quoteRef } from "@/core/quote";
 import { id as uuid } from "@/core/schemas";
 import { clientOptions } from "@/db/clients";
 import { cancelRights, cancelledMoney, contractCancellation, hasContactAddress } from "@/db/cancellations";
+import { takeoffsOnQuote } from "@/db/takeoffs";
+import { withDrawingLinks } from "@/server/quote-drawings";
+import { privateUrl } from "@/server/storage";
 import { attachedFloorPlans, getQuote, libraryForQuotes } from "@/db/quotes";
 import { currentPortalToken, latestVersion, quoteActivity } from "@/db/sending";
 import { paymentSettings, quoteSchedule } from "@/db/invoices";
@@ -40,7 +43,8 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         sentVersions: activity.versions.length,
         clients: await clientOptions(tx, session.orgId, loaded.quote.clientId),
         library: await libraryForQuotes(tx, session.orgId),
-        floorPlans: await attachedFloorPlans(tx, session.orgId, id),
+                floorPlans: await attachedFloorPlans(tx, session.orgId, id),
+        takeoffs: (await takeoffsOnQuote(tx, session.orgId, id)).filter((t) => t.pages.length > 0),
         hasVatNumber: await vatRegistered(tx, session.orgId),
         hasAddress: await hasContactAddress(tx, session.orgId),
       };
@@ -87,7 +91,8 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
             vatTreatment: q.vatTreatment,
             sections: data.loaded.sections,
             paymentPlan: q.paymentPlan ?? [],
-            floorPlans: data.floorPlans,
+                        floorPlans: data.floorPlans,
+            drawings: data.takeoffs.map((t) => ({ id: t.id, name: t.name, clientId: t.clientId, pages: t.pages.map(({ key, ...p }) => ({ ...p, url: privateUrl(key) })) })),
           }}
           clients={data.clients}
           library={data.library}
@@ -112,7 +117,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         status={q.status}
         clientName={data.loaded.client?.name ?? ""}
         clientId={q.clientId}
-        snapshot={version.snapshot}
+        snapshot={withDrawingLinks(version.snapshot)}
         version={{ versionNo: version.versionNo, sentAt: version.sentAt, contentHash: version.contentHash }}
         link={data.token ? portalUrl(await appOrigin(), data.token, q.number) : null}
         events={activity.events}

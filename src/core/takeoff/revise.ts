@@ -1,5 +1,5 @@
 /** Replacing a drawing with a revised one: lining the two up, and carrying the measurements across. */
-import type { Pt } from "../floorplan/geometry";
+import type { Pt } from "@/core/floorplan/geometry";
 import type { Item, Sheet, Similarity, TakeoffDoc } from "./doc";
 import { mainMeasure, measureItem } from "./measure";
 
@@ -34,7 +34,12 @@ const move = (t: Similarity) => (p: Pt) => {
 };
 const moveShapes = (item: Item, sheetId: string, t: Similarity, only: (checked: boolean) => boolean): Item =>
   item.shapes.some((s) => s.sheetId === sheetId && only(s.check))
-    ? { ...item, shapes: item.shapes.map((s) => (s.sheetId === sheetId && only(s.check) ? { ...s, points: s.points.map(move(t)), holes: s.holes.map((h) => h.map(move(t))), check: true } : s)) }
+    ? {
+        ...item,
+        shapes: item.shapes.map((s) =>
+          s.sheetId === sheetId && only(s.check) ? { ...s, points: s.points.map(move(t)), holes: s.holes.map((h) => h.map(move(t))), check: true } : s,
+        ),
+      }
     : item;
 
 export type NewPage = Pick<Sheet, "fileId" | "page" | "w" | "h">;
@@ -57,7 +62,13 @@ export function replacePage(doc: TakeoffDoc, sheetId: string, next: NewPage): Ta
     }),
     sheets: doc.sheets.map((s) =>
       s.id === sheetId
-        ? { ...s, ...next, scale: s.scale && { mm: s.scale.mm / sizeOfT(t), how: "carried", ratio: null }, check: null, prev: { fileId: s.fileId, page: s.page, w: s.w, h: s.h, name: s.name, t } }
+        ? {
+            ...s,
+            ...next,
+            scale: s.scale && { mm: s.scale.mm / sizeOfT(t), how: "carried", ratio: null },
+            check: null,
+            prev: { fileId: s.fileId, page: s.page, w: s.w, h: s.h, name: s.name, t },
+          }
         : s,
     ),
   };
@@ -78,5 +89,9 @@ export function realign(doc: TakeoffDoc, sheetId: string, t: Similarity): Takeof
 
 export const confirmShapes = (doc: TakeoffDoc, which: (shapeId: string, sheetId: string, itemId: string) => boolean): TakeoffDoc => ({
   ...doc,
-  items: doc.items.map((it) => (it.shapes.some((s) => s.check && which(s.id, s.sheetId, it.id)) ? { ...it, shapes: it.shapes.map((s) => (s.check && which(s.id, s.sheetId, it.id) ? { ...s, check: false } : s)) } : it)),
+  items: doc.items.map((it) =>
+    it.shapes.some((s) => s.check && which(s.id, s.sheetId, it.id))
+      ? { ...it, shapes: it.shapes.map((s) => (s.check && which(s.id, s.sheetId, it.id) ? { ...s, check: false } : s)) }
+      : it,
+  ),
 });

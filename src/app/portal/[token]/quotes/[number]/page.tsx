@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PortalQuote } from "@/components/portal/portal-quote";
 import { withTenant } from "@/db";
 import { PortalBlocked } from "@/components/portal/portal-gate";
+import { withDrawingLinks } from "@/server/quote-drawings";
 import { requirePortal } from "@/server/portal-auth";
 import { portalQuote } from "@/db/portal";
 
@@ -32,7 +33,7 @@ export default async function PortalQuotePage({ params }: { params: Params }) {
   return (
     <PortalQuote
       token={data.token}
-      snapshot={quote.version.snapshot}
+      snapshot={withDrawingLinks(quote.version.snapshot)}
       version={{ versionNo: quote.version.versionNo, sentAt: quote.version.sentAt, contentHash: quote.version.contentHash }}
       decision={quote.decision}
       cancelled={quote.cancelled}

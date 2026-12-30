@@ -16,6 +16,7 @@ import {
   Library,
   Receipt,
   Ruler,
+  Scaling,
   ShieldCheck,
   SquareKanban,
   Store,
@@ -72,6 +73,17 @@ const before: Module[] = [
     points: ["A standard bathroom added as one bundle", "Upload the price list you already have", "Change a rate for one job without touching the rest", "The small items nobody forgets any more"],
     screen: "templates",
     url: "app.builder-os.co.uk/library",
+  },
+  {
+    id: "takeoffs",
+    icon: Scaling,
+    eyebrow: "Takeoffs from drawings",
+    more: ["More about takeoffs", siteLinks.takeoffs],
+    title: "Stop losing your Sunday to a scale ruler.",
+    body: "Pricing an extension from drawings takes hours, and one missed wall comes straight out of your profit. Upload the architect's PDF, trace each room once, and the boarding, skim, paint and flooring are all worked out from it. Then send the lot to a quote at your own rates.",
+    points: ["Trace once and price every trade from it", "A second measurement proves the scale is right", "Doors and windows off, waste on, roof pitch allowed for", "New revision? See what moved, and keep your measurements"],
+    screen: "takeoffs",
+    url: "app.builder-os.co.uk/takeoffs",
   },
   {
     id: "floor-plans",
@@ -164,6 +176,7 @@ const after: Module[] = [
 const jump: [string, LucideIcon, string][] = [
   ["Quoting", FileSpreadsheet, "quoting"],
   ["Library", Library, "library"],
+  ["Takeoffs", Scaling, "takeoffs"],
   ["Floor plans", Ruler, "floor-plans"],
   ["Catalogue", Store, "catalogue"],
   ["Client portal", Globe, "portal"],
