@@ -40,6 +40,8 @@ import { MAX_SNAG_PHOTOS, SNAG_STATUSES, type HandoverSnapshot, type SnagPhoto }
 import { CHASE_KINDS } from "../core/chase-kinds";
 import type { LetterSnapshot } from "../core/chasing";
 import { CLIENT_KINDS } from "../core/client-kind";
+import { MAX_DRAWING_BYTES, type Kind as TakeoffKind, type TakeoffDoc, type WorkLine } from "@/core/takeoff/doc";
+import type { MarkupPage, SentLine } from "@/core/takeoff/quote";
 import type { PlanDoc } from "../core/floorplan/plan";
 import type { ContractSnapshot } from "../core/contracts/contract";
 import { CONTRACT_KINDS, type ContractDoc } from "../core/contracts/doc";
@@ -2151,6 +2153,113 @@ export const quoteFloorPlans = pgTable(
     foreignKey({ name: "quote_floor_plans_plan_fk", columns: [t.orgId, t.floorPlanId], foreignColumns: [floorPlans.orgId, floorPlans.id] }).onDelete("cascade"),
     index("quote_floor_plans_plan_idx").on(t.orgId, t.floorPlanId),
     check("quote_floor_plans_position_nonneg", sql`${t.position} >= 0`),
+  ],
+).enableRLS();
+
+// ── Takeoffs (migration 0041) ─────────────────────────────────────────────────
+
+/**
+ * Measuring from drawings (src/core/takeoff). `revision` goes up with every save, so two people measuring
+ * can't silently overwrite each other.
+ */
+export const takeoffs = pgTable(
+  "takeoffs",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    /** Deleting the job or client keeps the takeoff: the migration clears only this column, not org_id. */
+    projectId: uuid("project_id"),
+    clientId: uuid("client_id"),
+    content: jsonb("content").$type<TakeoffDoc>().notNull(),
+    revision: integer("revision").notNull().default(1),
+    createdByMemberId: uuid("created_by_member_id"),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId), metricsPolicy(),
+    unique("takeoffs_org_id_id_key").on(t.orgId, t.id),
+    foreignKey({ name: "takeoffs_project_fk", columns: [t.orgId, t.projectId], foreignColumns: [projects.orgId, projects.id] }).onDelete("set null"),
+    foreignKey({ name: "takeoffs_client_fk", columns: [t.orgId, t.clientId], foreignColumns: [clients.orgId, clients.id] }).onDelete("set null"),
+    foreignKey({ name: "takeoffs_member_fk", columns: [t.orgId, t.createdByMemberId], foreignColumns: [members.orgId, members.id] }),
+    index("takeoffs_updated_idx").on(t.orgId, t.updatedAt),
+    index("takeoffs_project_idx").on(t.orgId, t.projectId),
+    index("takeoffs_client_idx").on(t.orgId, t.clientId),
+    len("takeoffs_name_len", t.name, TEXT.name),
+    check("takeoffs_content_size", sql`char_length(${t.content}::text) <= 4000000`),
+  ],
+).enableRLS();
+
+/**
+ * Drawings uploaded to a takeoff. Architects' PDFs are bigger than one request can carry, so a file is stored
+ * as numbered parts and joined together again when it's opened. `ready` once every part is there.
+ */
+export const takeoffFiles = pgTable(
+  "takeoff_files",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    takeoffId: uuid("takeoff_id").notNull(),
+    name: text("name").notNull(),
+    /** From its first bytes, so unknown until the first part arrives. */
+    mime: text("mime"),
+    bytes: integer("bytes").notNull(),
+    /** Storage keys, in order. */
+    parts: text("parts").array().notNull().default(sql`'{}'::text[]`),
+    ready: boolean("ready").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    unique("takeoff_files_org_id_id_key").on(t.orgId, t.id),
+    foreignKey({ name: "takeoff_files_takeoff_fk", columns: [t.orgId, t.takeoffId], foreignColumns: [takeoffs.orgId, takeoffs.id] }).onDelete("cascade"),
+    index("takeoff_files_takeoff_idx").on(t.orgId, t.takeoffId),
+    len("takeoff_files_name_len", t.name, TEXT.name),
+    check("takeoff_files_bytes", sql`${t.bytes} between 1 and ${sql.raw(String(MAX_DRAWING_BYTES))}`),
+    check("takeoff_files_parts_max", sql`cardinality(${t.parts}) <= 60`),
+  ],
+).enableRLS();
+
+/** A company's own sets of work, to add to anything it measures. */
+export const takeoffSets = pgTable(
+  "takeoff_sets",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    kind: text("kind").$type<TakeoffKind>().notNull(),
+    lines: jsonb("lines").$type<WorkLine[]>().notNull(),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    index("takeoff_sets_org_idx").on(t.orgId, t.name),
+    len("takeoff_sets_name_len", t.name, TEXT.name),
+    check("takeoff_sets_kind", sql`${t.kind} in ('area', 'wall', 'line', 'count')`),
+    check("takeoff_sets_lines_size", sql`char_length(${t.lines}::text) <= 60000`),
+  ],
+).enableRLS();
+
+/**
+ * A takeoff's link to a quote. `sent`: which quote line each measured line became, so a later change can update
+ * them. `pages`: marked-up drawings the client will see, if any were attached (sending freezes them into the version).
+ */
+export const quoteTakeoffs = pgTable(
+  "quote_takeoffs",
+  {
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    quoteId: uuid("quote_id").notNull(),
+    takeoffId: uuid("takeoff_id").notNull(),
+    sent: jsonb("sent").$type<SentLine[]>().notNull().default([]),
+    pages: jsonb("pages").$type<MarkupPage[]>().notNull().default([]),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    primaryKey({ name: "quote_takeoffs_pkey", columns: [t.orgId, t.quoteId, t.takeoffId] }),
+    foreignKey({ name: "quote_takeoffs_quote_fk", columns: [t.orgId, t.quoteId], foreignColumns: [quotes.orgId, quotes.id] }).onDelete("cascade"),
+    foreignKey({ name: "quote_takeoffs_takeoff_fk", columns: [t.orgId, t.takeoffId], foreignColumns: [takeoffs.orgId, takeoffs.id] }).onDelete("cascade"),
+    index("quote_takeoffs_takeoff_idx").on(t.orgId, t.takeoffId),
   ],
 ).enableRLS();
 

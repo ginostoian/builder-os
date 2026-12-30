@@ -288,6 +288,13 @@
       "when": 1798501865083,
       "tag": "0040_newsletters",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1798590296082,
+      "tag": "0041_takeoffs",
+      "breakpoints": true
     }
   ]
 }
