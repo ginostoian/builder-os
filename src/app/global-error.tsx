@@ -1,12 +1,11 @@
 "use client";
 
 import * as React from "react";
-import * as Sentry from "@sentry/nextjs";
 
 /** Last resort when the root layout itself fails: report it and offer a way back. */
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   React.useEffect(() => {
-    Sentry.captureException(error);
+    void import("@sentry/nextjs").then((s) => s.captureException(error), () => {});
   }, [error]);
   return (
     <html lang="en-GB">

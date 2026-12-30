@@ -1,17 +1,19 @@
+import dynamic from "next/dynamic";
 import { AppShell } from "./app-shell";
 import type { ScreenId } from "./routes";
-import { CatalogueScreen } from "./screens/catalogue";
-import { ClientQuoteScreen } from "./screens/client-quote";
-import { ContractScreen } from "./screens/contract";
-import { DashboardScreen } from "./screens/dashboard";
-import { EmployeeAppScreen } from "./screens/employee-app";
-import { FloorPlanScreen } from "./screens/floor-plan";
-import { TakeoffDemoScreen } from "./screens/takeoff";
-import { PaymentsScreen } from "./screens/payments";
-import { PipelineScreen } from "./screens/pipeline";
-import { ProjectBoardScreen } from "./screens/project-board";
-import { QuoteBuilderScreen } from "./screens/quote-builder";
-import { ServiceLibraryScreen } from "./screens/service-library";
+
+const CatalogueScreen = dynamic(() => import("./screens/catalogue").then((m) => m.CatalogueScreen));
+const ClientQuoteScreen = dynamic(() => import("./screens/client-quote").then((m) => m.ClientQuoteScreen));
+const ContractScreen = dynamic(() => import("./screens/contract").then((m) => m.ContractScreen));
+const DashboardScreen = dynamic(() => import("./screens/dashboard").then((m) => m.DashboardScreen));
+const EmployeeAppScreen = dynamic(() => import("./screens/employee-app").then((m) => m.EmployeeAppScreen));
+const FloorPlanScreen = dynamic(() => import("./screens/floor-plan").then((m) => m.FloorPlanScreen));
+const TakeoffDemoScreen = dynamic(() => import("./screens/takeoff").then((m) => m.TakeoffDemoScreen));
+const PaymentsScreen = dynamic(() => import("./screens/payments").then((m) => m.PaymentsScreen));
+const PipelineScreen = dynamic(() => import("./screens/pipeline").then((m) => m.PipelineScreen));
+const ProjectBoardScreen = dynamic(() => import("./screens/project-board").then((m) => m.ProjectBoardScreen));
+const QuoteBuilderScreen = dynamic(() => import("./screens/quote-builder").then((m) => m.QuoteBuilderScreen));
+const ServiceLibraryScreen = dynamic(() => import("./screens/service-library").then((m) => m.ServiceLibraryScreen));
 
 /** Renders one app screen to fill its parent. Used by marketing screenshots. */
 export function EmbeddedScreen({ screen }: { screen: ScreenId }) {

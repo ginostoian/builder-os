@@ -29,7 +29,7 @@
 
   --surface: #fafaf9;
   --surface-2: #fcfcfb;
-  --subtle: #8a8984;
+  --subtle: #6e6d68; /* the quietest text: still 4.5:1 on every light panel */
   --brand: oklch(0.66 0.17 42);
   --brand-soft: #fcebe2;
   --brand-ink: #b7471a;
@@ -207,7 +207,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), "Geist Arial", "Geist Roboto", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
   /* Typed e-signatures on the client portal. System handwriting faces, so nothing extra to load. */
   --font-signature: "Snell Roundhand", "Segoe Script", "Bradley Hand", "Brush Script MT", cursive;
@@ -489,5 +489,119 @@
   }
   & tr {
     break-inside: avoid;
+  }
+}
+
+/* Stand-ins while Geist loads, sized to take up the same room (measured against our own copy). */
+@font-face {
+  font-family: "Geist Arial";
+  font-weight: 100 500;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  size-adjust: 102.2%;
+  ascent-override: 98.3%;
+  descent-override: 28.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Arial";
+  font-weight: 501 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  size-adjust: 99.0%;
+  ascent-override: 101.5%;
+  descent-override: 29.8%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Roboto";
+  font-weight: 100 500;
+  src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 103.1%;
+  ascent-override: 97.5%;
+  descent-override: 28.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Roboto";
+  font-weight: 501 900;
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 106.4%;
+  ascent-override: 94.5%;
+  descent-override: 27.7%;
+  line-gap-override: 0%;
+}
+
+/* The cookie notice's hammer: held up, tapping down on the nail. */
+.cookie-hammer {
+  transform-origin: 60px 9px;
+  transform: rotate(20deg);
+  animation: cookie-tap 1.3s 0.5s cubic-bezier(0.5, 0, 0.6, 1);
+}
+.cookie-hammer-out {
+  animation: cookie-hit 0.4s cubic-bezier(0.5, 0, 0.6, 1);
+}
+.cookie-nail {
+  animation: cookie-nail 1.3s 0.5s backwards;
+}
+.cookie-nail {
+  transform: translateY(4px);
+}
+.cookie-nail-out {
+  animation: cookie-nail-out 0.4s forwards;
+}
+@keyframes cookie-tap {
+  0%,
+  100% {
+    transform: rotate(20deg);
+  }
+  15% {
+    transform: rotate(32deg);
+  }
+  28% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(30deg);
+  }
+  63% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes cookie-nail {
+  0%,
+  27% {
+    transform: translateY(0);
+  }
+  29%,
+  62% {
+    transform: translateY(2px);
+  }
+  64%,
+  100% {
+    transform: translateY(4px);
+  }
+}
+@keyframes cookie-hit {
+  30% {
+    transform: rotate(34deg);
+  }
+  60%,
+  100% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes cookie-nail-out {
+  0%,
+  58% {
+    transform: translateY(4px);
+  }
+  62%,
+  100% {
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cookie-hammer,
+  .cookie-nail {
+    animation: none;
   }
 }

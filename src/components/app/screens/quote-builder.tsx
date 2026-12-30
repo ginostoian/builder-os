@@ -192,7 +192,7 @@ export function QuoteBuilderScreen() {
           </div>
           <div className="flex gap-2">
             <Button variant="secondary" asChild>
-              <Link href={appRoutes.library}>
+              <Link href={appRoutes.library} prefetch={false}>
                 <Library className="text-ink-2" />
                 Library
               </Link>

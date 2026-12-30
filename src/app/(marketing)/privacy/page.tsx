@@ -72,7 +72,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Usage and technical data</strong>: how many pages each signed-in person views each day, which areas of the app
-            they use (such as quotes or projects, never which quote, client or job), whether on a phone-sized screen, and in which hours of the day; how many of each kind of record a company makes, and when; server logs; and error reports with personal details removed. On our website we count how many times some pages are viewed each day, as a total, with no cookie and nothing about who viewed them.
+            they use (such as quotes or projects, never which quote, client or job), whether on a phone-sized screen, and in which hours of the day; how many of each kind of record a company makes, and when; server logs; and error reports with personal details removed. On our website we count how many times some pages are viewed each day, as a total, with no cookie and nothing about who viewed them. Vercel Web Analytics also counts visits to the website for us, without cookies: the page, the site you came from, your rough location (country, region and town), and your type of device and browser. It tells visitors apart with a code made from the request, which is thrown away after 24 hours, and shows us totals, not people. If your browser is set to Do Not Track or Global Privacy Control, it doesn&apos;t count you.
           </li>
         </ul>
       </div>
@@ -96,6 +96,7 @@ export default function PrivacyPage() {
           If a company asks for our help, one of its Admins can let our support team into its account for up to 7 days, and stop it at any time. We then act on the company&apos;s instructions, as its processor. It can
           see a list of what we did, in Settings.
         </p>
+        <p>We count visits to our website to see which pages are useful: <em>legitimate interests</em>.</p>
         <p>For the data companies keep about their clients, the company chooses its own lawful basis; we process it to provide the service to them.</p>
       </div>
 

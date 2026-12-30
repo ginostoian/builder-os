@@ -11,7 +11,7 @@ export const LEGAL = {
   privacyEmail: "privacy@builder-os.co.uk",
   supportEmail: "hello@builder-os.co.uk",
   /** Shown as "last updated" on the policies. Change it whenever they change. */
-  updated: "29 December 2026",
+  updated: "30 December 2026",
 } as const;
 
 /**
@@ -19,7 +19,7 @@ export const LEGAL = {
  * actually switched on (docs/integrations.md).
  */
 export const SUBPROCESSORS: { name: string; purpose: string; location: string }[] = [
-  { name: "Vercel", purpose: "Hosting the app and website", location: "UK and EU (London region), with US-based support" },
+  { name: "Vercel", purpose: "Hosting the app and website, and counting website visits", location: "UK and EU (London region), with US-based support" },
   { name: "Neon", purpose: "Database", location: "EU or UK region, as configured" },
   { name: "Clerk", purpose: "Sign-in and team accounts", location: "United States" },
   { name: "Resend", purpose: "Sending email (quotes, invoices, reminders, sign-in codes, and our own guides and newsletter)", location: "United States and EU" },

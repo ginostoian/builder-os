@@ -56,13 +56,20 @@ export default function CookiesPage() {
         </p>
       </div>
       <div>
+        <h2>Counting visits</h2>
+        <p>
+          We count visits to the pages of this website with Vercel Web Analytics, so we know which ones people find useful. It doesn&apos;t use cookies, and it shows us totals, not who you are. See our <Link href="/privacy">privacy policy</Link> for what it records. It isn&apos;t used in the app
+          or on the private links companies send their clients. If your browser is set to Do Not Track or Global Privacy Control, we don&apos;t count you.
+        </p>
+      </div>
+      <div>
         <h2>Payments</h2>
         <p>When you pay an invoice or a subscription, you do so on Stripe&apos;s own checkout pages, which set Stripe&apos;s cookies to prevent fraud. See Stripe&apos;s cookie policy.</p>
       </div>
       <div>
         <h2>Changes and questions</h2>
         <p>
-          If we ever add cookies that aren&apos;t strictly necessary, such as analytics, we&apos;ll ask first and you&apos;ll be able to say no. Questions:{" "}
+          If we ever add cookies that aren&apos;t strictly necessary, such as for advertising, we&apos;ll ask first and you&apos;ll be able to say no. Questions:{" "}
           <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a>. See also our <Link href="/privacy">privacy policy</Link>.
         </p>
       </div>

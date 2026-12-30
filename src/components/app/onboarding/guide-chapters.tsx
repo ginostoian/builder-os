@@ -36,7 +36,7 @@ export function GuideChapters({ chapters, onNavigate }: { chapters: ChapterState
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2">
                   <span className="font-medium">{c.title}</span>
-                  {c.id === current && <span className="rounded-full bg-brand/10 px-1.5 py-px text-[10.5px] font-medium text-brand">You&apos;re here</span>}
+                  {c.id === current && <span className="rounded-full bg-brand/10 px-1.5 py-px text-[10.5px] font-medium text-brand-ink">You&apos;re here</span>}
                 </span>
                 <span className="block text-[12px] text-subtle">{c.locked ? `Unlocks with ${PLAN_LABEL[planFor(c.steps[0].feature!)]}` : c.summary}</span>
               </span>

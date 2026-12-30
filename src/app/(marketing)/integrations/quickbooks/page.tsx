@@ -111,7 +111,7 @@ export default function QuickBooksIntegrationPage() {
           <div className="flex flex-col gap-5">
             <div className="flex flex-wrap items-center gap-2.5">
               <Eyebrow>Builder OS + QuickBooks</Eyebrow>
-              {!QUICKBOOKS_LIVE && <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-[12px] font-medium text-brand">Coming soon</span>}
+              {!QUICKBOOKS_LIVE && <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-[12px] font-medium text-brand-ink">Coming soon</span>}
             </div>
             <H1 className="text-[clamp(40px,5.2vw,64px)]">QuickBooks integration for builders: stop typing invoices twice</H1>
             <p className="max-w-[560px] text-lg leading-[1.55] text-ink-2">

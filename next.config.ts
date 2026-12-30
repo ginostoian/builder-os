@@ -62,6 +62,8 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: common },
       { source: "/((?!enquire/|estimate/).*)", headers: [{ key: "X-Frame-Options", value: "DENY" }] },
       { source: `/((?!(?:enquire|estimate)/|(?:${SIGNED_IN})(?:/|$)).*)`, headers: [{ key: "Content-Security-Policy", value: csp("'none'") }] },
+      // Never list these in search results. Crawlers have to be let in to see this (src/app/robots.ts).
+      { source: "/:private(portal|q|book|enquire|estimate|unsubscribe|free|files|sign-in|sign-up)/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/enquire/:path*", headers: [{ key: "Content-Security-Policy", value: csp("https:") }] },
       { source: "/estimate/:path*", headers: [{ key: "Content-Security-Policy", value: csp("https:") }] },
     ];

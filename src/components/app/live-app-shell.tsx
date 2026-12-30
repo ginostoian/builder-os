@@ -41,7 +41,7 @@ export async function LiveAppShell({
   const lockedHere = SCREEN_FEATURE[active] && !planHas(ent.plan, SCREEN_FEATURE[active]) ? SCREEN_FEATURE[active] : null;
   const banner =
     ent.why === "trial" ? (
-      <Link href="/app/settings/billing" className="rounded-full bg-brand/10 px-2.5 py-1 text-[12px] font-medium text-brand hover:bg-brand/15">
+      <Link href="/app/settings/billing" className="rounded-full bg-brand/10 px-2.5 py-1 text-[12px] font-medium text-brand-ink hover:bg-brand/15">
         Pro trial: {ent.trialDaysLeft} day{ent.trialDaysLeft === 1 ? "" : "s"} left · Choose a plan
       </Link>
     ) : ent.pastDue ? (

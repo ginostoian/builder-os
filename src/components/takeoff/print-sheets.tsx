@@ -126,8 +126,8 @@ function Picture({ doc, sheet }: { doc: TakeoffDoc; sheet: Sheet }) {
         {state ? state.error : "Drawing it up…"}
       </p>
     );
-  // eslint-disable-next-line @next/next/no-img-element -- made in the browser, so there's nothing for the server to resize
   return (
+    // eslint-disable-next-line @next/next/no-img-element -- made in the browser, so there's nothing for the server to resize
     <img
       src={state.url}
       alt={`${sheet.name}, with measurements marked`}

@@ -156,6 +156,7 @@ export function AppShell({
           return (
             <Link
               key={n.id}
+              prefetch={embedded ? false : undefined}
               href={n.href}
               aria-current={isActive ? "page" : undefined}
               className={cn(
@@ -177,7 +178,7 @@ export function AppShell({
       <div className="flex flex-col gap-px">
         <div className="px-2.5 py-1 text-[11px] font-medium text-subtle">Portals</div>
         {portals.map((p) => (
-          <Link key={p.label} href={account && p.label === "Client portal" ? "/portal" : p.href} className="flex h-8 items-center gap-2.5 rounded-md px-2.5 text-ink-2 hover:bg-accent hover:text-ink">
+          <Link key={p.label} prefetch={embedded ? false : undefined} href={account && p.label === "Client portal" ? "/portal" : p.href} className="flex h-8 items-center gap-2.5 rounded-md px-2.5 text-ink-2 hover:bg-accent hover:text-ink">
             <p.icon className="size-[15px] w-4" strokeWidth={1.75} />
             <span className="flex-1">{p.label}</span>
             <ArrowUpRight className="size-3 text-faint-2" />
@@ -193,7 +194,7 @@ export function AppShell({
         {account && (
           <>
             <FeedbackLink className={cn("flex h-8 items-center gap-2.5 rounded-md px-2.5", active === "feedback" ? "bg-card font-medium text-ink shadow-ring" : "text-ink-2 hover:bg-accent hover:text-ink")}>Report or request</FeedbackLink>
-            <Link href="/app/roadmap" className={cn("flex h-8 items-center gap-2.5 rounded-md px-2.5", active === "roadmap" ? "bg-card font-medium text-ink shadow-ring" : "text-ink-2 hover:bg-accent hover:text-ink")}>
+            <Link prefetch={embedded ? false : undefined} href="/app/roadmap" className={cn("flex h-8 items-center gap-2.5 rounded-md px-2.5", active === "roadmap" ? "bg-card font-medium text-ink shadow-ring" : "text-ink-2 hover:bg-accent hover:text-ink")}>
               <Sparkles className="size-[15px] w-4" strokeWidth={1.75} />
               <span className="flex-1">What&apos;s new</span>
               {account.news ? <span className="size-2 rounded-full bg-brand" role="img" aria-label={`${account.news} new`} /> : null}

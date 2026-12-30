@@ -306,7 +306,7 @@ export default function FeaturesPage() {
       <section id="variations" className="mt-28 scroll-mt-[100px] bg-night px-6 py-28 text-night-ink">
         <Container className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-14">
           <div className="flex flex-col gap-4">
-            <Eyebrow className="flex items-center gap-2">
+            <Eyebrow className="text-night-text flex items-center gap-2">
               <FileDiff className="size-3.5" />
               Variation orders
             </Eyebrow>

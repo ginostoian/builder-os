@@ -1,11 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import localFont from "next/font/local";
 import { CookieNotice } from "@/components/cookie-notice";
 import { ThemeSync } from "@/components/theme";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { THEME_BAR, THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
+
+/** Until it arrives, text shows in Arial or Roboto resized to match (globals.css), so nothing moves when it does. */
+const GeistSans = localFont({ src: "../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2", variable: "--font-geist-sans", weight: "100 900", adjustFontFallback: false });
+/** The code font, for small labels. Not fetched ahead of the page like the main font is. */
+const GeistMono = localFont({ src: "../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2", variable: "--font-geist-mono", weight: "100 900", preload: false, adjustFontFallback: false, fallback: ["ui-monospace", "monospace"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -345,7 +345,7 @@ export default function HomePage() {
         <Container>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-14">
             <div className="flex flex-col gap-[18px]">
-              <Eyebrow>03 · Variation orders</Eyebrow>
+              <Eyebrow className="text-night-text">03 · Variation orders</Eyebrow>
               <H2 className="text-[clamp(32px,4vw,48px)] leading-[1.05] text-white">&ldquo;I never agreed to that.&rdquo;</H2>
               <p className="max-w-[520px] text-[17px] leading-[1.6] text-night-text">
                 You did the work. They forgot the conversation. So you knock it off the bill to keep the peace, and the margin goes with it. Price the change while you&apos;re standing in the room, and don&apos;t start until they&apos;ve signed. When the final bill lands, there&apos;s nothing to argue about.

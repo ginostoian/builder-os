@@ -63,7 +63,7 @@ const logoRules: [boolean, string][] = [
 const neutrals = [
   ["Ink", "#111110", "Text, primary buttons, dark sections"],
   ["Ink 2", "#5C5B57", "Body copy, secondary text"],
-  ["Subtle", "#8A8984", "Metadata, placeholders"],
+  ["Subtle", "#6E6D68", "Metadata, placeholders"],
   ["Faint", "#C9C8C2", "Disabled icons, empty dots"],
   ["Input", "#E2E1DC", "Control rings"],
   ["Border", "#E8E7E3", "Card rings, dividers"],
@@ -321,7 +321,7 @@ export default async function DesignGuidelinesPage() {
               <div className={`${card} p-5`}>
                 <div className="text-[14.5px] font-semibold">Contrast</div>
                 <div className="mt-1.5 text-[13.5px] leading-[1.55] text-ink-2">
-                  Body text is Ink 2 (#5C5B57) or darker on light surfaces, which passes 4.5:1 on white. Muted #8A8984 is for metadata at 12px+ only, never for anything someone needs to act on.
+                  Body text is Ink 2 (#5C5B57) or darker on light surfaces, which passes 4.5:1 on white. Subtle (#6E6D68) passes too, and is for metadata, never for anything someone needs to act on.
                 </div>
               </div>
             </div>

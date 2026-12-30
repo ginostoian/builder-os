@@ -1,9 +1,12 @@
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import { cn } from "@/lib/utils";
-import { EmbeddedScreen } from "./app-screen";
 import type { ScreenId } from "./routes";
+
+/** The screens are most of the app's code, so they load only when a page scrolls near one. */
+const EmbeddedScreen = dynamic(() => import("./app-screen").then((m) => m.EmbeddedScreen), { ssr: false });
 
 const screenNames: Record<ScreenId, string> = {
   dashboard: "the reporting dashboard",
@@ -41,6 +44,15 @@ export function Screenshot({
 }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const [scale, setScale] = React.useState<number | null>(null);
+  const [near, setNear] = React.useState(false);
+
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setNear(true), io.disconnect()), { rootMargin: "700px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   React.useLayoutEffect(() => {
     const el = ref.current;
@@ -85,7 +97,7 @@ export function Screenshot({
             opacity: scale === null ? 0 : 1,
           }}
         >
-          <EmbeddedScreen screen={screen} />
+          {near && <EmbeddedScreen screen={screen} />}
         </div>
       </div>
     </div>

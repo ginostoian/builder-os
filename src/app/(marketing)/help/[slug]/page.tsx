@@ -83,7 +83,7 @@ export default async function HelpArticlePage({ params }: { params: Promise<{ sl
               {readingMinutes(a)} min read
             </span>
             {a.plan && (
-              <Link href="/help/plans-and-pricing" className="flex items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 font-medium text-brand hover:bg-brand/15">
+              <Link href="/help/plans-and-pricing" className="flex items-center gap-1.5 rounded-full bg-brand/10 px-3 py-1 font-medium text-brand-ink hover:bg-brand/15">
                 <Lock className="size-3.5" />
                 {PLAN_NOTE[a.plan]}
               </Link>
