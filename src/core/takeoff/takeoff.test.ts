@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseCsv } from "../csv";
+import { parseCsv } from "@/core/csv";
 import { emptyTakeoff, newItem, takeoffDoc, workLine, type Item, type Sheet, type TakeoffDoc } from "./doc";
 import { asRatio, checkScale, crosses, holeFits, lineQty, measureForUnit, measureItem, round2, scaleFromLength, scaleFromRatio, slope } from "./measure";
 import { quoteSections, takeoffCsv } from "./quote";
@@ -10,10 +10,29 @@ const FILE = "11111111-1111-4111-8111-111111111111";
 const FILE2 = "22222222-2222-4222-8222-222222222222";
 const SERVICE = "33333333-3333-4333-8333-333333333333";
 /** An A1 sheet at 1:50. `at` turns real metres into page points, so every answer is known. */
-const sheet = (more: Partial<Sheet> = {}): Sheet => ({ id: "s", name: "Ground floor", fileId: FILE, page: 1, w: 2384, h: 1684, scale: scaleFromRatio(50), check: null, prev: null, ...more });
+const sheet = (more: Partial<Sheet> = {}): Sheet => ({
+  id: "s",
+  name: "Ground floor",
+  fileId: FILE,
+  page: 1,
+  w: 2384,
+  h: 1684,
+  scale: scaleFromRatio(50),
+  check: null,
+  prev: null,
+  ...more,
+});
 const at = (x: number, y: number) => ({ x: (x * 1000) / ((25.4 / 72) * 50), y: (y * 1000) / ((25.4 / 72) * 50) });
 const rect = (x: number, y: number, w: number, h: number) => [at(x, y), at(x + w, y), at(x + w, y + h), at(x, y + h)];
-const shape = (points: { x: number; y: number }[], more: Partial<Item["shapes"][number]> = {}) => ({ id: Math.random().toString(36).slice(2), sheetId: "s", points, holes: [], closed: false, check: false, ...more });
+const shape = (points: { x: number; y: number }[], more: Partial<Item["shapes"][number]> = {}) => ({
+  id: Math.random().toString(36).slice(2),
+  sheetId: "s",
+  points,
+  holes: [],
+  closed: false,
+  check: false,
+  ...more,
+});
 const doc = (...items: Item[]): TakeoffDoc => ({ ...emptyTakeoff(), sheets: [sheet()], items });
 const values = (it: Item) => measureItem(doc(it), it).values;
 const line = (more: object) => workLine.parse({ id: "l", name: "Work", unit: "m²", measure: "area", ...more });
@@ -135,11 +154,17 @@ describe("work", () => {
 });
 
 describe("onto a quote", () => {
-  const floor = (name: string, section: string) => newItem("area", name, 0, { section, shapes: [shape(rect(0, 0, 4, 3))], lines: [line({ name: "Skim", serviceId: SERVICE }), line({ id: "m", name: "Oak floor", waste: 10 })] });
+  const floor = (name: string, section: string) =>
+    newItem("area", name, 0, { section, shapes: [shape(rect(0, 0, 4, 3))], lines: [line({ name: "Skim", serviceId: SERVICE }), line({ id: "m", name: "Oak floor", waste: 10 })] });
   it("prices one shape several ways, and adds the same work together", () => {
-    const [kitchen, other] = quoteSections(doc(floor("Kitchen", "Ground floor"), floor("Hall", "Ground floor"), newItem("area", "Loft", 0, { shapes: [shape(rect(0, 0, 2, 2))] }), newItem("area", "Nothing yet", 0)));
+    const [kitchen, other] = quoteSections(
+      doc(floor("Kitchen", "Ground floor"), floor("Hall", "Ground floor"), newItem("area", "Loft", 0, { shapes: [shape(rect(0, 0, 2, 2))] }), newItem("area", "Nothing yet", 0)),
+    );
     expect(kitchen.name).toBe("Ground floor");
-    expect(kitchen.lines.map((l) => [l.name, l.qty, l.serviceId])).toEqual([["Skim", 24, SERVICE], ["Oak floor", 26.4, undefined]]);
+    expect(kitchen.lines.map((l) => [l.name, l.qty, l.serviceId])).toEqual([
+      ["Skim", 24, SERVICE],
+      ["Oak floor", 26.4, undefined],
+    ]);
     expect(other).toMatchObject({ name: "Measured work", lines: [{ name: "Loft", qty: 4, unit: "m²" }] });
   });
   it("writes a spreadsheet that reads back, and can't run a formula", () => {
@@ -181,7 +206,10 @@ describe("revised drawings", () => {
     expect(realign(d, "s", { a: 1, b: 0, x: 50, y: 0 }).items[0].shapes[0].points).toEqual(d.items[0].shapes[0].points);
   });
   it("undoes and joins alignments", () => {
-    const [t, u] = [{ a: 0.8, b: 0.6, x: 5, y: 7 }, { a: 2, b: -1, x: 3, y: 1 }];
+    const [t, u] = [
+      { a: 0.8, b: 0.6, x: 5, y: 7 },
+      { a: 2, b: -1, x: 3, y: 1 },
+    ];
     const p = { x: 12, y: -4 };
     const back = applyT(inverseT(t), applyT(t, p));
     expect([back.x, back.y]).toEqual([expect.closeTo(p.x, 9), expect.closeTo(p.y, 9)]);

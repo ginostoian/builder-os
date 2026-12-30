@@ -8,7 +8,7 @@
  * work priced from them ("Plasterboard", "Skim", "Paint"), each with its own quantity and waste.
  */
 import { z } from "zod";
-import { TEXT } from "../limits";
+import { TEXT } from "@/core/limits";
 
 export const TAKEOFF_VERSION = 1;
 export const TAKEOFF_LIMITS = { sheets: 40, items: 300, shapes: 500, points: 400, holes: 40, openings: 40, lines: 30, coord: 100_000, chars: 2_000_000 } as const;
@@ -47,11 +47,17 @@ const sheet = z.object({
   name: label(TEXT.name).min(1),
   ...page,
   /** Real millimetres for each unit of the page. */
-  scale: z.object({ mm: z.number().positive().max(1_000_000), how: z.enum(["measured", "ratio", "carried"]), ratio: z.number().positive().max(100_000).nullable().default(null) }).nullable().default(null),
+  scale: z
+    .object({ mm: z.number().positive().max(1_000_000), how: z.enum(["measured", "ratio", "carried"]), ratio: z.number().positive().max(100_000).nullable().default(null) })
+    .nullable()
+    .default(null),
   /** A second known measurement, to catch a wrong scale: what the drawing says, and what we measured. */
   check: z.object({ stated: z.number().positive(), measured: z.number().positive() }).nullable().default(null),
   /** The drawing this one replaced, and how it lines up with this one. */
-  prev: z.object({ ...page, name: label(TEXT.name), t: similarity }).nullable().default(null),
+  prev: z
+    .object({ ...page, name: label(TEXT.name), t: similarity })
+    .nullable()
+    .default(null),
 });
 
 const shape = z.object({
