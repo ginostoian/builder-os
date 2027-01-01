@@ -8,7 +8,7 @@ import { isTexture, LOOKS, TEXTURES, WORKTOPS, FLOORS } from "./finishes";
 import { panels } from "./fronts";
 import { autoKitchen, fill, KITCHEN_LAYOUTS } from "./layouts";
 import { priceParts, partsOf, quoteSections, totals } from "./parts";
-import { addUnit, duplicateUnit, emptyKitchen, fromItems, newUnit, patchUnit, placeUnit, resizeUnit, withUnits } from "./place";
+import { addUnit, duplicateUnit, emptyKitchen, fromItems, hitsSomething, moveUnit, newUnit, patchUnit, placeUnit, resizeUnit, withUnits } from "./place";
 import { edgesOf } from "./space";
 import { worktopRuns } from "./tops";
 
@@ -201,4 +201,43 @@ describe("wall views", () => {
     expect(views.flatMap((v) => v.openings)).toHaveLength(1);
     expect(unitType("base-door").label).toBeTruthy();
   });
+});
+
+describe("dragging", () => {
+  const along = (k: typeof k0) => [...k.units].sort((a, b) => a.x - b.x).map((u) => [u.id, u.x]);
+  const row = (doc: PlanDoc, ...widths: number[]) => {
+    let x = 0;
+    return widths.reduce((k, w, i) => { x += w; return put(doc, k, "base-door", x - w / 2, 290, { id: "abcdef"[i], w }); }, k0);
+  };
+  const drag = (doc: PlanDoc, k: typeof k0, id: string, x: number, y: number) => moveUnit(doc, k, k.units.find((u) => u.id === id)!, { x, y });
+  it("puts a unit where it's dragged along a wall", () => {
+    const doc = room(4000, 3000);
+    for (const x of [1500, 2200, 3100]) expect(drag(doc, row(doc, 600), "a", x, 310).units[0]).toMatchObject({ x, y: 290 });
+  });
+  it("changes places with its neighbours on a full wall", () => {
+    const doc = room(2000, 3000);
+    const k = row(doc, 600, 400, 1000);
+    expect(along(drag(doc, k, "a", 850, 300))).toEqual([["b", 200], ["a", 700], ["c", 1500]]);
+    expect(along(drag(doc, k, "a", 1750, 300))).toEqual([["b", 200], ["c", 900], ["a", 1700]]);
+    expect(along(drag(doc, k, "c", 100, 300))).toEqual([["c", 500], ["a", 1300], ["b", 1800]]);
+  });
+  it("stays with the pointer when there's no room, rather than jumping across the kitchen", () => {
+    const doc = room(4000, 3000);
+    const k = put(doc, row(doc, 1000, 1000, 1000, 600), "base-door", 2000, 2700, { id: "z" });
+    const z = drag(doc, k, "z", 1500, 300);
+    expect(z.units.find((u) => u.id === "z")).toMatchObject({ x: 1500, y: 290 });
+    expect(hitsSomething(doc, z, ["z"])).toBe(true);
+  });
+  it("never ends up far from the pointer, in any ready-made layout", () => {
+    const doc = room(4000, 3000);
+    const edges = edgesOf(doc);
+    for (const l of KITCHEN_LAYOUTS) {
+      const k = autoKitchen(doc, k0, l.id);
+      for (const u of k.units) for (const x of [500, 1600, 2700, 3500]) for (const y of [300, 1500, 2700]) {
+        const to = moveUnit(doc, k, u, { x, y }, edges).units.find((o) => o.id === u.id)!;
+        // A wall unit has to hang on a wall, and a big one can't have its middle in a corner.
+        expect(Math.hypot(to.x - x, to.y - y), `${l.id} ${u.type} ${x},${y}`).toBeLessThan(1000);
+      }
+    }
+  }, 20_000);
 });

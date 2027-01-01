@@ -70,8 +70,9 @@ export const onWall = (e: Edge, u: Unit, s: number): Unit => ({ ...handed(u, e, 
 /**
  * Where a unit goes when it's dropped at `p` (its centre): flush against the nearest wall, up to its neighbours, or
  * free-standing beside other free units. It never ends up on top of something else if there's room along the wall.
+ * When someone's `holding` it, it stays where they put it, even if it doesn't fit, rather than jumping across the room.
  */
-export function placeUnit(doc: PlanDoc, k: Kitchen, u: Unit, p: Pt, edges: Edge[] = edgesOf(doc)): Unit {
+export function placeUnit(doc: PlanDoc, k: Kitchen, u: Unit, p: Pt, edges: Edge[] = edgesOf(doc), holding = false): Unit {
   const t = unitType(u.type);
   if (u.type !== "stool" && u.type !== "hood-island") {
     const near = edges
@@ -79,12 +80,14 @@ export function placeUnit(doc: PlanDoc, k: Kitchen, u: Unit, p: Pt, edges: Edge[
       .filter(({ e, at }) => at.out > -300 && at.s > -REACH && at.s < e.length + REACH && at.out - u.d / 2 < REACH)
       .sort((a, b) => Math.abs(a.at.out - u.d / 2) - Math.abs(b.at.out - u.d / 2));
     const fits = near.flatMap(({ e, at }) => { const fit = fitAlong(doc, k, e, u, at.s); return fit ? [{ e, ...fit }] : []; });
-    const close = fits.find((f) => f.moved < 1_000);
+    const close = fits.find((f) => f.moved < (holding ? 600 : 1_000));
     if (close) return onWall(close.e, u, close.s);
     // Nowhere near here: further along is still better than on top of something.
     const here = { ...u, ...round(p) };
     const far = [...fits].sort((a, b) => a.moved - b.moved)[0];
-    if (far && (throughWall(doc, edges, here) || k.units.some((x) => x.id !== u.id && clash(k, here, x)))) return onWall(far.e, u, far.s);
+    const blocked = throughWall(doc, edges, here) || k.units.some((x) => x.id !== u.id && clash(k, here, x));
+    if (far && !holding && blocked) return onWall(far.e, u, far.s);
+    if (holding && blocked && near.length) return onWall(near[0].e, u, Math.max(u.w / 2, Math.min(near[0].e.length - u.w / 2, near[0].at.s)));
     if (t.mount === "wall" && near.length) return onWall(near[0].e, u, Math.max(u.w / 2, Math.min(near[0].e.length - u.w / 2, near[0].at.s)));
   }
   const free: Unit = { ...u, ...round({ x: Math.round(p.x / 10) * 10, y: Math.round(p.y / 10) * 10 }), ...(t.mount === "base" && { island: true }) };
@@ -107,6 +110,46 @@ export function placeUnit(doc: PlanDoc, k: Kitchen, u: Unit, p: Pt, edges: Edge[
     }
   }
   return best.u;
+}
+
+/** The wall whose face is nearest the back of a unit held at `p`. */
+const wallUnder = (edges: Edge[], u: Unit, p: Pt) =>
+  edges
+    .map((e) => ({ e, at: along(e, p) }))
+    .filter(({ e, at }) => at.out > -300 && at.s > -REACH && at.s < e.length + REACH && at.out - u.d / 2 < REACH)
+    .sort((a, b) => Math.abs(a.at.out - u.d / 2) - Math.abs(b.at.out - u.d / 2))[0];
+
+/** Dragged past its neighbours where there's no gap: they close up behind it, and it takes their place. */
+function passNeighbours(doc: PlanDoc, k: Kitchen, u: Unit, p: Pt, edges: Edge[]): Kitchen | null {
+  const own = edgeBehind(edges, u);
+  const under = wallUnder(edges, u, p);
+  if (!own || under?.e !== own || unitType(u.type).corner) return null;
+  const was = along(own, u).s;
+  const to = under.at.s;
+  const way = Math.sign(to - was);
+  const high = unitType(u.type).mount === "wall";
+  const passed = k.units
+    .filter((x) => x.id !== u.id && (unitType(x.type).mount === "wall") === high && edgeBehind(edges, x) === own)
+    .map((x) => ({ x, s: along(own, x).s }))
+    .filter(({ s }) => (s - was) * way > 0 && (to - s) * way > 0);
+  if (!passed.length || passed.some(({ x }) => unitType(x.type).corner)) return null;
+  const end = Math.max(...passed.map(({ x, s }) => (s - was) * way + x.w / 2));
+  const moved = new Map(passed.map(({ x, s }) => [x.id, { x, s: s - way * u.w }]));
+  moved.set(u.id, { x: u, s: was + way * (end - u.w / 2) });
+  const next = withUnits(k, k.units.map((x) => { const m = moved.get(x.id); return m ? onWall(own, x, m.s) : x; }));
+  // Only if all of them really fit: not across a window, a door or the end of the wall.
+  const fits = [...moved].every(([id, { s }]) => (fitAlong(doc, next, own, next.units.find((x) => x.id === id)!, s, 0)?.moved ?? 99) <= 5);
+  return fits ? next : null;
+}
+
+/** Drag a unit to `p`. It goes in the nearest space beside the pointer, or changes places with what it's dragged past. */
+export function moveUnit(doc: PlanDoc, k: Kitchen, u: Unit, p: Pt, edges: Edge[] = edgesOf(doc)): Kitchen {
+  const next = placeUnit(doc, k, u, p, edges, true);
+  const put = patchUnit(k, u.id, next);
+  if (dist(next, p) < REACH / 2 && !hitsSomething(doc, put, [u.id], edges)) return put;
+  const swapped = passNeighbours(doc, k, u, p, edges);
+  const there = swapped?.units.find((x) => x.id === u.id);
+  return swapped && there && dist(there, p) < 900 ? swapped : put;
 }
 
 /** Somewhere sensible for a new unit: beside what's selected, then the first gap along a wall, then the middle of the room. */

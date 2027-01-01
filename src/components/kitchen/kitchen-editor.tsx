@@ -355,10 +355,8 @@ export function KitchenPlanner({
                 }}
                 events={{
                   onPick: (id) => ed.select(id),
-                  onDrag: (id, to, done) => {
-                    ed.drag(id, to);
-                    if (done) ed.drop();
-                  },
+                  onDrag: (id, to) => ed.drag(id, to),
+                  onDrop: (cancelled) => (cancelled ? ed.cancel() : ed.drop()),
                 }}
               />
             )}

@@ -63,7 +63,7 @@ export function KitchenPlanView({ ed, problems }: { ed: KitchenEditor; problems:
         drag.current = null;
       }}
       onPointerCancel={() => {
-        ed.preview(null);
+        ed.cancel();
         drag.current = null;
       }}
     >

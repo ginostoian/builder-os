@@ -29,7 +29,9 @@ type Made = { key: string; group: Group; movers: Mover[]; open: number; edge: Ed
 export type StageEvents = {
   onPick?: (id: string | null) => void;
   /** Dragging a unit: where its middle would be on the floor. `done` on release. */
-  onDrag?: (id: string, to: Pt, done: boolean) => void;
+  onDrag?: (id: string, to: Pt) => void;
+  /** Let go of after dragging. `cancelled` when the browser took over, so it should go back. */
+  onDrop?: (cancelled: boolean) => void;
   onDouble?: (id: string) => void;
 };
 export type View = { id: string; label: string; from: Vector3; to: Vector3; fov: number; inside: boolean };
@@ -484,7 +486,7 @@ export class KitchenStage {
     d.dragging = true;
     if (!d.can || !d.id) return;
     const p = this.ray(e.clientX, e.clientY).ray.intersectPlane(d.plane, new Vector3());
-    if (p) this.on.onDrag?.(d.id, { x: p.x / MM + d.grab.x, y: p.z / MM + d.grab.y }, false);
+    if (p) this.on.onDrag?.(d.id, { x: p.x / MM + d.grab.x, y: p.z / MM + d.grab.y });
   };
   private pointerUp = (e: PointerEvent) => {
     const d = this.down;
@@ -493,7 +495,7 @@ export class KitchenStage {
     if (!d) return;
     if (!d.dragging) {
       if (e.type === "pointerup") this.on.onPick?.(d.id);
-    } else if (d.can && d.id) this.on.onDrag?.(d.id, { x: 0, y: 0 }, true);
+    } else if (d.can && d.id) this.on.onDrop?.(e.type === "pointercancel");
   };
   private double = (e: MouseEvent) => {
     const h = this.hit(e.clientX, e.clientY);

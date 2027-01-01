@@ -3,9 +3,9 @@ import { useSyncExternalStore } from "react";
 import type { Pt } from "@/core/floorplan/geometry";
 import type { PlanDoc } from "@/core/floorplan/plan";
 import type { Kitchen, Unit } from "@/core/kitchen/model";
-import { addUnit, duplicateUnit, kitchenOf, newUnit, patchUnit, placeUnit, removeUnits, withUnits } from "@/core/kitchen/place";
-import { fitInto, tooNarrow, widestSpace, type Fix } from "@/core/kitchen/fixes";
-import { name } from "@/core/kitchen/checks";
+import { addUnit, duplicateUnit, hitsSomething, kitchenOf, moveUnit, newUnit, patchUnit, placeUnit, removeUnits, withUnits } from "@/core/kitchen/place";
+import { fitInto, fixesFor, tooNarrow, widestSpace, type Fix } from "@/core/kitchen/fixes";
+import { checkKitchen, name } from "@/core/kitchen/checks";
 import { unitType } from "@/core/kitchen/catalogue";
 import { edgeBehind, edgesOf, type Edge } from "@/core/kitchen/space";
 
@@ -162,16 +162,22 @@ export class KitchenEditor {
     if (!u) return;
     this.selected = id;
     this.aim = { id, at: to };
-    this.preview(patchUnit(k, id, placeUnit(this.committed, k, u, to, this.edges)));
+    this.preview(moveUnit(this.committed, k, u, to, this.edges));
   }
   dragNew(type: string, at: Pt | null) {
     if (!at) return this.preview(null);
     const k = kitchenOf(this.committed);
     this.fresh = this.fresh?.type === type ? this.fresh : newUnit(k, type, this.committed.settings.ceiling);
-    const u = placeUnit(this.committed, k, this.fresh, at, this.edges);
+    const u = placeUnit(this.committed, k, this.fresh, at, this.edges, true);
     this.selected = u.id;
     this.aim = { id: u.id, at };
     this.preview(withUnits(k, [...k.units, u]));
+  }
+  /** Stop dragging and leave everything as it was. */
+  cancel() {
+    this.fresh = null;
+    this.aim = null;
+    this.preview(null);
   }
   drop() {
     this.fresh = null;
@@ -181,10 +187,18 @@ export class KitchenEditor {
     this.commitDoc(this.live);
     const k = kitchenOf(this.committed);
     const u = aim && k.units.find((x) => x.id === aim.id);
-    const small = u && tooNarrow(this.committed, k, u, aim.at, this.edges);
-    if (!small) return;
-    const where = edgeBehind(this.edges, u) ? "so it's gone in the nearest place it fits" : "so it's standing in the room";
-    this.say(`That space is ${small.space} mm wide and the ${name(u)} is ${u.w} mm, ${where}.`, fitInto(k, u, small.e, small.f));
+    if (!u) return;
+    const stuck = hitsSomething(this.committed, k, [u.id], this.edges);
+    // Close to where it was let go is where it was meant to be.
+    if (!stuck && Math.hypot(u.x - aim.at.x, u.y - aim.at.y) < 200) return;
+    const small = tooNarrow(this.committed, k, u, aim.at, this.edges);
+    if (small) {
+      const where = stuck ? "so it overlaps" : edgeBehind(this.edges, u) ? "so it's gone in the nearest place it fits" : "so it's standing in the room";
+      this.say(`That space is ${small.space} mm wide and the ${name(u)} is ${u.w} mm, ${where}.`, fitInto(k, u, small.e, small.f));
+    } else if (stuck) {
+      const check = checkKitchen(this.committed, k).find((c) => c.serious && c.units.includes(u.id));
+      this.say(`There isn't room for the ${name(u)} there.`, check ? (fixesFor(this.committed, k, check)[0] ?? null) : null);
+    }
   }
 }
 

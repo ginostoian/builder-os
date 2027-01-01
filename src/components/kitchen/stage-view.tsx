@@ -40,7 +40,8 @@ export function StageView({ doc, selected = null, problems = NONE, events, onRea
         if (gone || !host.current) return;
         const s = new KitchenStage(host.current, {
           onPick: (id) => latest.current.events?.onPick?.(id),
-          onDrag: latest.current.events?.onDrag ? (id: string, to: Pt, done: boolean) => latest.current.events?.onDrag?.(id, to, done) : undefined,
+          onDrag: latest.current.events?.onDrag ? (id: string, to: Pt) => latest.current.events?.onDrag?.(id, to) : undefined,
+          onDrop: (cancelled) => latest.current.events?.onDrop?.(cancelled),
           onDouble: (id) => {
             s.toggle(id);
             latest.current.events?.onDouble?.(id);

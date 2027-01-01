@@ -603,7 +603,7 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
         type: "list",
         items: [
           "Under **Units**, drag one into the room, or click it and we'll find it a space. On a phone, tap **Add units**.",
-          "Drag a unit to move it. It lines up with the wall and the units beside it.",
+          "Drag a unit to move it. It lines up with the wall and the units beside it. On a full wall, drag it past its neighbours and they change places.",
           "Click a unit to change its width, height, depth, drawers, shelves, sink, hob or tap.",
           "For a size that isn't listed, open **Any other size, or move it** and type it in millimetres.",
           "The buttons at the top copy it, turn it, swap the hinges or delete it.",
@@ -623,7 +623,7 @@ export const PROJECT_ARTICLES: HelpArticle[] = [
       },
       { type: "p", text: "To make one unit different, click it and tick **Different doors on this one**." },
       { type: "h", text: "When something doesn't fit" },
-      { type: "p", text: "If you drop a 600 mm unit in a 590 mm space, we tell you, and put it in the nearest place it fits. You can click to use a smaller unit and a filler instead." },
+      { type: "p", text: "If you drop a 600 mm unit in a 590 mm space, we tell you how wide the space is. You can click to use a smaller unit and a filler instead." },
       { type: "p", text: "The button above the kitchen says **Everything fits**, or how many problems there are. Click it to see them. Units with a problem are outlined in red. We look for:" },
       {
         type: "list",
