@@ -32,7 +32,7 @@ export const ROADMAP_STARTER: RoadmapInput[] = [
     "2026-12-27",
     "Projects",
     "Contracts, written and signed online",
-    "Start from a ready-written contract, filled in from the client, the project and the quote. Change what you like, then your client signs it on their phone. On Pro.",
+    "Start from a ready-written contract, filled in from the client, the project and the quote. Change what you like, then your client signs it on their phone. On Essentials and Pro.",
     "/help/contracts",
   ),
   done(
