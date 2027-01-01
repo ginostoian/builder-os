@@ -19,20 +19,27 @@ import { PrintButton } from "@/components/app/costs/print-button";
 import { ShapesSvg } from "@/components/floorplan/plan-svg";
 import { CompanyMark } from "@/components/portal/quote-document";
 import { WallSvg } from "./elevation-svg";
-import { swatchStyle } from "./swatch";
+import { swatchStyle } from "./swatch-style";
 
 type Company = { name: string; tradingName: string | null; logoUrl: string | null; brandColour: string | null; phone: string | null; email: string | null };
 /** `sell`: the price to the client, or null if it has none. Costs never reach this page. */
 export type PackPart = Part & { sell: number | null };
 type Picture = { label: string; src: string };
 
-const ROWS = 30;
+/** Rows of the list that fit on one page, in two columns. */
+const ROWS = 67;
 const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 
 /** A bigger worry than it looks: a page that overflows pushes every page after it out of step. So long lists are split by rows. */
-function split<T>(rows: T[], size: number): T[][] {
+function split<T extends object>(rows: T[], size: number): T[][] {
   const out: T[][] = [];
-  for (let i = 0; i < rows.length; i += size) out.push(rows.slice(i, i + size));
+  for (let i = 0; i < rows.length; ) {
+    let end = Math.min(i + size, rows.length);
+    // A heading goes with what it's heading.
+    if (end - i > 1 && end < rows.length && "heading" in rows[end - 1]) end--;
+    out.push(rows.slice(i, end));
+    i = end;
+  }
   return out;
 }
 
@@ -180,7 +187,7 @@ export function KitchenPack({ back, company, name, job, date, doc, parts, canPri
         </div>
       ),
     },
-    ...split(list, ROWS * 2).map((rows, page, all) => ({
+    ...split(list, ROWS - 1).map((rows, page, all) => ({
       title: "Everything in your kitchen",
       body: (
         <div className="h-full columns-2 gap-[8mm] text-[8pt] [column-fill:auto]">
@@ -194,13 +201,13 @@ export function KitchenPack({ back, company, name, job, date, doc, parts, canPri
                   {r.detail && <span className="text-[#6b6962]">, {r.detail}</span>}
                 </span>
                 <span className="flex-none tabular">{r.unit === "each" ? r.qty : `${r.qty.toFixed(2)} ${r.unit}`}</span>
-                {prices && <span className="w-[17mm] flex-none text-right tabular">{r.sell === null ? "Included" : formatGBP(r.sell)}</span>}
+                {prices && <span className="w-[17mm] flex-none text-right tabular">{r.sell === null ? "" : formatGBP(r.sell)}</span>}
               </p>
             ),
           )}
           {prices && page === all.length - 1 && (
-            <p className="mt-[2mm] flex justify-between text-[10pt] font-semibold">
-              Total before VAT <span className="tabular">{formatGBP(total)}</span>
+            <p className="flex h-[5.1mm] items-center justify-between text-[9pt] font-semibold">
+              Total before VAT, for the lines with a price <span className="tabular">{formatGBP(total)}</span>
             </p>
           )}
         </div>

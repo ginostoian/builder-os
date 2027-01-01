@@ -29,6 +29,7 @@ it("support is only let into setting-up actions", () => {
     "app/clients/actions.ts",
     "app/clients/import-actions.ts",
     "app/floor-plans/actions.ts",
+    "app/floor-plans/kitchen-actions.ts",
     "app/library/actions.ts",
     "app/products/actions.ts",
     "app/projects/actions.ts",
@@ -44,5 +45,12 @@ it("support is only let into setting-up actions", () => {
     const body = quotes.slice(from, quotes.indexOf("\nexport async function", from + 5));
     expect(from, name).toBeGreaterThan(0);
     expect(body, name).toContain("await editor()");
+  }
+  // Nothing of a kitchen goes to a client, or is taken away, while support is in.
+  const kitchens = files.find(({ f }) => f === "src/app/app/floor-plans/kitchen-actions.ts")!.text;
+  for (const name of ["shareKitchenAction", "stopSharingKitchenAction", "deleteRangeAction"]) {
+    const from = kitchens.indexOf(`function ${name}(`);
+    expect(from, name).toBeGreaterThan(0);
+    expect(kitchens.slice(from, kitchens.indexOf("\nexport async function", from + 5) >>> 0), name).not.toMatch(/support/i);
   }
 });

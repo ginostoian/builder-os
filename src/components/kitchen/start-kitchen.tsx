@@ -11,7 +11,7 @@ import { Field, control } from "@/components/app/form-fields";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { swatchStyle } from "./swatch";
+import { swatchStyle } from "./swatch-style";
 
 const mm = (metres: string) => Math.round(Number.parseFloat(metres.replace(",", ".")) * 1_000);
 

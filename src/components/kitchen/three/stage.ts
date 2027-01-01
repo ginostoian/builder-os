@@ -3,7 +3,7 @@
  * changed, so it doesn't drain a phone. Nothing in here knows about React.
  */
 import {
-  ACESFilmicToneMapping, AmbientLight, BoxGeometry, Color, DirectionalLight, EdgesGeometry, Group, LineBasicMaterial, LineSegments, Mesh, PCFSoftShadowMap, PerspectiveCamera, Plane, PMREMGenerator,
+  ACESFilmicToneMapping, AmbientLight, BoxGeometry, Color, DirectionalLight, EdgesGeometry, Group, LineBasicMaterial, LineSegments, Mesh, PCFShadowMap, PerspectiveCamera, Plane, PMREMGenerator,
   PointLight, Raycaster, Scene, ShadowMaterial, PlaneGeometry, Vector2, Vector3, WebGLRenderer, type Object3D,
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -37,7 +37,7 @@ export type View = { id: string; label: string; from: Vector3; to: Vector3; fov:
 export class KitchenStage {
   private renderer: WebGLRenderer;
   private scene = new Scene();
-  private camera = new PerspectiveCamera(42, 1, 0.05, 120);
+  private camera = new PerspectiveCamera(42, 1, 0.15, 90);
   private controls: OrbitControls;
   private root = new Group();
   private walls = new Group();
@@ -58,6 +58,7 @@ export class KitchenStage {
   private openAll = false;
   private openIds = new Set<string>();
   private selected: string | null = null;
+  private ground!: Object3D;
   private down: { id: string | null; x: number; y: number; grab: Pt; plane: Plane; dragging: boolean; can: boolean } | null = null;
   private inside = false;
 
@@ -68,7 +69,7 @@ export class KitchenStage {
     r.toneMapping = ACESFilmicToneMapping;
     r.toneMappingExposure = 1.02;
     r.shadowMap.enabled = true;
-    r.shadowMap.type = PCFSoftShadowMap;
+    r.shadowMap.type = PCFShadowMap;
     r.shadowMap.autoUpdate = false;
     r.domElement.style.cssText = "display:block;width:100%;height:100%;touch-action:none;outline:none";
     host.appendChild(r.domElement);
@@ -97,6 +98,7 @@ export class KitchenStage {
     this.frame.visible = false;
     this.frame.renderOrder = 10;
     this.root.add(this.frame);
+    this.ground = ground;
     this.scene.add(ground, this.root);
 
     this.controls = new OrbitControls(this.camera, r.domElement);
@@ -375,11 +377,13 @@ export class KitchenStage {
   }
   look(v: View) {
     this.inside = v.inside;
+    // Looking straight down, a shadow beside the house is only confusing.
+    this.ground.visible = v.id !== "top";
     this.camera.fov = v.fov;
     this.camera.position.copy(v.from);
     // Tall phone screens need to stand further back.
     const aspect = this.camera.aspect;
-    if (!v.inside && aspect < 1.25) this.camera.position.sub(v.to).multiplyScalar(Math.min(2.1, 1.25 / aspect)).add(v.to);
+    if (!v.inside && aspect < 1.5) this.camera.position.sub(v.to).multiplyScalar(Math.min(2.1, 1.5 / aspect)).add(v.to);
     this.controls.target.copy(v.to);
     this.controls.maxDistance = v.inside ? 6 : 30;
     this.camera.updateProjectionMatrix();

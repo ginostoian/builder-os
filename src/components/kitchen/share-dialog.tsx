@@ -10,7 +10,8 @@ import { Field, control } from "@/components/app/form-fields";
 import { Button } from "@/components/ui/button";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { Swatch, swatchStyle } from "./swatch";
+import { Swatch } from "./swatch";
+import { swatchStyle } from "./swatch-style";
 
 export type Feedback = { id: string; name: string; message: string; style: StyleChange | null; createdAt: Date };
 export type Shared = { url: string; at: Date } | null;
@@ -24,7 +25,25 @@ const GROUPS: { id: keyof Finishes; label: string; max: number }[] = [
 const idOf = (x: { name: string; style?: string; colour: string }) => `${x.name}|${x.style ?? ""}|${x.colour}`;
 
 /** Turns on a private link, and says what the client may swap. */
-export function ShareKitchen({ planId, kitchen, range, share, shared, canPrice, beforeSend, onShared }: { planId: string; kitchen: Kitchen; range: KitchenRange | null; share: ShareSettings | null; shared: Shared; canPrice: boolean; beforeSend: () => Promise<boolean>; onShared: (s: Shared, settings: ShareSettings | null) => void }) {
+export function ShareKitchen({
+  planId,
+  kitchen,
+  range,
+  share,
+  shared,
+  canPrice,
+  beforeSend,
+  onShared,
+}: {
+  planId: string;
+  kitchen: Kitchen;
+  range: KitchenRange | null;
+  share: ShareSettings | null;
+  shared: Shared;
+  canPrice: boolean;
+  beforeSend: () => Promise<boolean>;
+  onShared: (s: Shared, settings: ShareSettings | null) => void;
+}) {
   const offer = finishesFor(kitchen.style, range);
   const [picked, setPicked] = useState<Record<keyof Finishes, Set<string>>>(() => {
     const from = (id: keyof Finishes) => new Set((share ? share.choices[id] : offer[id]).map(idOf));
@@ -79,7 +98,10 @@ export function ShareKitchen({ planId, kitchen, range, share, shared, canPrice, 
               </a>
             </Button>
           </div>
-          <p className="text-[12px] text-subtle">They see the kitchen as it was on {shared.at.toLocaleString("en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}. Press Update after you change it.</p>
+          <p className="text-[12px] text-subtle">
+            They see the kitchen as it was on {shared.at.toLocaleString("en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}. Press Update after you
+            change it.
+          </p>
         </div>
       )}
       <div className="flex flex-col gap-3">
@@ -89,35 +111,37 @@ export function ShareKitchen({ planId, kitchen, range, share, shared, canPrice, 
           const n = all.filter((x) => picked[g.id].has(idOf(x))).length;
           const set = (next: Set<string>) => setPicked({ ...picked, [g.id]: next });
           return (
-            <details key={g.id} className="rounded-xl px-3 py-2.5 shadow-ring">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
-                <label className="flex items-center gap-2.5" onClick={(e) => e.stopPropagation()}>
-                  <input type="checkbox" className="size-4 accent-(--brand)" checked={n > 0} onChange={(e) => set(new Set(e.target.checked ? all.map(idOf) : []))} />
-                  {g.label}
-                </label>
-                <span className="text-[12px] text-subtle">{n ? `${n} of ${all.length}, choose` : "Fixed"}</span>
-              </summary>
-              <div className={cn("mt-3 grid gap-2", g.id === "handles" ? "grid-cols-2" : "grid-cols-4 sm:grid-cols-5")}>
-                {all.map((x) => {
-                  const key = idOf(x);
-                  const on = picked[g.id].has(key);
-                  const toggle = () => {
-                    const next = new Set(picked[g.id]);
-                    if (on) next.delete(key);
-                    else next.add(key);
-                    set(next);
-                  };
-                  return g.id === "handles" ? (
-                    <label key={key} className="flex items-center gap-2">
-                      <input type="checkbox" className="size-4 accent-(--brand)" checked={on} onChange={toggle} />
-                      {range?.finishes.handles.length ? x.name : HANDLES.find((h) => h.id === x.style)?.label}
-                    </label>
-                  ) : (
-                    <Swatch key={key} look={swatchStyle(x)} name={x.name} caption={x.name} size={cn("h-8 w-full", !on && "opacity-25")} active={on} onClick={toggle} />
-                  );
-                })}
-              </div>
-            </details>
+            <div key={g.id} className="relative rounded-xl px-3 py-2.5 shadow-ring">
+              <label className="absolute left-3 top-2.5 flex items-center gap-2.5">
+                <input type="checkbox" className="size-4 accent-(--brand)" checked={n > 0} onChange={(e) => set(new Set(e.target.checked ? all.map(idOf) : []))} />
+                {g.label}
+              </label>
+              <details>
+                <summary aria-label={`Choose ${g.label.toLowerCase()}`} className="flex cursor-pointer list-none justify-end [&::-webkit-details-marker]:hidden">
+                  <span className="text-[12px] leading-5 text-subtle">{n ? `${n} of ${all.length}, choose` : "Fixed"}</span>
+                </summary>
+                <div className={cn("mt-3 grid gap-2", g.id === "handles" ? "grid-cols-2" : "grid-cols-4 sm:grid-cols-5")}>
+                  {all.map((x) => {
+                    const key = idOf(x);
+                    const on = picked[g.id].has(key);
+                    const toggle = () => {
+                      const next = new Set(picked[g.id]);
+                      if (on) next.delete(key);
+                      else next.add(key);
+                      set(next);
+                    };
+                    return g.id === "handles" ? (
+                      <label key={key} className="flex items-center gap-2">
+                        <input type="checkbox" className="size-4 accent-(--brand)" checked={on} onChange={toggle} />
+                        {range?.finishes.handles.length ? x.name : HANDLES.find((h) => h.id === x.style)?.label}
+                      </label>
+                    ) : (
+                      <Swatch key={key} look={swatchStyle(x)} name={x.name} caption={x.name} size={cn("h-8 w-full", !on && "opacity-25")} active={on} onClick={toggle} />
+                    );
+                  })}
+                </div>
+              </details>
+            </div>
           );
         })}
       </div>
@@ -131,10 +155,20 @@ export function ShareKitchen({ planId, kitchen, range, share, shared, canPrice, 
         </label>
       )}
       <Field label="Message to them (optional)">
-        <textarea className={cn(control, "h-auto min-h-[68px] py-2")} maxLength={1_000} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Have a look round and tell us which colours you like." />
+        <textarea
+          className={cn(control, "h-auto min-h-[68px] py-2")}
+          maxLength={1_000}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          placeholder="Have a look round and tell us which colours you like."
+        />
       </Field>
       <div className="flex flex-wrap items-center gap-2">
-        {error && <p role="alert" className="w-full text-danger">{error}</p>}
+        {error && (
+          <p role="alert" className="w-full text-danger">
+            {error}
+          </p>
+        )}
         {shared && (
           <Button
             variant="ghost"
@@ -164,7 +198,9 @@ export function KitchenReplies({ feedback, onUse }: { feedback: Feedback[]; onUs
     <div className="flex flex-col gap-4 text-[13px]">
       <div>
         <DialogTitle>Replies</DialogTitle>
-        <DialogDescription>{feedback.length ? "What people with the link have said and chosen." : "Nothing yet. Share the kitchen, and what your client says appears here."}</DialogDescription>
+        <DialogDescription>
+          {feedback.length ? "What people with the link have said and chosen." : "Nothing yet. Share the kitchen, and what your client says appears here."}
+        </DialogDescription>
       </div>
       {feedback.map((f) => (
         <article key={f.id} className="flex flex-col gap-2 rounded-xl p-3 shadow-ring">

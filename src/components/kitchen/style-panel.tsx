@@ -12,7 +12,8 @@ import { Chips, Size } from "@/components/floorplan/inspector";
 import { control } from "@/components/app/form-fields";
 import { cn } from "@/lib/utils";
 import { useKitchen, type KitchenEditor } from "./editor";
-import { Swatch, swatchStyle } from "./swatch";
+import { Swatch } from "./swatch";
+import { swatchStyle } from "./swatch-style";
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -163,7 +164,7 @@ export function StylePanel({ ed, ranges }: { ed: KitchenEditor; ranges: KitchenR
         </p>
       </Section>
       <Section title="Doors and drawers" hint={front.name}>
-        <Chips label="Change" options={PARTS.map((p) => ({ value: p.id as string, label: p.label }))} value={part} onChange={(v) => setPart(v as typeof part)} />
+        <Chips label="Change" options={PARTS.map((p) => ({ value: p.id as string, label: p.id === "base" && (s.fronts.wall ?? s.fronts.tall ?? s.fronts.island) ? "Base units" : p.label }))} value={part} onChange={(v) => setPart(v as typeof part)} />
         {part !== "base" && (
           <Toggle label="Same as the other doors" on={!s.fronts[part]} set={(on) => set({ fronts: { ...s.fronts, [part]: on ? undefined : { ...s.fronts.base } } })} />
         )}

@@ -138,6 +138,8 @@ function cabinet(u: Unit, k: Kitchen, m: Materials, ends: Side[], island: boolea
     const out = B + leg - FRONT - 2;
     const run = u.w - leg;
     for (const y of [0, u.h - SHEET]) bag.box(face, s < 0 ? L + leg - FRONT : L, y, out, run + FRONT, SHEET + 1, 2).box(face, s < 0 ? L + leg - FRONT - 2 : u.w / 2 - leg + FRONT, y, out, 2, SHEET + 1, u.d - leg + FRONT);
+    // A slim post where the two doors meet, so the cabinet doesn't show through the gap.
+    bag.box(face, s < 0 ? L + leg - FRONT - 12 : u.w / 2 - leg + FRONT, 2, out - 10, 12, u.h - 4, 12);
     bag.box(inside, L, 0, B, u.w, u.h, 8);
     bag.box(inside, s < 0 ? L : u.w / 2 - 8, 0, B, 8, u.h, u.d);
     bag.box(face, s < 0 ? u.w / 2 - SHEET : L, 0, B, SHEET, u.h, leg - FRONT);
@@ -151,7 +153,8 @@ function cabinet(u: Unit, k: Kitchen, m: Materials, ends: Side[], island: boolea
     bag.box(face, L, 0, edge, SHEET, u.h, 2).box(face, u.w / 2 - SHEET, 0, edge, SHEET, u.h, 2).box(face, L, 0, edge, u.w, SHEET, 2).box(face, L, u.h - SHEET, edge, u.w, SHEET, 2);
   }
   // The outsides take the door colour, so ends look finished when a wall is cut away.
-  if (t.corner !== "L") bag.box(face, L - 0.5, 0, B, 1, u.h, deep).box(face, u.w / 2 - 0.5, 0, B, 1, u.h, deep);
+  // They stop just short of the edges: two surfaces in the same place flicker.
+  if (t.corner !== "L") bag.box(face, L - 0.5, 2, B + 4, 1, u.h - 4, deep - 6).box(face, u.w / 2 - 0.5, 2, B + 4, 1, u.h - 4, deep - 6);
   for (const s of ends) bag.box(face, s === "l" ? L - 2 : u.w / 2 - 16, 0, B, SHEET, u.h, u.d - (t.corner === "L" ? u.d - legOf(u) : 0));
   if (island) bag.box(face, L, -k.heights.plinth, B - 14, u.w, u.h + k.heights.plinth, 14);
 

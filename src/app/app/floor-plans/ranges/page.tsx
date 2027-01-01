@@ -6,7 +6,7 @@ import { requirePermission, withSession } from "@/auth/session";
 import { Panel, ScreenTitle } from "@/components/app/app-shell";
 import { LiveAppShell } from "@/components/app/live-app-shell";
 import { RangeEditor } from "@/components/kitchen/range-editor";
-import { swatchStyle } from "@/components/kitchen/swatch";
+import { swatchStyle } from "@/components/kitchen/swatch-style";
 import { Button } from "@/components/ui/button";
 import { id as uuid } from "@/core/schemas";
 import { listRanges } from "@/db/kitchens";
@@ -55,7 +55,7 @@ export default async function RangesPage({ searchParams }: { searchParams: Promi
                         <span className="flex h-14 bg-muted">{looks.map((x, i) => <span key={i} className="flex-1" style={swatchStyle(x)} />)}</span>
                         <span className="block px-4 py-3">
                           <span className="block font-medium">{r.name}</span>
-                          <span className="block text-[12.5px] text-subtle">{[r.supplier, `${r.finishes.fronts.length} doors`, `${Object.keys(r.prices).length} prices`].filter(Boolean).join(" · ")}</span>
+                          <span className="block text-[12.5px] text-subtle">{[r.supplier, r.finishes.fronts.length === 1 ? "1 door" : `${r.finishes.fronts.length} doors`, `${Object.keys(r.prices).length} prices`].filter(Boolean).join(" · ")}</span>
                         </span>
                       </Link>
                     </li>

@@ -27,7 +27,7 @@ export default async function KitchenPage({ params, searchParams }: { params: Pr
   // What things cost only reaches the people who may see costs.
   const costs = can(session.role, "costs.view");
   return (
-    <LiveAppShell active="floorplans" crumbs={["Floor plans", `${plan.name}: kitchen`]}>
+    <LiveAppShell active="floorplans" crumbs={["Floor plans", plan.name]}>
       <KitchenPlanner
         key={plan.id}
         plan={{ id: plan.id, name: plan.name, clientId: plan.clientId, isTemplate: plan.isTemplate, revision: plan.revision, content: plan.content }}

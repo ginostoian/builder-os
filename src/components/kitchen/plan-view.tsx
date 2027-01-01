@@ -3,16 +3,17 @@
 import { useEffect, useRef } from "react";
 import { grow, inside, type Pt } from "@/core/floorplan/geometry";
 import { buildScene, planBounds } from "@/core/floorplan/scene";
-import { kitchenShapes } from "@/core/kitchen/symbols";
 import { footprint, outline, corners } from "@/core/kitchen/space";
 import { unitType } from "@/core/kitchen/catalogue";
 import { ShapesSvg } from "@/components/floorplan/plan-svg";
 import { useKitchen, type KitchenEditor } from "./editor";
+import { useSize } from "./use-size";
 
 /** The plan from above, where units can be dragged. */
 export function KitchenPlanView({ ed }: { ed: KitchenEditor }) {
   useKitchen(ed);
   const ref = useRef<HTMLDivElement>(null);
+  const size = useSize(ref);
   const drag = useRef<{ id: string; grab: Pt; x: number; y: number; on: boolean } | null>(null);
   const toPlan = (x: number, y: number): Pt | null => {
     const svg = ref.current?.querySelector("svg");
@@ -29,10 +30,10 @@ export function KitchenPlanView({ ed }: { ed: KitchenEditor }) {
   // The frame stays still while something's being dragged.
   const b = planBounds(ed.saved);
   if (!b) return <p className="flex size-full items-center justify-center text-subtle">Draw a room first.</p>;
-  const scale = Math.max(b.w / 900, b.h / 560);
-  const box = grow(b, 42 * scale);
+  const scale = Math.max(b.w / Math.max(160, size.w - 64), b.h / Math.max(160, size.h - 64));
+  const box = grow(b, 30 * scale);
   const doc = ed.doc;
-  const room = buildScene({ doc: { ...doc, kitchen: undefined }, dimensions: true, scale });
+  const room = buildScene({ doc, dimensions: true, scale });
   const unit = ed.unit;
   const at = (p: Pt) => {
     const order = (type: string) => (unitType(type).mount === "wall" ? 1 : 0);
@@ -67,7 +68,7 @@ export function KitchenPlanView({ ed }: { ed: KitchenEditor }) {
       }}
     >
       <ShapesSvg
-        shapes={[...room, ...kitchenShapes(doc), ...(unit ? [{ k: "poly" as const, pts: outlineOf(unit), closed: true, stroke: "accent" as const, width: 2.4 * scale }] : [])]}
+        shapes={[...room, ...(unit ? [{ k: "poly" as const, pts: outlineOf(unit), closed: true, stroke: "accent" as const, width: 2.4 * scale }] : [])]}
         box={box}
         scale={scale}
         className="size-full"

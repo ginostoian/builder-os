@@ -87,6 +87,17 @@ function draw(id: TextureId): HTMLCanvasElement {
 
 export type Mat = MeshStandardMaterial;
 
+/**
+ * Seen right at its edge, any surface reflects like a mirror, and on dark matt doors that left white specks along
+ * every gap. Rough surfaces get much less of it; gloss, steel and glass keep theirs.
+ */
+function matt(m: Mat) {
+  m.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace("#include <lights_physical_fragment>", "#include <lights_physical_fragment>\n  material.specularF90 = mix(1.0, 0.08, smoothstep(0.2, 0.45, roughnessFactor) * (1.0 - metalnessFactor));");
+  };
+  m.customProgramCacheKey = () => "matt";
+}
+
 /** Hands out materials, and keeps one of each so a whole run of doors shares it. */
 export class Materials {
   private made = new Map<string, Mat>();
@@ -125,6 +136,7 @@ export class Materials {
     const had = this.made.get(key);
     if (had) return had;
     const m = new MeshStandardMaterial({ color: new Color(hex), roughness: o.rough ?? 0.7, metalness: o.metal ?? 0 });
+    matt(m);
     if (isTexture(o.tex)) {
       m.map = this.texture(o.tex);
       m.userData.mm = TEXTURES[o.tex].mm;

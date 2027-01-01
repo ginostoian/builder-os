@@ -15,7 +15,8 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { cn } from "@/lib/utils";
 import { MoneyInput } from "./price-list";
 import { FrontPicker, HandlePicker } from "./style-panel";
-import { Swatch, swatchStyle } from "./swatch";
+import { Swatch } from "./swatch";
+import { swatchStyle } from "./swatch-style";
 
 const blank = emptyKitchen().style;
 type Kind = keyof Finishes;
@@ -200,7 +201,7 @@ export function RangeEditor({ range }: { range: KitchenRange | null }) {
             <details key={s.title} open={words.length > 0 || undefined} className="border-t border-line">
               <summary className="flex cursor-pointer justify-between gap-3 py-2.5 text-[13px] font-medium">
                 {s.title}
-                <span className="font-normal text-subtle">{s.rows.filter((x) => r.prices[x.key]).length || "No"} priced</span>
+                <span className="font-normal text-subtle">{s.rows.filter((x) => r.prices[x.key]).length || "None"} priced</span>
               </summary>
               <ul className="pb-3">
                 {s.rows.map((x) => (

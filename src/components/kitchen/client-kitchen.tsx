@@ -11,7 +11,8 @@ import { kitchenOf } from "@/core/kitchen/place";
 import { applyStyle, describeChange, isEmptyChange, resolvePicks, type PickId, type Picks, type ShareSettings } from "@/core/kitchen/share";
 import { formatGBP } from "@/core/money";
 import { cn } from "@/lib/utils";
-import { Swatch, swatchStyle } from "./swatch";
+import { Swatch } from "./swatch";
+import { swatchStyle } from "./swatch-style";
 import { KitchenViewer } from "./viewer";
 
 const field = "w-full rounded-xl bg-surface px-3.5 text-[15px] shadow-ring-input outline-none focus-visible:shadow-[0_0_0_1.5px_var(--ink)]";
@@ -30,8 +31,9 @@ export function ClientKitchen({ token, doc, choices, message, pricePence, compan
   const change = useMemo(() => resolvePicks(choices, picks), [choices, picks]);
   const shown = useMemo(() => (change && doc.kitchen ? { ...doc, kitchen: applyStyle(doc.kitchen, change) } : doc), [doc, change]);
   const picked = change && !isEmptyChange(change) ? describeChange(change) : [];
+  const split = Boolean(k.style.fronts.wall ?? k.style.fronts.tall ?? k.style.fronts.island);
   const has = (mount: string) => k.units.some((u) => unitType(u.type).mount === mount && !u.front);
-  const parts = ([["base", "All doors", true], ["wall", "Wall units", has("wall")], ["tall", "Tall units", has("tall")], ["island", "Island", k.units.some((u) => u.island)]] as const).filter((p) => p[2]);
+  const parts = ([["base", split ? "Base units" : "All doors", true], ["wall", "Wall units", has("wall")], ["tall", "Tall units", has("tall")], ["island", "Island", k.units.some((u) => u.island)]] as const).filter((p) => p[2]);
   const [part, setPart] = useState<"base" | "wall" | "tall" | "island">("base");
   const set = (id: PickId, i: number) => {
     setSent(false);
@@ -56,8 +58,8 @@ export function ClientKitchen({ token, doc, choices, message, pricePence, compan
   const grid = "grid grid-cols-4 gap-2.5";
   return (
     <div className="mx-auto grid w-full max-w-[1320px] gap-5 px-4 pb-12 sm:px-6 lg:grid-cols-[1fr_360px]">
-      <div className="flex min-w-0 flex-col gap-4">
-        <KitchenViewer doc={shown} className={cn("z-10 h-[52dvh] min-h-[320px] lg:sticky lg:top-4 lg:h-[calc(100dvh-170px)]", any && "max-lg:sticky max-lg:top-0")} />
+      <div className={cn("z-10 min-w-0 self-start lg:sticky lg:top-4", any && "sticky top-2")}>
+        <KitchenViewer doc={shown} className="h-[46dvh] min-h-[300px] lg:h-[calc(100dvh-120px)]" />
       </div>
       <div className="flex flex-col gap-4">
         {message && <p className="rounded-2xl bg-card p-5 text-[15px] leading-relaxed whitespace-pre-line shadow-ring">{message}</p>}

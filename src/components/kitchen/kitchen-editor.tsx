@@ -26,6 +26,7 @@ import { PriceList } from "./price-list";
 import { KitchenToQuote } from "./quote-dialog";
 import { KitchenReplies, ShareKitchen, type Feedback, type Shared } from "./share-dialog";
 import { StageView } from "./stage-view";
+import { useSize } from "./use-size";
 import { StylePanel } from "./style-panel";
 import { usePricing } from "./use-pricing";
 
@@ -34,21 +35,37 @@ type Side = "units" | "style";
 type Plan = { id: string; name: string; clientId: string | null; isTemplate: boolean; revision: number; content: PlanDoc };
 
 const IconButton = ({ label, className, ...props }: { label: string } & React.ComponentProps<"button">) => (
-  <button type="button" aria-label={label} title={label} className={cn("flex size-8 flex-none items-center justify-center rounded-lg text-ink-2 hover:bg-hover hover:text-ink disabled:opacity-35 [&_svg]:size-4", className)} {...props} />
+  <button
+    type="button"
+    aria-label={label}
+    title={label}
+    className={cn("flex size-8 flex-none items-center justify-center rounded-lg text-ink-2 hover:bg-hover hover:text-ink disabled:opacity-35 [&_svg]:size-4", className)}
+    {...props}
+  />
 );
 
 /** All the walls, one under another. */
 function WallsView({ ed }: { ed: KitchenEditor }) {
   useKitchen(ed);
+  const ref = useRef<HTMLDivElement>(null);
+  const { w } = useSize(ref);
   const views = wallViews(ed.doc, ed.kitchen);
-  if (!views.length) return <p className="flex size-full items-center justify-center px-8 text-center text-subtle">Add some units and each wall appears here, with its measurements.</p>;
   return (
-    <div className="size-full overflow-auto bg-surface-2 p-3 sm:p-5">
+    <div ref={ref} tabIndex={0} role="region" aria-label="Walls" className="size-full overflow-auto bg-surface-2 p-3 sm:p-5">
+      {!views.length && <p className="py-20 text-center text-subtle">Add some units and each wall appears here, with its measurements.</p>}
       <div className="mx-auto flex max-w-[980px] flex-col gap-4">
         {views.map((v) => (
           <figure key={v.id} className="rounded-xl bg-(--plan-paper) p-3 shadow-ring">
             <figcaption className="mb-1 text-[12.5px] font-medium">{v.label}</figcaption>
-            <WallSvg doc={ed.doc} k={ed.kitchen} view={v} selected={ed.selected} onPick={ed.select} className="block max-h-[430px] w-full" />
+            <WallSvg
+              doc={ed.doc}
+              k={ed.kitchen}
+              view={v}
+              selected={ed.selected}
+              onPick={ed.select}
+              width={Math.min(950, Math.max(260, w - 24))}
+              className="block max-h-[430px] w-full"
+            />
           </figure>
         ))}
       </div>
@@ -81,7 +98,12 @@ function Start({ ed }: { ed: KitchenEditor }) {
             )}
             <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {KITCHEN_LAYOUTS.map((l) => (
-                <button key={l.id} type="button" onClick={() => ed.commit(autoKitchen(ed.saved, ed.kitchen, l.id))} className="rounded-xl bg-card p-3 text-left shadow-ring hover:bg-hover">
+                <button
+                  key={l.id}
+                  type="button"
+                  onClick={() => ed.commit(autoKitchen(ed.saved, ed.kitchen, l.id))}
+                  className="rounded-xl bg-card p-3 text-left shadow-ring hover:bg-hover"
+                >
                   <span className="block text-[13px] font-medium">{l.label}</span>
                   <span className="mt-0.5 block text-[11.5px] leading-snug text-subtle">{l.hint}</span>
                 </button>
@@ -97,7 +119,27 @@ function Start({ ed }: { ed: KitchenEditor }) {
   );
 }
 
-export function KitchenPlanner({ plan, ranges, pricing: startPricing, share, shared: startShared, feedback, canPrice, showPrices, showReplies }: { plan: Plan; ranges: KitchenRange[]; pricing: Pricing; share: ShareSettings | null; shared: Shared; feedback: Feedback[]; /** May change prices and put things on quotes. */ canPrice: boolean; /** May see what things cost. */ showPrices: boolean; showReplies: boolean }) {
+export function KitchenPlanner({
+  plan,
+  ranges,
+  pricing: startPricing,
+  share,
+  shared: startShared,
+  feedback,
+  canPrice,
+  showPrices,
+  showReplies,
+}: {
+  plan: Plan;
+  ranges: KitchenRange[];
+  pricing: Pricing;
+  share: ShareSettings | null;
+  shared: Shared;
+  feedback: Feedback[];
+  /** May change prices and put things on quotes. */ canPrice: boolean;
+  /** May see what things cost. */ showPrices: boolean;
+  showReplies: boolean;
+}) {
   const router = useRouter();
   const [ed] = useState(() => new KitchenEditor(plan.content));
   useKitchen(ed);
@@ -121,7 +163,7 @@ export function KitchenPlanner({ plan, ranges, pricing: startPricing, share, sha
   const flushAll = async () => (await Promise.all([flush(), canPrice ? prices.flush() : true])).every(Boolean);
   const leave = async (href: string) => {
     // A full page load, so the next page starts from what was just saved.
-     
+
     if (await flushAll()) window.location.href = href;
     else setMessage("The kitchen hasn't saved yet. Check your connection and try again.");
   };
@@ -166,7 +208,9 @@ export function KitchenPlanner({ plan, ranges, pricing: startPricing, share, sha
     });
   const trouble = state.status === "conflict" || state.status === "failed";
   const unit = ed.unit;
-  const inspector = <KitchenInspector ed={ed} ranges={ranges} parts={parts} markupBps={prices.pricing.markupBps} showPrices={showPrices} onPrices={() => (setView("list"), setSheet(null))} />;
+  const inspector = (
+    <KitchenInspector ed={ed} ranges={ranges} parts={parts} markupBps={prices.pricing.markupBps} showPrices={showPrices} onPrices={() => (setView("list"), setSheet(null))} />
+  );
   const views: { id: View; label: string }[] = [
     { id: "3d", label: "3D" },
     { id: "plan", label: "Plan" },
@@ -240,7 +284,13 @@ export function KitchenPlanner({ plan, ranges, pricing: startPricing, share, sha
         <aside aria-label="Units and style" className="flex w-[264px] flex-none flex-col border-r border-hairline bg-surface max-lg:hidden">
           <div className="grid grid-cols-2 gap-1 border-b border-line p-2" role="group" aria-label="Show">
             {(["units", "style"] as const).map((s) => (
-              <button key={s} type="button" aria-pressed={side === s} onClick={() => setSide(s)} className={cn("h-8 rounded-lg text-[12.5px] font-medium", side === s ? "bg-ink text-on-ink" : "text-ink-2 hover:bg-hover")}>
+              <button
+                key={s}
+                type="button"
+                aria-pressed={side === s}
+                onClick={() => setSide(s)}
+                className={cn("h-8 rounded-lg text-[12.5px] font-medium", side === s ? "bg-ink text-on-ink" : "text-ink-2 hover:bg-hover")}
+              >
                 {s === "units" ? "Units" : "Style"}
               </button>
             ))}
@@ -251,13 +301,23 @@ export function KitchenPlanner({ plan, ranges, pricing: startPricing, share, sha
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="flex h-11 flex-none items-center gap-1 border-b border-line px-3" role="group" aria-label="View">
             {views.map((v) => (
-              <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => setView(v.id)} className={cn("h-8 rounded-lg px-3 text-[12.5px] font-medium", view === v.id ? "bg-muted text-ink" : "text-ink-2 hover:bg-hover")}>
+              <button
+                key={v.id}
+                type="button"
+                aria-pressed={view === v.id}
+                onClick={() => setView(v.id)}
+                className={cn("h-8 rounded-lg px-3 text-[12.5px] font-medium", view === v.id ? "bg-muted text-ink" : "text-ink-2 hover:bg-hover")}
+              >
                 {v.label}
               </button>
             ))}
-            <button type="button" onClick={() => void leave(`/app/floor-plans/${plan.id}`)} className="ml-auto flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12.5px] text-ink-2 hover:bg-hover hover:text-ink">
+            <button
+              type="button"
+              onClick={() => void leave(`/app/floor-plans/${plan.id}`)}
+              className="ml-auto flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12.5px] text-ink-2 hover:bg-hover hover:text-ink"
+            >
               <Ruler className="size-3.5" />
-              Walls, doors and windows
+              Edit the room
             </button>
           </div>
           <div ref={box} data-kitchen-view className="relative min-h-0 flex-1 overflow-hidden">
@@ -280,7 +340,17 @@ export function KitchenPlanner({ plan, ranges, pricing: startPricing, share, sha
             )}
             {view === "plan" && <KitchenPlanView ed={ed} />}
             {view === "walls" && <WallsView ed={ed} />}
-            {view === "list" && <PriceList parts={parts} pricing={prices.pricing} onChange={prices.update} range={range} canPrice={canPrice && showPrices} showPrices={showPrices} error={prices.error} />}
+            {view === "list" && (
+              <PriceList
+                parts={parts}
+                pricing={prices.pricing}
+                onChange={prices.update}
+                range={range}
+                canPrice={canPrice && showPrices}
+                showPrices={showPrices}
+                error={prices.error}
+              />
+            )}
             <Start ed={ed} />
           </div>
         </div>
@@ -305,7 +375,12 @@ export function KitchenPlanner({ plan, ranges, pricing: startPricing, share, sha
               ["info", "Overview", Ruler],
             ] as const
           ).map(([id, label, Icon]) => (
-            <button key={id} type="button" onClick={() => (id === "info" && ed.select(null), setSheet(id))} className="flex h-12 items-center justify-center gap-2 text-[12.5px] font-medium text-ink-2">
+            <button
+              key={id}
+              type="button"
+              onClick={() => (id === "info" && ed.select(null), setSheet(id))}
+              className="flex h-12 items-center justify-center gap-2 text-[12.5px] font-medium text-ink-2"
+            >
               <Icon className="size-4" />
               {label}
             </button>
@@ -314,7 +389,11 @@ export function KitchenPlanner({ plan, ranges, pricing: startPricing, share, sha
       </div>
 
       <Dialog open={sheet !== null} onOpenChange={(open) => !open && setSheet(null)}>
-        <DialogContent className={cn("flex flex-col p-0 pt-4 lg:hidden", sheet === "style" ? "top-auto bottom-3 h-[56dvh] translate-y-0" : "h-[76dvh]")} aria-describedby={undefined} onOpenAutoFocus={(e) => e.preventDefault()}>
+        <DialogContent
+          className={cn("flex flex-col p-0 pt-4 lg:hidden", sheet === "style" ? "top-auto bottom-3 h-[56dvh] translate-y-0" : "h-[76dvh]")}
+          aria-describedby={undefined}
+          onOpenAutoFocus={(e) => e.preventDefault()}
+        >
           <DialogTitle className="px-4">{sheet === "units" ? "Add units" : sheet === "style" ? "Style" : "Overview"}</DialogTitle>
           {sheet === "units" && <UnitPalette ed={ed} onPick={() => setSheet(null)} />}
           {sheet === "style" && <StylePanel ed={ed} ranges={ranges} />}
@@ -325,7 +404,18 @@ export function KitchenPlanner({ plan, ranges, pricing: startPricing, share, sha
       <Dialog open={dialog !== null} onOpenChange={(open) => !open && setDialog(null)}>
         <DialogContent className="max-w-[560px]">
           {dialog === "quote" && <KitchenToQuote plan={plan} parts={parts} markupBps={prices.pricing.markupBps} beforeSend={flushAll} />}
-          {dialog === "share" && <ShareKitchen planId={plan.id} kitchen={k} range={range} share={shared.settings} shared={shared.link} canPrice={canPrice && showPrices} beforeSend={flushAll} onShared={(link, settings) => setShared({ link, settings: settings ?? shared.settings })} />}
+          {dialog === "share" && (
+            <ShareKitchen
+              planId={plan.id}
+              kitchen={k}
+              range={range}
+              share={shared.settings}
+              shared={shared.link}
+              canPrice={canPrice && showPrices}
+              beforeSend={flushAll}
+              onShared={(link, settings) => setShared({ link, settings: settings ?? shared.settings })}
+            />
+          )}
           {dialog === "replies" && (
             <KitchenReplies
               feedback={feedback}

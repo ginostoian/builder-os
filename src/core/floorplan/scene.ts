@@ -7,6 +7,7 @@ import { add, angleOf, boxOf, formatArea, grow, inside, lerp, mul, normal, rotat
 import type { Item, Opening, PlanDoc, Wall } from "./plan";
 import { findRooms, type Room } from "./rooms";
 import { shapesBox, type Shape } from "./shapes";
+import { outline } from "@/core/kitchen/space";
 import { kitchenPoints, kitchenShapes } from "@/core/kitchen/symbols";
 import { insideLength, wallDir, wallOutline } from "./walls";
 
@@ -49,8 +50,20 @@ function wallShape(w: Wall, all: Wall[]): Shape {
   return { k: "poly", pts, closed: true, fill: w.kind === "new" ? "new" : "wall", stroke: w.kind === "new" ? "new" : "wall", width: 2 };
 }
 
-const roomText = (r: Room, scale: number): Shape[] => {
-  const at = r.label ?? r.centre;
+/** The nearest place to `at` where a few lines of text don't land on a kitchen unit. */
+function clearOf(at: Pt, doc: PlanDoc, r: Room, scale: number): Pt {
+  const units = doc.kitchen?.units.filter((u) => u.type !== "stool").map(outline) ?? [];
+  const free = (p: Pt) => {
+    const spots = [0, 18, 34].flatMap((y) => [-45, 0, 45].map((x) => ({ x: p.x + x * scale, y: p.y + y * scale })));
+    return spots.every((q) => inside(q, r.outline) && !units.some((u) => inside(q, u)));
+  };
+  if (!units.length || free(at)) return at;
+  for (let d = 100; d < 3_000; d += 100) for (const [x, y] of [[0, 1], [0, -1], [-1, 0], [1, 0]]) if (free({ x: at.x + x * d, y: at.y + y * d })) return { x: at.x + x * d, y: at.y + y * d };
+  return at;
+}
+
+const roomText = (r: Room, scale: number, doc: PlanDoc): Shape[] => {
+  const at = clearOf(r.label ?? r.centre, doc, r, scale);
   const b = boxOf(r.outline)!;
   const size = formatArea(r.area);
   // A rectangular room's length and width say more than its area, when there's space for both.
@@ -105,7 +118,7 @@ export const LAYERS: Layer[] = [
     label: "Names",
     build: ({ doc, rooms, scale }) => {
       const used = new Set(rooms.map((r) => r.label?.id));
-      return [...rooms.flatMap((r) => roomText(r, scale)), ...doc.labels.filter((l) => !used.has(l.id)).map((l): Shape => ({ k: "text", x: l.x, y: l.y, text: l.text, px: 13, tone: "text", bold: true, halo: true }))];
+      return [...rooms.flatMap((r) => roomText(r, scale, doc)), ...doc.labels.filter((l) => !used.has(l.id)).map((l): Shape => ({ k: "text", x: l.x, y: l.y, text: l.text, px: 13, tone: "text", bold: true, halo: true }))];
     },
   },
 ];
