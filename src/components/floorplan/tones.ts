@@ -5,6 +5,7 @@ export const TONE_VAR: Record<Tone, string> = {
   wall: "--plan-wall",
   new: "--plan-new",
   remove: "--plan-remove",
+  danger: "--danger",
   line: "--plan-line",
   soft: "--plan-soft",
   fill: "--plan-fill",

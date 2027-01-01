@@ -4,7 +4,10 @@ import type { Pt } from "@/core/floorplan/geometry";
 import type { PlanDoc } from "@/core/floorplan/plan";
 import type { Kitchen, Unit } from "@/core/kitchen/model";
 import { addUnit, duplicateUnit, kitchenOf, newUnit, patchUnit, placeUnit, removeUnits, withUnits } from "@/core/kitchen/place";
-import { edgesOf, type Edge } from "@/core/kitchen/space";
+import { fitInto, tooNarrow, widestSpace, type Fix } from "@/core/kitchen/fixes";
+import { name } from "@/core/kitchen/checks";
+import { unitType } from "@/core/kitchen/catalogue";
+import { edgeBehind, edgesOf, type Edge } from "@/core/kitchen/space";
 
 const HISTORY = 200;
 
@@ -19,6 +22,8 @@ export class KitchenEditor {
   private edgeCache: { walls: unknown; openings: unknown; edges: Edge[] } | null = null;
   version = 0;
   selected: string | null = null;
+  /** Why the last thing didn't go where it was put, and what would make it fit. */
+  notice: { text: string; fix: Fix | null } | null = null;
   /** Whichever view is showing tells us where on the floor a point on screen is. */
   pointer: ((x: number, y: number) => Pt | null) | null = null;
   setPointer(fn: KitchenEditor["pointer"]) {
@@ -68,6 +73,7 @@ export class KitchenEditor {
   /** One undo step. Changes with the same key in a row, such as dragging a colour slider, count as one. */
   commitDoc(doc: PlanDoc, key = "") {
     this.live = null;
+    this.notice = null;
     if (doc !== this.committed) {
       if (!key || key !== this.lastKey) this.past = [...this.past.slice(-HISTORY), this.committed];
       this.committed = doc;
@@ -82,6 +88,7 @@ export class KitchenEditor {
   }
   preview(k: Kitchen | null) {
     this.live = k && { ...this.committed, kitchen: k };
+    this.notice = null;
     this.changed();
   }
   private jump(from: PlanDoc[], to: PlanDoc[]) {
@@ -90,6 +97,7 @@ export class KitchenEditor {
     to.push(this.committed);
     this.committed = doc;
     this.live = null;
+    this.notice = null;
     this.lastKey = "";
     for (const fn of this.keepers) fn();
     this.changed();
@@ -102,6 +110,14 @@ export class KitchenEditor {
     this.selected = id;
     this.changed();
   };
+  dismiss = () => {
+    this.notice = null;
+    this.changed();
+  };
+  private say(text: string, fix: Fix | null = null) {
+    this.notice = { text, fix };
+    this.changed();
+  }
   patch(id: string, change: Partial<Unit>, key = "") {
     this.commit(patchUnit(kitchenOf(this.committed), id, change), key);
   }
@@ -126,16 +142,26 @@ export class KitchenEditor {
     const k = kitchenOf(this.committed);
     const u = addUnit(this.committed, k, newUnit(k, type, this.committed.settings.ceiling), this.unit ?? undefined);
     this.selected = u.id;
-    this.commit(withUnits(k, [...k.units, u]));
+    const full = withUnits(k, [...k.units, u]);
+    this.commit(full);
+    const t = unitType(type);
+    if (["stool", "hood-island"].includes(type) || t.layout === "panel" || edgeBehind(this.edges, u) || this.edges.length === 0) return;
+    // Beside an island unit is where it was meant to go.
+    if (k.units.some((x) => x.island && Math.hypot(x.x - u.x, x.y - u.y) < (x.w + u.w) / 2 + 300)) return;
+    const space = widestSpace(this.committed, k, u, this.edges);
+    this.say(`There's no ${u.w} mm space on the walls for the ${name(u)}, so it's in the middle of the room.${space >= 100 ? ` The widest space left is ${space} mm.` : ""}`);
   }
 
   // ── Dragging, from any view ───────────────────────────────────────────────
   private fresh: Unit | null = null;
+  /** What's being dragged, and where it's been asked to go. */
+  private aim: { id: string; at: Pt } | null = null;
   drag(id: string, to: Pt) {
     const k = kitchenOf(this.committed);
     const u = k.units.find((x) => x.id === id);
     if (!u) return;
     this.selected = id;
+    this.aim = { id, at: to };
     this.preview(patchUnit(k, id, placeUnit(this.committed, k, u, to, this.edges)));
   }
   dragNew(type: string, at: Pt | null) {
@@ -144,11 +170,21 @@ export class KitchenEditor {
     this.fresh = this.fresh?.type === type ? this.fresh : newUnit(k, type, this.committed.settings.ceiling);
     const u = placeUnit(this.committed, k, this.fresh, at, this.edges);
     this.selected = u.id;
+    this.aim = { id: u.id, at };
     this.preview(withUnits(k, [...k.units, u]));
   }
   drop() {
     this.fresh = null;
-    if (this.live) this.commitDoc(this.live);
+    const aim = this.aim;
+    this.aim = null;
+    if (!this.live) return;
+    this.commitDoc(this.live);
+    const k = kitchenOf(this.committed);
+    const u = aim && k.units.find((x) => x.id === aim.id);
+    const small = u && tooNarrow(this.committed, k, u, aim.at, this.edges);
+    if (!small) return;
+    const where = edgeBehind(this.edges, u) ? "so it's gone in the nearest place it fits" : "so it's standing in the room";
+    this.say(`That space is ${small.space} mm wide and the ${name(u)} is ${u.w} mm, ${where}.`, fitInto(k, u, small.e, small.f));
   }
 }
 

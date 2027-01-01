@@ -2,14 +2,15 @@
 
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, FileSpreadsheet, LayoutGrid, MessageSquareText, Palette as PaletteIcon, Printer, Redo2, Ruler, Share2, Undo2, X } from "lucide-react";
+import { ChevronLeft, CircleAlert, CircleCheck, FileSpreadsheet, LayoutGrid, MessageSquareText, Palette as PaletteIcon, Printer, Redo2, Ruler, Share2, Undo2, X } from "lucide-react";
 import { copyFloorPlanAction } from "@/app/app/floor-plans/actions";
 import { saveKitchenAction } from "@/app/app/floor-plans/kitchen-actions";
 import type { PlanDoc } from "@/core/floorplan/plan";
 import { wallViews } from "@/core/kitchen/elevation";
 import { autoKitchen, KITCHEN_LAYOUTS, layoutNeedsRoom } from "@/core/kitchen/layouts";
 import { partsOf, priceParts, type Pricing } from "@/core/kitchen/parts";
-import { convertible, fromItems, hasKitchen, nudge } from "@/core/kitchen/place";
+import { checkKitchen } from "@/core/kitchen/checks";
+import { convertible, fromItems, hasKitchen, kitchenOf, nudge } from "@/core/kitchen/place";
 import { turn } from "@/core/floorplan/geometry";
 import { applyStyle, type KitchenRange, type ShareSettings } from "@/core/kitchen/share";
 import { SaveStatus } from "@/components/app/save-status";
@@ -21,6 +22,7 @@ import { KitchenEditor, useKitchen } from "./editor";
 import { WallSvg } from "./elevation-svg";
 import { KitchenInspector } from "./inspector";
 import { UnitPalette } from "./palette";
+import { DropNotice, problemCount } from "./problems";
 import { KitchenPlanView } from "./plan-view";
 import { PriceList } from "./price-list";
 import { KitchenToQuote } from "./quote-dialog";
@@ -160,6 +162,14 @@ export function KitchenPlanner({
   const range = ranges.find((r) => r.id === k.rangeId) ?? null;
   const parts = useMemo(() => (saved.kitchen ? priceParts(partsOf(saved, saved.kitchen), prices.pricing.prices, range?.prices) : []), [saved, prices.pricing, range]);
   const empty = !k.units.length;
+  const checks = useMemo(() => checkKitchen(saved, kitchenOf(saved)), [saved]);
+  const problems = useMemo(() => checks.filter((c) => c.serious), [checks]);
+  const wrong = useMemo(() => [...new Set(problems.flatMap((c) => c.units))], [problems]);
+  const showProblems = () => {
+    setDialog(null);
+    ed.select(null);
+    if (window.matchMedia("(max-width: 1023px)").matches) setSheet("info");
+  };
   const flushAll = async () => (await Promise.all([flush(), canPrice ? prices.flush() : true])).every(Boolean);
   const leave = async (href: string) => {
     // A full page load, so the next page starts from what was just saved.
@@ -209,7 +219,7 @@ export function KitchenPlanner({
   const trouble = state.status === "conflict" || state.status === "failed";
   const unit = ed.unit;
   const inspector = (
-    <KitchenInspector ed={ed} ranges={ranges} parts={parts} markupBps={prices.pricing.markupBps} showPrices={showPrices} onPrices={() => (setView("list"), setSheet(null))} />
+    <KitchenInspector ed={ed} checks={checks} ranges={ranges} parts={parts} markupBps={prices.pricing.markupBps} showPrices={showPrices} onPrices={() => (setView("list"), setSheet(null))} />
   );
   const views: { id: View; label: string }[] = [
     { id: "3d", label: "3D" },
@@ -311,13 +321,26 @@ export function KitchenPlanner({
                 {v.label}
               </button>
             ))}
+            {!empty && (
+              <button
+                type="button"
+                onClick={showProblems}
+                aria-label={problems.length ? `${problemCount(problems.length)}, show them` : "Everything fits, show the checks"}
+                className={cn("ml-auto flex h-7 flex-none items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium", problems.length ? "bg-danger-soft text-danger" : "text-ink-2 hover:bg-hover")}
+              >
+                {problems.length ? <CircleAlert className="size-3.5" /> : <CircleCheck className="size-3.5 text-success" />}
+                <span className="sm:hidden">{problems.length || ""}</span>
+                <span className="max-sm:hidden">{problems.length ? problemCount(problems.length) : "Everything fits"}</span>
+              </button>
+            )}
             <button
               type="button"
+              aria-label="Edit the room"
               onClick={() => void leave(`/app/floor-plans/${plan.id}`)}
-              className="ml-auto flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12.5px] text-ink-2 hover:bg-hover hover:text-ink"
+              className={cn("flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12.5px] text-ink-2 hover:bg-hover hover:text-ink", empty && "ml-auto")}
             >
               <Ruler className="size-3.5" />
-              Edit the room
+              <span className="max-sm:hidden">Edit the room</span>
             </button>
           </div>
           <div ref={box} data-kitchen-view className="relative min-h-0 flex-1 overflow-hidden">
@@ -325,6 +348,7 @@ export function KitchenPlanner({
               <StageView
                 doc={doc}
                 selected={ed.selected}
+                problems={wrong}
                 hint="Drag a unit to move it, or the room to turn it. Double-click opens the doors."
                 onReady={(s) => {
                   ed.setPointer(s && ((x, y) => s.floorAt(x, y)));
@@ -338,7 +362,7 @@ export function KitchenPlanner({
                 }}
               />
             )}
-            {view === "plan" && <KitchenPlanView ed={ed} />}
+            {view === "plan" && <KitchenPlanView ed={ed} problems={wrong} />}
             {view === "walls" && <WallsView ed={ed} />}
             {view === "list" && (
               <PriceList
@@ -351,6 +375,7 @@ export function KitchenPlanner({
                 error={prices.error}
               />
             )}
+            {view !== "list" && <DropNotice ed={ed} />}
             <Start ed={ed} />
           </div>
         </div>
@@ -403,7 +428,7 @@ export function KitchenPlanner({
 
       <Dialog open={dialog !== null} onOpenChange={(open) => !open && setDialog(null)}>
         <DialogContent className="max-w-[560px]">
-          {dialog === "quote" && <KitchenToQuote plan={plan} parts={parts} markupBps={prices.pricing.markupBps} beforeSend={flushAll} />}
+          {dialog === "quote" && <KitchenToQuote plan={plan} parts={parts} markupBps={prices.pricing.markupBps} problems={problems} onShow={showProblems} beforeSend={flushAll} />}
           {dialog === "share" && (
             <ShareKitchen
               planId={plan.id}
@@ -412,6 +437,8 @@ export function KitchenPlanner({
               share={shared.settings}
               shared={shared.link}
               canPrice={canPrice && showPrices}
+              problems={problems}
+              onShow={showProblems}
               beforeSend={flushAll}
               onShared={(link, settings) => setShared({ link, settings: settings ?? shared.settings })}
             />

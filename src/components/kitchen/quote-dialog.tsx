@@ -8,12 +8,14 @@ import { quoteRef } from "@/core/quote";
 import { formatGBP } from "@/core/money";
 import { QUOTE_DETAIL, totals, type PricedPart, type QuoteDetail } from "@/core/kitchen/parts";
 import { Field, control } from "@/components/app/form-fields";
+import type { Check } from "@/core/kitchen/checks";
+import { CheckedFirst } from "./problems";
 import { Button } from "@/components/ui/button";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 type Plan = { id: string; name: string; clientId: string | null };
 
-export function KitchenToQuote({ plan, parts, markupBps, beforeSend }: { plan: Plan; parts: PricedPart[]; markupBps: number; beforeSend: () => Promise<boolean> }) {
+export function KitchenToQuote({ plan, parts, markupBps, problems, onShow, beforeSend }: { plan: Plan; parts: PricedPart[]; markupBps: number; problems: Check[]; onShow: () => void; beforeSend: () => Promise<boolean> }) {
   const [options, setOptions] = useState<PlanQuoteOptions | null>(null);
   const [failed, setFailed] = useState("");
   useEffect(() => {
@@ -31,12 +33,12 @@ export function KitchenToQuote({ plan, parts, markupBps, beforeSend }: { plan: P
         <DialogTitle>Add the kitchen to a quote</DialogTitle>
         <DialogDescription>Uses the prices from your list, with your markup on top.</DialogDescription>
       </div>
-      {options ? <Form plan={plan} parts={parts} markupBps={markupBps} options={options} beforeSend={beforeSend} /> : <p role={failed ? "alert" : "status"} className={failed ? "text-danger" : "text-subtle"}>{failed || "Loading your quotes…"}</p>}
+      {options ? <Form plan={plan} parts={parts} markupBps={markupBps} problems={problems} onShow={onShow} options={options} beforeSend={beforeSend} /> : <p role={failed ? "alert" : "status"} className={failed ? "text-danger" : "text-subtle"}>{failed || "Loading your quotes…"}</p>}
     </div>
   );
 }
 
-function Form({ plan, parts, markupBps, options, beforeSend }: { plan: Plan; parts: PricedPart[]; markupBps: number; options: PlanQuoteOptions; beforeSend: () => Promise<boolean> }) {
+function Form({ plan, parts, markupBps, problems, onShow, options, beforeSend }: { plan: Plan; parts: PricedPart[]; markupBps: number; problems: Check[]; onShow: () => void; options: PlanQuoteOptions; beforeSend: () => Promise<boolean> }) {
   const router = useRouter();
   const sum = totals(parts, markupBps);
   const unpriced = sum.unpriced === parts.length;
@@ -45,6 +47,7 @@ function Form({ plan, parts, markupBps, options, beforeSend }: { plan: Plan; par
   const [title, setTitle] = useState(plan.name);
   const [detail, setDetail] = useState<QuoteDetail>(unpriced ? "items" : "groups");
   const [attach, setAttach] = useState(true);
+  const [checked, setChecked] = useState(false);
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
   return (
@@ -67,6 +70,7 @@ function Form({ plan, parts, markupBps, options, beforeSend }: { plan: Plan; par
         });
       }}
     >
+      <CheckedFirst problems={problems} ok={checked} onOk={setChecked} onShow={onShow} />
       <Field label="Quote">
         <select className={control} value={quoteId} onChange={(e) => setQuoteId(e.target.value)}>
           <option value="">A new quote</option>
@@ -115,7 +119,7 @@ function Form({ plan, parts, markupBps, options, beforeSend }: { plan: Plan; par
       </p>
       <div className="flex items-center gap-3">
         {error && <p role="alert" className="flex-1 text-danger">{error}</p>}
-        <Button type="submit" disabled={pending} className="ml-auto">
+        <Button type="submit" disabled={pending || (problems.length > 0 && !checked)} className="ml-auto">
           {pending ? "Adding…" : quoteId ? "Add to the quote" : "Create the quote"}
         </Button>
       </div>

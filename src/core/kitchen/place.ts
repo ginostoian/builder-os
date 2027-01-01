@@ -2,15 +2,18 @@
 import { add, dist, rotate, round, sub, turn, type Pt } from "@/core/floorplan/geometry";
 import { newKey, type PlanDoc } from "@/core/floorplan/plan";
 import { findRooms } from "@/core/floorplan/rooms";
+import { wallOutline } from "@/core/floorplan/walls";
 import { topType, unitType } from "./catalogue";
 import { LOOKS, CARCASSES } from "./finishes";
 import { DEFAULT_HEIGHTS, KITCHEN_LIMITS, type Kitchen, type Unit } from "./model";
-import { against, along, clash, edgeBehind, edgesOf, freeAlong, outline, spanOf, turnOf, worktopTop, type Edge } from "./space";
+import { against, along, clash, corners, edgeBehind, edgesOf, footprint, freeAlong, outline, overlaps, spanOf, turnOf, worktopTop, type Edge } from "./space";
 
 /** How close to a wall a unit jumps to it. */
 const REACH = 450;
 /** How close to a neighbour or corner it slides up to it. */
 const TOUCH = 130;
+/** Rounding to whole millimetres can lose this much. Any tighter and it really doesn't fit. */
+export const SNUG = 1.5;
 
 export function emptyKitchen(look = LOOKS[0]): Kitchen {
   return {
@@ -48,10 +51,10 @@ function handed(u: Unit, e: Edge, s: number): Unit {
 }
 
 /** The nearest spot along one wall where it fits, or null. Ends of free stretches pull it in. */
-function fitAlong(doc: PlanDoc, k: Kitchen, e: Edge, u: Unit, s: number, touch = TOUCH): { s: number; moved: number } | null {
+export function fitAlong(doc: PlanDoc, k: Kitchen, e: Edge, u: Unit, s: number, touch = TOUCH): { s: number; moved: number } | null {
   let best: { s: number; moved: number } | null = null;
   for (const f of freeAlong(doc, k, e, spanOf(k, u), u.d, u.id)) {
-    if (f.to - f.from < u.w - 3) continue;
+    if (f.to - f.from < u.w - SNUG) continue;
     const lo = f.from + u.w / 2;
     const hi = Math.max(lo, f.to - u.w / 2);
     let at = Math.min(hi, Math.max(lo, s));
@@ -62,7 +65,7 @@ function fitAlong(doc: PlanDoc, k: Kitchen, e: Edge, u: Unit, s: number, touch =
   }
   return best;
 }
-const onWall = (e: Edge, u: Unit, s: number): Unit => ({ ...handed(u, e, s), ...round(against(e, s, u.d)), r: turnOf(e), island: undefined });
+export const onWall = (e: Edge, u: Unit, s: number): Unit => ({ ...handed(u, e, s), ...round(against(e, s, u.d)), r: turnOf(e), island: undefined });
 
 /**
  * Where a unit goes when it's dropped at `p` (its centre): flush against the nearest wall, up to its neighbours, or
@@ -75,10 +78,13 @@ export function placeUnit(doc: PlanDoc, k: Kitchen, u: Unit, p: Pt, edges: Edge[
       .map((e) => ({ e, at: along(e, p) }))
       .filter(({ e, at }) => at.out > -300 && at.s > -REACH && at.s < e.length + REACH && at.out - u.d / 2 < REACH)
       .sort((a, b) => Math.abs(a.at.out - u.d / 2) - Math.abs(b.at.out - u.d / 2));
-    for (const { e, at } of near) {
-      const fit = fitAlong(doc, k, e, u, at.s);
-      if (fit && fit.moved < 1_000) return onWall(e, u, fit.s);
-    }
+    const fits = near.flatMap(({ e, at }) => { const fit = fitAlong(doc, k, e, u, at.s); return fit ? [{ e, ...fit }] : []; });
+    const close = fits.find((f) => f.moved < 1_000);
+    if (close) return onWall(close.e, u, close.s);
+    // Nowhere near here: further along is still better than on top of something.
+    const here = { ...u, ...round(p) };
+    const far = [...fits].sort((a, b) => a.moved - b.moved)[0];
+    if (far && (throughWall(doc, edges, here) || k.units.some((x) => x.id !== u.id && clash(k, here, x)))) return onWall(far.e, u, far.s);
     if (t.mount === "wall" && near.length) return onWall(near[0].e, u, Math.max(u.w / 2, Math.min(near[0].e.length - u.w / 2, near[0].at.s)));
   }
   const free: Unit = { ...u, ...round({ x: Math.round(p.x / 10) * 10, y: Math.round(p.y / 10) * 10 }), ...(t.mount === "base" && { island: true }) };
@@ -180,14 +186,16 @@ export function resizeUnit(doc: PlanDoc, k: Kitchen, id: string, size: Partial<P
 export function hitsSomething(doc: PlanDoc, k: Kitchen, ids: string[], edges = edgesOf(doc)): boolean {
   return ids.some((id) => {
     const u = k.units.find((x) => x.id === id);
-    return u && (k.units.some((x) => x.id !== id && clash(k, u, x)) || throughWall(edges, u));
+    return u && (k.units.some((x) => x.id !== id && clash(k, u, x)) || throughWall(doc, edges, u));
   });
 }
-export function throughWall(edges: Edge[], u: Unit): boolean {
+/** Whether any part of it is inside a wall, its own or any other. */
+export function throughWall(doc: PlanDoc, edges: Edge[], u: Unit): boolean {
   const own = edgeBehind(edges, u);
-  if (!own) return false;
-  const s = outline(u).map((p) => along(own, p).s);
-  return Math.min(...s) < -8 || Math.max(...s) > own.length + 8;
+  // Units turn in whole degrees, so against a wall at an odd angle a corner can be a few millimetres in.
+  const slack = u.r % 90 === 0 ? 2 : 8;
+  if (own && Math.min(...outline(u).map((p) => along(own, p).out)) < -slack) return true;
+  return doc.walls.some((w) => w.kind !== "remove" && w.id !== own?.wallId && footprint(u).some((r) => overlaps(corners(u, r), wallOutline(w, doc.walls), slack)));
 }
 
 export function duplicateUnit(doc: PlanDoc, k: Kitchen, id: string): { k: Kitchen; id: string } | null {

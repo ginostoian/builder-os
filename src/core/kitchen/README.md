@@ -21,3 +21,10 @@ and windows it uses. The planner (`src/components/kitchen`), the client's page, 
 To add a unit, add it to `catalogue.ts`; if it looks like nothing else in 3D, give it a model in
 `src/components/kitchen/three/`. Never rename or remove an `id`. Prices are kept in `floor_plan_kitchens` and
 `kitchen_ranges`, by the `key` of each row in `parts.ts`.
+
+## Things that won't fit
+
+`checks.ts` finds them and `fixes.ts` puts them right. `serious` means it can't be built as drawn: it's shown in red, and
+has to be ticked off before the kitchen is shared or quoted. Positions are whole millimetres, so 2 mm is rounding and 3 mm
+is a real overlap. A fix is only offered if trying it leaves fewer problems. `checks.test.ts` tries the ready-made layouts
+in random rooms, so a new check that raises false alarms fails there.

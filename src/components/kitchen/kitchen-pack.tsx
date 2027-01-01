@@ -10,6 +10,7 @@ import type { Shape } from "@/core/floorplan/shapes";
 import { topType, TAPS, unitType } from "@/core/kitchen/catalogue";
 import { wallViews } from "@/core/kitchen/elevation";
 import { HANDLES, SPLASHES } from "@/core/kitchen/finishes";
+import { checkKitchen } from "@/core/kitchen/checks";
 import type { Kitchen, Unit } from "@/core/kitchen/model";
 import { frontName, PART_GROUPS, type Part } from "@/core/kitchen/parts";
 import { kitchenOf } from "@/core/kitchen/place";
@@ -19,6 +20,7 @@ import { PrintButton } from "@/components/app/costs/print-button";
 import { ShapesSvg } from "@/components/floorplan/plan-svg";
 import { CompanyMark } from "@/components/portal/quote-document";
 import { WallSvg } from "./elevation-svg";
+import { problemCount } from "./problems";
 import { swatchStyle } from "./swatch-style";
 
 type Company = { name: string; tradingName: string | null; logoUrl: string | null; brandColour: string | null; phone: string | null; email: string | null };
@@ -139,6 +141,7 @@ export function KitchenPack({ back, company, name, job, date, doc, parts, canPri
   const total = parts.reduce((n, p) => n + (p.sell ?? 0), 0);
   const priced = canPrice && parts.some((p) => p.sell !== null);
 
+  const problems = checkKitchen(doc, kitchenOf(doc)).filter((c) => c.serious);
   const pages: { title: string; body: React.ReactNode }[] = [
     ...split(shown.slice(1), 2).map((two) => ({
       title: "3D views",
@@ -233,6 +236,11 @@ export function KitchenPack({ back, company, name, job, date, doc, parts, canPri
         {pictures || failed ? <PrintButton /> : <span role="status" className="text-subtle">Drawing the 3D pictures…</span>}
       </header>
       {failed && <p role="alert" className="bg-danger-soft px-4 py-2 text-center text-[13px] text-danger print:hidden">This browser can&apos;t draw 3D, so the pictures are missing. The plans and lists are all here. Try Chrome, Edge or Safari on another device for the full pack.</p>}
+      {problems.length > 0 && (
+        <p role="alert" className="bg-danger-soft px-4 py-2 text-center text-[13px] text-danger print:hidden">
+          This kitchen has {problemCount(problems.length)}, such as: {problems[0].text} <Link href={back} className="underline underline-offset-2">Put it right first</Link>
+        </p>
+      )}
       <main className="overflow-x-auto py-6 print:overflow-visible print:p-0">
         <section className={sheet}>
           <div className="relative min-h-0 flex-1 bg-[#e9ecee]">

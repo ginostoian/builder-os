@@ -16,17 +16,19 @@ function supported() {
   }
 }
 
+const NONE: string[] = [];
+
 /** The 3D view, loaded only when it's shown. `onReady` hands over the stage, for pictures and dropping units in. */
-export function StageView({ doc, selected = null, events, onReady, className, hint }: { doc: PlanDoc; selected?: string | null; events?: StageEvents; onReady?: (s: KitchenStage | null) => void; className?: string; hint?: string }) {
+export function StageView({ doc, selected = null, problems = NONE, events, onReady, className, hint }: { doc: PlanDoc; selected?: string | null; problems?: string[]; events?: StageEvents; onReady?: (s: KitchenStage | null) => void; className?: string; hint?: string }) {
   const host = useRef<HTMLDivElement>(null);
   const stage = useRef<KitchenStage | null>(null);
-  const latest = useRef({ doc, selected, events, onReady });
+  const latest = useRef({ doc, selected, problems, events, onReady });
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
   const [open, setOpen] = useState(false);
   const [view, setView] = useState("right");
   const [views, setViews] = useState<{ id: string; label: string }[]>([]);
   useEffect(() => {
-    latest.current = { doc, selected, events, onReady };
+    latest.current = { doc, selected, problems, events, onReady };
   });
 
   useEffect(() => {
@@ -47,6 +49,7 @@ export function StageView({ doc, selected = null, events, onReady, className, hi
         stage.current = s;
         s.setDoc(latest.current.doc);
         s.setSelected(latest.current.selected);
+        s.setProblems(latest.current.problems);
         setState("ready");
         setViews(s.views().map(({ id, label }) => ({ id, label })));
         latest.current.onReady?.(s);
@@ -69,6 +72,7 @@ export function StageView({ doc, selected = null, events, onReady, className, hi
     setViews((was) => (JSON.stringify(was) === JSON.stringify(next) ? was : next));
   }, [doc]);
   useEffect(() => stage.current?.setSelected(selected), [selected]);
+  useEffect(() => stage.current?.setProblems(problems), [problems]);
 
   const look = (id: string) => {
     const v = stage.current?.views().find((x) => x.id === id);

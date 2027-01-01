@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CircleCheck, Copy, FlipHorizontal2, RotateCw, Trash2, TriangleAlert } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CircleCheck, Copy, FlipHorizontal2, RotateCw, Trash2 } from "lucide-react";
 import { turn } from "@/core/floorplan/geometry";
 import { INSIDES, TAPS, TOPS, unitType } from "@/core/kitchen/catalogue";
-import { checkKitchen } from "@/core/kitchen/checks";
+import type { Check as Found } from "@/core/kitchen/checks";
 import { LAYOUTS } from "@/core/kitchen/fronts";
 import { KITCHEN_LAYOUTS, autoKitchen, layoutNeedsRoom } from "@/core/kitchen/layouts";
 import type { Unit } from "@/core/kitchen/model";
@@ -19,6 +19,7 @@ import { control } from "@/components/app/form-fields";
 import { Button } from "@/components/ui/button";
 import { useKitchen, type KitchenEditor } from "./editor";
 import { UnitThumb } from "./elevation-svg";
+import { Problem, problemCount } from "./problems";
 import { FrontPicker, HandlePicker } from "./style-panel";
 
 function Pick({ label, value, options, onChange }: { label: string; value: string; options: { value: string; label: string }[]; onChange: (v: string) => void }) {
@@ -42,7 +43,7 @@ const Check = ({ label, on, set }: { label: string; on: boolean; set: (v: boolea
   </label>
 );
 
-function UnitPanel({ ed, u, ranges }: { ed: KitchenEditor; u: Unit; ranges: KitchenRange[] }) {
+function UnitPanel({ ed, u, ranges, checks }: { ed: KitchenEditor; u: Unit; ranges: KitchenRange[]; checks: Found[] }) {
   const t = unitType(u.type);
   const k = ed.kitchen;
   const range = ranges.find((r) => r.id === k.rangeId) ?? null;
@@ -53,6 +54,7 @@ function UnitPanel({ ed, u, ranges }: { ed: KitchenEditor; u: Unit; ranges: Kitc
   const sink = u.top?.startsWith("sink");
   const doors = !t.bare && t.layout !== "fill" && t.layout !== "panel";
   const behind = edgeBehind(ed.edges, u);
+  const mine = checks.filter((c) => c.units.includes(u.id));
   const wide = t.widths.includes(u.w) ? t.widths : [...t.widths, u.w].sort((a, b) => a - b);
   return (
     <>
@@ -62,6 +64,13 @@ function UnitPanel({ ed, u, ranges }: { ed: KitchenEditor; u: Unit; ranges: Kitc
           <Heading title={t.label} hint={`${u.w} × ${u.h} × ${u.d} mm`} />
         </div>
       </div>
+      {mine.length > 0 && (
+        <ul className="flex flex-col gap-1.5" aria-label="Problems with this unit">
+          {mine.map((c) => (
+            <Problem key={c.id} ed={ed} doc={ed.saved} check={c} />
+          ))}
+        </ul>
+      )}
       <div className="grid grid-cols-4 gap-1">
         <Button variant="secondary" size="icon" className="w-full" aria-label="Copy it beside this one" title="Copy it beside this one" onClick={ed.duplicate}>
           <Copy />
@@ -123,11 +132,12 @@ function UnitPanel({ ed, u, ranges }: { ed: KitchenEditor; u: Unit; ranges: Kitc
 }
 
 /** When nothing's selected: what the kitchen comes to, things to check, and layouts to start from. */
-function Overview({ ed, parts, markupBps, showPrices, onPrices }: { ed: KitchenEditor; parts: PricedPart[]; markupBps: number; showPrices: boolean; onPrices: () => void }) {
+function Overview({ ed, checks, parts, markupBps, showPrices, onPrices }: { ed: KitchenEditor; checks: Found[]; parts: PricedPart[]; markupBps: number; showPrices: boolean; onPrices: () => void }) {
   const k = ed.kitchen;
   const doc = ed.doc;
   const [sure, setSure] = useState<string | null>(null);
-  const checks = checkKitchen(doc, k);
+  const [all, setAll] = useState(false);
+  const serious = checks.filter((c) => c.serious).length;
   const sum = totals(parts, markupBps);
   const room = kitchenRoom(doc, k);
   const worktop = parts.filter((p) => p.group === "Worktops").reduce((n, p) => n + p.qty, 0);
@@ -141,7 +151,7 @@ function Overview({ ed, parts, markupBps, showPrices, onPrices }: { ed: KitchenE
       <Heading title="Your kitchen" hint="Pick a unit to change it." />
       <dl className="flex flex-col gap-1.5 text-[12.5px]">
         {[
-          ["Units and appliances", String(k.units.filter((u) => !["filler", "filler-tall", "stool"].includes(u.type)).length)],
+          ["Units and appliances", String(k.units.filter((u) => !u.type.startsWith("filler") && u.type !== "stool").length)],
           ["Worktop", `${worktop.toFixed(2)} m`],
           ...(room ? [["Floor", `${(room.area / 1e6).toFixed(1)} m²`]] : []),
         ].map(([a, b]) => (
@@ -160,21 +170,23 @@ function Overview({ ed, parts, markupBps, showPrices, onPrices }: { ed: KitchenE
       )}
       {k.units.length > 0 && (
         <div className="flex flex-col gap-2">
-          <h3 className="text-[12.5px] font-medium">Worth checking</h3>
+          <h3 className="text-[12.5px] font-medium">{serious ? `${problemCount(serious)} to put right` : "Worth checking"}</h3>
           {checks.length === 0 ? (
             <p className="flex items-start gap-2 text-[12.5px] text-ink-2">
               <CircleCheck className="mt-0.5 size-3.5 flex-none text-success" /> Nothing stands out.
             </p>
           ) : (
             <ul className="flex flex-col gap-1.5">
-              {checks.slice(0, 8).map((c) => (
-                <li key={c.id}>
-                  <button type="button" onClick={() => c.units[0] && ed.select(c.units[0])} className="flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left text-[12.5px] leading-snug hover:bg-hover">
-                    <TriangleAlert className={`mt-0.5 size-3.5 flex-none ${c.serious ? "text-danger" : "text-warning"}`} />
-                    <span>{c.text}</span>
+              {(all ? checks : checks.slice(0, Math.max(6, serious))).map((c) => (
+                <Problem key={c.id} ed={ed} doc={ed.saved} check={c} onPick={() => ed.select(c.units[0])} />
+              ))}
+              {!all && checks.length > Math.max(6, serious) && (
+                <li>
+                  <button type="button" className="px-2 text-[12.5px] text-ink-2 underline underline-offset-2 hover:text-ink" onClick={() => setAll(true)}>
+                    Show {checks.length - Math.max(6, serious)} more
                   </button>
                 </li>
-              ))}
+              )}
             </ul>
           )}
           <p className="text-[11.5px] leading-snug text-subtle">General rules of thumb. Always follow the appliance maker&apos;s instructions, and check every size on site before ordering.</p>
@@ -196,8 +208,8 @@ function Overview({ ed, parts, markupBps, showPrices, onPrices }: { ed: KitchenE
   );
 }
 
-export function KitchenInspector(props: { ed: KitchenEditor; ranges: KitchenRange[]; parts: PricedPart[]; markupBps: number; showPrices: boolean; onPrices: () => void }) {
+export function KitchenInspector(props: { ed: KitchenEditor; checks: Found[]; ranges: KitchenRange[]; parts: PricedPart[]; markupBps: number; showPrices: boolean; onPrices: () => void }) {
   useKitchen(props.ed);
   const u = props.ed.unit;
-  return <div className="flex flex-col gap-4 p-4">{u ? <UnitPanel key={u.id} ed={props.ed} u={u} ranges={props.ranges} /> : <Overview {...props} />}</div>;
+  return <div className="flex flex-col gap-4 p-4">{u ? <UnitPanel key={u.id} ed={props.ed} u={u} ranges={props.ranges} checks={props.checks} /> : <Overview {...props} />}</div>;
 }

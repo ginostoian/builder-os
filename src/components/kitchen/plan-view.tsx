@@ -10,7 +10,7 @@ import { useKitchen, type KitchenEditor } from "./editor";
 import { useSize } from "./use-size";
 
 /** The plan from above, where units can be dragged. */
-export function KitchenPlanView({ ed }: { ed: KitchenEditor }) {
+export function KitchenPlanView({ ed, problems }: { ed: KitchenEditor; problems: string[] }) {
   useKitchen(ed);
   const ref = useRef<HTMLDivElement>(null);
   const size = useSize(ref);
@@ -68,7 +68,7 @@ export function KitchenPlanView({ ed }: { ed: KitchenEditor }) {
       }}
     >
       <ShapesSvg
-        shapes={[...room, ...(unit ? [{ k: "poly" as const, pts: outlineOf(unit), closed: true, stroke: "accent" as const, width: 2.4 * scale }] : [])]}
+        shapes={[...room, ...ed.kitchen.units.filter((u) => problems.includes(u.id)).map((u) => ({ k: "poly" as const, pts: outlineOf(u), closed: true, stroke: "danger" as const, width: 2.4 * scale })), ...(unit ? [{ k: "poly" as const, pts: outlineOf(unit), closed: true, stroke: "accent" as const, width: 2.4 * scale }] : [])]}
         box={box}
         scale={scale}
         className="size-full"

@@ -5,7 +5,7 @@
 import { boxOf, type Box, type Pt } from "./geometry";
 
 /** Colours by meaning. Each drawing surface maps them to its own light and dark values. */
-export type Tone = "wall" | "new" | "remove" | "line" | "soft" | "fill" | "paper" | "room" | "text" | "muted" | "accent";
+export type Tone = "wall" | "new" | "remove" | "line" | "soft" | "fill" | "paper" | "room" | "text" | "muted" | "accent" | "danger";
 
 export type Style = {
   fill?: Tone;

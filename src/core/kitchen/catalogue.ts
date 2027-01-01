@@ -107,6 +107,7 @@ export const UNITS: UnitType[] = [
   { id: "hood-island", label: "Ceiling extractor", group: "appliance", mount: "wall", w: 900, widths: [900, 1_200], d: 500, h: 120, bare: true, appliance: "ceiling extractor", keywords: "cooker hood island" },
 
   { id: "filler", label: "Filler", group: "extra", mount: "base", w: 50, widths: [20, 50, 100], d: BASE_D, h: 720, layout: "fill", layouts: ["fill"], keywords: "gap scribe" },
+  { id: "filler-wall", label: "Wall filler", group: "extra", mount: "wall", w: 50, widths: [20, 50, 100], d: WALL_D, h: 720, heights: WALL_H, layout: "fill", layouts: ["fill"], keywords: "gap scribe" },
   { id: "filler-tall", label: "Tall filler", group: "extra", mount: "tall", w: 50, widths: [20, 50, 100], d: BASE_D, h: 2_150, heights: TALL_H, layout: "fill", layouts: ["fill"], keywords: "gap scribe" },
   { id: "panel-tall", label: "Tall end panel", group: "extra", mount: "floor", w: 20, widths: [20], d: 650, h: 2_300, heights: [2_120, 2_300, 2_400], layout: "panel", keywords: "side decor" },
   { id: "panel-base", label: "Worktop end panel", group: "extra", mount: "under", w: 20, widths: [20, 40], d: 600, h: 870, layout: "panel", keywords: "side decor support waterfall" },

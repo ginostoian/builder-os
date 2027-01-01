@@ -3,7 +3,7 @@ import { add, mul, round, type Pt } from "@/core/floorplan/geometry";
 import type { PlanDoc } from "@/core/floorplan/plan";
 import { findRooms, type Room } from "@/core/floorplan/rooms";
 import type { Kitchen, Unit } from "./model";
-import { clash, against, freeAlong, openingsOn, openingSpan, roomEdges, turnOf, type Edge, type Span } from "./space";
+import { clash, against, doorways, freeAlong, inDoorway, keptClear, meets, openingsOn, openingSpan, roomEdges, spanOf, turnOf, without, type Edge, type Span } from "./space";
 import { newUnit, withUnits } from "./place";
 
 export const KITCHEN_LAYOUTS = [
@@ -43,7 +43,8 @@ export function autoKitchen(doc: PlanDoc, k: Kitchen, layout: KitchenLayout, inR
   const start = withUnits(k, []);
   const edges = roomEdges(doc, room);
   const n = edges.length;
-  const free = (i: number) => freeAlong(doc, start, edges[i % n], FLOOR, 600);
+  const doors = doorways(doc);
+  const free = (i: number) => without(freeAlong(doc, start, edges[i % n], FLOOR, 600), keptClear(doors, edges[i % n], 600));
   const longest = (i: number) => Math.max(0, ...free(i).map((f) => f.to - f.from));
   const windows = (i: number) => openingsOn(doc, edges[i % n]).some((o) => openingSpan(o.o).from > 0);
   /** Free right up to the corner at the end of wall `i`, on both walls. */
@@ -69,7 +70,7 @@ export function autoKitchen(doc: PlanDoc, k: Kitchen, layout: KitchenLayout, inR
     const base = newUnit(k, type, doc.settings.ceiling);
     const u: Unit = { ...base, ...(w && { w }), ...change };
     const placed = { ...u, ...round(against(e, s, u.d)), r: turnOf(e) };
-    if (units.some((o) => clash(kit(), placed, o))) return null;
+    if (units.some((o) => clash(kit(), placed, o)) || inDoorway(doors, placed)) return null;
     units.push(placed);
     return placed;
   };
@@ -175,7 +176,11 @@ export function autoKitchen(doc: PlanDoc, k: Kitchen, layout: KitchenLayout, inR
   });
 
   // Wall units over the base units, clear of windows.
-  for (const h of hood) put("hood", h.e, h.s);
+  for (const h of hood) {
+    const u = newUnit(k, "hood", doc.settings.ceiling);
+    // Not over a window: the checks will say it still needs one.
+    if (!openingsOn(doc, h.e).some((o) => meets(openingSpan(o.o), spanOf(k, u)) && o.from < h.s + u.w / 2 && o.to > h.s - u.w / 2)) put("hood", h.e, h.s);
+  }
   for (const u of units.filter((x) => x.type === "corner-l")) {
     const e = edges.find((x) => turnOf(x) === u.r)!;
     if (!openingsOn(doc, e).some((o) => o.from < 620 && openingSpan(o.o).to > k.heights.wall)) put("corner-wall-l", e, 310);
@@ -203,6 +208,7 @@ export function autoKitchen(doc: PlanDoc, k: Kitchen, layout: KitchenLayout, inR
     // Base units, a walkway, the island with its breakfast bar, and room to pass behind.
     const space = main.length - (walls.length > 1 ? 600 + 1_000 : 900) - 900;
     const count = Math.min(3, Math.floor(space / 800));
+    const before = units.length;
     if (across >= 600 + 1_000 + 880 + 800 && count >= 2) {
       const mid = walls.length > 1 ? (edges[walls[0] % n] === main ? (main.length - 1_600 + 900) / 2 : (1_600 + main.length - 900) / 2) : main.length / 2;
       const r = (turnOf(main) + 180) % 360;
@@ -212,6 +218,8 @@ export function autoKitchen(doc: PlanDoc, k: Kitchen, layout: KitchenLayout, inR
         units.push({ ...newUnit(k, type), w: 800, ...(type === "base-hob" && { top: "hob-venting" }), ...round(c), r, island: true, bar: 300 });
       }
     }
+    // An island in front of a door is no use to anyone.
+    if (units.slice(before).some((u) => inDoorway(doors, u))) units.length = before;
   }
   return withUnits(k, units);
 }

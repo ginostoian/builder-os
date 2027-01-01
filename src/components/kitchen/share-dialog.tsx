@@ -7,6 +7,8 @@ import { HANDLES } from "@/core/kitchen/finishes";
 import type { Kitchen } from "@/core/kitchen/model";
 import { describeChange, finishesFor, type Finishes, type KitchenRange, type ShareSettings, type StyleChange } from "@/core/kitchen/share";
 import { Field, control } from "@/components/app/form-fields";
+import type { Check as Found } from "@/core/kitchen/checks";
+import { CheckedFirst } from "./problems";
 import { Button } from "@/components/ui/button";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -32,6 +34,8 @@ export function ShareKitchen({
   share,
   shared,
   canPrice,
+  problems,
+  onShow,
   beforeSend,
   onShared,
 }: {
@@ -41,6 +45,8 @@ export function ShareKitchen({
   share: ShareSettings | null;
   shared: Shared;
   canPrice: boolean;
+  problems: Found[];
+  onShow: () => void;
   beforeSend: () => Promise<boolean>;
   onShared: (s: Shared, settings: ShareSettings | null) => void;
 }) {
@@ -52,6 +58,7 @@ export function ShareKitchen({
   const [showPrice, setShowPrice] = useState(share?.showPrice ?? false);
   const [message, setMessage] = useState(share?.message ?? "");
   const [error, setError] = useState("");
+  const [checked, setChecked] = useState(false);
   const [copied, setCopied] = useState(false);
   const [pending, start] = useTransition();
   const list = (id: keyof Finishes, max: number) => (offer[id] as { name: string; style?: string; colour: string }[]).slice(0, max);
@@ -77,6 +84,7 @@ export function ShareKitchen({
         <DialogTitle>Share with your client</DialogTitle>
         <DialogDescription>A private link, with no login. They can look round the kitchen in 3D, try the finishes you allow, and send you their favourite.</DialogDescription>
       </div>
+      <CheckedFirst problems={problems} ok={checked} onOk={setChecked} onShow={onShow} />
       {shared && (
         <div className="flex flex-col gap-2 rounded-xl bg-surface-2 p-3">
           <div className="flex gap-2">
@@ -185,7 +193,7 @@ export function ShareKitchen({
             Switch the link off
           </Button>
         )}
-        <Button className="ml-auto" disabled={pending} onClick={send}>
+        <Button className="ml-auto" disabled={pending || (problems.length > 0 && !checked)} onClick={send}>
           {pending ? "Saving…" : shared ? "Update what they see" : "Make the link"}
         </Button>
       </div>

@@ -46,6 +46,10 @@ export class KitchenStage {
   private extras = new Group();
   private lights = new Group();
   private frame: LineSegments;
+  /** Red boxes round anything that won't fit. */
+  private alarms = new Group();
+  private wrong: string[] = [];
+  private red = new LineBasicMaterial({ color: "#d32f2f", depthTest: false });
   private sun = new DirectionalLight("#fff4e4", 1.9);
   private materials: Materials;
   private made = new Map<string, Made>();
@@ -97,7 +101,7 @@ export class KitchenStage {
     this.frame = new LineSegments(new EdgesGeometry(new BoxGeometry(1, 1, 1)), new LineBasicMaterial({ color: BRAND, depthTest: false }));
     this.frame.visible = false;
     this.frame.renderOrder = 10;
-    this.root.add(this.frame);
+    this.root.add(this.frame, this.alarms);
     this.ground = ground;
     this.scene.add(ground, this.root);
 
@@ -404,19 +408,35 @@ export class KitchenStage {
     if (!this.openIds.delete(id)) this.openIds.add(id);
     this.draw();
   }
+  setProblems(ids: string[]) {
+    this.wrong = ids;
+    this.outline();
+    this.draw();
+  }
   setSelected(id: string | null) {
     this.selected = id;
     this.outline();
     this.draw();
   }
   private outline() {
-    const u = this.kitchen?.units.find((x) => x.id === this.selected);
+    const round = (box: LineSegments, u: Unit) => {
+      const s = spanOf(this.kitchen!, u);
+      box.scale.set(u.w + 12, s.to - s.from + 12, u.d + 12);
+      box.position.set(u.x, (s.from + s.to) / 2, u.y);
+      box.rotation.y = (-u.r * Math.PI) / 180;
+    };
+    const units = this.kitchen?.units ?? [];
+    const u = units.find((x) => x.id === this.selected);
     this.frame.visible = Boolean(u);
-    if (!u) return;
-    const s = spanOf(this.kitchen!, u);
-    this.frame.scale.set(u.w + 12, s.to - s.from + 12, u.d + 12);
-    this.frame.position.set(u.x, (s.from + s.to) / 2, u.y);
-    this.frame.rotation.y = (-u.r * Math.PI) / 180;
+    if (u) round(this.frame, u);
+    const bad = units.filter((x) => x.id !== this.selected && this.wrong.includes(x.id));
+    while (this.alarms.children.length > bad.length) this.alarms.remove(this.alarms.children[0]);
+    while (this.alarms.children.length < bad.length) {
+      const box = new LineSegments(this.frame.geometry, this.red);
+      box.renderOrder = 9;
+      this.alarms.add(box);
+    }
+    bad.forEach((x, i) => round(this.alarms.children[i] as LineSegments, x));
   }
 
   // ── Pointing and dragging ─────────────────────────────────────────────────
@@ -486,6 +506,7 @@ export class KitchenStage {
     await this.materials.ready();
     if (this.gone) return [];
     const cam = this.camera.clone();
+    this.alarms.visible = false;
     const keep = { inside: this.inside, ratio: this.renderer.getPixelRatio(), frame: this.frame.visible };
     this.frame.visible = false;
     this.ease(true);
@@ -505,6 +526,7 @@ export class KitchenStage {
     });
     this.inside = keep.inside;
     this.frame.visible = keep.frame;
+    this.alarms.visible = true;
     this.renderer.setPixelRatio(keep.ratio);
     this.resize();
     return out;

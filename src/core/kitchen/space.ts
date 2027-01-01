@@ -1,6 +1,6 @@
 /** Where units stand: their footprints, heights, the walls they back onto, and the free space left along them. */
 import { openingType } from "@/core/floorplan/catalogue";
-import { add, angleOf, area, cross, dist, dot, mul, normal, project, rotate, sub, turn, unit as unitVec, type Pt } from "@/core/floorplan/geometry";
+import { add, angleOf, area, cross, dist, dot, inside as within, mul, normal, project, rotate, sub, turn, unit as unitVec, type Pt } from "@/core/floorplan/geometry";
 import type { Opening, PlanDoc } from "@/core/floorplan/plan";
 import { findRooms, type Room } from "@/core/floorplan/rooms";
 import { wallDir, wallLength } from "@/core/floorplan/walls";
@@ -41,8 +41,8 @@ export function spanOf(k: Kitchen, u: Unit): Span {
 }
 export const meets = (a: Span, b: Span, slack = 2) => a.from < b.to - slack && b.from < a.to - slack;
 
-/** Whether two sets of corners (convex shapes) overlap by more than a hair. */
-export function overlaps(a: Pt[], b: Pt[], slack = 4): boolean {
+/** Whether two sets of corners (convex shapes) overlap. Places are in whole millimetres, so 2 is rounding and 3 is real. */
+export function overlaps(a: Pt[], b: Pt[], slack = 2): boolean {
   for (const poly of [a, b]) {
     for (let i = 0; i < poly.length; i++) {
       const n = unitVec(normal(sub(poly[(i + 1) % poly.length], poly[i])));
@@ -136,9 +136,7 @@ export function freeAlong(doc: PlanDoc, k: Kitchen, e: Edge, span: Span, depth: 
       taken.push({ from: Math.min(...s), to: Math.max(...s) });
     }
   }
-  let free: Span[] = [{ from: 0, to: e.length }];
-  for (const t of taken) free = free.flatMap((f) => (t.to <= f.from || t.from >= f.to ? [f] : [{ from: f.from, to: t.from }, { from: t.to, to: f.to }].filter((x) => x.to - x.from > 1)));
-  return free;
+  return without([{ from: 0, to: e.length }], taken);
 }
 
 /** The wall a unit backs onto, if it does. */
@@ -166,3 +164,50 @@ export function sideShows(doc: PlanDoc, k: Kitchen, u: Unit, side: "l" | "r", ed
     return at.filter((p) => footprint(o).some((r) => { const q = rotate(sub(p, o), -o.r); return q.x >= r.x && q.x <= r.x + r.w && q.y >= r.y && q.y <= r.y + r.h; })).length >= 2;
   });
 }
+
+// ── Ways through ─────────────────────────────────────────────────────────────
+
+/** Floor to leave clear just inside and outside a door. */
+const CLEAR = 600;
+
+/** How far each leaf of a hinged door swings, as points on the floor. */
+function swing(doc: PlanDoc, o: Opening): Pt[] {
+  const w = doc.walls.find((x) => x.id === o.wallId);
+  const leaves = o.type === "door" || o.type === "door-front" ? [{ x: -o.w / 2, r: o.w, way: 1 }] : o.type === "door-double" ? [{ x: -o.w / 2, r: o.w / 2, way: 1 }, { x: o.w / 2, r: o.w / 2, way: -1 }] : [];
+  if (!w || !leaves.length) return [];
+  const turned = angleOf(sub(w.b, w.a));
+  const at = add(w.a, mul(wallDir(w), o.at));
+  return leaves.flatMap((l) =>
+    Array.from({ length: 10 }, (_, i) => ((i * 10 + 1) * Math.PI) / 180).flatMap((a) =>
+      [0.25, 0.5, 0.75, 0.98].map((f) => {
+        // The same turns the plan's own door symbol makes.
+        const p = { x: l.x + l.way * Math.cos(a) * l.r * f, y: w.t / 2 + Math.sin(a) * l.r * f };
+        const mirrored = o.flip !== o.swap ? { x: -p.x, y: p.y } : p;
+        return add(at, rotate(rotate(mirrored, o.swap ? 180 : 0), turned));
+      }),
+    ),
+  );
+}
+
+/** Each way through a wall: the floor to leave clear on both sides, and where a hinged door swings. */
+export function doorways(doc: PlanDoc): { id: string; ways: Pt[][]; swing: Pt[] }[] {
+  return doc.openings.flatMap((o) => {
+    const w = doc.walls.find((x) => x.id === o.wallId);
+    if (!w || openingType(o.type).category !== "doors") return [];
+    const frame = { ...add(w.a, mul(wallDir(w), o.at)), r: angleOf(sub(w.b, w.a)) };
+    return [{ id: o.id, ways: [w.t / 2, -w.t / 2 - CLEAR].map((y) => corners(frame, { x: -o.w / 2 + 20, y, w: o.w - 40, h: CLEAR })), swing: swing(doc, o) }];
+  });
+}
+export const inDoorway = (doors: ReturnType<typeof doorways>, u: Unit) => footprint(u).some((r) => { const c = corners(u, r); return doors.some((d) => d.ways.some((w) => overlaps(c, w, 20)) || d.swing.some((p) => within(p, c))); });
+
+/** Lengths of a wall that doors in the other walls need: the way through them, and their swing. */
+export function keptClear(doors: ReturnType<typeof doorways>, e: Edge, depth: number): Span[] {
+  const strip = [[0, 1], [e.length, 1], [e.length, depth], [0, depth]].map(([s, out]) => add(e.a, add(mul(e.dir, s), mul(e.n, out))));
+  return doors.flatMap((d) => {
+    const s = [...d.ways.filter((w) => overlaps(w, strip, 20)).flat(), ...d.swing.filter((p) => within(p, strip))].map((p) => along(e, p).s);
+    return s.length ? [{ from: Math.min(...s), to: Math.max(...s) }] : [];
+  });
+}
+/** What's left of some lengths once others are taken out. */
+export const without = (free: Span[], taken: Span[]): Span[] =>
+  taken.reduce((all, t) => all.flatMap((f) => (t.to <= f.from || t.from >= f.to ? [f] : [{ from: f.from, to: t.from }, { from: t.to, to: f.to }].filter((x) => x.to - x.from > 1))), free);
