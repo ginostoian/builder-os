@@ -11,6 +11,7 @@ export const STEP_GUIDES: Record<string, string> = {
   bundle: "bundles",
   takeoff: "takeoffs",
   floor_plan: "floor-plans",
+  kitchen: "kitchen-planner",
   catalogue: "product-catalogue",
   quote_created: "building-a-quote",
   quote_sent: "sending-a-quote",

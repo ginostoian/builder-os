@@ -8,6 +8,7 @@ import {
   ChartColumn,
   Check,
   Contact,
+  CookingPot,
     FileDiff,
   FilePenLine,
   FileSpreadsheet,
@@ -27,6 +28,7 @@ import { Screenshot } from "@/components/app/screenshot";
 import { siteLinks } from "@/components/marketing/links";
 import { FaqDetails } from "@/components/marketing/faq-details";
 import { ArrowLink, Container, DarkCtaBand, H1, H2, PrimaryCta } from "@/components/marketing/pieces";
+import { KitchenLooks } from "@/components/marketing/kitchen-looks";
 import { PlanToQuote } from "@/components/marketing/plan-to-quote";
 import { ProductTour } from "@/components/marketing/product-tour";
 import { BOOKS_NAMES, BooksFlow, QuickBooksNote, ReverseChargeInvoice } from "@/components/marketing/books";
@@ -84,6 +86,7 @@ const modules = [
   { icon: FilePenLine, name: "Building contracts", desc: "The terms agreed in writing, before “I thought that was included”.", href: "/features#contracts" },
   { icon: Scaling, name: "Takeoffs from drawings", desc: "Trace the architect's PDF, and the quantities go onto the quote with your rates.", href: siteLinks.takeoffs },
   { icon: Ruler, name: "Floor plans", desc: "Measure once, and the sizes go straight onto the quote.", href: "/features#floor-plans" },
+  { icon: CookingPot, name: "Kitchen design software", desc: "Show clients their kitchen in 3D, with every unit counted and priced.", href: siteLinks.kitchens },
   { icon: ShieldCheck, name: "Site safety", desc: "RAMS and phase plans done, signed and ready if anyone asks.", href: "/features#safety" },
 ];
 
@@ -302,6 +305,12 @@ export default function HomePage() {
             <div className="md:col-span-2">
               <FeatureCard title="Price the extension without losing Sunday to a scale ruler" body="Upload the architect's PDF and trace each room once. Walls, floors and roofs become boarding, skim, flooring and tiles, with waste added and doors taken off, then go onto the quote at your rates. On Pro.">
                 <Screenshot screen="takeoffs" chrome={false} baseHeight={700} className="rounded-xl shadow-ring" />
+              </FeatureCard>
+            </div>
+            <div className="md:col-span-2">
+              <FeatureCard title="Show them the kitchen before they've paid for it" body="Plan it in 3D around their real walls, doors and windows. Your client walks round it on their phone, tries the door colours and worktops you allow, and sends you their favourite. Every unit, handle and metre of worktop is on the list, ready to price. Click a look to try it. On Essentials and Pro.">
+                <KitchenLooks />
+                <ArrowLink href={siteLinks.kitchens}>More about the kitchen planner</ArrowLink>
               </FeatureCard>
             </div>
             <div className="md:col-span-2">

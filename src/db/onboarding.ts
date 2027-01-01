@@ -24,6 +24,7 @@ export async function onboardingState(tx: Tx, orgId: string, memberId: string): 
       exists (select 1 from services s where s.org_id = o.id and s.kind = 'bundle') as bundle,
             exists (select 1 from takeoffs t where t.org_id = o.id) as takeoff,
       exists (select 1 from floor_plans f where f.org_id = o.id) as floor_plan,
+      exists (select 1 from floor_plans f where f.org_id = o.id and f.content->'kitchen'->'units'->0 is not null) as kitchen,
       exists (select 1 from quotes q where q.org_id = o.id) as quote_created,
       exists (select 1 from quote_versions v where v.org_id = o.id) as quote_sent,
       exists (select 1 from quote_decisions d where d.org_id = o.id and d.decision = 'accepted') as quote_accepted,

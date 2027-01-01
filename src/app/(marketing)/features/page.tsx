@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  CookingPot,
   BookCheck,
   ClipboardCheck,
   PenLine,
@@ -96,6 +97,17 @@ const before: Module[] = [
     url: "app.builder-os.co.uk/floor-plans",
   },
   {
+    id: "kitchens",
+    icon: CookingPot,
+    eyebrow: "Kitchen planner",
+    more: ["More about the kitchen planner", siteLinks.kitchens],
+    title: "Let them see the kitchen, and you'll price it once.",
+    body: "Clients who can't picture a kitchen change their minds after it's ordered. Plan it in 3D around the real room, let them try the colours you allow on their phone, and get a full list of units, doors, worktop and plinth to price. Then send it to the quote.",
+    points: ["Standard UK unit sizes, or any size you type", "Tells you when a 600 won't fit a 590 space, and offers a fix", "Save your supplier's doors, codes and prices as a range", "A branded PDF with 3D views, measured walls and the full list"],
+    screen: "kitchen",
+    url: "app.builder-os.co.uk/floor-plans",
+  },
+  {
     id: "catalogue",
     icon: Store,
     eyebrow: "Product catalogue",
@@ -178,6 +190,7 @@ const jump: [string, LucideIcon, string][] = [
   ["Library", Library, "library"],
   ["Takeoffs", Scaling, "takeoffs"],
   ["Floor plans", Ruler, "floor-plans"],
+  ["Kitchens", CookingPot, "kitchens"],
   ["Catalogue", Store, "catalogue"],
   ["Client portal", Globe, "portal"],
   ["Variations", FileDiff, "variations"],

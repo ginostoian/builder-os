@@ -6,6 +6,7 @@ export const siteLinks = {
   tools: "/tools",
   guides: "/guides",
   quoting: "/features/quoting-software",
+  kitchens: "/features/kitchen-design-software",
   takeoffs: "/features/construction-takeoff-software",
   variations: "/features/variation-orders",
   clientPortal: "/features/client-portal",

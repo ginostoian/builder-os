@@ -234,6 +234,7 @@ export const QUOTE_ARTICLES: HelpArticle[] = [
       { type: "p", text: "The panel on the right shows cost, markup, subtotal, VAT, the total and your gross margin, plus a total for each section. Only your team sees costs and margins. See [Markups, margins and VAT](/help/markups-margins-and-vat)." },
       { type: "tip", text: "On Essentials and Pro, an accepted quote can fill in a full [contract](/help/contracts), with its work, prices and payment stages." },
       { type: "tip", text: "On Essentials and Pro, the **Drawings** tab attaches [floor plans](/help/floor-plans) for the client to see, and turns their room sizes into lines." },
+      { type: "tip", text: "Fitting a kitchen? [Plan it in 3D](/help/kitchen-planner), then [send every item to the quote](/help/kitchen-prices-and-sharing)." },
       { type: "tip", text: "On Pro, measure the job from the architect's PDF with a [takeoff](/help/takeoffs) and send the quantities to the quote." },
       { type: "tip", text: "On Essentials and Pro, set out how the client will pay in the **Payment plan** tab, for example a deposit and stage payments. See [Payment plans](/help/payment-plans)." },
     ],

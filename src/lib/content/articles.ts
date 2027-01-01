@@ -182,7 +182,7 @@ const ALL: BlogArticle[] = [
     keywords: ["how to quote a kitchen extension", "kitchen extension quote example", "kitchen extension quote breakdown", "building extension quote example", "how to price an extension"],
     author: GINO,
     published: "2026-09-24",
-    modified: "2026-12-29",
+    modified: "2027-01-01",
     readMins: 9,
     hero: { src: "/blog/images/how-to-quote-a-kitchen-extension/kitchen-extension-quote-breakdown-example.png", alt: "Example £65,831 kitchen extension quote before VAT, split into site running costs, groundworks, structure, internal works and kitchen", width: 1200, height: 777 },
     toc: [

@@ -11,6 +11,7 @@ const cols = [
     links: [
       ["Quoting software", siteLinks.quoting],
       ["Takeoff software", siteLinks.takeoffs],
+      ["Kitchen design software", siteLinks.kitchens],
       ["Variation orders", siteLinks.variations],
       ["Client portal", siteLinks.clientPortal],
       ["Invoicing & stage payments", siteLinks.invoicing],

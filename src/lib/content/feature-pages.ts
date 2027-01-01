@@ -20,6 +20,8 @@ export type FeaturePage = {
   /** The product shot at the top: a real screen, or the variation card. */
   screen: ScreenId | "variation";
   url: string;
+  /** A kitchen to click through in different finishes, under the outcomes. */
+  tryLooks?: { title: string; body: string };
   outcomesTitle: string;
   outcomes: { title: string; body: string }[];
   stepsTitle: string;
@@ -88,6 +90,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
         title: "Price from the drawing, not the back of a receipt",
         body: [
           "On Essentials and Pro you can draw the rooms to scale and send the floor, wall and skirting sizes straight to the quote. Your client sees the plan next to the price.",
+          "Fitting the kitchen too? Plan it in 3D, and every unit, handle and metre of worktop goes onto the quote.",
           "On Pro you can also measure from the architect's PDF. Trace a room once, and the boarding, skim, paint and skirting go onto the quote at your rates.",
           "If you supply products too, share them on one page. Your client picks what they like, gives you a code, and their choices go onto the quote.",
         ],
@@ -129,6 +132,7 @@ export const FEATURE_PAGES: FeaturePage[] = [
       { label: "Free builder's quote template", href: "/tools/builders-quote-template", note: "Fill it in and print it" },
       { label: "Markup vs margin calculator", href: "/tools/markup-margin-calculator", note: "What to add to keep the profit you want" },
       { label: "Takeoff software", href: "/features/construction-takeoff-software", note: "Measure from an architect's PDF" },
+      { label: "Kitchen design software", href: "/features/kitchen-design-software", note: "Plan it in 3D and price every unit" },
       { label: "Variation orders", href: "/features/variation-orders", note: "When the job changes after they've signed" },
     ],
     cta: { title: "Send the quote you've been putting off.", body: "Your first 3 this month are free, with no card. We'll set up the first one with you if you'd like a hand." },
@@ -205,6 +209,83 @@ export const FEATURE_PAGES: FeaturePage[] = [
       { label: "Markup vs margin calculator", href: "/tools/markup-margin-calculator", note: "What to add to keep the profit you want" },
     ],
     cta: { title: "Got a drawing in your inbox?", body: "Try it on that one. 14 days of Pro, free, with no card." },
+  },
+  {
+    slug: "kitchen-design-software",
+    name: "Kitchen design software",
+    title: "Kitchen Design Software for Builders UK",
+    description: "Kitchen design software for UK builders and fitters. Plan in 3D with standard unit sizes, let clients try colours on their phone, and send it to a quote.",
+    eyebrow: "Kitchen design software",
+    h1: "Kitchen design software that shows it in 3D and prices every unit",
+    intro:
+      "Most people can't picture a kitchen from a drawing, so they wait, or they change their mind after you've ordered. Show them theirs, in their own room, in their colours. Then send the whole list to a quote.",
+    plans: "Included in Essentials and Pro, for your whole company. Try it free for 14 days, with no card.",
+    screen: "kitchen",
+    url: "app.builder-os.co.uk/floor-plans",
+    tryLooks: {
+      title: "Same kitchen, six looks",
+      body: "Click one to change it. These pictures came straight out of the planner, and your clients can do the same from a link you send them.",
+    },
+    outcomesTitle: "Fewer changes of mind, and fewer trips back to the supplier",
+    outcomes: [
+      { title: "Get the yes sooner", body: "Your client turns the kitchen round on their phone and stands in the middle of it. It's easier to say yes to something you can see." },
+      { title: "Settle the colours before you order", body: "They try the doors, handles, worktops and floors you allow, and send you their favourite. You use their choice with one click." },
+      { title: "Stop ordering units that don't fit", body: "Put a 600 unit in a 590 space and it tells you, then offers a 500 and a filler. It also spots overlaps, blocked doorways and doors that can't open." },
+      { title: "Price all of it", body: "Every unit, door, drawer, handle and appliance is counted, with worktop, plinth and flooring measured. No more finding out you forgot the end panels." },
+      { title: "Use the range you buy", body: "Save your supplier's door colours, codes and your prices once. The next kitchen starts with them filled in." },
+      { title: "Look like a kitchen company", body: "Print a PDF with your logo, 3D views, the plan, each wall with its measurements, the finishes and the full list." },
+    ],
+    stepsTitle: "From empty room to priced kitchen",
+    steps: [
+      { title: "Set the room", body: "Type its size, or start from a floor plan you've drawn with its doors and windows." },
+      { title: "Choose a layout", body: "One wall, galley, L-shape, U-shape or an island. The units are fitted to the room for you to change." },
+      { title: "Make it theirs", body: "Swap units, fronts, handles, worktops, splashbacks and floors. Then share a link for their thoughts." },
+      { title: "Send it to a quote", body: "Add what things cost you and your markup. Show every item, or one price for the kitchen." },
+    ],
+    sections: [
+      {
+        title: "Made for builders, not just showrooms",
+        body: [
+          "Kitchen planners from the big retailers are made to sell you their kitchens. This one isn't tied to anybody. It starts with standard UK unit sizes, and you can type any other size you need.",
+          "There are base, wall, tall and corner units, drawers, larders, Belfast sinks, range cookers and built-in appliances. Doors come flat, shaker, in-frame, grooved or fluted, in matt, satin or gloss. Pick one of 25 paint colours and four woods, or match any colour you like.",
+        ],
+      },
+      {
+        title: "It checks your work while you plan",
+        body: [
+          "Anything that can't be built as drawn shows in red, with a fix to click for many of them. It's also picky about the smaller things, such as an odd gap that needs a filler or a hob too close to the sink.",
+          "You're asked to check any problems before a kitchen goes to your client or onto a quote. So the mistake gets found at your desk, not by the fitter.",
+        ],
+      },
+      {
+        title: "Your costs stay private",
+        body: [
+          "Your client sees the kitchen. They never see what you pay or what you add. You can show one guide price on the link if you want to, and it's off unless you turn it on.",
+        ],
+      },
+    ],
+    limits: [
+      "It isn't linked to any supplier, so it doesn't know their live prices or stock. You add the codes and prices you use.",
+      "It doesn't export CAD files. You get a PDF, a 3D link and the list.",
+      "It doesn't draw pipes, cables or sockets, and it isn't a substitute for a site survey. Check every size before you order.",
+    ],
+    faqs: [
+      { q: "How much does the kitchen planner cost?", a: `It's part of Essentials and Pro, with nothing extra to pay. ${PLAN_PRICES} There's a 14-day free trial, with no card.` },
+      { q: "Is there free kitchen design software for builders?", a: "You can use ours free for 14 days with no card. Retailers such as IKEA have free planners too. They're made for choosing that shop's kitchens, and they don't turn the plan into your quote." },
+      { q: "Does my client need an account?", a: "No. They open a private link on a phone, tablet or computer. You can switch the link off whenever you like." },
+      { q: "Can I use kitchens from Howdens, Wickes or another supplier?", a: "You can plan with standard unit sizes and save your supplier's colours, codes and prices as your own range. We aren't connected to any supplier, so check sizes and codes against their brochure." },
+      { q: "Can I draw the room first?", a: "Yes. Draw it as a floor plan with its doors and windows, then click Kitchen planner. The units are fitted around them." },
+      { q: "Does it check that the units fit?", a: "Yes. It catches overlaps, spaces that are too small, blocked doorways and doors that can't open. It can't know if the room was measured wrongly, so check on site before you order." },
+      { q: "Can I print the plan?", a: "Yes. You get a PDF with your branding: 3D views, the plan, each wall with its measurements, the finishes and the list. Prices are only on it if you choose to show them." },
+      { q: "Does it work on a phone?", a: "Yes, for you and your client. You can add units and change finishes on a phone, but a computer is quicker for planning a whole kitchen." },
+    ],
+    related: [
+      { label: "Quoting software", href: "/features/quoting-software", note: "Turn the kitchen into a quote they sign online" },
+      { label: "How to quote a kitchen extension", href: "/blog/how-to-quote-a-kitchen-extension", note: "A line-by-line example" },
+      { label: "Takeoff software", href: "/features/construction-takeoff-software", note: "Measure the rest of the job from the PDF" },
+      { label: "Markup vs margin calculator", href: "/tools/markup-margin-calculator", note: "What to add to keep the profit you want" },
+    ],
+    cta: { title: "Got a kitchen to quote?", body: "Plan that one. 14 days free, with no card." },
   },
   {
     slug: "variation-orders",

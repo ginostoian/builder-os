@@ -200,7 +200,7 @@ export default function HowToQuoteAKitchenExtension() {
         Check the price per square metre
       </h2>
       <p className={styles.lead}>
-        Use price per square metre to check your quote, never to build it. Take the kitchen section out first, because fitting a kitchen has little to do with floor area.
+        Use price per square metre to check your quote, never to build it. Take the kitchen section out first, because fitting a kitchen has little to do with floor area. Price it from a list of units instead, which our <In href="/features/kitchen-design-software">kitchen design software</In> makes for you.
       </p>
       <p className={styles.p}>
         Without section 5, the example is £56,353 for 22m², or about £2,561 per m². Our <In href="/tools/renovation-cost-calculator">renovation cost calculator</In> gives £45,000 to

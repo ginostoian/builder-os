@@ -31,6 +31,7 @@ export const ACCOUNT_ARTICLES: HelpArticle[] = [
           "[Bundles](/help/bundles).",
           "A [product catalogue](/help/product-catalogue) of up to 1,000 products, in your own colours.",
           "[Floor plans](/help/floor-plans), with room sizes you can send into a quote.",
+          "The [kitchen planner](/help/kitchen-planner), in 3D, with every item listed to price.",
           "Your logo and brand colour on quotes and invoices.",
           "[Variations](/help/variations) with client sign-off.",
           "[Payment plans](/help/payment-plans), [invoices](/help/raising-invoices) and automatic [payment reminders](/help/payment-reminders).",

@@ -6,7 +6,7 @@ import { FEATURE_LABEL, featureIsPlural, PLAN_LABEL, planFor, type Feature } fro
 const PITCH: Partial<Record<Feature, string>> = {
   variations: "Price extra work, get the client's sign-off online, and bill it on the next invoice.",
   invoicing: "Payment plans, an invoice from each stage, and reminders that chase for you.",
-  floor_plans: "Draw rooms to scale, place doors, bathrooms and kitchens, and print the plan for your client.",
+  floor_plans: "Draw rooms to scale, plan kitchens in 3D, and send the sizes and prices to a quote.",
     takeoffs: "Measure walls, floors and roofs straight from the architect's PDF, and send the quantities to a quote.",
   contracts: "A contract that's already written, filled in from the job and the quote, and signed online by your client.",
   projects: "Boards, timelines, the site diary and files for every job, with progress your client can see.",

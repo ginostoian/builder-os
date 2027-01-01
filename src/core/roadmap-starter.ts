@@ -22,6 +22,13 @@ const idea = (area: RoadmapInput["area"], title: string, summary: string): Roadm
 
 export const ROADMAP_STARTER: RoadmapInput[] = [
   done(
+    "2027-01-01",
+    "Quotes",
+    "Plan kitchens in 3D",
+    "Lay out a kitchen around the real room, and let your client look round it and try the colours on their phone. Every unit is listed, ready to price and send to a quote. On Essentials and Pro.",
+    "/help/kitchen-planner",
+  ),
+  done(
     "2026-12-30",
     "Quotes",
     "Measure straight from the drawings",

@@ -6,6 +6,7 @@ import { Screenshot } from "@/components/app/screenshot";
 import { Eyebrow } from "@/components/brand";
 import { FaqDetails } from "@/components/marketing/faq-details";
 import { siteLinks } from "@/components/marketing/links";
+import { KitchenLooks } from "@/components/marketing/kitchen-looks";
 import { Container, DarkCtaBand, H1, H2, PrimaryCta, SecondaryCta } from "@/components/marketing/pieces";
 import { VariationCard } from "@/components/marketing/variation-card";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -108,6 +109,16 @@ export default async function FeatureDetailPage({ params }: { params: Promise<{ 
           </ul>
         </Container>
       </section>
+
+      {page.tryLooks && (
+        <section className="px-6 pt-24">
+          <Container>
+            <H2 className={`max-w-[720px] ${h2}`}>{page.tryLooks.title}</H2>
+            <p className="mt-4 mb-8 max-w-[680px] text-[17px] leading-[1.6] text-pretty text-ink-2">{page.tryLooks.body}</p>
+            <KitchenLooks />
+          </Container>
+        </section>
+      )}
 
       <section className="mt-24 bg-night px-6 py-24 text-night-ink">
         <Container>

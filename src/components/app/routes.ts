@@ -28,4 +28,4 @@ export const appRoutes = {
 } as const;
 
 export type AdminScreen = "dashboard" | "quote" | "templates" | "variations" | "board" | "invoices" | "crm" | "people" | "purchases" | "reports" | "pipeline" | "calendar" | "floorplans" | "takeoffs" | "contracts" | "products" | "settings" | "feedback" | "roadmap";
-export type ScreenId = Exclude<AdminScreen, "settings" | "feedback" | "roadmap" | "variations" | "people" | "purchases" | "reports" | "pipeline" | "calendar"> | "client" | "mobile";
+export type ScreenId = Exclude<AdminScreen, "settings" | "feedback" | "roadmap" | "variations" | "people" | "purchases" | "reports" | "pipeline" | "calendar"> | "client" | "mobile" | "kitchen";

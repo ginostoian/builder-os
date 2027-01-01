@@ -8,6 +8,7 @@ const ContractScreen = dynamic(() => import("./screens/contract").then((m) => m.
 const DashboardScreen = dynamic(() => import("./screens/dashboard").then((m) => m.DashboardScreen));
 const EmployeeAppScreen = dynamic(() => import("./screens/employee-app").then((m) => m.EmployeeAppScreen));
 const FloorPlanScreen = dynamic(() => import("./screens/floor-plan").then((m) => m.FloorPlanScreen));
+const KitchenScreen = dynamic(() => import("./screens/kitchen").then((m) => m.KitchenScreen));
 const TakeoffDemoScreen = dynamic(() => import("./screens/takeoff").then((m) => m.TakeoffDemoScreen));
 const PaymentsScreen = dynamic(() => import("./screens/payments").then((m) => m.PaymentsScreen));
 const PipelineScreen = dynamic(() => import("./screens/pipeline").then((m) => m.PipelineScreen));
@@ -24,6 +25,12 @@ export function EmbeddedScreen({ screen }: { screen: ScreenId }) {
       return <CatalogueScreen />;
     case "mobile":
       return <EmployeeAppScreen />;
+    case "kitchen":
+      return (
+        <AppShell active="floorplans" embedded>
+          <KitchenScreen />
+        </AppShell>
+      );
     default:
       return (
         <AppShell active={screen} embedded>

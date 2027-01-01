@@ -15,6 +15,7 @@ const ACTIONS: (QuickAction & { needs: Permission })[] = [
   { id: "new-project", label: "New project", href: "/app/projects/new", icon: "project", group: "new", feature: "projects", needs: "projects.edit", keywords: "job" },
     { id: "new-takeoff", label: "New takeoff", href: "/app/takeoffs?new=1", icon: "page", group: "new", feature: "takeoffs", needs: "projects.edit", keywords: "measure drawing pdf quantities estimate architect scale" },
   { id: "new-floor-plan", label: "New floor plan", href: "/app/floor-plans?new=1", icon: "page", group: "new", feature: "floor_plans", needs: "projects.edit", keywords: "drawing layout room 2d sketch" },
+  { id: "new-kitchen", label: "Plan a kitchen", href: "/app/floor-plans?kitchen=1", icon: "page", group: "new", feature: "floor_plans", needs: "projects.edit", keywords: "kitchen planner design 3d units cabinets worktop" },
   { id: "new-product", label: "New product", href: "/app/products/new", icon: "page", group: "new", needs: "products.edit", keywords: "catalogue shop item photo" },
   { id: "new-contract", label: "New contract", href: "/app/contracts?new=1", icon: "page", group: "new", feature: "contracts", needs: "contracts.edit", keywords: "agreement terms sign" },
   { id: "new-order", label: "New purchase order", href: "/app/purchases/orders/new", icon: "order", group: "new", feature: "costs", needs: "costs.edit", keywords: "po materials supplier" },
