@@ -236,6 +236,15 @@ export async function findCatalogue(slug: string): Promise<string | null> {
   return rows[0]?.org_id ?? null;
 }
 
+/** The company and plan behind a shared kitchen link, or null (unknown, switched off, or deleted). */
+export async function findKitchen(token: string): Promise<{ orgId: string; planId: string } | null> {
+  const parsed = lookupToken.safeParse(token);
+  if (!parsed.success) return null;
+  const database = await checkedDb();
+  const rows = await database.execute<{ org_id: string; floor_plan_id: string }>(sql`select org_id, floor_plan_id from app_kitchen_lookup(${parsed.data})`);
+  return rows[0] ? { orgId: rows[0].org_id, planId: rows[0].floor_plan_id } : null;
+}
+
 /** The company whose website cost estimator this token opens, or null (unknown, switched off, or deleted). */
 export async function findEstimator(token: string): Promise<string | null> {
   const parsed = lookupToken.safeParse(token);

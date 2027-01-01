@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 import { useEditor, type PlanEditor } from "./editor";
 
 /** Commits when you press Enter or leave the box; puts the old value back if it makes no sense. */
-function Commit({ label, value, onCommit, suffix, className, autoFocus, maxLength = 12, numeric = false }: { label: string; value: string; onCommit: (text: string) => boolean | void; suffix?: string; className?: string; autoFocus?: boolean; maxLength?: number; numeric?: boolean }) {
+export function Commit({ label, value, onCommit, suffix, className, autoFocus, maxLength = 12, numeric = false }: { label: string; value: string; onCommit: (text: string) => boolean | void; suffix?: string; className?: string; autoFocus?: boolean; maxLength?: number; numeric?: boolean }) {
   const [draft, setDraft] = useState<string | null>(null);
   const done = () => {
     if (draft !== null && draft !== value) onCommit(draft);
@@ -48,7 +48,7 @@ function Commit({ label, value, onCommit, suffix, className, autoFocus, maxLengt
 }
 
 /** A size in millimetres. Also takes "3.2m". */
-function Size({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (mm: number) => void }) {
+export function Size({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (mm: number) => void }) {
   return (
     <Commit
       label={label}
@@ -63,7 +63,7 @@ function Size({ label, value, min, max, onChange }: { label: string; value: numb
   );
 }
 
-function Chips<T extends string | number>({ label, options, value, onChange }: { label: string; options: { value: T; label: string }[]; value: T; onChange: (v: T) => void }) {
+export function Chips<T extends string | number>({ label, options, value, onChange }: { label: string; options: { value: T; label: string }[]; value: T; onChange: (v: T) => void }) {
   return (
     <div className="flex flex-col gap-1" role="group" aria-label={label}>
       <span className="text-[12px] text-ink-2">{label}</span>
@@ -78,7 +78,7 @@ function Chips<T extends string | number>({ label, options, value, onChange }: {
   );
 }
 
-const Heading = ({ title, hint }: { title: string; hint?: string }) => (
+export const Heading = ({ title, hint }: { title: string; hint?: string }) => (
   <div>
     <h2 className="text-[13.5px] font-semibold">{title}</h2>
     {hint && <p className="text-[12px] text-subtle">{hint}</p>}

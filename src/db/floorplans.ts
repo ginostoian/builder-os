@@ -8,7 +8,7 @@ import { MAX_PLANS_PER_QUOTE } from "@/core/limits";
 import type { PlanToQuoteInput, QuoteOp } from "@/core/schemas";
 import type { Tx } from "./index";
 import { QuoteError, attachedFloorPlans, createQuote, getQuote, saveQuote } from "./quotes";
-import { clients, floorPlans, projects, quoteFloorPlans, quotes, services } from "./schema";
+import { clients, floorPlanKitchens, floorPlans, projects, quoteFloorPlans, quotes, services } from "./schema";
 
 export type FloorPlanErrorReason = "not_found" | "conflict" | "too_many" | "bad_link";
 export class FloorPlanError extends Error {
@@ -58,7 +58,15 @@ export async function createFloorPlan(tx: Tx, orgId: string, input: PlanDetails 
     if (!source) throw new FloorPlanError("not_found");
     content = source.content;
   }
-  return insertPlan(tx, orgId, { ...input, content }, memberId);
+  const made = await insertPlan(tx, orgId, { ...input, content }, memberId);
+  if (kind === "plan" && content.kitchen) await copyKitchenPrices(tx, orgId, id, made);
+  return made;
+}
+
+/** A copied kitchen keeps its prices. Its client link stays with the original. */
+async function copyKitchenPrices(tx: Tx, orgId: string, from: string, to: string) {
+  const [k] = await tx.select({ prices: floorPlanKitchens.prices, markupBps: floorPlanKitchens.markupBps }).from(floorPlanKitchens).where(and(eq(floorPlanKitchens.orgId, orgId), eq(floorPlanKitchens.floorPlanId, from)));
+  if (k) await tx.insert(floorPlanKitchens).values({ orgId, floorPlanId: to, ...k }).onConflictDoNothing();
 }
 
 /** Keep what's on screen as a separate plan, or as one of the company's templates. */
@@ -67,7 +75,9 @@ export async function copyFloorPlan(tx: Tx, orgId: string, input: { planId: stri
   if (!source) throw new FloorPlanError("not_found");
   // A template isn't about one client's job.
   const link = input.isTemplate ? { projectId: null, clientId: null } : { projectId: source.projectId, clientId: source.clientId };
-  return insertPlan(tx, orgId, { name: input.name, ...link, content: input.doc, isTemplate: input.isTemplate }, memberId);
+  const made = await insertPlan(tx, orgId, { name: input.name, ...link, content: input.doc, isTemplate: input.isTemplate }, memberId);
+  if (input.doc.kitchen) await copyKitchenPrices(tx, orgId, input.planId, made);
+  return made;
 }
 
 /** Saves only if nobody has saved since `revision` was loaded. Returns the new revision. */
@@ -167,11 +177,16 @@ export async function quotesWithPlan(tx: Tx, orgId: string, planId: string) {
     .limit(20);
 }
 
+type PlanSection = PlanToQuoteInput["sections"][number];
+type PricedLine = PlanSection["lines"][number] & { ratePence: number; markupBps: number };
+/** Lines already priced on the server, such as a kitchen's. */
+export type PricedPlanToQuote = Omit<PlanToQuoteInput, "sections"> & { sections: { name: string; lines: PricedLine[] }[] };
+
 /**
  * Put a plan's rooms on a quote as sections and lines, attach the plan, or both. Lines matched to a library
  * service take its rate, markup and note; the rest go in at £0 for someone to price. Returns the quote's id.
  */
-export async function sendPlanToQuote(tx: Tx, orgId: string, input: PlanToQuoteInput): Promise<string> {
+export async function sendPlanToQuote(tx: Tx, orgId: string, input: PlanToQuoteInput | PricedPlanToQuote): Promise<string> {
   const [plan] = await tx.select({ clientId: floorPlans.clientId }).from(floorPlans).where(and(eq(floorPlans.orgId, orgId), eq(floorPlans.id, input.planId)));
   if (!plan) throw new FloorPlanError("not_found");
   const isNew = !("quoteId" in input.target);
@@ -196,12 +211,13 @@ export async function sendPlanToQuote(tx: Tx, orgId: string, input: PlanToQuoteI
     ops.push({ op: "addSection", sectionId, name: s.name, position: loaded.sections.length + i });
     s.lines.forEach((l, position) => {
       const service = l.serviceId ? byId.get(l.serviceId) : undefined;
+      const priced = "ratePence" in l ? (l as PricedLine) : undefined;
       ops.push({
         op: "addLine",
         sectionId,
         lineId: randomUUID(),
         position,
-        line: { ...l, ratePence: service?.ratePence ?? 0, markupBps: service?.markupBps ?? loaded.quote.markupBps, note: service?.description ?? undefined, noteVisible: Boolean(service?.description), kind: "normal" },
+        line: { ...l, ratePence: priced?.ratePence ?? service?.ratePence ?? 0, markupBps: priced?.markupBps ?? service?.markupBps ?? loaded.quote.markupBps, note: service?.description ?? undefined, noteVisible: Boolean(service?.description), kind: "normal" },
       });
     });
   });

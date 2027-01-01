@@ -6,6 +6,7 @@ import { Panel, ScreenTitle } from "@/components/app/app-shell";
 import { LiveAppShell } from "@/components/app/live-app-shell";
 import { NewPlanButton } from "@/components/floorplan/new-plan";
 import { PlanCard } from "@/components/floorplan/plan-card";
+import { StartKitchenButton } from "@/components/kitchen/start-kitchen";
 import { Button } from "@/components/ui/button";
 import { can } from "@/core/roles";
 import { clientOptions } from "@/db/clients";
@@ -15,7 +16,7 @@ import { hasFeature } from "@/server/plan";
 
 export const metadata: Metadata = { title: "Floor plans" };
 
-type SearchParams = Promise<Record<"q" | "page" | "new" | "project" | "client", string | string[] | undefined>>;
+type SearchParams = Promise<Record<"q" | "page" | "new" | "kitchen" | "project" | "client", string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
 export default async function FloorPlansPage({ searchParams }: { searchParams: SearchParams }) {
@@ -37,13 +38,21 @@ export default async function FloorPlansPage({ searchParams }: { searchParams: S
   const canEdit = can(session.role, "projects.edit");
   const href = (p: number) => `/app/floor-plans?${new URLSearchParams({ ...(search && { q: search }), page: String(p) })}`;
   const create = canEdit && (
+    <>
+    <StartKitchenButton key={`kitchen-${project ?? client ?? ""}`} links={links} startOpen={one(raw.kitchen) === "1"} projectId={project} clientId={client} />
     <NewPlanButton key={project ?? client ?? ""} links={links} templates={data.templates.map(({ id, name, content }) => ({ id, name, content }))} startOpen={one(raw.new) === "1"} projectId={project} clientId={client} />
+    </>
   );
 
   return (
     <LiveAppShell active="floorplans" crumbs={["Floor plans", "All plans"]}>
       <div className="flex min-w-0 flex-1 flex-col gap-4 overflow-auto bg-surface-2 px-4 py-5 lg:px-6">
         <ScreenTitle title="Floor plans" subtitle="Draw rooms to scale, try layouts, and send them out with your quotes.">
+          {can(session.role, "quotes.edit") && (
+            <Button variant="ghost" asChild>
+              <Link href="/app/floor-plans/ranges">Kitchen ranges</Link>
+            </Button>
+          )}
           {create}
         </ScreenTitle>
         {(data.list.plans.length > 0 || search) && (

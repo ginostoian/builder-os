@@ -3,6 +3,7 @@
  * replies, and the activity timeline. Runs inside the tenant transaction like every other query.
  */
 import "server-only";
+import { clientPlan } from "@/core/kitchen/share";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { and, asc, count, desc, eq, inArray, isNull, max, sql } from "drizzle-orm";
 import { DEFAULT_PLAN } from "@/core/payment-plan";
@@ -112,7 +113,7 @@ export async function sendQuote(tx: Tx, orgId: string, input: { quoteId: string;
     versionNo,
     paymentPlan: q.paymentPlan?.length ? q.paymentPlan : DEFAULT_PLAN(randomUUID()),
     sections: loaded.sections,
-    floorPlans: plans.map((p) => ({ id: p.id, name: p.name, doc: p.content })),
+    floorPlans: plans.map((p) => ({ id: p.id, name: p.name, doc: clientPlan(p.content) })),
     drawings: drawings.map((t) => ({ id: t.id, name: t.name, pages: t.pages })),
 
     cancellation: cancellable ? { address, email: email ?? (await memberEmail(tx, orgId, input.memberId)), phone } : undefined,

@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { DropdownMenu } from "radix-ui";
-import { Check, ChevronLeft, CloudOff, Copy, Ellipsis, FileSpreadsheet, ImageDown, LayoutTemplate, Loader2, Magnet, Maximize, Minus, Pencil, Plus, Printer, Redo2, Ruler, Shapes, Trash2, Undo2, X } from "lucide-react";
+import { Check, ChevronLeft, CloudOff, CookingPot, Copy, Ellipsis, FileSpreadsheet, ImageDown, LayoutTemplate, Loader2, Magnet, Maximize, Minus, Pencil, Plus, Printer, Redo2, Ruler, Shapes, Trash2, Undo2, X } from "lucide-react";
 import { copyFloorPlanAction, deleteFloorPlanAction, saveFloorPlanAction, updateFloorPlanAction } from "@/app/app/floor-plans/actions";
 import { catalogueEntry } from "@/core/floorplan/catalogue";
 import { isEmptyPlan, type PlanDoc } from "@/core/floorplan/plan";
@@ -183,6 +183,12 @@ export function FloorPlanEditor({ plan, links, quotes }: { plan: Plan; links: Pl
     letGo();
     router.push(`/app/floor-plans/${id}`);
   };
+  /** A full page load, so the planner starts from what was just saved. */
+  const kitchen = async () => {
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- see above
+    if (await flush()) window.location.href = `/app/floor-plans/${plan.id}/kitchen`;
+    else setMessage({ text: "The plan hasn't saved yet. Check your connection and try again.", bad: true });
+  };
   const print = async () => {
     // Open the tab first: browsers block it if we wait for the save.
     const tab = window.open("", "_blank");
@@ -213,6 +219,10 @@ export function FloorPlanEditor({ plan, links, quotes }: { plan: Plan; links: Pl
         )}
         <SaveStatus state={state} />
         <span className="flex-1" />
+        <Button variant="secondary" onClick={() => void kitchen()} className="max-sm:hidden" aria-label="Kitchen planner">
+          <CookingPot />
+          <span className="max-xl:hidden">Kitchen planner</span>
+        </Button>
         {canQuote && (
           <Button onClick={() => setDialog("quote")} className="max-sm:hidden">
             <FileSpreadsheet />
@@ -231,6 +241,10 @@ export function FloorPlanEditor({ plan, links, quotes }: { plan: Plan; links: Pl
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
             <DropdownMenu.Content align="end" sideOffset={6} className="z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] w-[220px] overflow-y-auto rounded-xl bg-popover p-1 text-[13px] text-ink shadow-pop">
+              <DropdownMenu.Item className={cn(menuItem, "sm:hidden")} onSelect={() => void kitchen()}>
+                <CookingPot />
+                Kitchen planner
+              </DropdownMenu.Item>
               {canQuote && (
                 <DropdownMenu.Item className={cn(menuItem, "sm:hidden")} onSelect={() => setDialog("quote")}>
                   <FileSpreadsheet />

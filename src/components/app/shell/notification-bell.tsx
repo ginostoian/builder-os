@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Popover } from "radix-ui";
-import { Bell, BadgeCheck, CalendarCheck2, CalendarX2, PoundSterling, CheckCheck, CircleX, ClipboardList, Eye, FileCheck2, Inbox, LifeBuoy, MessageSquare, Receipt, ShieldAlert, ShoppingBasket, Sparkles, Undo2, UserPlus } from "lucide-react";
+import { Bell, BadgeCheck, CalendarCheck2, CalendarX2, PoundSterling, CheckCheck, CircleX, ClipboardList, Eye, FileCheck2, Inbox, LifeBuoy, MessageSquare, Receipt, ShieldAlert, CookingPot, ShoppingBasket, Sparkles, Undo2, UserPlus } from "lucide-react";
 import { bellAction, markReadAction, type BellItem } from "@/app/shell-actions";
 import { cn } from "@/lib/utils";
 
@@ -36,6 +36,7 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   contract_signed: BadgeCheck,
   contract_change: ClipboardList,
   basket_saved: ShoppingBasket,
+  kitchen_feedback: CookingPot,
 };
 
 function ago(iso: string, now: number) {

@@ -3,7 +3,9 @@ import { PlanSvg } from "@/components/floorplan/plan-svg";
 import { formatArea } from "@/core/floorplan/geometry";
 import { isEmptyPlan, migratePlan } from "@/core/floorplan/plan";
 import { findRooms } from "@/core/floorplan/rooms";
+import { hasKitchen } from "@/core/kitchen/place";
 import type { SnapshotPlan } from "@/core/quote-snapshot";
+import { QuoteKitchen } from "./quote-kitchen";
 
 /** A floor plan sent with a quote, as it was on the day. */
 export function QuoteFloorPlan({ plan }: { plan: SnapshotPlan }) {
@@ -12,7 +14,8 @@ export function QuoteFloorPlan({ plan }: { plan: SnapshotPlan }) {
   const rooms = findRooms(doc);
   return (
     <section className="rounded-[14px] bg-card px-6 py-5 shadow-ring print:break-inside-avoid print:shadow-none">
-      <h2 className="font-semibold">Floor plan: {plan.name}</h2>
+      <h2 className="font-semibold">{hasKitchen(doc) ? "Kitchen" : "Floor plan"}: {plan.name}</h2>
+      {hasKitchen(doc) && <QuoteKitchen doc={doc} />}
       <PlanSvg doc={doc} width={620} height={440} detail title={`Floor plan: ${plan.name}`} className="mx-auto my-4 block max-h-[460px] w-full" />
       <PlanKey doc={doc} />
       {rooms.length > 0 && (
