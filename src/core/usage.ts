@@ -57,6 +57,7 @@ export const USES = {
   service: "Library services",
   bundle: "Bundles",
   floor_plan: "Floor plans",
+  kitchen: "Kitchens planned",
   takeoff: "Takeoffs",
   quote: "Quotes started",
   quote_sent: "Quotes sent",

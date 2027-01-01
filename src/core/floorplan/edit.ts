@@ -82,6 +82,8 @@ export function moveBy(doc: PlanDoc, refs: Ref[], by: Pt): PlanDoc {
     const corners = doc.walls.filter((w) => walls.has(w.id)).flatMap((w) => [w.a, w.b]);
     next = moveCorners(next, corners.map((from) => ({ from, to: add(from, by) })));
   }
+  // The whole plan moved: the fitted kitchen comes with it. Otherwise units stay put, and the kitchen planner checks them.
+  if (walls.size > 1 && walls.size === doc.walls.length && doc.kitchen) next = { ...next, kitchen: { ...doc.kitchen, units: doc.kitchen.units.map(shift) } };
   if (refs.length === 1 && refs[0].kind === "opening") {
     const o = doc.openings.find((x) => x.id === refs[0].id);
     const w = o && doc.walls.find((x) => x.id === o.wallId);

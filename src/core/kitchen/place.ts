@@ -1,0 +1,249 @@
+/** Changes to a kitchen: adding, moving and copying units. Each returns a new kitchen and leaves the old one alone. */
+import { add, dist, rotate, round, sub, turn, type Pt } from "@/core/floorplan/geometry";
+import { newKey, type PlanDoc } from "@/core/floorplan/plan";
+import { findRooms } from "@/core/floorplan/rooms";
+import { topType, unitType } from "./catalogue";
+import { LOOKS, CARCASSES } from "./finishes";
+import { DEFAULT_HEIGHTS, KITCHEN_LIMITS, type Kitchen, type Unit } from "./model";
+import { against, along, clash, edgeBehind, edgesOf, freeAlong, outline, spanOf, turnOf, worktopTop, type Edge } from "./space";
+
+/** How close to a wall a unit jumps to it. */
+const REACH = 450;
+/** How close to a neighbour or corner it slides up to it. */
+const TOUCH = 130;
+
+export function emptyKitchen(look = LOOKS[0]): Kitchen {
+  return {
+    units: [],
+    style: { fronts: look.fronts, handle: look.handle, worktop: look.worktop, splash: look.splash, floor: look.floor, walls: look.walls, carcass: CARCASSES[0], lights: true, ends: true },
+    heights: { ...DEFAULT_HEIGHTS },
+  };
+}
+export const kitchenOf = (doc: PlanDoc): Kitchen => doc.kitchen ?? emptyKitchen();
+export const hasKitchen = (doc: PlanDoc) => (doc.kitchen?.units.length ?? 0) > 0;
+export const withUnits = (k: Kitchen, units: Unit[]): Kitchen => ({ ...k, units });
+
+export function newUnit(k: Kitchen, type: string, ceiling = 2_400): Unit {
+  const t = unitType(type);
+  const u: Unit = { id: newKey(), type, x: 0, y: 0, r: 0, w: t.w, d: t.d, h: t.h, flip: false };
+  if (t.top) u.top = t.top;
+  if (t.top?.startsWith("sink")) u.tap = "swan";
+  if (type === "wall-glass") u.glass = true;
+  if (type === "base-bin") u.inside = "bins";
+  if (type === "base-pullout" || type === "tall-pullout") u.inside = "racks";
+  if (type === "corner-l") u.inside = "carousel";
+  // An extractor hangs well clear of the hob; the maker's instructions have the last word.
+  if (type === "hood") u.z = worktopTop(k) + 650;
+  if (type === "hood-island") u.z = Math.max(1_800, ceiling - t.h);
+  // Bridging units line up with the tops of the others.
+  if (type === "wall-lift") u.z = k.heights.wall + 720 - u.h;
+  if (type === "panel-tall") u.h = k.heights.plinth + 2_150;
+  return u;
+}
+
+/** Corner units put their blind side, or second leg, into the corner they're nearest. */
+function handed(u: Unit, e: Edge, s: number): Unit {
+  if (!unitType(u.type).corner) return u;
+  return { ...u, flip: s > e.length / 2 };
+}
+
+/** The nearest spot along one wall where it fits, or null. Ends of free stretches pull it in. */
+function fitAlong(doc: PlanDoc, k: Kitchen, e: Edge, u: Unit, s: number, touch = TOUCH): { s: number; moved: number } | null {
+  let best: { s: number; moved: number } | null = null;
+  for (const f of freeAlong(doc, k, e, spanOf(k, u), u.d, u.id)) {
+    if (f.to - f.from < u.w - 3) continue;
+    const lo = f.from + u.w / 2;
+    const hi = Math.max(lo, f.to - u.w / 2);
+    let at = Math.min(hi, Math.max(lo, s));
+    if (at - lo < touch) at = lo;
+    else if (hi - at < touch) at = hi;
+    else at = Math.round(at / 10) * 10;
+    if (!best || Math.abs(at - s) < best.moved) best = { s: at, moved: Math.abs(at - s) };
+  }
+  return best;
+}
+const onWall = (e: Edge, u: Unit, s: number): Unit => ({ ...handed(u, e, s), ...round(against(e, s, u.d)), r: turnOf(e), island: undefined });
+
+/**
+ * Where a unit goes when it's dropped at `p` (its centre): flush against the nearest wall, up to its neighbours, or
+ * free-standing beside other free units. It never ends up on top of something else if there's room along the wall.
+ */
+export function placeUnit(doc: PlanDoc, k: Kitchen, u: Unit, p: Pt, edges: Edge[] = edgesOf(doc)): Unit {
+  const t = unitType(u.type);
+  if (u.type !== "stool" && u.type !== "hood-island") {
+    const near = edges
+      .map((e) => ({ e, at: along(e, p) }))
+      .filter(({ e, at }) => at.out > -300 && at.s > -REACH && at.s < e.length + REACH && at.out - u.d / 2 < REACH)
+      .sort((a, b) => Math.abs(a.at.out - u.d / 2) - Math.abs(b.at.out - u.d / 2));
+    for (const { e, at } of near) {
+      const fit = fitAlong(doc, k, e, u, at.s);
+      if (fit && fit.moved < 1_000) return onWall(e, u, fit.s);
+    }
+    if (t.mount === "wall" && near.length) return onWall(near[0].e, u, Math.max(u.w / 2, Math.min(near[0].e.length - u.w / 2, near[0].at.s)));
+  }
+  const free: Unit = { ...u, ...round({ x: Math.round(p.x / 10) * 10, y: Math.round(p.y / 10) * 10 }), ...(t.mount === "base" && { island: true }) };
+  // Beside, or back to back with, another free-standing unit.
+  let best = { u: free, d: 260 };
+  for (const o of k.units) {
+    if (o.id === u.id || unitType(o.type).mount !== t.mount || edgeBehind(edges, o)) continue;
+    const spots: [Pt, number][] = [
+      [{ x: -(o.w + u.w) / 2, y: (u.d - o.d) / 2 }, o.r],
+      [{ x: (o.w + u.w) / 2, y: (u.d - o.d) / 2 }, o.r],
+      [{ x: 0, y: -(o.d + u.d) / 2 }, turn(o.r + 180)],
+      [{ x: (u.w - o.w) / 2, y: -(o.d + u.d) / 2 }, turn(o.r + 180)],
+      [{ x: (o.w - u.w) / 2, y: -(o.d + u.d) / 2 }, turn(o.r + 180)],
+    ];
+    for (const [local, r] of spots) {
+      const c = add(o, rotate(local, o.r));
+      const next = { ...free, ...round(c), r };
+      const d = dist(c, p);
+      if (d < best.d && !k.units.some((x) => x.id !== u.id && clash(k, next, x))) best = { u: next, d };
+    }
+  }
+  return best.u;
+}
+
+/** Somewhere sensible for a new unit: beside what's selected, then the first gap along a wall, then the middle of the room. */
+export function addUnit(doc: PlanDoc, k: Kitchen, u: Unit, beside?: Unit): Unit {
+  const rooms = findRooms(doc);
+  const all = edgesOf(doc, rooms);
+  const t = unitType(u.type);
+  if (u.type === "hood-island" || u.type === "stool") {
+    const c = beside ?? k.units.find((x) => x.island) ?? rooms[0]?.centre ?? { x: 0, y: 0 };
+    return { ...u, ...round(c) };
+  }
+  if (beside) {
+    const e = edgeBehind(all, beside);
+    if (e) {
+      const s = along(e, beside).s;
+      // An extractor belongs over the hob, a wall unit over the base unit; anything else goes next along.
+      const over = t.mount === "wall" && unitType(beside.type).mount !== "wall";
+      const fit = fitAlong(doc, k, e, u, over ? s : s + (beside.w + u.w) / 2, 5);
+      if (fit && fit.moved < (over ? 400 : 1_500)) return onWall(e, u, fit.s);
+    } else if (unitType(beside.type).mount === t.mount) {
+      const c = add(beside, rotate({ x: (beside.w + u.w) / 2, y: 0 }, beside.r));
+      const next = placeUnit(doc, k, { ...u, r: beside.r }, c, []);
+      if (!k.units.some((x) => clash(k, next, x))) return next;
+    }
+  }
+  // The room the kitchen's already in, or the one called a kitchen, or the biggest.
+  const at = k.units[0];
+  const room = rooms.find((r) => at && edgeBehind(edgesIn(all, doc, r), at)) ?? rooms.find((r) => /kitchen/i.test(r.label?.text ?? "")) ?? [...rooms].sort((a, b) => b.area - a.area)[0];
+  const edges = room ? edgesIn(all, doc, room) : all;
+  for (const e of edges) {
+    const fit = fitAlong(doc, k, e, u, t.corner ? 0 : u.w / 2, 5);
+    if (fit) return onWall(e, u, fit.s);
+  }
+  return { ...u, ...round(room?.centre ?? at ?? { x: 0, y: 0 }) };
+}
+const edgesIn = (all: Edge[], doc: PlanDoc, room: { outline: Pt[] }) => all.filter((e) => room.outline.some((p) => Math.abs(along(e, p).out) < 2 && along(e, p).s > -2 && along(e, p).s < e.length + 2) && room.outline.some((p) => along(e, p).out > 300) && !room.outline.every((p) => along(e, p).out < 2));
+
+export const patchUnit = (k: Kitchen, id: string, change: Partial<Unit>): Kitchen => withUnits(k, k.units.map((u) => (u.id === id ? { ...u, ...change } : u)));
+export const removeUnits = (k: Kitchen, ids: string[]): Kitchen => withUnits(k, k.units.filter((u) => !ids.includes(u.id)));
+
+/** Change a unit's size. Units against a wall keep their back on it, and the neighbours on its right shuffle along if they can. */
+export function resizeUnit(doc: PlanDoc, k: Kitchen, id: string, size: Partial<Pick<Unit, "w" | "d" | "h">>): Kitchen {
+  const u = k.units.find((x) => x.id === id);
+  if (!u) return k;
+  const next = { ...u, ...size };
+  const dw = next.w - u.w;
+  // Grows to the right and forwards: the left edge and the back stay put.
+  const moved = { ...next, ...round(add(u, rotate({ x: dw / 2, y: (next.d - u.d) / 2 }, u.r))) };
+  if (next.top && next.w < (topType(next.top)?.w ?? 0)) delete moved.top;
+  if (!dw) return patchUnit(k, id, moved);
+  // Everything in the same run to the right, as far as the first gap.
+  const mount = unitType(u.type).mount;
+  const band = (x: Unit) => (unitType(x.type).mount === "wall") === (mount === "wall");
+  const run = new Set<string>();
+  let edge = u.w / 2;
+  const row = k.units
+    .filter((x) => x.id !== id && band(x) && Math.abs(turn(x.r - u.r + 180) - 180) < 2)
+    .map((x) => ({ x, p: rotate(sub(x, u), -u.r) }))
+    .filter(({ x, p }) => Math.abs(p.y - x.d / 2 + u.d / 2) < 60 && p.x > 0)
+    .sort((a, b) => a.p.x - b.p.x);
+  for (const { x, p } of row) {
+    if (p.x - x.w / 2 > edge + 12) break;
+    run.add(x.id);
+    edge = p.x + x.w / 2;
+  }
+  const by = rotate({ x: dw, y: 0 }, u.r);
+  const pushed = withUnits(k, k.units.map((x) => (x.id === id ? moved : run.has(x.id) ? { ...x, ...round(add(x, by)) } : x)));
+  const ok = (c: Kitchen) => !hitsSomething(doc, c, [id, ...run]);
+  if (ok(pushed)) return pushed;
+  // No room that way: grow to the left instead, or stay and let the checks say it overlaps.
+  const left = patchUnit(k, id, { ...moved, ...round(add(u, rotate({ x: -dw / 2, y: (next.d - u.d) / 2 }, u.r))) });
+  const plain = patchUnit(k, id, moved);
+  return ok(left) ? left : plain;
+}
+
+/** Whether any of these units overlap something, or go through a wall. */
+export function hitsSomething(doc: PlanDoc, k: Kitchen, ids: string[], edges = edgesOf(doc)): boolean {
+  return ids.some((id) => {
+    const u = k.units.find((x) => x.id === id);
+    return u && (k.units.some((x) => x.id !== id && clash(k, u, x)) || throughWall(edges, u));
+  });
+}
+export function throughWall(edges: Edge[], u: Unit): boolean {
+  const own = edgeBehind(edges, u);
+  if (!own) return false;
+  const s = outline(u).map((p) => along(own, p).s);
+  return Math.min(...s) < -8 || Math.max(...s) > own.length + 8;
+}
+
+export function duplicateUnit(doc: PlanDoc, k: Kitchen, id: string): { k: Kitchen; id: string } | null {
+  const u = k.units.find((x) => x.id === id);
+  if (!u || k.units.length >= KITCHEN_LIMITS.units) return null;
+  const copy = addUnit(doc, k, { ...u, id: newKey() }, u);
+  return { k: withUnits(k, [...k.units, copy]), id: copy.id };
+}
+
+/** Move a unit an exact amount, as it sees left and right. */
+export const nudge = (k: Kitchen, ids: string[], by: Pt): Kitchen => withUnits(k, k.units.map((u) => (ids.includes(u.id) ? { ...u, ...round(add(u, by)) } : u)));
+
+// ── From the room planner ────────────────────────────────────────────────────
+
+/** The room planner's simple kitchen items, and the units they become. */
+const FROM_ITEM: Record<string, { type: string; top?: string }> = {
+  unit: { type: "base-door" },
+  "unit-drawers": { type: "base-drawers" },
+  "unit-corner": { type: "corner-l" },
+  "unit-tall": { type: "tall-larder" },
+  "unit-wall": { type: "wall-door" },
+  sink: { type: "base-sink" },
+  hob: { type: "base-hob" },
+  cooker: { type: "range" },
+  oven: { type: "oven-under" },
+  fridge: { type: "fridge-free" },
+  "fridge-us": { type: "fridge-us" },
+  dishwasher: { type: "dishwasher-built" },
+  washer: { type: "washer" },
+};
+const RUNS: Record<string, true> = { worktop: true, island: true };
+export const convertible = (doc: PlanDoc) => doc.items.filter((i) => FROM_ITEM[i.type] || RUNS[i.type]);
+
+/** Swap those items for real units in the same places. A run of worktop or an island becomes a row of units. */
+export function fromItems(doc: PlanDoc): PlanDoc {
+  let k = kitchenOf(doc);
+  const items = convertible(doc);
+  const closest = (sizes: number[], w: number) => sizes.reduce((a, b) => (Math.abs(b - w) < Math.abs(a - w) ? b : a));
+  const rest: PlanDoc = { ...doc, items: doc.items.filter((i) => !items.includes(i)) };
+  const edges = edgesOf(rest);
+  // Corners first, so the rest line up against them.
+  for (const i of [...items].sort((a, b) => Number(b.type === "unit-corner") - Number(a.type === "unit-corner"))) {
+    if (RUNS[i.type]) {
+      const n = Math.max(1, Math.round(i.w / 600));
+      const width = closest(unitType("base-door").widths, i.w / n);
+      for (let j = 0; j < n; j++) {
+        const c = add(i, rotate({ x: (j - (n - 1) / 2) * width, y: 0 }, i.r));
+        const u = { ...newUnit(k, j % 2 ? "base-drawers" : "base-door"), w: width, r: turn(i.r) };
+        k = withUnits(k, [...k.units, i.type === "island" ? { ...u, ...round(c), island: true, bar: 300 } : placeUnit(rest, k, u, c, edges)]);
+      }
+      continue;
+    }
+    const u = newUnit(k, FROM_ITEM[i.type].type);
+    const sized = { ...u, w: closest(unitType(u.type).widths, i.w), r: turn(i.r) };
+    k = withUnits(k, [...k.units, placeUnit(rest, k, sized, i, edges)]);
+  }
+  return { ...rest, kitchen: { ...k, units: k.units.slice(0, KITCHEN_LIMITS.units) } };
+}
+

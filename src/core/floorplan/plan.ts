@@ -1,5 +1,6 @@
 /** The saved floor plan. Plain JSON, validated on the way in, so it can be stored, copied and read anywhere. */
 import { z } from "zod";
+import { kitchenDoc } from "@/core/kitchen/model";
 
 export const PLAN_VERSION = 1;
 
@@ -37,6 +38,9 @@ const opening = z.object({
   flip: z.boolean().default(false),
   /** Opens the other way. */
   swap: z.boolean().default(false),
+  /** Height from the floor to the bottom of a window, and its own height. Left out: the usual sizes. */
+  sill: z.number().int().min(0).max(4_000).optional(),
+  h: z.number().int().min(100).max(6_000).optional(),
 });
 const item = z.object({ id: key, type: key, x: coord, y: coord, w: size, d: size, r: z.number().min(0).max(360).default(0), flip: z.boolean().default(false) });
 /** Text on the plan. Inside a room, it's the room's name. */
@@ -48,6 +52,8 @@ export const planDoc = z.object({
   openings: z.array(opening).max(PLAN_LIMITS.openings),
   items: z.array(item).max(PLAN_LIMITS.items),
   labels: z.array(label).max(PLAN_LIMITS.labels),
+  /** The fitted kitchen, if it has one (src/core/kitchen). */
+  kitchen: kitchenDoc.optional(),
   settings: z.object({ ceiling: z.number().int().min(1_000).max(10_000).default(2_400) }).default({ ceiling: 2_400 }),
 });
 
@@ -67,7 +73,7 @@ export function migratePlan(raw: unknown): PlanDoc {
   return planDoc.parse(raw);
 }
 
-export const isEmptyPlan = (doc: PlanDoc) => doc.walls.length + doc.items.length + doc.labels.length === 0;
+export const isEmptyPlan = (doc: PlanDoc) => doc.walls.length + doc.items.length + doc.labels.length + (doc.kitchen?.units.length ?? 0) === 0;
 
 export const newKey = () => crypto.randomUUID().slice(0, 12);
 

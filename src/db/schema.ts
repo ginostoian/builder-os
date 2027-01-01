@@ -42,6 +42,8 @@ import type { LetterSnapshot } from "../core/chasing";
 import { CLIENT_KINDS } from "../core/client-kind";
 import { MAX_DRAWING_BYTES, type Kind as TakeoffKind, type TakeoffDoc, type WorkLine } from "@/core/takeoff/doc";
 import type { MarkupPage, SentLine } from "@/core/takeoff/quote";
+import type { PriceBook } from "@/core/kitchen/parts";
+import type { Finishes, ShareSettings, StyleChange } from "@/core/kitchen/share";
 import type { PlanDoc } from "../core/floorplan/plan";
 import type { ContractSnapshot } from "../core/contracts/contract";
 import { CONTRACT_KINDS, type ContractDoc } from "../core/contracts/doc";
@@ -2134,6 +2136,79 @@ export const floorPlans = pgTable(
     index("floor_plans_client_idx").on(t.orgId, t.clientId),
     len("floor_plans_name_len", t.name, TEXT.name),
     check("floor_plans_content_size", sql`char_length(${t.content}::text) <= 800000`),
+  ],
+).enableRLS();
+
+/** The money and sharing side of a plan's kitchen. Kept apart from the plan, which goes to clients. */
+export const floorPlanKitchens = pgTable(
+  "floor_plan_kitchens",
+  {
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    floorPlanId: uuid("floor_plan_id").notNull(),
+    prices: jsonb("prices").$type<PriceBook>().notNull().default({}),
+    markupBps: integer("markup_bps").notNull().default(0),
+    /** The client's private link, and the copy it shows. Null until it's shared; cleared to switch it off. */
+    shareToken: text("share_token"),
+    share: jsonb("share").$type<ShareSettings>(),
+    sharedName: text("shared_name"),
+    sharedPlan: jsonb("shared_plan").$type<PlanDoc>(),
+    sharedPricePence: integer("shared_price_pence"),
+    sharedAt: timestamp("shared_at", { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId), metricsPolicy(),
+    pgPolicy("kitchen_lookup", { as: "permissive", for: "select", to: lookupRole, using: sql`true` }),
+    primaryKey({ name: "floor_plan_kitchens_pkey", columns: [t.orgId, t.floorPlanId] }),
+    foreignKey({ name: "floor_plan_kitchens_plan_fk", columns: [t.orgId, t.floorPlanId], foreignColumns: [floorPlans.orgId, floorPlans.id] }).onDelete("cascade"),
+    uniqueIndex("floor_plan_kitchens_token_key").on(t.shareToken),
+    check("floor_plan_kitchens_prices_size", sql`char_length(${t.prices}::text) <= 200000`),
+    check("floor_plan_kitchens_share_size", sql`char_length(${t.share}::text) <= 100000`),
+    check("floor_plan_kitchens_shared_size", sql`char_length(${t.sharedPlan}::text) <= 800000`),
+  ],
+).enableRLS();
+
+/** What people with the link said about a kitchen, and the finishes they liked. */
+export const kitchenFeedback = pgTable(
+  "kitchen_feedback",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    floorPlanId: uuid("floor_plan_id").notNull(),
+    name: text("name").notNull(),
+    message: text("message").notNull().default(""),
+    style: jsonb("style").$type<StyleChange>(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    foreignKey({ name: "kitchen_feedback_plan_fk", columns: [t.orgId, t.floorPlanId], foreignColumns: [floorPlans.orgId, floorPlans.id] }).onDelete("cascade"),
+    index("kitchen_feedback_plan_idx").on(t.orgId, t.floorPlanId, t.createdAt),
+    len("kitchen_feedback_name_len", t.name, TEXT.name),
+    len("kitchen_feedback_message_len", t.message, 2_000, 0),
+    check("kitchen_feedback_style_size", sql`char_length(${t.style}::text) <= 10000`),
+  ],
+).enableRLS();
+
+/** A company's own kitchen ranges: its suppliers' doors, worktops and handles, with codes and prices. */
+export const kitchenRanges = pgTable(
+  "kitchen_ranges",
+  {
+    id: pk(),
+    orgId: tenantId().references(() => organizations.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    supplier: text("supplier").notNull().default(""),
+    finishes: jsonb("finishes").$type<Finishes>().notNull(),
+    prices: jsonb("prices").$type<PriceBook>().notNull().default({}),
+    ...timestamps,
+  },
+  (t) => [
+    tenantPolicy(t.orgId),
+    index("kitchen_ranges_org_idx").on(t.orgId, t.name),
+    len("kitchen_ranges_name_len", t.name, TEXT.name),
+    len("kitchen_ranges_supplier_len", t.supplier, TEXT.name, 0),
+    check("kitchen_ranges_finishes_size", sql`char_length(${t.finishes}::text) <= 100000`),
+    check("kitchen_ranges_prices_size", sql`char_length(${t.prices}::text) <= 200000`),
   ],
 ).enableRLS();
 

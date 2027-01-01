@@ -29,6 +29,7 @@ export const NOTIFICATION_KINDS = [
   "feedback",
   "support_access",
   "roadmap",
+  "kitchen_feedback",
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 

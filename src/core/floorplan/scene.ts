@@ -7,6 +7,7 @@ import { add, angleOf, boxOf, formatArea, grow, inside, lerp, mul, normal, rotat
 import type { Item, Opening, PlanDoc, Wall } from "./plan";
 import { findRooms, type Room } from "./rooms";
 import { shapesBox, type Shape } from "./shapes";
+import { kitchenPoints, kitchenShapes } from "@/core/kitchen/symbols";
 import { insideLength, wallDir, wallOutline } from "./walls";
 
 export type SceneInput = {
@@ -89,6 +90,7 @@ export const LAYERS: Layer[] = [
   { id: "walls", label: "Walls", build: ({ doc }) => [...doc.walls].filter((w) => w.kind !== "remove").sort((a, b) => Number(a.kind === "new") - Number(b.kind === "new")).map((w) => wallShape(w, doc.walls)) },
   { id: "openings", label: "Doors and windows", build: ({ doc }) => doc.openings.flatMap((o) => { const w = doc.walls.find((x) => x.id === o.wallId); return w ? [openingShape(o, w)] : []; }) },
   { id: "items", label: "Items", build: ({ doc }) => doc.items.map(itemShape) },
+  { id: "kitchen", label: "Kitchen units", build: ({ doc }) => kitchenShapes(doc) },
   {
     id: "dimensions",
     label: "Dimensions",
@@ -118,6 +120,7 @@ export function planBounds(doc: PlanDoc): Box | null {
   const pts: Pt[] = [
     ...doc.walls.flatMap((w) => wallOutline(w, doc.walls)),
     ...doc.items.flatMap(itemCorners),
+    ...kitchenPoints(doc),
     ...doc.labels.map((l) => ({ x: l.x, y: l.y })),
     ...doc.openings.flatMap((o) => {
       const w = doc.walls.find((x) => x.id === o.wallId);

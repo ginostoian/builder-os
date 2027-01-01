@@ -27,3 +27,5 @@ the thumbnails, the print page and the server all use it.
 - **Quantities for quotes:** `rooms.ts` already gives floor area, perimeter and wall area for each room.
 
 All lengths are whole millimetres. Angles are degrees, clockwise, because y points down the page.
+
+The fitted kitchen (`plan.kitchen`) has its own folder, `src/core/kitchen`, and its own planner. Here it's only drawn.
